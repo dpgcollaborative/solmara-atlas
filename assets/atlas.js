@@ -38,51 +38,56 @@
     });
   }
 
-  function facilityMarkers(features) {
+  function facilityLayers(features) {
     const sites = new Map();
     for (const { geometry: { coordinates }, properties } of features) {
       const key = coordinates.join(",");
-      if (!sites.has(key)) sites.set(key, { coordinates, facilities: [] });
-      sites.get(key).facilities.push(properties);
+      if (!sites.has(key)) sites.set(key, { coordinates, health: [], government: [] });
+      const kind = properties.id.startsWith("HF-") ? "health" : "government";
+      sites.get(key)[kind].push(properties);
     }
 
-    const markers = L.layerGroup();
-    for (const { coordinates: [lon, lat], facilities } of sites.values()) {
-      const title = facilities.length === 1 ? facilities[0].name : `Services in ${facilities[0].anchorName}`;
-      const symbols = new Set(facilities.map((p) => p.id.startsWith("HF-") ? "health" : "government"));
-      const badges = document.createElement("span");
-      badges.style.display = "contents";
-      badges.setAttribute("aria-hidden", "true");
-      for (const kind of symbols) {
+    const types = {
+      health: { title: "Health facilities", symbol: "+" },
+      government: { title: "Government offices", symbol: "G" },
+    };
+    const layers = { health: L.layerGroup(), government: L.layerGroup() };
+    for (const site of sites.values()) {
+      const [lon, lat] = site.coordinates;
+      for (const [kind, type] of Object.entries(types)) {
+        const facilities = site[kind];
+        if (!facilities.length) continue;
+        const [first] = facilities;
+        const title = facilities.length === 1 ? first.name : `${type.title} in ${first.anchorName}`;
         const badge = document.createElement("span");
         badge.className = `facility-symbol facility-symbol--${kind}`;
-        badge.textContent = kind === "health" ? "+" : "G";
-        badges.append(badge);
+        badge.textContent = type.symbol;
+        badge.setAttribute("aria-hidden", "true");
+        // At shared sites, give each marker its own hit target at the same geographic point.
+        const offset = kind === "health" && site.government.length ? 22 : 0;
+        const marker = L.marker([lat, lon], {
+          title,
+          icon: L.divIcon({
+            html: badge,
+            className: `facility-marker facility-marker--${kind}`,
+            iconSize: [20, 20],
+            iconAnchor: [24 + offset, 10],
+            popupAnchor: [-14 - offset, -10],
+          }),
+        });
+        marker.on("add", () => marker.getElement().setAttribute("aria-label", title));
+        marker.bindPopup(() => {
+          const popup = document.createElement("div");
+          popup.className = "facility-popup";
+          for (const p of facilities) {
+            popup.append(detail(p.name, [`${label(p.level)} · ${p.id}`, p.districtCode,
+              p.connection && `Connectivity: ${label(p.connection)}`]));
+          }
+          return popup;
+        }).addTo(layers[kind]);
       }
-      const width = symbols.size * 22 - 2;
-      const marker = L.marker([lat, lon], {
-        title,
-        alt: title,
-        icon: L.divIcon({
-          html: badges,
-          className: "facility-marker",
-          iconSize: [width, 20],
-          iconAnchor: [width + 4, 10],
-          popupAnchor: [-width / 2 - 4, -10],
-        }),
-      });
-      marker.on("add", () => marker.getElement().setAttribute("aria-label", title));
-      marker.bindPopup(() => {
-        const popup = document.createElement("div");
-        popup.className = "facility-popup";
-        for (const p of facilities) {
-          popup.append(detail(p.name, [`${label(p.level)} · ${p.id}`, p.districtCode,
-            p.connection && `Connectivity: ${label(p.connection)}`]));
-        }
-        return popup;
-      }).addTo(markers);
     }
-    return markers;
+    return layers;
   }
 
   const land = geo(atlas.land, "land", { color: "#5d807b", fillColor: "#ece5c9", weight: 1.6, fillOpacity: 1 }).addTo(map);
@@ -173,7 +178,7 @@
       geo(atlas.lakes, "water", { color: "#488ca1", fillColor: "#9dcbd3", fillOpacity: 1, weight: 1.2 }, () => ["Freshwater lake"]),
     ]),
     farmland: geo(atlas.farmland, "water", { color: "#81965d", fillColor: "#b2c28b", fillOpacity: 0.67, weight: 0.7 }),
-    facilities: facilityMarkers(context.facilities.features),
+    ...facilityLayers(context.facilities.features),
     gazetteer: L.geoJSON(gazetteer, {
       pointToLayer(_feature, latlng) {
         return L.circleMarker(latlng, { pane: "places", radius: 2.8, color: "#31453b", weight: 1, fillColor: "#fcf9ed", fillOpacity: 1 });
@@ -202,11 +207,16 @@
   }
   shadingSelect.addEventListener("change", updateShading);
   updateShading();
+  const facilityKey = get("facility-key");
   for (const checkbox of document.querySelectorAll("input[name=layer]")) {
+    const key = facilityKey.querySelector(`[data-facility-key="${checkbox.value}"]`);
     const update = () => {
       if (checkbox.checked) layers[checkbox.value].addTo(map);
       else layers[checkbox.value].remove();
-      if (checkbox.value === "facilities") get("facility-key").hidden = !checkbox.checked;
+      if (key) {
+        key.hidden = !checkbox.checked;
+        facilityKey.hidden = !facilityKey.querySelector("li:not([hidden])");
+      }
     };
     checkbox.addEventListener("change", update);
     update();

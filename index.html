@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore and download the fictional geography of Solmara for interoperable public-service demonstrations.">
+  <title>Solmara Atlas | DPG Collaborative</title>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <script defer src="assets/vendor/leaflet.js"></script>
+  <script defer src="assets/atlas-data.js"></script>
+  <script defer src="assets/atlas.js"></script>
+</head>
+<body>
+  <header class="top"><div class="width">
+    <a href="./" class="brand">Solmara Atlas</a>
+    <nav aria-label="Page"><a href="#map">Map</a><a href="#downloads">Downloads</a><a href="https://github.com/dpgcollaborative/solmara-atlas">GitHub</a></nav>
+  </div></header>
+  <main class="width">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">DPG Collaborative / Demo geography</p>
+      <h1 id="title">Explore Solmara</h1>
+      <p class="lede">A fictional island for public-service demos. Follow the roads and ferries, compare access to services, and download the same places and boundaries for your own tools.</p></div>
+      <dl class="summary"><div><dt>Provinces</dt><dd>4</dd></div><div><dt>Districts</dt><dd>12</dd></div><div><dt>Communes</dt><dd>66</dd></div></dl>
+    </section>
+    <div class="explorer">
+      <section class="map-panel" aria-label="Interactive atlas">
+        <div class="map-bar"><strong>Island atlas</strong><div class="presets" role="group" aria-label="Map views">
+          <button type="button" data-view="country" aria-pressed="true">Whole island</button>
+          <button type="button" data-view="navaro" aria-pressed="false">Navaro</button>
+          <button type="button" data-view="marindi" aria-pressed="false">Marindi Valley</button>
+        </div></div>
+        <div id="map" aria-label="Map of Solmara"></div>
+        <div class="map-foot"><span>Fictional geography · 1 January 2026 baseline</span><a href="PROVENANCE.md">Map sources</a></div>
+      </section>
+      <aside class="controls" aria-label="Atlas controls">
+        <label for="find-area">Find an area</label>
+        <select id="find-area"><option value="">Select an administrative area</option></select>
+        <label for="shading">Area shading</label>
+        <select id="shading">
+          <option value="relief">Elevation</option><option value="zones">Development zones</option>
+          <option value="population">Population density</option><option value="coverage">Mobile coverage</option>
+          <option value="none">None</option>
+        </select>
+        <ul id="legend" aria-label="Legend"></ul>
+        <fieldset><legend>Map layers</legend>
+          <label><input type="checkbox" name="layer" value="districts" checked> District boundaries</label>
+          <label><input type="checkbox" name="layer" value="communes"> Commune boundaries</label>
+          <label><input type="checkbox" name="layer" value="transport" checked> Roads and ferries</label>
+          <label><input type="checkbox" name="layer" value="water" checked> Rivers and lakes</label>
+          <label><input type="checkbox" name="layer" value="farmland" checked> Farmland</label>
+          <label><input type="checkbox" name="layer" value="facilities"> Health and government facilities</label>
+          <label><input type="checkbox" name="layer" value="gazetteer"> Villages and other named places</label>
+        </fieldset>
+        <details id="travel"><summary>Travel to services</summary>
+          <label for="travel-from">Community</label><select id="travel-from"></select>
+          <label for="travel-to">Destination</label><select id="travel-to"><option value="hospital">Hospital</option><option value="office">Government office</option></select>
+          <label for="travel-mode">Travel mode</label><select id="travel-mode"><option value="road">Road</option><option value="foot">On foot</option><option value="ferry">Ferry</option></select>
+          <label for="travel-season">Season shown on map</label><select id="travel-season"><option value="dry">Dry season</option><option value="rainy">Rainy season</option></select>
+          <output id="travel-result" aria-live="polite"></output>
+        </details>
+      </aside>
+      <noscript>Enable JavaScript to explore the atlas or download the QGIS project below.</noscript>
+    </div>
+    <section class="downloads" id="downloads" aria-labelledby="download-title">
+      <p class="eyebrow">Reuse the dataset</p>
+      <h2 id="download-title">Take Solmara with you</h2>
+      <div class="download-grid">
+        <article><h3>QGIS atlas</h3><p>Two ready-to-open projects, the base and context GeoPackages, and print layouts for the island and Marindi Valley.</p><a href="data/solmara-qgis.zip" download>Download QGIS bundle ↓</a></article>
+        <article><h3>Administrative areas</h3><p>Four admin levels with stable place codes. The workbook includes the gazetteer of 415 named places.</p>
+          <a href="data/administrative/solmara-administrative-areas.xlsx" download>Excel ↓</a>
+          <a href="data/administrative/solmara-administrative-areas.csv" download>Area CSV ↓</a>
+          <a href="data/administrative/solmara-gazetteer.csv" download>Gazetteer CSV ↓</a></article>
+        <article><h3>Boundary data</h3><p>WGS 84 polygons with country-to-commune hierarchy.</p>
+          <a href="data/administrative/solmara-adm0.geojson" download>ADM0</a>
+          <a href="data/administrative/solmara-adm1.geojson" download>ADM1</a>
+          <a href="data/administrative/solmara-adm2.geojson" download>ADM2</a>
+          <a href="data/administrative/solmara-adm3.geojson" download>ADM3</a>
+          <a href="data/administrative/solmara-administrative-boundaries-shapefile.zip" download>Shapefiles ↓</a></article>
+        <article><h3>Service and access data</h3><p>Facilities and modelled dry- and rainy-season travel for scenario design.</p>
+          <a href="data/context/facilities.csv" download>Facilities CSV ↓</a>
+          <a href="data/context/travel-times.csv" download>Travel times CSV ↓</a>
+          <a href="https://github.com/dpgcollaborative/solmara-atlas/tree/main/data/context">Context GeoJSON</a></article>
+      </div>
+      <div class="download-note"><a href="maps/country.png">Island print map</a><a href="maps/marindi-valley.png">Marindi Valley print map</a><a href="data/solmara-web-map.zip" download>Offline HTML map ↓</a><a href="DATA.md">Import guide</a></div>
+    </section>
+  </main>
+  <footer class="width"><span>Solmara atlas · solmara-context-2026.4</span><a href="PROVENANCE.md">Provenance and licences</a></footer>
+</body>
+</html>

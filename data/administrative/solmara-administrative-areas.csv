@@ -1,0 +1,84 @@
+admin_code,parent_code,adm_level,adm0_name,adm0_pcode,adm1_name,adm1_pcode,adm2_name,adm2_pcode,adm3_name,adm3_pcode,valid_on,valid_to,residents,seat_id,version
+XS,,0,Republic of Solmara,XS,,,,,,,2026-01-01,,1318200,,solmara-context-2026.4
+XS-01,XS,1,Republic of Solmara,XS,Anvela,XS-01,,,,,2026-01-01,,167100,ST-0013,solmara-context-2026.4
+XS-02,XS,1,Republic of Solmara,XS,Tolara,XS-02,,,,,2026-01-01,,347700,ST-0516,solmara-context-2026.4
+XS-03,XS,1,Republic of Solmara,XS,Mendira,XS-03,,,,,2026-01-01,,219600,ST-0271,solmara-context-2026.4
+XS-04,XS,1,Republic of Solmara,XS,Corvala,XS-04,,,,,2026-01-01,,583800,ST-0649,solmara-context-2026.4
+XS-0101,XS-01,2,Republic of Solmara,XS,Anvela,XS-01,Ketterin,XS-0101,,,2026-01-01,,21900,ST-0370,solmara-context-2026.4
+XS-0102,XS-01,2,Republic of Solmara,XS,Anvela,XS-01,Ovasse,XS-0102,,,2026-01-01,,89400,ST-0013,solmara-context-2026.4
+XS-0103,XS-01,2,Republic of Solmara,XS,Anvela,XS-01,Brenholm,XS-0103,,,2026-01-01,,55800,ST-0511,solmara-context-2026.4
+XS-0201,XS-02,2,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,,,2026-01-01,,79500,ST-0208,solmara-context-2026.4
+XS-0202,XS-02,2,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,,,2026-01-01,,194400,ST-0516,solmara-context-2026.4
+XS-0203,XS-02,2,Republic of Solmara,XS,Tolara,XS-02,Velcor,XS-0203,,,2026-01-01,,73800,ST-0566,solmara-context-2026.4
+XS-0301,XS-03,2,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,,,2026-01-01,,64200,ST-0238,solmara-context-2026.4
+XS-0302,XS-03,2,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,,,2026-01-01,,75600,ST-0703,solmara-context-2026.4
+XS-0303,XS-03,2,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,,,2026-01-01,,79800,ST-0271,solmara-context-2026.4
+XS-0401,XS-04,2,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,,,2026-01-01,,170400,ST-0012,solmara-context-2026.4
+XS-0402,XS-04,2,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,,,2026-01-01,,307800,ST-0649,solmara-context-2026.4
+XS-0403,XS-04,2,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,,,2026-01-01,,105600,ST-0272,solmara-context-2026.4
+XS-010101,XS-0101,3,Republic of Solmara,XS,Anvela,XS-01,Ketterin,XS-0101,Ketterin,XS-010101,2026-01-01,,13977,ST-0370,solmara-context-2026.4
+XS-010102,XS-0101,3,Republic of Solmara,XS,Anvela,XS-01,Ketterin,XS-0101,Falyr,XS-010102,2026-01-01,,7923,ST-0911,solmara-context-2026.4
+XS-010201,XS-0102,3,Republic of Solmara,XS,Anvela,XS-01,Ovasse,XS-0102,Mero Quay,XS-010201,2026-01-01,,35499,ST-0013,solmara-context-2026.4
+XS-010202,XS-0102,3,Republic of Solmara,XS,Anvela,XS-01,Ovasse,XS-0102,Ovasse,XS-010202,2026-01-01,,29698,ST-0408,solmara-context-2026.4
+XS-010203,XS-0102,3,Republic of Solmara,XS,Anvela,XS-01,Ovasse,XS-0102,Calvera,XS-010203,2026-01-01,,13580,ST-0544,solmara-context-2026.4
+XS-010204,XS-0102,3,Republic of Solmara,XS,Anvela,XS-01,Ovasse,XS-0102,Lindara,XS-010204,2026-01-01,,10623,ST-0657,solmara-context-2026.4
+XS-010301,XS-0103,3,Republic of Solmara,XS,Anvela,XS-01,Brenholm,XS-0103,Ridgegate,XS-010301,2026-01-01,,11022,ST-0457,solmara-context-2026.4
+XS-010302,XS-0103,3,Republic of Solmara,XS,Anvela,XS-01,Brenholm,XS-0103,Brenholm Quay,XS-010302,2026-01-01,,25112,ST-0511,solmara-context-2026.4
+XS-010303,XS-0103,3,Republic of Solmara,XS,Anvela,XS-01,Brenholm,XS-0103,Sorva,XS-010303,2026-01-01,,16224,ST-0640,solmara-context-2026.4
+XS-010304,XS-0103,3,Republic of Solmara,XS,Anvela,XS-01,Brenholm,XS-0103,Fenyr,XS-010304,2026-01-01,,3442,ST-0901,solmara-context-2026.4
+XS-020101,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Nor Village,XS-020101,2026-01-01,,8376,ST-0187,solmara-context-2026.4
+XS-020102,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Salvet Quay,XS-020102,2026-01-01,,33373,ST-0208,solmara-context-2026.4
+XS-020103,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Vandora,XS-020103,2026-01-01,,9204,ST-0292,solmara-context-2026.4
+XS-020104,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Ravessa,XS-020104,2026-01-01,,10525,ST-0361,solmara-context-2026.4
+XS-020105,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Lesmara,XS-020105,2026-01-01,,6869,ST-0463,solmara-context-2026.4
+XS-020106,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Vescano,XS-020106,2026-01-01,,5893,ST-0524,solmara-context-2026.4
+XS-020107,XS-0201,3,Republic of Solmara,XS,Tolara,XS-02,Salvet,XS-0201,Edor,XS-020107,2026-01-01,,5260,ST-0542,solmara-context-2026.4
+XS-020201,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Varen,XS-020201,2026-01-01,,37434,ST-0014,solmara-context-2026.4
+XS-020202,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Strenga,XS-020202,2026-01-01,,38160,ST-0384,solmara-context-2026.4
+XS-020203,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Talmera,XS-020203,2026-01-01,,5155,ST-0486,solmara-context-2026.4
+XS-020204,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Solvena,XS-020204,2026-01-01,,5243,ST-0500,solmara-context-2026.4
+XS-020205,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Marindi,XS-020205,2026-01-01,,69944,ST-0516,solmara-context-2026.4
+XS-020206,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Davesa,XS-020206,2026-01-01,,9125,ST-0526,solmara-context-2026.4
+XS-020207,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Odrena,XS-020207,2026-01-01,,9353,ST-0692,solmara-context-2026.4
+XS-020208,XS-0202,3,Republic of Solmara,XS,Tolara,XS-02,Marindi,XS-0202,Arindel,XS-020208,2026-01-01,,19986,ST-0722,solmara-context-2026.4
+XS-020301,XS-0203,3,Republic of Solmara,XS,Tolara,XS-02,Velcor,XS-0203,Belmaro,XS-020301,2026-01-01,,11130,ST-0447,solmara-context-2026.4
+XS-020302,XS-0203,3,Republic of Solmara,XS,Tolara,XS-02,Velcor,XS-0203,Velcor,XS-020302,2026-01-01,,42262,ST-0566,solmara-context-2026.4
+XS-020303,XS-0203,3,Republic of Solmara,XS,Tolara,XS-02,Velcor,XS-0203,Meriso,XS-020303,2026-01-01,,13682,ST-0582,solmara-context-2026.4
+XS-020304,XS-0203,3,Republic of Solmara,XS,Tolara,XS-02,Velcor,XS-0203,Lunaro,XS-020304,2026-01-01,,6726,ST-0711,solmara-context-2026.4
+XS-030101,XS-0301,3,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,Lydessa,XS-030101,2026-01-01,,37902,ST-0238,solmara-context-2026.4
+XS-030102,XS-0301,3,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,Osnor,XS-030102,2026-01-01,,8780,ST-0325,solmara-context-2026.4
+XS-030103,XS-0301,3,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,Kelyr,XS-030103,2026-01-01,,6062,ST-0529,solmara-context-2026.4
+XS-030104,XS-0301,3,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,Turga,XS-030104,2026-01-01,,9922,ST-0721,solmara-context-2026.4
+XS-030105,XS-0301,3,Republic of Solmara,XS,Mendira,XS-03,Lydessa,XS-0301,Ulmek,XS-030105,2026-01-01,,1534,ST-0902,solmara-context-2026.4
+XS-030201,XS-0302,3,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,Sarga,XS-030201,2026-01-01,,7000,ST-0102,solmara-context-2026.4
+XS-030202,XS-0302,3,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,Orivale,XS-030202,2026-01-01,,21073,ST-0107,solmara-context-2026.4
+XS-030203,XS-0302,3,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,South Cape,XS-030203,2026-01-01,,30300,ST-0703,solmara-context-2026.4
+XS-030204,XS-0302,3,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,Mirga,XS-030204,2026-01-01,,13813,ST-0730,solmara-context-2026.4
+XS-030205,XS-0302,3,Republic of Solmara,XS,Mendira,XS-03,Orivale,XS-0302,Murek,XS-030205,2026-01-01,,3414,ST-0903,solmara-context-2026.4
+XS-030301,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Peira,XS-030301,2026-01-01,,2399,ST-0149,solmara-context-2026.4
+XS-030302,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Tamor,XS-030302,2026-01-01,,3061,ST-0210,solmara-context-2026.4
+XS-030303,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Carrowen Harbour,XS-030303,2026-01-01,,28139,ST-0271,solmara-context-2026.4
+XS-030304,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Telga,XS-030304,2026-01-01,,5397,ST-0282,solmara-context-2026.4
+XS-030305,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Casteno,XS-030305,2026-01-01,,3170,ST-0478,solmara-context-2026.4
+XS-030306,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Selvano,XS-030306,2026-01-01,,4580,ST-0604,solmara-context-2026.4
+XS-030307,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Cala Harbour,XS-030307,2026-01-01,,9800,ST-0615,solmara-context-2026.4
+XS-030308,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Havyr,XS-030308,2026-01-01,,4524,ST-0701,solmara-context-2026.4
+XS-030309,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Corga,XS-030309,2026-01-01,,6465,ST-0737,solmara-context-2026.4
+XS-030310,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Pyr Village,XS-030310,2026-01-01,,10218,ST-0739,solmara-context-2026.4
+XS-030311,XS-0303,3,Republic of Solmara,XS,Mendira,XS-03,Carrowen,XS-0303,Orvan,XS-030311,2026-01-01,,2047,ST-0904,solmara-context-2026.4
+XS-040101,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Eastmere,XS-040101,2026-01-01,,89729,ST-0012,solmara-context-2026.4
+XS-040102,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Albrena,XS-040102,2026-01-01,,9846,ST-0906,solmara-context-2026.4
+XS-040103,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Marovel,XS-040103,2026-01-01,,14796,ST-0907,solmara-context-2026.4
+XS-040104,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Vellano,XS-040104,2026-01-01,,28452,ST-0908,solmara-context-2026.4
+XS-040105,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Olvessa,XS-040105,2026-01-01,,9207,ST-0909,solmara-context-2026.4
+XS-040106,XS-0401,3,Republic of Solmara,XS,Corvala,XS-04,Eastmere,XS-0401,Dormela,XS-040106,2026-01-01,,18370,ST-0910,solmara-context-2026.4
+XS-040201,XS-0402,3,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,Torreval,XS-040201,2026-01-01,,15209,ST-0392,solmara-context-2026.4
+XS-040202,XS-0402,3,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,Serano,XS-040202,2026-01-01,,8718,ST-0555,solmara-context-2026.4
+XS-040203,XS-0402,3,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,Esmera,XS-040203,2026-01-01,,15202,ST-0562,solmara-context-2026.4
+XS-040204,XS-0402,3,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,Navaro,XS-040204,2026-01-01,,262200,ST-0649,solmara-context-2026.4
+XS-040205,XS-0402,3,Republic of Solmara,XS,Corvala,XS-04,Navaro,XS-0402,Pelara,XS-040205,2026-01-01,,6471,ST-0713,solmara-context-2026.4
+XS-040301,XS-0403,3,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,Tesaro,XS-040301,2026-01-01,,17289,ST-0060,solmara-context-2026.4
+XS-040302,XS-0403,3,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,Onvera,XS-040302,2026-01-01,,18651,ST-0115,solmara-context-2026.4
+XS-040303,XS-0403,3,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,Vestrel,XS-040303,2026-01-01,,48940,ST-0272,solmara-context-2026.4
+XS-040304,XS-0403,3,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,Alvero,XS-040304,2026-01-01,,17822,ST-0455,solmara-context-2026.4
+XS-040305,XS-0403,3,Republic of Solmara,XS,Corvala,XS-04,Vestrel,XS-0403,Arnyr,XS-040305,2026-01-01,,2898,ST-0905,solmara-context-2026.4

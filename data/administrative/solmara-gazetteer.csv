@@ -1,0 +1,416 @@
+place_id,name,place_type,commune_code,commune_name,district_code,district_name,province_code,province_name,zone,residents,households,longitude,latitude
+LC-010101-01,Falem,village,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,961,204,79.139061,-10.127561
+LC-010101-02,Lurna,village,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1365,290,79.162575,-10.130540
+LC-010101-03,Ulmor,village,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,998,212,79.155464,-10.114091
+LC-010101-04,Grenyr,hamlet,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,79,17,79.187339,-10.094439
+LC-010101-05,Balna,village,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1274,271,79.195546,-10.111920
+LC-010102-01,Havga,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1393,296,79.166737,-10.088935
+LC-010102-02,Grenem,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1056,225,79.131317,-10.060944
+LC-010102-03,Jorek,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1131,241,79.140490,-10.031806
+LC-010102-04,Drenek,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1287,274,79.147442,-10.088334
+LC-010102-05,Nesna,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,637,136,79.093438,-10.062045
+LC-010102-06,Lodek,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,677,144,79.114480,-10.054423
+LC-010201-01,Falva,village,XS-010201,Mero Quay,XS-0102,Ovasse,XS-01,Anvela,market-town,733,175,79.339381,-10.193721
+LC-010201-02,Estel,village,XS-010201,Mero Quay,XS-0102,Ovasse,XS-01,Anvela,market-town,693,165,79.329437,-10.205005
+LC-010201-03,Sivano,village,XS-010201,Mero Quay,XS-0102,Ovasse,XS-01,Anvela,market-town,437,104,79.306099,-10.197228
+LC-010201-04,Belera,village,XS-010201,Mero Quay,XS-0102,Ovasse,XS-01,Anvela,market-town,836,199,79.356355,-10.182271
+LC-010202-01,Felo,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,2161,441,79.238139,-9.962016
+LC-010202-02,Nerindi,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,2971,606,79.290174,-9.922715
+LC-010202-03,Sivina,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,3722,760,79.439862,-9.977405
+LC-010202-04,Montora,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,3876,791,79.428307,-9.969546
+LC-010202-05,Hesan,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,3674,750,79.200711,-9.996313
+LC-010202-06,Merale,hamlet,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,83,17,79.205889,-10.045464
+LC-010202-07,Tamek,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,2190,447,79.396387,-9.957571
+LC-010202-08,Lodor,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,2303,470,79.456855,-9.975396
+LC-010202-09,Dagor,hamlet,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,118,24,79.199076,-10.036168
+LC-010203-01,Balga,village,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,4334,922,79.388352,-10.124968
+LC-010203-02,Yorur,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,158,34,79.375816,-10.095897
+LC-010203-03,Dolna,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,157,33,79.384367,-10.085083
+LC-010203-04,Casindi,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,194,41,79.346031,-10.156162
+LC-010203-05,Karur,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,105,22,79.386403,-10.069184
+LC-010203-06,Vescen,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,94,20,79.359496,-10.116429
+LC-010203-07,Leveta,village,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,2958,629,79.400447,-10.133313
+LC-010203-08,Duryr,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,86,18,79.348108,-10.093628
+LC-010203-09,Hesur,hamlet,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,75,16,79.364104,-10.036255
+LC-010204-01,Savora,hamlet,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,126,26,79.270769,-10.100781
+LC-010204-02,Grenan,village,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,2674,546,79.231316,-10.162718
+LC-010204-03,Sivale,hamlet,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,86,18,79.257231,-10.042118
+LC-010204-04,Savara,hamlet,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,166,34,79.274657,-10.122591
+LC-010204-05,Edga,village,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,3266,667,79.240815,-10.133708
+LC-010204-06,Loren,hamlet,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,146,30,79.249351,-10.110025
+LC-010204-07,Sivindi,hamlet,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,76,16,79.288844,-10.171366
+LC-010301-01,Lodga,village,XS-010301,Ridgegate,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,1133,231,79.507887,-10.058495
+LC-010301-02,Nesur,village,XS-010301,Ridgegate,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,938,191,79.485322,-10.099058
+LC-010301-03,Karva,hamlet,XS-010301,Ridgegate,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,50,10,79.521704,-10.078694
+LC-010301-04,Talen,village,XS-010301,Ridgegate,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,801,163,79.494319,-10.057352
+LC-010302-01,Seresa,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1683,358,79.556211,-10.029190
+LC-010302-02,Kerna,hamlet,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,50,11,79.544394,-10.070201
+LC-010302-03,Ormor,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1145,244,79.636361,-10.053547
+LC-010302-04,Edva,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1853,394,79.670831,-10.023281
+LC-010302-05,Lunera,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1445,307,79.645420,-10.023259
+LC-010302-06,Belina,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1299,276,79.613549,-10.047077
+LC-010302-07,Tarva,hamlet,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,64,14,79.616482,-10.072893
+LC-010302-08,Serora,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,1433,305,79.599012,-10.029545
+LC-010302-09,Corur,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,2140,455,79.544097,-10.029482
+LC-010303-01,Corek,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,2493,509,79.460268,-10.186234
+LC-010303-02,Selora,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,1863,380,79.450236,-10.195199
+LC-010303-03,Muryr,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,1462,298,79.486544,-9.994904
+LC-010303-04,Drenem,hamlet,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,138,28,79.486095,-10.143535
+LC-010303-05,Telem,hamlet,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,108,22,79.515563,-10.155064
+LC-010303-06,Ormem,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,2925,597,79.470311,-10.093398
+LC-010303-07,Linale,hamlet,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,179,37,79.497177,-10.116499
+LC-010303-08,Serindi,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,2423,494,79.434015,-10.031876
+LC-010303-09,Telek,hamlet,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,73,15,79.516009,-10.195544
+LC-010304-01,Dagem,hamlet,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,59,11,79.661316,-10.075056
+LC-010304-02,Drenor,village,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,729,135,79.658914,-10.051549
+LC-010304-03,Neren,village,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,1104,204,79.671421,-10.040332
+LC-010304-04,Telur,hamlet,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,50,9,79.636137,-10.087313
+LC-010304-05,Luryr,highland-hamlet,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,40,7,79.605973,-10.214976
+LC-010304-06,Corem,highland-hamlet,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,40,7,79.655027,-10.146478
+LC-010304-07,Hesek,highland-hamlet,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,40,7,79.728957,-10.203061
+LC-020101-01,Muror,village,XS-020101,Nor Village,XS-0201,Salvet,XS-02,Tolara,outer-island,1386,277,79.041617,-10.460371
+LC-020101-02,Lora,village,XS-020101,Nor Village,XS-0201,Salvet,XS-02,Tolara,outer-island,897,179,79.040516,-10.443059
+LC-020101-03,Belano,village,XS-020101,Nor Village,XS-0201,Salvet,XS-02,Tolara,outer-island,1413,283,79.021377,-10.450945
+LC-020102-01,Vanel,village,XS-020102,Salvet Quay,XS-0201,Salvet,XS-02,Tolara,market-town,1019,243,79.151765,-10.421628
+LC-020102-02,Balan,village,XS-020102,Salvet Quay,XS-0201,Salvet,XS-02,Tolara,market-town,1672,398,79.108569,-10.430142
+LC-020102-03,Estano,village,XS-020102,Salvet Quay,XS-0201,Salvet,XS-02,Tolara,market-town,1292,308,79.112298,-10.440739
+LC-020102-04,Sereta,village,XS-020102,Salvet Quay,XS-0201,Salvet,XS-02,Tolara,market-town,2390,569,79.112135,-10.454849
+LC-020103-01,Linano,village,XS-020103,Vandora,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,3078,628,79.142536,-10.470103
+LC-020103-02,Casale,village,XS-020103,Vandora,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,2050,418,79.145704,-10.457799
+LC-020103-03,Dunem,hamlet,XS-020103,Vandora,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,105,21,79.168361,-10.450670
+LC-020103-04,Rudur,hamlet,XS-020103,Vandora,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,122,25,79.159457,-10.443264
+LC-020104-01,Serale,village,XS-020104,Ravessa,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1243,264,79.038295,-10.375203
+LC-020104-02,Galindi,village,XS-020104,Ravessa,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1111,236,79.037581,-10.358719
+LC-020104-03,Savale,village,XS-020104,Ravessa,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,2333,496,79.050701,-10.398315
+LC-020104-04,Talano,village,XS-020104,Ravessa,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1934,411,79.046829,-10.382039
+LC-020105-01,Montera,village,XS-020105,Lesmara,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,652,133,79.124534,-10.433448
+LC-020105-02,Selen,village,XS-020105,Lesmara,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,981,200,79.103330,-10.418321
+LC-020105-03,Valesa,village,XS-020105,Lesmara,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,1319,269,79.096733,-10.408379
+LC-020106-01,Levara,village,XS-020106,Vescano,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,738,157,79.116605,-10.372150
+LC-020106-02,Sela,village,XS-020106,Vescano,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,719,153,79.115300,-10.359982
+LC-020106-03,Torano,village,XS-020106,Vescano,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1753,373,79.120690,-10.389542
+LC-020107-01,Calora,village,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,748,159,79.217436,-10.470984
+LC-020107-02,Torina,village,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,706,150,79.181478,-10.461840
+LC-020107-03,Verora,village,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,930,198,79.227812,-10.420977
+LC-020107-04,Solina,village,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1074,229,79.192355,-10.417981
+LC-020107-05,Torindi,hamlet,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,62,13,79.196626,-10.448391
+LC-020201-01,Valera,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,2132,547,79.311715,-10.220995
+LC-020201-02,Lodur,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,1304,334,79.236921,-10.354155
+LC-020201-03,Felesa,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,1500,385,79.298823,-10.251454
+LC-020201-04,Vanara,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,1779,456,79.253789,-10.320217
+LC-020201-05,Riveta,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,1357,348,79.322579,-10.253483
+LC-020201-06,Selale,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,2516,645,79.294764,-10.271153
+LC-020201-07,Talo,village,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,2046,525,79.318222,-10.238153
+LC-020202-01,Vescale,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,2567,611,79.149993,-10.221689
+LC-020202-02,Fela,hamlet,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,177,42,79.161097,-10.259673
+LC-020202-03,Narur,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,3363,801,79.200205,-10.208084
+LC-020202-04,Fenek,hamlet,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,136,32,79.237181,-10.244602
+LC-020202-05,Nerale,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,4599,1095,79.126058,-10.200156
+LC-020202-06,Fiorindi,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,2384,568,79.132306,-10.168320
+LC-020202-07,Estora,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,3061,729,79.211129,-10.247159
+LC-020202-08,Alvara,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,2334,556,79.097622,-10.245877
+LC-020202-09,Hesem,village,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,2739,652,79.118584,-10.179841
+LC-020203-01,Yorem,village,XS-020203,Talmera,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1119,243,79.189467,-10.370814
+LC-020203-02,Ravale,village,XS-020203,Talmera,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1473,320,79.158466,-10.350386
+LC-020203-03,Pelen,village,XS-020203,Talmera,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,627,136,79.210261,-10.375640
+LC-020204-01,Loraro,village,XS-020204,Solvena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1086,236,79.262050,-10.379780
+LC-020204-02,Toren,village,XS-020204,Solvena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,820,178,79.252282,-10.387388
+LC-020204-03,Calaro,village,XS-020204,Solvena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,925,201,79.225528,-10.374060
+LC-020205-01,Rudyr,village,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,854,203,79.185329,-10.296539
+LC-020205-02,Valara,village,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,879,209,79.162755,-10.321352
+LC-020205-03,Davano,village,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,2499,595,79.208889,-10.344712
+LC-020205-04,Felindi,village,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,696,166,79.155361,-10.309260
+LC-020205-05,Falga,village,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,2216,528,79.202886,-10.314796
+LC-020206-01,Garur,hamlet,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,175,38,79.276228,-10.210580
+LC-020206-02,Levina,village,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1953,425,79.223677,-10.190530
+LC-020206-03,Savina,hamlet,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,259,56,79.251961,-10.199806
+LC-020206-04,Fioresa,village,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1527,332,79.261362,-10.229805
+LC-020206-05,Estara,village,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,2316,503,79.212469,-10.172105
+LC-020207-01,Casaro,village,XS-020207,Odrena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,797,173,79.143556,-10.334684
+LC-020207-02,Galel,village,XS-020207,Odrena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,866,188,79.141964,-10.353856
+LC-020207-03,Alva,village,XS-020207,Odrena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1525,332,79.130895,-10.380811
+LC-020207-04,Calina,village,XS-020207,Odrena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,765,166,79.167697,-10.382316
+LC-020208-01,Solindi,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1459,310,79.059259,-10.115145
+LC-020208-02,Talaro,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,2481,528,79.063127,-10.207880
+LC-020208-03,Esten,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1068,227,79.073621,-10.116557
+LC-020208-04,Meraro,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1791,381,79.019835,-10.173288
+LC-020208-05,Dagyr,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1477,314,79.017357,-10.184074
+LC-020208-06,Nerina,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,2681,570,79.042879,-10.169762
+LC-020208-07,Calara,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1181,251,79.062728,-10.252602
+LC-020208-08,Grenga,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,2939,625,79.052932,-10.200883
+LC-020208-09,Savano,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,1234,263,79.078284,-10.145487
+LC-020301-01,Kelan,village,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,1911,407,79.422412,-10.256851
+LC-020301-02,Kerek,village,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,2637,561,79.445977,-10.233490
+LC-020301-03,Balek,village,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,1650,351,79.464780,-10.244053
+LC-020301-04,Yorna,village,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,1463,311,79.440609,-10.206767
+LC-020301-05,Karyr,hamlet,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,52,11,79.498274,-10.230235
+LC-020301-06,Jorur,highland-hamlet,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,remote-highland,40,7,79.546638,-10.239288
+LC-020301-07,Ulmur,highland-hamlet,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,remote-highland,40,7,79.539449,-10.304991
+LC-020301-08,Lomem,highland-hamlet,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,remote-highland,40,7,79.518372,-10.251738
+LC-020302-01,Selaro,hamlet,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,136,32,79.421506,-10.374338
+LC-020302-02,Holur,village,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,2860,681,79.492414,-10.385854
+LC-020302-03,Sutem,village,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,2038,485,79.445407,-10.376307
+LC-020302-04,Torna,village,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,3562,848,79.451105,-10.389022
+LC-020302-05,Renva,village,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,2774,660,79.427036,-10.403086
+LC-020302-06,Tesale,village,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,3292,784,79.522451,-10.407966
+LC-020303-01,Vano,hamlet,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,154,33,79.396895,-10.281038
+LC-020303-02,Mogva,village,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,2215,471,79.382419,-10.300719
+LC-020303-03,Lodem,village,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,3417,727,79.358851,-10.289212
+LC-020303-04,Telor,village,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,2347,499,79.368917,-10.308774
+LC-020303-05,Sutur,hamlet,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,89,19,79.441544,-10.351577
+LC-020304-01,Holna,village,XS-020304,Lunaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,999,213,79.360888,-10.273576
+LC-020304-02,Nesem,village,XS-020304,Lunaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,720,153,79.372074,-10.275662
+LC-020304-03,Vescora,village,XS-020304,Lunaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,1056,225,79.384803,-10.252535
+LC-030101-01,Yorek,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,2833,675,79.566461,-10.459281
+LC-030101-02,Lurva,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,3049,726,79.586694,-10.494411
+LC-030101-03,Rudva,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,2993,713,79.588989,-10.507256
+LC-030101-04,Dunyr,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,2921,695,79.565186,-10.577779
+LC-030101-05,Sivera,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,2268,540,79.545597,-10.447884
+LC-030101-06,Dunan,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,1772,422,79.613817,-10.537244
+LC-030101-07,Hesga,village,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,3666,873,79.577594,-10.572498
+LC-030102-01,Hesva,hamlet,XS-030102,Osnor,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,300,61,79.654696,-10.639070
+LC-030102-02,Dagur,hamlet,XS-030102,Osnor,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,299,61,79.651421,-10.620900
+LC-030102-03,Mirem,village,XS-030102,Osnor,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,3636,742,79.627721,-10.623952
+LC-030103-01,Rudan,village,XS-030103,Kelyr,XS-0301,Lydessa,XS-03,Mendira,coastal-fishing,871,185,79.627214,-10.646969
+LC-030103-02,Toryr,village,XS-030103,Kelyr,XS-0301,Lydessa,XS-03,Mendira,coastal-fishing,1247,265,79.604328,-10.670988
+LC-030103-03,Fiora,village,XS-030103,Kelyr,XS-0301,Lydessa,XS-03,Mendira,coastal-fishing,704,150,79.614975,-10.642921
+LC-030104-01,Talora,village,XS-030104,Turga,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,1900,388,79.600106,-10.624795
+LC-030104-02,Dolva,village,XS-030104,Turga,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,2235,456,79.591131,-10.588285
+LC-030104-03,Mogyr,village,XS-030104,Turga,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,1107,226,79.597273,-10.659774
+LC-030105-01,Muran,village,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,528,98,79.616001,-10.586215
+LC-030105-02,Kalem,hamlet,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,109,20,79.615494,-10.575030
+LC-030105-03,Renur,highland-hamlet,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,101,19,79.643411,-10.533419
+LC-030105-04,Grenva,highland-hamlet,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,40,7,79.721597,-10.436607
+LC-030105-05,Naror,highland-hamlet,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,96,18,79.670424,-10.599014
+LC-030201-01,Vescera,hamlet,XS-030201,Sarga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,50,10,79.671541,-10.758969
+LC-030201-02,Kalga,village,XS-030201,Sarga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,1634,333,79.616791,-10.761412
+LC-030201-03,Savindi,village,XS-030201,Sarga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,1836,375,79.626812,-10.754852
+LC-030202-01,Kerur,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,3049,622,79.649817,-10.844015
+LC-030202-02,Ulmyr,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,2362,482,79.648839,-10.821749
+LC-030202-03,Tesa,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,1642,335,79.619941,-10.804614
+LC-030202-04,Felen,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,2338,477,79.628255,-10.786446
+LC-030202-05,Edan,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,2482,507,79.632447,-10.816410
+LC-030203-01,Osem,village,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,4436,1056,79.766158,-10.854817
+LC-030203-02,Taryr,village,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,1741,415,79.720762,-10.929192
+LC-030203-03,Valaro,hamlet,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,240,57,79.680121,-10.887431
+LC-030203-04,Nesga,hamlet,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,101,24,79.715499,-10.872140
+LC-030203-05,Garyr,hamlet,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,112,27,79.727662,-10.889334
+LC-030203-06,Vereta,hamlet,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,99,24,79.757122,-10.802991
+LC-030203-07,Holem,hamlet,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,171,41,79.765466,-10.833445
+LC-030204-01,Kelek,hamlet,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,105,21,79.657895,-10.732323
+LC-030204-02,Falna,village,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,1978,404,79.637581,-10.695492
+LC-030204-03,Sutan,village,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,2565,523,79.659399,-10.654410
+LC-030204-04,Esteta,village,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,3149,643,79.619441,-10.728914
+LC-030204-05,Belora,village,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,2078,424,79.620464,-10.713001
+LC-030205-01,Neresa,village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,485,90,79.827028,-10.792765
+LC-030205-02,Borek,village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,300,56,79.976676,-10.698100
+LC-030205-03,Turor,village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,580,107,79.845524,-10.758119
+LC-030205-04,Keran,village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,553,102,79.865193,-10.749857
+LC-030205-05,Lurem,hamlet,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,50,9,79.769935,-10.774804
+LC-030205-06,Borem,village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,477,88,79.858320,-10.771202
+LC-030205-07,Mogna,highland-hamlet,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,40,7,79.823695,-10.741925
+LC-030205-08,Mogan,highland-hamlet,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,49,9,79.864221,-10.678005
+LC-030205-09,Sutek,highland-hamlet,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,40,7,79.838744,-10.598798
+LC-030301-01,Coryr,village,XS-030301,Peira,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,432,92,80.058820,-10.399608
+LC-030301-02,Balur,village,XS-030301,Peira,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,300,64,80.070889,-10.363103
+LC-030301-03,Caso,village,XS-030301,Peira,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,372,79,80.058093,-10.387194
+LC-030302-01,Karek,hamlet,XS-030302,Tamor,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,61,12,80.019128,-10.349023
+LC-030302-02,Karem,village,XS-030302,Tamor,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,925,189,80.028040,-10.357073
+LC-030302-03,Jorna,hamlet,XS-030302,Tamor,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,59,12,80.011064,-10.368495
+LC-030303-01,Levindi,village,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,546,130,80.016377,-10.527547
+LC-030303-02,Dunek,village,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,695,165,80.045746,-10.462760
+LC-030303-03,Rudem,village,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,473,113,80.041511,-10.512210
+LC-030303-04,Grenor,village,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,1003,239,80.053382,-10.481109
+LC-030303-05,Arnan,village,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,422,100,80.012972,-10.540907
+LC-030304-01,Tarur,village,XS-030304,Telga,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,677,138,80.035461,-10.417441
+LC-030304-02,Tesen,village,XS-030304,Telga,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,631,129,80.025793,-10.408171
+LC-030304-03,Davel,hamlet,XS-030304,Telga,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,50,10,80.023047,-10.427721
+LC-030305-01,Mirur,village,XS-030305,Casteno,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,300,64,80.072164,-10.352174
+LC-030305-02,Vorna,village,XS-030305,Casteno,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,300,64,80.084579,-10.352637
+LC-030306-01,Mogur,hamlet,XS-030306,Selvano,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,50,10,80.021357,-10.384540
+LC-030306-02,Balem,village,XS-030306,Selvano,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,301,61,80.035724,-10.383991
+LC-030306-03,Borur,village,XS-030306,Selvano,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,300,61,80.024157,-10.395837
+LC-030307-01,Galo,village,XS-030307,Cala Harbour,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,300,64,80.056092,-10.348817
+LC-030307-02,Holor,village,XS-030307,Cala Harbour,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,300,64,80.069926,-10.334916
+LC-030308-01,Murva,village,XS-030308,Havyr,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,300,61,80.039703,-10.452626
+LC-030308-02,Kelem,village,XS-030308,Havyr,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,300,61,80.050499,-10.437520
+LC-030308-03,Casera,hamlet,XS-030308,Havyr,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,50,10,80.030302,-10.460090
+LC-030309-01,Boran,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,590,126,80.000388,-10.685053
+LC-030309-02,Vanindi,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,1296,276,80.018490,-10.567282
+LC-030309-03,Dagna,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,832,177,80.036234,-10.609543
+LC-030309-04,Edek,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,792,169,80.007487,-10.617825
+LC-030309-05,Levale,hamlet,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,50,11,79.946832,-10.628482
+LC-030309-06,Drenga,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,598,127,79.974914,-10.614853
+LC-030309-07,Galaro,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,687,146,79.993207,-10.608883
+LC-030310-01,Calen,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,487,97,80.018963,-10.785477
+LC-030310-02,Jorem,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,753,151,80.033267,-10.802701
+LC-030310-03,Drenyr,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,759,152,80.079927,-10.773799
+LC-030310-04,Vorem,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,654,131,80.054301,-10.797818
+LC-030310-05,Siven,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,1023,205,80.050544,-10.824900
+LC-030310-06,Lina,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,626,125,80.035176,-10.789160
+LC-030310-07,Dolur,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,2136,427,80.090196,-10.840250
+LC-030311-01,Nera,hamlet,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,61,11,79.997109,-10.539982
+LC-030311-02,Dolga,hamlet,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,50,9,79.990353,-10.557385
+LC-030311-03,Vesca,village,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,796,147,79.984179,-10.530216
+LC-030311-04,Lodna,highland-hamlet,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,40,7,79.955657,-10.571801
+LC-030311-05,Telan,highland-hamlet,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,40,7,79.930603,-10.429797
+LC-030311-06,Dunur,highland-hamlet,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,40,7,79.870303,-10.464420
+LC-040101-01,Kerga,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,2967,761,80.015389,-9.943566
+LC-040101-02,Merel,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,2380,610,80.005275,-9.979671
+LC-040101-03,Valindi,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,987,253,80.085297,-9.960783
+LC-040101-04,Ravera,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,1061,272,79.991936,-9.947662
+LC-040101-05,Feleta,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,1480,379,80.053321,-9.981091
+LC-040101-06,Verina,village,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,1654,424,80.023266,-9.934926
+LC-040102-01,Casora,village,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,1169,285,79.938062,-9.886533
+LC-040102-02,Leva,village,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,2365,577,79.986914,-9.922698
+LC-040102-03,Lunina,village,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,1450,354,79.912389,-9.883142
+LC-040102-04,Meresa,hamlet,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,61,15,79.911313,-9.903942
+LC-040102-05,Nesva,village,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,1843,450,79.979126,-9.902687
+LC-040103-01,Vaneta,village,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,2683,571,79.844242,-9.897720
+LC-040103-02,Solesa,village,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,3152,671,79.840676,-9.886443
+LC-040103-03,Luran,hamlet,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,60,13,79.906187,-9.949993
+LC-040103-04,Verara,village,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,2357,501,79.901857,-9.869067
+LC-040103-05,Holva,village,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,2537,540,79.838799,-9.912530
+LC-040103-06,Tesera,hamlet,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,65,14,79.870603,-9.959997
+LC-040104-01,Peleta,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,2965,605,79.765746,-9.913621
+LC-040104-02,Talina,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,4022,821,79.705134,-9.985368
+LC-040104-03,Solaro,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,5000,1020,79.797039,-9.914603
+LC-040104-04,Alvina,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,2875,587,79.754006,-9.945580
+LC-040104-05,Ravina,hamlet,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,179,37,79.717624,-10.013866
+LC-040104-06,Dolyr,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,4125,842,79.726227,-9.941733
+LC-040104-07,Drenan,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,2826,577,79.825128,-9.930481
+LC-040104-08,Alven,hamlet,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,115,23,79.749815,-10.032745
+LC-040104-09,Pelesa,hamlet,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,95,19,79.774276,-9.987006
+LC-040105-01,Seleta,village,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,1613,393,80.005603,-9.993538
+LC-040105-02,Galora,village,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,2780,678,79.996102,-10.045422
+LC-040105-03,Fioreta,hamlet,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,127,31,79.991705,-9.978638
+LC-040105-04,Sutor,hamlet,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,122,30,79.964578,-10.008986
+LC-040105-05,Linora,village,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,1089,266,79.974981,-10.014334
+LC-040106-01,Ravora,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,233,48,79.870909,-10.058706
+LC-040106-02,Luneta,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,300,61,79.905683,-10.099290
+LC-040106-03,Renem,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,300,61,79.947421,-9.997102
+LC-040106-04,Luror,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,300,61,79.902887,-9.999621
+LC-040106-05,Osna,village,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,5000,1020,79.952159,-10.028140
+LC-040106-06,Montindi,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,283,58,79.947493,-10.069639
+LC-040106-07,Yoran,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,300,61,79.899756,-10.019653
+LC-040106-08,Belale,hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,239,49,79.876123,-9.988502
+LC-040106-09,Garna,village,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,4617,942,79.941557,-10.046890
+LC-040106-10,Voran,highland-hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,remote-highland,150,28,79.798929,-10.041786
+LC-040106-11,Mogor,highland-hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,remote-highland,195,36,79.860944,-10.064787
+LC-040106-12,Ormyr,highland-hamlet,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,remote-highland,203,38,79.741982,-10.162208
+LC-040201-01,Solora,village,XS-040201,Torreval,XS-0402,Navaro,XS-04,Corvala,peri-urban,2201,537,80.108055,-10.091683
+LC-040201-02,Rivara,hamlet,XS-040201,Torreval,XS-0402,Navaro,XS-04,Corvala,peri-urban,130,32,80.105908,-10.108481
+LC-040201-03,Pelano,village,XS-040201,Torreval,XS-0402,Navaro,XS-04,Corvala,peri-urban,4006,977,80.110757,-10.079509
+LC-040201-04,Merara,village,XS-040201,Torreval,XS-0402,Navaro,XS-04,Corvala,peri-urban,3864,942,80.100281,-10.067727
+LC-040202-01,Vesceta,village,XS-040202,Serano,XS-0402,Navaro,XS-04,Corvala,industrial-port,2121,544,80.031855,-10.071209
+LC-040202-02,Seren,village,XS-040202,Serano,XS-0402,Navaro,XS-04,Corvala,industrial-port,1421,364,80.035838,-10.036333
+LC-040202-03,Pelale,village,XS-040202,Serano,XS-0402,Navaro,XS-04,Corvala,industrial-port,1781,457,80.045229,-10.055780
+LC-040203-01,Lunindi,village,XS-040203,Esmera,XS-0402,Navaro,XS-04,Corvala,peri-urban,3907,953,80.122340,-10.184947
+LC-040203-02,Veresa,hamlet,XS-040203,Esmera,XS-0402,Navaro,XS-04,Corvala,peri-urban,165,40,80.092433,-10.161812
+LC-040203-03,Rivaro,village,XS-040203,Esmera,XS-0402,Navaro,XS-04,Corvala,peri-urban,3731,910,80.115624,-10.163545
+LC-040203-04,Montina,village,XS-040203,Esmera,XS-0402,Navaro,XS-04,Corvala,peri-urban,2515,613,80.097167,-10.175847
+LC-040204-01,Valano,village,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,1897,527,80.188639,-10.084051
+LC-040204-02,Lorel,village,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,2435,676,80.136208,-10.062900
+LC-040204-03,Rivesa,village,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,3809,1058,80.154514,-10.089467
+LC-040204-04,Kalur,village,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,3445,957,80.166263,-10.094413
+LC-040204-05,Rava,village,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,3414,948,80.125385,-10.121582
+LC-040205-01,Calel,hamlet,XS-040205,Pelara,XS-0402,Navaro,XS-04,Corvala,peri-urban,102,25,80.063315,-10.131870
+LC-040205-02,Fioro,village,XS-040205,Pelara,XS-0402,Navaro,XS-04,Corvala,peri-urban,2789,680,80.035027,-10.086938
+LC-040205-03,Alvel,hamlet,XS-040205,Pelara,XS-0402,Navaro,XS-04,Corvala,peri-urban,92,22,80.050965,-10.136366
+LC-040301-01,Linesa,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,1814,386,80.058623,-10.317617
+LC-040301-02,Joryr,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,2058,438,80.082195,-10.294572
+LC-040301-03,Duror,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,3740,796,80.073951,-10.310972
+LC-040301-04,Vanaro,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,2947,627,80.031474,-10.289669
+LC-040301-05,Arnek,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,1992,424,80.056434,-10.331835
+LC-040301-06,Dagva,highland-hamlet,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,remote-highland,63,12,80.000086,-10.336220
+LC-040302-01,Miran,village,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,2731,666,79.999349,-10.142825
+LC-040302-02,Lorara,hamlet,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,130,32,79.964278,-10.099057
+LC-040302-03,Daven,village,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,3849,939,79.986577,-10.112262
+LC-040302-04,Monteta,village,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,3791,925,79.985278,-10.129260
+LC-040302-05,Verale,village,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,3105,757,79.985648,-10.072726
+LC-040302-06,Kelna,highland-hamlet,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,remote-highland,72,13,79.949398,-10.177867
+LC-040302-07,Sutyr,highland-hamlet,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,remote-highland,67,12,79.951248,-10.253012
+LC-040302-08,Loman,highland-hamlet,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,remote-highland,94,17,79.974456,-10.234336
+LC-040303-01,Alvindi,village,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,2564,610,80.026417,-10.116190
+LC-040303-02,Ormur,hamlet,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,133,32,80.068018,-10.163161
+LC-040303-03,Lorera,village,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,3410,812,80.006084,-10.074786
+LC-040303-04,Solera,village,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,3931,936,80.030214,-10.105337
+LC-040303-05,Raveta,village,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,2131,507,80.017058,-10.090587
+LC-040303-06,Lunesa,hamlet,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,99,24,80.051967,-10.158336
+LC-040303-07,Luno,hamlet,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,272,65,80.038732,-10.185286
+LC-040304-01,Teseta,village,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,2705,660,80.058333,-10.212094
+LC-040304-02,Linel,village,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,2833,691,80.033548,-10.269914
+LC-040304-03,Belesa,hamlet,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,105,26,80.004858,-10.264364
+LC-040304-04,Rivel,village,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,3837,936,80.029125,-10.254181
+LC-040304-05,Yoryr,village,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,3544,864,80.041033,-10.223665
+LC-040305-01,Rivindi,hamlet,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,218,40,79.940345,-10.092105
+LC-040305-02,Meren,hamlet,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,256,47,79.931417,-10.104844
+LC-040305-03,Kerem,highland-hamlet,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,158,29,79.890995,-10.136601
+LC-040305-04,Lomva,highland-hamlet,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,61,11,79.924181,-10.197788
+LC-040305-05,Tamva,highland-hamlet,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,45,8,79.896453,-10.247042
+ST-0012,Eastmere,town,XS-040101,Eastmere,XS-0401,Eastmere,XS-04,Corvala,industrial-port,79200,20308,80.031314,-9.951123
+ST-0013,Mero Quay,town,XS-010201,Mero Quay,XS-0102,Ovasse,XS-01,Anvela,market-town,32800,7810,79.354912,-10.210065
+ST-0014,Varen,town,XS-020201,Varen,XS-0202,Marindi,XS-02,Tolara,industrial-port,24800,6359,79.257937,-10.337839
+ST-0060,Tesaro,village,XS-040301,Tesaro,XS-0403,Vestrel,XS-04,Corvala,coastal-fishing,4675,995,80.086466,-10.311853
+ST-0102,Sarga,village,XS-030201,Sarga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,3480,710,79.618038,-10.774120
+ST-0107,Orivale,village,XS-030202,Orivale,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,9200,1878,79.641522,-10.798859
+ST-0115,Onvera,village,XS-040302,Onvera,XS-0403,Vestrel,XS-04,Corvala,peri-urban,4812,1174,79.991991,-10.168619
+ST-0149,Peira,village,XS-030301,Peira,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,1295,276,80.070492,-10.374592
+ST-0187,Nor Village,village,XS-020101,Nor Village,XS-0201,Salvet,XS-02,Tolara,outer-island,4680,936,79.044510,-10.474323
+ST-0208,Salvet Quay,town,XS-020102,Salvet Quay,XS-0201,Salvet,XS-02,Tolara,market-town,27000,6429,79.094983,-10.458381
+ST-0210,Tamor,village,XS-030302,Tamor,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,2016,411,80.042203,-10.357893
+ST-0238,Lydessa,town,XS-030101,Lydessa,XS-0301,Lydessa,XS-03,Mendira,market-town,18400,4381,79.585493,-10.522643
+ST-0271,Carrowen Harbour,town,XS-030303,Carrowen Harbour,XS-0303,Carrowen,XS-03,Mendira,market-town,25000,5952,80.061556,-10.472624
+ST-0272,Vestrel,town,XS-040303,Vestrel,XS-0403,Vestrel,XS-04,Corvala,market-town,36400,8667,80.021497,-10.172368
+ST-0282,Telga,village,XS-030304,Telga,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,4039,824,80.049539,-10.416643
+ST-0292,Vandora,village,XS-020103,Vandora,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,3849,786,79.120740,-10.463120
+ST-0325,Osnor,village,XS-030102,Osnor,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,4545,928,79.643652,-10.652225
+ST-0361,Ravessa,village,XS-020104,Ravessa,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,3904,831,79.080600,-10.401480
+ST-0370,Ketterin,village,XS-010101,Ketterin,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,9300,1979,79.161685,-10.144366
+ST-0384,Strenga,town,XS-020202,Strenga,XS-0202,Marindi,XS-02,Tolara,market-town,16800,4000,79.197090,-10.220688
+ST-0392,Torreval,village,XS-040201,Torreval,XS-0402,Navaro,XS-04,Corvala,peri-urban,5008,1221,80.068915,-10.081989
+ST-0408,Ovasse,village,XS-010202,Ovasse,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,8600,1755,79.336462,-9.939474
+ST-0447,Belmaro,village,XS-020301,Belmaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,3297,701,79.399675,-10.243076
+ST-0455,Alvero,village,XS-040304,Alvero,XS-0403,Vestrel,XS-04,Corvala,peri-urban,4798,1170,80.068290,-10.232007
+ST-0457,Ridgegate,village,XS-010301,Ridgegate,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,8100,1653,79.516459,-10.049648
+ST-0463,Lesmara,village,XS-020105,Lesmara,XS-0201,Salvet,XS-02,Tolara,rural-smallholder,3917,799,79.084428,-10.399613
+ST-0478,Casteno,village,XS-030305,Casteno,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,2570,547,80.083897,-10.366125
+ST-0486,Talmera,village,XS-020203,Talmera,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,1936,421,79.181355,-10.349336
+ST-0500,Solvena,village,XS-020204,Solvena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,2412,524,79.270290,-10.372414
+ST-0511,Brenholm Quay,village,XS-010302,Brenholm Quay,XS-0103,Brenholm,XS-01,Anvela,coastal-fishing,14000,2979,79.529511,-10.034521
+ST-0516,Marindi,market-town,XS-020205,Marindi,XS-0202,Marindi,XS-02,Tolara,market-town,62800,14952,79.191008,-10.332713
+ST-0524,Vescano,village,XS-020106,Vescano,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,2683,571,79.114376,-10.398949
+ST-0526,Davesa,village,XS-020206,Davesa,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,2895,629,79.193786,-10.176124
+ST-0529,Kelyr,village,XS-030103,Kelyr,XS-0301,Lydessa,XS-03,Mendira,coastal-fishing,3240,689,79.603565,-10.683349
+ST-0542,Edor,village,XS-020107,Edor,XS-0201,Salvet,XS-02,Tolara,coastal-fishing,1740,370,79.204197,-10.477342
+ST-0544,Calvera,village,XS-010203,Calvera,XS-0102,Ovasse,XS-01,Anvela,coastal-fishing,5419,1153,79.362489,-10.172896
+ST-0555,Serano,village,XS-040202,Serano,XS-0402,Navaro,XS-04,Corvala,industrial-port,3395,871,80.056098,-10.065492
+ST-0562,Esmera,village,XS-040203,Esmera,XS-0402,Navaro,XS-04,Corvala,peri-urban,4884,1191,80.125215,-10.171407
+ST-0566,Velcor,town,XS-020302,Velcor,XS-0203,Velcor,XS-02,Tolara,market-town,27600,6571,79.396594,-10.386365
+ST-0582,Meriso,village,XS-020303,Meriso,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,5460,1162,79.379283,-10.317807
+ST-0604,Selvano,village,XS-030306,Selvano,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,3929,802,80.040171,-10.398059
+ST-0615,Cala Harbour,town,XS-030307,Cala Harbour,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,9200,1957,80.079423,-10.341095
+ST-0640,Sorva,village,XS-010303,Sorva,XS-0103,Brenholm,XS-01,Anvela,rural-smallholder,4560,931,79.475542,-10.173116
+ST-0649,Navaro,port-city,XS-040204,Navaro,XS-0402,Navaro,XS-04,Corvala,metropolitan,247200,68667,80.158409,-10.119035
+ST-0657,Lindara,village,XS-010204,Lindara,XS-0102,Ovasse,XS-01,Anvela,rural-smallholder,4083,833,79.257973,-10.140785
+ST-0692,Odrena,village,XS-020207,Odrena,XS-0202,Marindi,XS-02,Tolara,irrigated-farming,5400,1174,79.143655,-10.379557
+ST-0701,Havyr,village,XS-030308,Havyr,XS-0303,Carrowen,XS-03,Mendira,rural-smallholder,3874,791,80.054664,-10.449459
+ST-0703,South Cape,town,XS-030203,South Cape,XS-0302,Orivale,XS-03,Mendira,market-town,23400,5571,79.748156,-10.912783
+ST-0711,Lunaro,village,XS-020304,Lunaro,XS-0203,Velcor,XS-02,Tolara,coastal-fishing,3951,841,79.374386,-10.257780
+ST-0713,Pelara,village,XS-040205,Pelara,XS-0402,Navaro,XS-04,Corvala,peri-urban,3488,851,80.054873,-10.087139
+ST-0721,Turga,village,XS-030104,Turga,XS-0301,Lydessa,XS-03,Mendira,rural-smallholder,4680,955,79.608158,-10.655024
+ST-0722,Arindel,village,XS-020208,Arindel,XS-0202,Marindi,XS-02,Tolara,coastal-fishing,3675,782,79.031508,-10.142058
+ST-0730,Mirga,village,XS-030204,Mirga,XS-0302,Orivale,XS-03,Mendira,rural-smallholder,3938,804,79.613416,-10.739999
+ST-0737,Corga,village,XS-030309,Corga,XS-0303,Carrowen,XS-03,Mendira,coastal-fishing,1620,345,79.974764,-10.633106
+ST-0739,Pyr Village,village,XS-030310,Pyr Village,XS-0303,Carrowen,XS-03,Mendira,outer-island,3780,756,80.106467,-10.835689
+ST-0901,Fenyr,highland-village,XS-010304,Fenyr,XS-0103,Brenholm,XS-01,Anvela,remote-highland,1380,256,79.706148,-10.122561
+ST-0902,Ulmek,highland-village,XS-030105,Ulmek,XS-0301,Lydessa,XS-03,Mendira,remote-highland,660,122,79.639099,-10.554170
+ST-0903,Murek,highland-village,XS-030205,Murek,XS-0302,Orivale,XS-03,Mendira,remote-highland,840,156,79.856619,-10.690284
+ST-0904,Orvan,highland-village,XS-030311,Orvan,XS-0303,Carrowen,XS-03,Mendira,remote-highland,1020,189,79.946209,-10.532030
+ST-0905,Arnyr,highland-village,XS-040305,Arnyr,XS-0403,Vestrel,XS-04,Corvala,remote-highland,2160,400,79.870359,-10.123233
+ST-0906,Albrena,village,XS-040102,Albrena,XS-0401,Eastmere,XS-04,Corvala,peri-urban,2958,721,79.954753,-9.877474
+ST-0907,Marovel,village,XS-040103,Marovel,XS-0401,Eastmere,XS-04,Corvala,coastal-fishing,3942,839,79.857893,-9.882829
+ST-0908,Vellano,village,XS-040104,Vellano,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,6250,1276,79.757608,-9.923760
+ST-0909,Olvessa,village,XS-040105,Olvessa,XS-0401,Eastmere,XS-04,Corvala,peri-urban,3476,848,80.004387,-10.017815
+ST-0910,Dormela,village,XS-040106,Dormela,XS-0401,Eastmere,XS-04,Corvala,rural-smallholder,6250,1276,79.916897,-10.035588
+ST-0911,Falyr,village,XS-010102,Falyr,XS-0101,Ketterin,XS-01,Anvela,coastal-fishing,1742,371,79.151934,-10.036513

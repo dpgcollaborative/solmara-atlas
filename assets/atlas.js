@@ -5,7 +5,7 @@
   const get = (id) => document.getElementById(id);
   const fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
   const label = (value) => value?.replaceAll("-", " ").replace(/^./, (letter) => letter.toUpperCase());
-  const map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 15 });
+  const map = L.map("map", { zoomSnap: 0.25, maxZoom: 15 });
   L.control.scale({ imperial: false }).addTo(map);
   for (const [name, depth] of [["land", 300], ["shade", 310], ["water", 320], ["transport", 330], ["borders", 340], ["selection", 350], ["places", 410]]) {
     map.createPane(name).style.zIndex = String(depth);
@@ -36,6 +36,53 @@
         }
       },
     });
+  }
+
+  function facilityMarkers(features) {
+    const sites = new Map();
+    for (const { geometry: { coordinates }, properties } of features) {
+      const key = coordinates.join(",");
+      if (!sites.has(key)) sites.set(key, { coordinates, facilities: [] });
+      sites.get(key).facilities.push(properties);
+    }
+
+    const markers = L.layerGroup();
+    for (const { coordinates: [lon, lat], facilities } of sites.values()) {
+      const title = facilities.length === 1 ? facilities[0].name : `Services in ${facilities[0].anchorName}`;
+      const symbols = new Set(facilities.map((p) => p.id.startsWith("HF-") ? "health" : "government"));
+      const badges = document.createElement("span");
+      badges.style.display = "contents";
+      badges.setAttribute("aria-hidden", "true");
+      for (const kind of symbols) {
+        const badge = document.createElement("span");
+        badge.className = `facility-symbol facility-symbol--${kind}`;
+        badge.textContent = kind === "health" ? "+" : "G";
+        badges.append(badge);
+      }
+      const width = symbols.size * 22 - 2;
+      const marker = L.marker([lat, lon], {
+        title,
+        alt: title,
+        icon: L.divIcon({
+          html: badges,
+          className: "facility-marker",
+          iconSize: [width, 20],
+          iconAnchor: [width + 4, 10],
+          popupAnchor: [-width / 2 - 4, -10],
+        }),
+      });
+      marker.on("add", () => marker.getElement().setAttribute("aria-label", title));
+      marker.bindPopup(() => {
+        const popup = document.createElement("div");
+        popup.className = "facility-popup";
+        for (const p of facilities) {
+          popup.append(detail(p.name, [`${label(p.level)} · ${p.id}`, p.districtCode,
+            p.connection && `Connectivity: ${label(p.connection)}`]));
+        }
+        return popup;
+      }).addTo(markers);
+    }
+    return markers;
   }
 
   const land = geo(atlas.land, "land", { color: "#5d807b", fillColor: "#ece5c9", weight: 1.6, fillOpacity: 1 }).addTo(map);
@@ -126,15 +173,7 @@
       geo(atlas.lakes, "water", { color: "#488ca1", fillColor: "#9dcbd3", fillOpacity: 1, weight: 1.2 }, () => ["Freshwater lake"]),
     ]),
     farmland: geo(atlas.farmland, "water", { color: "#81965d", fillColor: "#b2c28b", fillOpacity: 0.67, weight: 0.7 }),
-    facilities: L.geoJSON(context.facilities, {
-      pointToLayer(feature, latlng) {
-        const health = feature.properties.id.startsWith("HF-");
-        return L.circleMarker(latlng, { pane: "places", radius: 5.3, color: "#fff", weight: 1.5, fillColor: health ? "#9b4655" : "#2e6388", fillOpacity: 1 });
-      },
-      onEachFeature({ properties: p }, marker) {
-        marker.bindPopup(() => detail(p.name, [`${label(p.level)} · ${p.id}`, p.districtCode, p.connection && `Connectivity: ${label(p.connection)}`]));
-      },
-    }),
+    facilities: facilityMarkers(context.facilities.features),
     gazetteer: L.geoJSON(gazetteer, {
       pointToLayer(_feature, latlng) {
         return L.circleMarker(latlng, { pane: "places", radius: 2.8, color: "#31453b", weight: 1, fillColor: "#fcf9ed", fillOpacity: 1 });
@@ -164,7 +203,11 @@
   shadingSelect.addEventListener("change", updateShading);
   updateShading();
   for (const checkbox of document.querySelectorAll("input[name=layer]")) {
-    const update = () => checkbox.checked ? layers[checkbox.value].addTo(map) : layers[checkbox.value].remove();
+    const update = () => {
+      if (checkbox.checked) layers[checkbox.value].addTo(map);
+      else layers[checkbox.value].remove();
+      if (checkbox.value === "facilities") get("facility-key").hidden = !checkbox.checked;
+    };
     checkbox.addEventListener("change", update);
     update();
   }

@@ -42,6 +42,16 @@ h2 { font-size: clamp(2.05rem, 4vw, 3.4rem); letter-spacing: -.06em; }
 .presets button:hover { border-color: var(--line); }
 .presets button[aria-pressed="true"] { background: #e5eeea; border-color: #c8dbd2; font-weight: 700; }
 #map { height: clamp(25rem, 59vw, 43rem); background: var(--water); }
+#facility-key { margin: 0; padding: .55rem .85rem 0; list-style: none; font-size: .78rem; }
+#facility-key:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+#facility-key li { display: flex; align-items: center; gap: .3rem; }
+.facility-marker { display: flex; gap: 2px; }
+.facility-marker:focus-visible { border-radius: .35rem; }
+.facility-symbol { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #fff; border-radius: 5px; color: #fff; font: 750 12px/1 system-ui, sans-serif; }
+.facility-symbol--health { background: #8d3146; font-size: 17px; }
+.facility-symbol--government { background: #245676; }
+.facility-marker .facility-symbol { box-shadow: 0 1px 3px #173d3d70; }
+.facility-popup > div + div { border-top: 1px solid var(--line); margin-top: .55rem; padding-top: .55rem; }
 .map-foot { padding: .55rem .85rem; font-size: .77rem; color: var(--muted); }
 .controls { padding: 1rem; font-size: .88rem; }
 .controls select { display: block; width: 100%; background: var(--card); border: 1px solid #a7bdb5; border-radius: .35rem; padding: .42rem .35rem; margin: .16rem 0 .85rem; }

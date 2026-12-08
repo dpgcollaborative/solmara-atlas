@@ -6,10 +6,10 @@
   <meta name="description" content="Explore and download the fictional geography of Solmara for interoperable public-service demonstrations.">
   <title>Solmara Atlas | DPG Collaborative</title>
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
-  <link rel="stylesheet" href="assets/atlas.css">
+  <link rel="stylesheet" href="assets/atlas.css?v=2">
   <script defer src="assets/vendor/leaflet.js"></script>
   <script defer src="assets/atlas-data.js"></script>
-  <script defer src="assets/atlas.js"></script>
+  <script defer src="assets/atlas.js?v=2"></script>
 </head>
 <body>
   <header class="top"><div class="width">
@@ -31,6 +31,10 @@
           <button type="button" data-view="marindi" aria-pressed="false">Marindi Valley</button>
         </div></div>
         <div id="map" aria-label="Map of Solmara"></div>
+        <ul id="facility-key" aria-label="Facility symbols">
+          <li><span class="facility-symbol facility-symbol--health" aria-hidden="true">+</span> Health facilities</li>
+          <li><span class="facility-symbol facility-symbol--government" aria-hidden="true">G</span> Government offices</li>
+        </ul>
         <div class="map-foot"><span>Fictional geography · 1 January 2026 baseline</span><a href="PROVENANCE.md">Map sources</a></div>
       </section>
       <aside class="controls" aria-label="Atlas controls">
@@ -49,7 +53,7 @@
           <label><input type="checkbox" name="layer" value="transport" checked> Roads and ferries</label>
           <label><input type="checkbox" name="layer" value="water" checked> Rivers and lakes</label>
           <label><input type="checkbox" name="layer" value="farmland" checked> Farmland</label>
-          <label><input type="checkbox" name="layer" value="facilities"> Health and government facilities</label>
+          <label><input type="checkbox" name="layer" value="facilities" checked> Health and government facilities</label>
           <label><input type="checkbox" name="layer" value="gazetteer"> Villages and other named places</label>
         </fieldset>
         <details id="travel"><summary>Travel to services</summary>

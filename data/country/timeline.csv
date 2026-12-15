@@ -1,0 +1,21 @@
+id,date,phase,story,personId,siteId,event
+E-001,2021-06-06,history,Census,,,The Statistics Office counts households across the three islands.
+E-002,2022-08-19,history,Identity outreach,,ID-003,The Carrowen office starts ferry visits to Pyr for ID applications.
+E-003,2023-07-03,history,Child support,,SW-001,The district expands enrolment in the Child Support Grant.
+E-004,2024-09-09,history,Payment choice,,BK-001,The bank begins accepting direct deposits for government benefits.
+E-005,2025-02-11,history,Cyclone shelter,P-014,SC-006,Belvina helps open the school hall to displaced families during a cyclone.
+E-006,2025-12-05,history,School leaver,P-017,SC-007,Veran finishes secondary school in Navaro.
+E-007,2026-01-26,scenario,First term,P-003,SC-001,Lina starts her first term at Marindi Primary.
+E-008,2026-02-03,scenario,Marindi birth,P-001,HC-001,Aurela sees Elvessa for an antenatal visit and they plan a hospital delivery.
+E-009,2026-02-09,scenario,Island identity,P-010,ID-004,Rough seas delay the visiting team. Halvi checks the next visit date at the nursing station.
+E-010,2026-02-16,scenario,Island identity,P-010,ID-004,The team arrives and takes Halvi’s card replacement application offline.
+E-011,2026-02-17,scenario,Island identity,P-010,ID-003,Staff return to Carrowen Harbour and submit the application.
+E-012,2026-03-12,scenario,Marindi birth,P-001,HF-002,Elvessa gives birth to Nela Corgan. The hospital notifies the registrar.
+E-013,2026-03-17,scenario,Marindi birth,P-001,PS-002,Orlan registers Nela’s birth after checking the declaration.
+E-014,2026-03-24,scenario,Marindi birth,P-001,SW-001,Lisvena helps Elvessa update her household and apply for child support. The decision is pending.
+E-015,2026-04-07,scenario,Market supplier,P-005,AG-001,Orra delivers beans to the cooperative for its next consignment to Marindi.
+E-016,2026-04-10,scenario,Market supplier,P-012,MK-001,Marindi Santos buys beans from Elvessa to test a recipe for the lunch counter.
+E-017,2026-04-14,scenario,Market supplier,P-012,BK-001,Marindi Santos asks what she will need to open a business account.
+E-018,2026-05-04,scenario,First pension,P-004,SW-001,The welfare office approves Mira’s Old-Age Social Pension after checking her age and population number and confirming she receives no contributory pension.
+E-019,2026-05-29,scenario,First pension,P-004,BK-001,"The bank credits Mira’s account with her first 1,600 stelo payment from the treasury."
+E-020,2026-05-30,scenario,First pension,P-004,AT-002,Mira withdraws 400 stelo at the market hall ATM.

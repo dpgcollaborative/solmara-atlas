@@ -1,0 +1,1965 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-001",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.156756,
+        "latitude": -10.107129,
+        "placement": "west of the northern approach",
+        "name": "Navaro National Referral Hospital",
+        "category": "health",
+        "kind": "referral-hospital",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "birth notification, death notification, emergency, planned delivery, specialist care",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.156756,
+          -10.107129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-002",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.196223,
+        "latitude": -10.325177,
+        "placement": "near the northeast road",
+        "name": "Marindi District Hospital",
+        "category": "health",
+        "kind": "district-hospital",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "birth notification, death notification, emergency, planned delivery",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.196223,
+          -10.325177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-003",
+        "settlementId": "ST-0013",
+        "place": "Mero Quay",
+        "districtCode": "XS-0102",
+        "longitude": 79.350145,
+        "latitude": -10.201927,
+        "placement": "near the northern approach",
+        "name": "Mero Quay District Hospital",
+        "category": "health",
+        "kind": "district-hospital",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "birth notification, death notification, emergency, planned delivery",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.350145,
+          -10.201927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-004",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.055821,
+        "latitude": -10.464584,
+        "placement": "inland from the harbour",
+        "name": "Carrowen District Hospital",
+        "category": "health",
+        "kind": "district-hospital",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "birth notification, death notification, emergency, planned delivery",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.055821,
+          -10.464584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-005",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.024319,
+        "latitude": -9.947391,
+        "placement": "north of the western approach",
+        "name": "Eastmere Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, outpatient",
+        "access": "fixed · grid",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.024319,
+          -9.947391
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-006",
+        "settlementId": "ST-0238",
+        "place": "Lydessa",
+        "districtCode": "XS-0301",
+        "longitude": 79.586004,
+        "latitude": -10.518749,
+        "placement": "east of the north road",
+        "name": "Lydessa Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, outpatient, stabilisation",
+        "access": "intermittent · grid-backup",
+        "shelter": false,
+        "link": "HF-008"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.586004,
+          -10.518749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-007",
+        "settlementId": "ST-0703",
+        "place": "South Cape",
+        "districtCode": "XS-0302",
+        "longitude": 79.741882,
+        "latitude": -10.911965,
+        "placement": "north of the bus route",
+        "name": "South Cape Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, outpatient, stabilisation",
+        "access": "intermittent · grid-backup",
+        "shelter": false,
+        "link": "HF-008"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.741882,
+          -10.911965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-008",
+        "settlementId": "ST-0566",
+        "place": "Velcor",
+        "districtCode": "XS-0203",
+        "longitude": 79.395617,
+        "latitude": -10.380088,
+        "placement": "near the north road",
+        "name": "Velcor District Hospital",
+        "category": "health",
+        "kind": "district-hospital",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "birth notification, death notification, emergency, planned delivery",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.395617,
+          -10.380088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-009",
+        "settlementId": "ST-0208",
+        "place": "Salvet Quay",
+        "districtCode": "XS-0201",
+        "longitude": 79.099768,
+        "latitude": -10.457689,
+        "placement": "north of the east road",
+        "name": "Salvet Quay Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, outpatient, stabilisation",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-002"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.099768,
+          -10.457689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-010",
+        "settlementId": "ST-0457",
+        "place": "Ridgegate",
+        "districtCode": "XS-0103",
+        "longitude": 79.513783,
+        "latitude": -10.050646,
+        "placement": "above the southwest road",
+        "name": "Ridgegate Nursing Station",
+        "category": "health",
+        "kind": "nursing-station",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, stabilisation",
+        "access": "intermittent · solar-battery",
+        "shelter": false,
+        "link": "HF-003"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.513783,
+          -10.050646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-011",
+        "settlementId": "ST-0187",
+        "place": "Nor Village",
+        "districtCode": "XS-0201",
+        "longitude": 79.046501,
+        "latitude": -10.475375,
+        "placement": "near the landing road",
+        "name": "Nor Nursing Station",
+        "category": "health",
+        "kind": "nursing-station",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, stabilisation",
+        "access": "offline-radio · solar-battery",
+        "shelter": false,
+        "link": "HF-009"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.046501,
+          -10.475375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-012",
+        "settlementId": "ST-0739",
+        "place": "Pyr Village",
+        "districtCode": "XS-0303",
+        "longitude": 80.10959,
+        "latitude": -10.835266,
+        "placement": "near the landing road",
+        "name": "Pyr Nursing Station",
+        "category": "health",
+        "kind": "nursing-station",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, stabilisation",
+        "access": "offline-radio · solar-battery",
+        "shelter": false,
+        "link": "HF-004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.10959,
+          -10.835266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HF-013",
+        "settlementId": "ST-0272",
+        "place": "Vestrel",
+        "districtCode": "XS-0403",
+        "longitude": 80.022913,
+        "latitude": -10.167557,
+        "placement": "east of the north road",
+        "name": "Vestrel Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "antenatal, immunisation, outpatient, stabilisation",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": "HF-001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.022913,
+          -10.167557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-001",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.154144,
+        "latitude": -10.1164,
+        "placement": "civic quarter",
+        "name": "Navaro Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.154144,
+          -10.1164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-002",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.192926,
+        "latitude": -10.330042,
+        "placement": "near the market road",
+        "name": "Marindi Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.192926,
+          -10.330042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-003",
+        "settlementId": "ST-0013",
+        "place": "Mero Quay",
+        "districtCode": "XS-0102",
+        "longitude": 79.352766,
+        "latitude": -10.208123,
+        "placement": "above the quay",
+        "name": "Mero Quay Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.352766,
+          -10.208123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-004",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.05962,
+        "latitude": -10.46989,
+        "placement": "near the harbour road",
+        "name": "Carrowen Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.05962,
+          -10.46989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-005",
+        "settlementId": "ST-0238",
+        "place": "Lydessa",
+        "districtCode": "XS-0301",
+        "longitude": 79.584561,
+        "latitude": -10.521735,
+        "placement": "town centre",
+        "name": "Lydessa Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "intermittent · grid",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.584561,
+          -10.521735
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-006",
+        "settlementId": "ST-0208",
+        "place": "Salvet Quay",
+        "districtCode": "XS-0201",
+        "longitude": 79.095567,
+        "latitude": -10.456349,
+        "placement": "inland from the terminal",
+        "name": "Salvet Quay Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.095567,
+          -10.456349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-007",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.19383,
+        "latitude": -10.330537,
+        "placement": "near the registration office",
+        "name": "Marindi Municipal Permits Office",
+        "category": "government",
+        "kind": "permit-office",
+        "operator": "MMC",
+        "operatorName": "Marindi Municipal Council",
+        "services": "permit intake",
+        "access": "fixed · grid",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.19383,
+          -10.330537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-008",
+        "settlementId": "ST-0739",
+        "place": "Pyr Village",
+        "districtCode": "XS-0303",
+        "longitude": 80.107188,
+        "latitude": -10.834907,
+        "placement": "village centre",
+        "name": "Pyr Civil Registration Outreach",
+        "category": "government",
+        "kind": "outreach",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "civil intake",
+        "access": "offline · solar-battery",
+        "shelter": false,
+        "link": "PS-004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.107188,
+          -10.834907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-009",
+        "settlementId": "ST-0542",
+        "place": "Edor",
+        "districtCode": "XS-0201",
+        "longitude": 79.203622,
+        "latitude": -10.476641,
+        "placement": "above the shore",
+        "name": "Edor Civil Registration Outreach",
+        "category": "government",
+        "kind": "outreach",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "civil intake",
+        "access": "offline · solar-battery",
+        "shelter": false,
+        "link": "PS-006"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.203622,
+          -10.476641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PS-010",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.028693,
+        "latitude": -9.949576,
+        "placement": "near the western approach",
+        "name": "Eastmere Civil Registration Office",
+        "category": "government",
+        "kind": "cr-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "birth registration, death registration",
+        "access": "fixed · grid-backup",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.028693,
+          -9.949576
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-001",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.187419,
+        "latitude": -10.329781,
+        "placement": "northwest of the market",
+        "name": "Marindi Primary",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary classes and school meals",
+        "access": "The school opens for enrolment before the first term.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.187419,
+          -10.329781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-002",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.184844,
+        "latitude": -10.333217,
+        "placement": "above the riverbank",
+        "name": "Riverside Primary Marindi",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary classes and after-school reading groups",
+        "access": "The riverside footpath floods in heavy rain. Use the upper gate.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.184844,
+          -10.333217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-003",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.193848,
+        "latitude": -10.327281,
+        "placement": "beside the northeast road",
+        "name": "Marindi Secondary",
+        "category": "education",
+        "kind": "secondary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Lower and upper secondary classes",
+        "access": "Valley buses stop outside the school before morning classes.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.193848,
+          -10.327281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-004",
+        "settlementId": "ST-0325",
+        "place": "Osnor",
+        "districtCode": "XS-0301",
+        "longitude": 79.641214,
+        "latitude": -10.651362,
+        "placement": "village edge",
+        "name": "Osnor Primary",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary classes and a lending library",
+        "access": "Children from the surrounding farms walk in along field paths.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.641214,
+          -10.651362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-005",
+        "settlementId": "ST-0739",
+        "place": "Pyr Village",
+        "districtCode": "XS-0303",
+        "longitude": 80.104878,
+        "latitude": -10.833792,
+        "placement": "above the village centre",
+        "name": "Pyr Island School",
+        "category": "education",
+        "kind": "combined-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary and lower secondary classes",
+        "access": "School supplies come by ferry from Carrowen Harbour. There is no mobile signal.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.104878,
+          -10.833792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-006",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.054597,
+        "latitude": -10.468856,
+        "placement": "inland from the wharf",
+        "name": "Carrowen Harbour Primary",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary classes and emergency shelter",
+        "access": "The hall has a separate entrance for families during cyclone alerts.",
+        "shelter": true,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.054597,
+          -10.468856
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-007",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.148893,
+        "latitude": -10.116823,
+        "placement": "north of the western approach",
+        "name": "Navaro Secondary",
+        "category": "education",
+        "kind": "secondary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Lower and upper secondary classes and evening study",
+        "access": "The city bus serves the evening session.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.148893,
+          -10.116823
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-008",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.030519,
+        "latitude": -9.957436,
+        "placement": "near the port road",
+        "name": "Eastmere Technical College",
+        "category": "education",
+        "kind": "technical-college",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Electrical installation and marine engine repair courses",
+        "access": "Evening workshops take enrolments at the port gate.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.030519,
+          -9.957436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-009",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.145998,
+        "latitude": -10.108621,
+        "placement": "northwest of the city centre",
+        "name": "Navaro University",
+        "category": "education",
+        "kind": "university",
+        "operator": "NU",
+        "operatorName": "Navaro University",
+        "services": "Degree courses and a public reference library",
+        "access": "Day visitors sign in at the library desk.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.145998,
+          -10.108621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-010",
+        "settlementId": "ST-0901",
+        "place": "Fenyr",
+        "districtCode": "XS-0103",
+        "longitude": 79.706842,
+        "latitude": -10.121365,
+        "placement": "near the village path",
+        "name": "Fenyr Primary",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Multigrade primary classes",
+        "access": "Reach the school on foot. Solar panels power the off-grid classroom and there is no mobile signal.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.706842,
+          -10.121365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SC-011",
+        "settlementId": "ST-0187",
+        "place": "Nor Village",
+        "districtCode": "XS-0201",
+        "longitude": 79.043743,
+        "latitude": -10.472399,
+        "placement": "village centre",
+        "name": "Nor Village Primary",
+        "category": "education",
+        "kind": "primary-school",
+        "operator": "MOE",
+        "operatorName": "Ministry of Education",
+        "services": "Primary classes and school meals",
+        "access": "The school takes calls and SMS. Books arrive by ferry from Salvet Quay.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.043743,
+          -10.472399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SW-001",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.19172,
+        "latitude": -10.331202,
+        "placement": "near the market",
+        "name": "Marindi District Social Welfare Office",
+        "category": "welfare",
+        "kind": "welfare-office",
+        "operator": "MSP",
+        "operatorName": "Ministry of Social Protection",
+        "services": "Social registry updates and benefit applications",
+        "access": "The ground-floor counter accepts walk-ins on market days.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.19172,
+          -10.331202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SW-002",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.151368,
+        "latitude": -10.117893,
+        "placement": "near the bus route",
+        "name": "Navaro District Social Welfare Office",
+        "category": "welfare",
+        "kind": "welfare-office",
+        "operator": "MSP",
+        "operatorName": "Ministry of Social Protection",
+        "services": "Disability Allowance applications and pension enquiries",
+        "access": "Accessible by city bus. A ramp leads to the interview rooms.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.151368,
+          -10.117893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SW-003",
+        "settlementId": "ST-0721",
+        "place": "Turga",
+        "districtCode": "XS-0301",
+        "longitude": 79.607007,
+        "latitude": -10.653711,
+        "placement": "near the meeting hall",
+        "name": "Turga Welfare Outreach",
+        "category": "welfare",
+        "kind": "welfare-outreach",
+        "operator": "MSP",
+        "operatorName": "Ministry of Social Protection",
+        "services": "Child Support Grant applications and household updates",
+        "access": "The team posts visit dates at the meeting hall when the seasonal road opens.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.607007,
+          -10.653711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SW-004",
+        "settlementId": "ST-0703",
+        "place": "South Cape",
+        "districtCode": "XS-0302",
+        "longitude": 79.746439,
+        "latitude": -10.912207,
+        "placement": "near the bus stand",
+        "name": "Orivale District Social Welfare Office (South Cape)",
+        "category": "welfare",
+        "kind": "welfare-office",
+        "operator": "MSP",
+        "operatorName": "Ministry of Social Protection",
+        "services": "Pension applications and Cyclone Recovery Cash enquiries",
+        "access": "An extra intake desk opens at the bus stand after a cyclone.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.746439,
+          -10.912207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-001",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.190113,
+        "latitude": -10.332245,
+        "placement": "opposite the market",
+        "name": "Marindi Community Bank",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "MCB",
+        "operatorName": "Marindi Community Bank",
+        "services": "Savings and business accounts, pension deposits and seasonal farm loans",
+        "access": "The branch opens early on produce market days.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.190113,
+          -10.332245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-002",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.156044,
+        "latitude": -10.118181,
+        "placement": "near the city centre",
+        "name": "Solmara National Bank Navaro",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "SNB",
+        "operatorName": "Solmara National Bank",
+        "services": "Personal and business accounts and transfers",
+        "access": "Use the public banking hall for counter service.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.156044,
+          -10.118181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-003",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.03073,
+        "latitude": -9.95204,
+        "placement": "near the port",
+        "name": "Solmara National Bank Eastmere",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "SNB",
+        "operatorName": "Solmara National Bank",
+        "services": "Payroll accounts and business deposits",
+        "access": "The branch serves port workers before the morning shift.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.03073,
+          -9.95204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-004",
+        "settlementId": "ST-0384",
+        "place": "Strenga",
+        "districtCode": "XS-0202",
+        "longitude": 79.198597,
+        "latitude": -10.220202,
+        "placement": "beside the bus stop",
+        "name": "Marindi Community Bank Strenga",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "MCB",
+        "operatorName": "Marindi Community Bank",
+        "services": "Deposits and cooperative loan repayments",
+        "access": "The counter is on the main road beside the bus stop.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.198597,
+          -10.220202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-005",
+        "settlementId": "ST-0013",
+        "place": "Mero Quay",
+        "districtCode": "XS-0102",
+        "longitude": 79.354108,
+        "latitude": -10.209319,
+        "placement": "near the market",
+        "name": "Solmara National Bank Mero Quay",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "SNB",
+        "operatorName": "Solmara National Bank",
+        "services": "Savings accounts and merchant deposits",
+        "access": "The public entrance faces the market.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.354108,
+          -10.209319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BK-006",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.06173,
+        "latitude": -10.473209,
+        "placement": "near the wharf",
+        "name": "Solmara National Bank Carrowen Harbour",
+        "category": "finance",
+        "kind": "bank-branch",
+        "operator": "SNB",
+        "operatorName": "Solmara National Bank",
+        "services": "Over-the-counter pension payments and account withdrawals",
+        "access": "The counter near the wharf opens early on ferry days. Pension recipients can collect cash without an account.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.06173,
+          -10.473209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AT-001",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.15787,
+        "latitude": -10.11658,
+        "placement": "bus station concourse",
+        "name": "Navaro Central Bus Station ATM",
+        "category": "finance",
+        "kind": "atm",
+        "operator": "SNB",
+        "operatorName": "Solmara National Bank",
+        "services": "Cash withdrawals and balance enquiries",
+        "access": "Available while the bus station concourse is open.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.15787,
+          -10.11658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AT-002",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.191392,
+        "latitude": -10.332911,
+        "placement": "outside the market hall",
+        "name": "Marindi Market Hall ATM",
+        "category": "finance",
+        "kind": "atm",
+        "operator": "MCB",
+        "operatorName": "Marindi Community Bank",
+        "services": "Cash withdrawals and balance enquiries",
+        "access": "Use the outside wall of the hall after the market closes.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.191392,
+          -10.332911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MM-001",
+        "settlementId": "ST-0370",
+        "place": "Ketterin",
+        "districtCode": "XS-0101",
+        "longitude": 79.162315,
+        "latitude": -10.143629,
+        "placement": "village centre",
+        "name": "Ketterin General Store",
+        "category": "finance",
+        "kind": "agent-shop",
+        "operator": "NMM",
+        "operatorName": "Navaro Mobile Money",
+        "services": "Mobile money deposits and withdrawals",
+        "access": "Ask about available cash before travelling. Mobile data is patchy.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.162315,
+          -10.143629
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MM-002",
+        "settlementId": "ST-0457",
+        "place": "Ridgegate",
+        "districtCode": "XS-0103",
+        "longitude": 79.515244,
+        "latitude": -10.05079,
+        "placement": "beside the main road",
+        "name": "Ridgegate Farm Supplies",
+        "category": "finance",
+        "kind": "agent-shop",
+        "operator": "NMM",
+        "operatorName": "Navaro Mobile Money",
+        "services": "Mobile money transfers and withdrawals",
+        "access": "The shop is on the main road. Service depends on the mobile signal.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.515244,
+          -10.05079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MM-003",
+        "settlementId": "ST-0272",
+        "place": "Vestrel",
+        "districtCode": "XS-0403",
+        "longitude": 80.020182,
+        "latitude": -10.171882,
+        "placement": "bus stand",
+        "name": "Vestrel Bus Stand Kiosk",
+        "category": "finance",
+        "kind": "agent-shop",
+        "operator": "NMM",
+        "operatorName": "Navaro Mobile Money",
+        "services": "Mobile money deposits and transfers",
+        "access": "The kiosk opens for the first commuter buses.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.020182,
+          -10.171882
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MK-001",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.191008,
+        "latitude": -10.332713,
+        "placement": "market square",
+        "name": "Marindi Market Hall",
+        "category": "economy",
+        "kind": "market",
+        "operator": "MMC",
+        "operatorName": "Marindi Municipal Council",
+        "services": "Produce stalls and wholesale auctions",
+        "access": "Use the loading yard for deliveries before the morning auction.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.191008,
+          -10.332713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AG-001",
+        "settlementId": "ST-0325",
+        "place": "Osnor",
+        "districtCode": "XS-0301",
+        "longitude": 79.645899,
+        "latitude": -10.65307,
+        "placement": "beside the southeast road",
+        "name": "Osnor Collection Point",
+        "category": "economy",
+        "kind": "collection-point",
+        "operator": "MFC",
+        "operatorName": "Marindi Farmers’ Cooperative",
+        "services": "Produce weighing and collection for Marindi Farmers’ Cooperative",
+        "access": "Growers bring crates to the village shed on collection days.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.645899,
+          -10.65307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AG-002",
+        "settlementId": "ST-0692",
+        "place": "Odrena",
+        "districtCode": "XS-0202",
+        "longitude": 79.140705,
+        "latitude": -10.379044,
+        "placement": "beside the local road",
+        "name": "Odrena Irrigation Store",
+        "category": "economy",
+        "kind": "collection-point",
+        "operator": "MFC",
+        "operatorName": "Marindi Farmers’ Cooperative",
+        "services": "Seed distribution and vegetable collection",
+        "access": "The lorry collects from the local road beside the canal.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.140705,
+          -10.379044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AG-003",
+        "settlementId": "ST-0014",
+        "place": "Varen",
+        "districtCode": "XS-0202",
+        "longitude": 79.249928,
+        "latitude": -10.34104,
+        "placement": "beside the western approach",
+        "name": "Marindi Fresh Packing House",
+        "category": "economy",
+        "kind": "packing-house",
+        "operator": "MF",
+        "operatorName": "Marindi Fresh",
+        "services": "Produce grading and refrigerated storage",
+        "access": "Delivery trucks enter from the main road in Varen.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.249928,
+          -10.34104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HC-001",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.189008,
+        "latitude": -10.328334,
+        "placement": "northwest of the market",
+        "name": "Marindi Community Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "Antenatal care, immunisation and outpatient care",
+        "access": "The morning clinic takes walk-ins. Emergency cases go to Marindi District Hospital.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.189008,
+          -10.328334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HC-002",
+        "settlementId": "ST-0370",
+        "place": "Ketterin",
+        "districtCode": "XS-0101",
+        "longitude": 79.160416,
+        "latitude": -10.146317,
+        "placement": "above the shore",
+        "name": "Ketterin Health Centre",
+        "category": "health",
+        "kind": "health-centre",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "Antenatal visits and outpatient care",
+        "access": "The clinic opens after the morning catch comes ashore.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.160416,
+          -10.146317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HC-003",
+        "settlementId": "ST-0905",
+        "place": "Arnyr",
+        "districtCode": "XS-0403",
+        "longitude": 79.871427,
+        "latitude": -10.123692,
+        "placement": "near the village path",
+        "name": "Arnyr Visiting Clinic",
+        "category": "health",
+        "kind": "health-outreach",
+        "operator": "MOH",
+        "operatorName": "Ministry of Health",
+        "services": "Child health checks and antenatal visits",
+        "access": "Nurses walk in with supplies. The village has no mobile signal.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.871427,
+          -10.123692
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ID-001",
+        "settlementId": "ST-0649",
+        "place": "Navaro",
+        "districtCode": "XS-0402",
+        "longitude": 80.152948,
+        "latitude": -10.115825,
+        "placement": "civic quarter",
+        "name": "Navaro National ID Centre",
+        "category": "government",
+        "kind": "id-centre",
+        "operator": "NIA",
+        "operatorName": "National Identity Agency",
+        "services": "National ID enrolment and card replacement",
+        "access": "A separate queue serves people collecting cards.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.152948,
+          -10.115825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ID-002",
+        "settlementId": "ST-0516",
+        "place": "Marindi",
+        "districtCode": "XS-0202",
+        "longitude": 79.192259,
+        "latitude": -10.32953,
+        "placement": "near the registration office",
+        "name": "Marindi National ID Centre",
+        "category": "government",
+        "kind": "id-centre",
+        "operator": "NIA",
+        "operatorName": "National Identity Agency",
+        "services": "National ID enrolment and card collection",
+        "access": "Walk-ins can enrol and collect cards at the same counter.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.192259,
+          -10.32953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ID-003",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.059118,
+        "latitude": -10.468676,
+        "placement": "along the harbour road",
+        "name": "Carrowen National ID Centre",
+        "category": "government",
+        "kind": "id-centre",
+        "operator": "NIA",
+        "operatorName": "National Identity Agency",
+        "services": "National ID enrolment, card replacement and collection",
+        "access": "The front desk posts dates for visits to Pyr.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.059118,
+          -10.468676
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ID-004",
+        "settlementId": "ST-0739",
+        "place": "Pyr Village",
+        "districtCode": "XS-0303",
+        "longitude": 80.108038,
+        "latitude": -10.835581,
+        "placement": "near the village centre",
+        "name": "Pyr National ID Outreach",
+        "category": "government",
+        "kind": "id-outreach",
+        "operator": "NIA",
+        "operatorName": "National Identity Agency",
+        "services": "Offline national ID enrolment and card replacement requests",
+        "access": "The team travels by ferry from Carrowen Harbour and syncs records on return. Rough seas can delay visits.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.108038,
+          -10.835581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ID-005",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.027707,
+        "latitude": -9.950251,
+        "placement": "near the registration office",
+        "name": "Eastmere National ID Centre",
+        "category": "government",
+        "kind": "id-centre",
+        "operator": "NIA",
+        "operatorName": "National Identity Agency",
+        "services": "National ID enrolment and card replacement",
+        "access": "Early appointments are available for shift workers.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.027707,
+          -9.950251
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CR-001",
+        "settlementId": "ST-0370",
+        "place": "Ketterin",
+        "districtCode": "XS-0101",
+        "longitude": 79.160708,
+        "latitude": -10.143278,
+        "placement": "village hall",
+        "name": "Ketterin Civil Registration Outreach",
+        "category": "government",
+        "kind": "civil-registration-outreach",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "Birth and death registration intake",
+        "access": "The team from Mero Quay holds sessions at the village hall.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.160708,
+          -10.143278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CR-002",
+        "settlementId": "ST-0511",
+        "place": "Brenholm Quay",
+        "districtCode": "XS-0103",
+        "longitude": 79.531237,
+        "latitude": -10.034017,
+        "placement": "above the quay",
+        "name": "Brenholm Quay Civil Registration Office",
+        "category": "government",
+        "kind": "civil-registration-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "Birth and death registration",
+        "access": "The public counter faces the local road above the quay.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.531237,
+          -10.034017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CR-003",
+        "settlementId": "ST-0566",
+        "place": "Velcor",
+        "districtCode": "XS-0203",
+        "longitude": 79.397096,
+        "latitude": -10.384414,
+        "placement": "town centre",
+        "name": "Velcor Civil Registration Office",
+        "category": "government",
+        "kind": "civil-registration-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "Birth and death registration",
+        "access": "The district hospital gives families directions to the office in town.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.397096,
+          -10.384414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CR-004",
+        "settlementId": "ST-0703",
+        "place": "South Cape",
+        "districtCode": "XS-0302",
+        "longitude": 79.744969,
+        "latitude": -10.912073,
+        "placement": "near the bus stand",
+        "name": "South Cape Civil Registration Office",
+        "category": "government",
+        "kind": "civil-registration-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "Birth and death registration",
+        "access": "The counter is a short walk from the district bus stand.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.744969,
+          -10.912073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CR-005",
+        "settlementId": "ST-0272",
+        "place": "Vestrel",
+        "districtCode": "XS-0403",
+        "longitude": 80.018374,
+        "latitude": -10.171415,
+        "placement": "near the bus stand",
+        "name": "Vestrel Civil Registration Office",
+        "category": "government",
+        "kind": "civil-registration-office",
+        "operator": "CRPD",
+        "operatorName": "Civil Registration and Population Department",
+        "services": "Birth and death registration",
+        "access": "The office opens before the morning commuter buses leave.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.018374,
+          -10.171415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TR-001",
+        "settlementId": "ST-0271",
+        "place": "Carrowen Harbour",
+        "districtCode": "XS-0303",
+        "longitude": 80.062761,
+        "latitude": -10.472768,
+        "placement": "landward end of the wharf",
+        "name": "Carrowen Harbour Ferry Terminal",
+        "category": "transport",
+        "kind": "ferry-terminal",
+        "operator": "IL",
+        "operatorName": "IslandLink",
+        "services": "Passenger tickets and freight to Pyr",
+        "access": "Walk from the road to the wharf. Check sailing notices during rough weather.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.062761,
+          -10.472768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TR-002",
+        "settlementId": "ST-0208",
+        "place": "Salvet Quay",
+        "districtCode": "XS-0201",
+        "longitude": 79.095367,
+        "latitude": -10.458102,
+        "placement": "landward end of the wharf",
+        "name": "Salvet Quay Ferry Terminal",
+        "category": "transport",
+        "kind": "ferry-terminal",
+        "operator": "IL",
+        "operatorName": "IslandLink",
+        "services": "Passenger tickets and freight to Nor",
+        "access": "Allow extra waiting time during the rainy season.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.095367,
+          -10.458102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PO-001",
+        "settlementId": "ST-0238",
+        "place": "Lydessa",
+        "districtCode": "XS-0301",
+        "longitude": 79.58584,
+        "latitude": -10.523911,
+        "placement": "town centre",
+        "name": "Lydessa Post Office",
+        "category": "government",
+        "kind": "post-office",
+        "operator": "POST",
+        "operatorName": "Solmara Post",
+        "services": "Registered mail and parcel collection",
+        "access": "Visitors from the hills can collect held mail at the town counter.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.58584,
+          -10.523911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EM-001",
+        "settlementId": "ST-0012",
+        "place": "Eastmere",
+        "districtCode": "XS-0401",
+        "longitude": 80.032529,
+        "latitude": -9.960458,
+        "placement": "near the port access road",
+        "name": "Eastmere Emergency Supply Store",
+        "category": "emergency",
+        "kind": "emergency-store",
+        "operator": "NDMO",
+        "operatorName": "National Disaster Management Office",
+        "services": "Shelter supplies and cyclone relief dispatch",
+        "access": "Response crews collect supplies at the loading bay. There is no public counter.",
+        "shelter": false,
+        "link": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.032529,
+          -9.960458
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "farmland": ["#c7d6a0", "#b4cb94", "#d3dca8", "#dfd7a0", "#a8c59a", "#c4ce91"],
+  "builtUp": {"residential": "#f7f3e9", "centre": "#edc998", "service": "#bacdd9"},
+  "blocks": {"inner": "#d9c6b7", "outer": "#e4d8ca", "garden": "#d9ddcb", "park": "#adceaa"},
+  "roofs": {"housing": "#bda999", "service": "#8caaba", "centre": "#cd9769"}
+}

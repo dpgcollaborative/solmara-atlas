@@ -14,7 +14,7 @@ Use snapshot `2026.4` when several teams need the same geography. The underlying
 - **Workbook.** The `ADM0` through `ADM3` sheets carry one administrative level per tab; headers are on row 1. `Gazetteer` has 415 named settlements and localities. Its `place_id` keys a point and `commune_code`, `district_code` and `province_code` join it to the hierarchy.
 - **Flat CSV.** Read `admin_code` and `parent_code` as text and import in ascending `adm_level`. The country has a blank parent. Read the P-codes exactly, including the hyphen. `XS` is a Solmara demo namespace and has no assigned country or official humanitarian identifier here.
 - **GeoJSON and shapefiles.** Import WGS 84 (EPSG:4326) in country-to-commune order. Use `admN_pcode` and `admN_name` for the code and name at that level. Each feature also carries ancestor P-codes and names. The shapefile DBF shortens `parent_code` to `parent_cod`; its P-code fields retain their full names. Keep each `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` together. GeoJSON coordinates are longitude, latitude.
-- **QGIS.** Open `solmara-context.qgz` with `solmara.gpkg` and `solmara-context.gpkg` in the same folder. For the physical geography alone, open `solmara.qgz` with `solmara.gpkg`. Paths are relative, and both projects include the Country and Marindi Valley print layouts. QGIS uses WGS 84 / UTM zone 44S (EPSG:32744) for local measurements. The published projects were saved with QGIS 4.4.
+- **QGIS.** Open `solmara-context.qgz` with `solmara.gpkg`, `solmara-context.gpkg` and `solmara-country.gpkg` in the same folder. For the physical geography alone, open `solmara.qgz` with `solmara.gpkg`. Paths are relative, and both projects include the Country and Marindi Valley print layouts. QGIS uses WGS 84 / UTM zone 44S (EPSG:32744) for local measurements. The published projects were saved with QGIS 4.4.
 - **Population.** `residents` is an authored scenario count. The country total is 1,318,200 across each level. Sum one level at a time. `valid_on` is the boundary baseline and blank `valid_to` indicates an active area in this snapshot.
 
 The exchange layout follows the COD-AB pattern of one boundary resource per level, a gazetteer workbook, and P-code joins. Solmara is a standalone fictional dataset. Tools that only accept an HDX dataset URL need a file-import path or an adapter. For systems with a field mapping screen, use the `admN_pcode` and `admN_name` fields and test a small import in a demo environment first. [OCHA COD formats](https://knowledge.base.unocha.org/wiki/spaces/imtoolbox/pages/2493153411) · [OCHA boundary field conventions](https://github.com/OCHA-DAP/hdx-cod-ab-spec/tree/main/specs/boundaries) · [OpenSPP field mapping](https://docs.openspp.org/config_guide/area_management/hdx_integration)
@@ -28,3 +28,70 @@ The exchange layout follows the COD-AB pattern of one boundary resource per leve
 - **Development zones:** `commune-profiles.geojson` links each commune's zone, residents, households and density to its area code. The view spans the capital, industrial port, farming valley, remote highlands and ferry islands.
 
 All counts, services and travel conditions describe fictional scenarios. The atlas provides use cases and shared geography for partner demos. Each product still needs its own import mapping and integration test.
+
+## Country and people
+
+[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, eight approximate household locations, 22 residents and 20 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
+
+[Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 facilities in `data/context` retain their original settlement anchors for seasonal travel. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
+
+The 12 district totals include services beyond the 70 examples. Account access, poverty ranges and livelihoods are estimates shared by communes in the same zone. The web poverty colours use the lower end of the range. Cyclone exposure is assigned by district. None of these estimates establishes an individual household’s circumstances.
+
+| File | How to use it |
+| --- | --- |
+| [Districts](data/country/districts.csv) | Join `districtCode` to ADM2. Sum each service column separately. Schools can teach both levels. Permanent office counts exclude visiting teams |
+| [Institutions](data/country/institutions.csv) | Use `code` to identify a ministry, agency, business or cooperative |
+| [Sites](data/country/sites.csv) | Join `operator` to the institution code and `settlementId` to gazetteer `place_id`. Look up the district there. The site IDs extend the [mapped facility IDs](data/context/facilities.csv) |
+| [Households](data/country/households.csv) | Join `settlementId` to the gazetteer for the home location |
+| [People](data/country/people.csv) | Join `householdId` to the household `id`. Use `preferredLanguage` for correspondence (`eo`, `en`, `fr` or `ar`). An optional `siteId` names a workplace, school or regular point of contact in either site list |
+| [Timeline](data/country/timeline.csv) | Select a `story` and order by `date`. The optional `personId` identifies the resident in focus and `siteId` identifies the service involved. National events can omit both |
+
+Treat all keys as text. The extra site keys such as `HC-001` and `CR-003` identify story locations. The mapped facilities keep their `HF-` and `PS-` codes. The regional comparison gives the time from Velcor to a mapped office in Lydessa. For Velcor’s own `CR-003`, use the facility trips below.
+
+The `P-` keys link fictional stories across files. Keep them separate from national IDs, bank accounts and product record numbers. Dates use YYYY-MM-DD. Rows marked `history` precede 1 January 2026. Rows marked `scenario` describe optional changes after the starting snapshot.
+
+For example, `P-011` belongs to `HH-0000003`. The household lives in Pyr Village (`ST-0739`) and the school (`SC-005`) is there too. Her mother lives in another household. Use the child’s home when counting residents in Carrowen district.
+
+## Facility trips and land use
+
+[Facility trips](data/country/facility-travel.csv) contains 20,720 one-way estimates and access outcomes. Each of the eight homes and 66 settlement centres has a row for every site, season (`dry` or `rainy`) and mode (`foot` or `mixed`). Join `originId` to a household ID or gazetteer `place_id` and `siteId` to the service directory. Residents share their household’s starting point.
+
+The quickest path uses the mapped roads, trails, [local streets](data/country/streets.geojson) and short walking approaches. The model uses 4 km/h on local streets in the dry season and 3 km/h in the rains. On trails the speeds are 3 and 2 km/h. Mixed trips assume a vehicle is available where roads are open and allow walking and ferry crossings. `minutes` includes `ferryWait` in minutes. It excludes queues, parking, appointments and individual differences in walking speed.
+
+Only a co-located start and destination receive zero minutes. A blank time means the mode cannot connect the points (`unreachable`) or the map lacks a connection (`off-network`). For example, the Edor outreach stop is a local walk from Edor but the wider network ends outside the village. Corga has no mapped access. A missing route says nothing about the availability of a service.
+
+In QGIS enable **Demo context → Facility trips → All facility trips (select rows)** and select rows in its attribute table to draw them. Filter by `originName`, `siteId`, `season` and `mode`. The [web paths](data/country/travel.json) use keys of the form `HH-0000001/HF-002/rainy/foot`. Each path lists one-based indices into `edges`, with negative indices for the reverse direction.
+
+[Built-up areas](data/country/built-up.geojson) show approximate housing, town centres and service sites for 415 named places. Marindi occupies about 6.76 km². Outside town the [valley fields](data/country/farmland.geojson) cover about 39.34 km². Their shapes follow roads, riverbanks and the orientation of nearby plots. The six colours help distinguish neighbouring fields. They have no crop or ownership meaning.
+
+Zoom in to see [blocks and parks](data/country/blocks.geojson) and [roof groups](data/country/roofs.geojson). The extra detail illustrates settlement patterns, especially around Marindi. Use the household and site records for counts and locations. Gaps between blocks suggest lanes. Only the mapped roads, paths, crossings and walking approaches determine travel times.
+
+## Rebuild the downloads
+
+Run the following from the source repository. Use the Python bundled with QGIS 4.4 for `build_landuse.py` and `build_qgis.py`. Keep the QGIS project closed during the refresh.
+
+```sh
+python3 -B scripts/build_country.py
+python3 -B scripts/build_landuse.py
+python3 -B scripts/build_travel.py
+python3 -B scripts/build_qgis.py
+python3 -B scripts/package_maps.py
+python3 -B -m unittest discover -s tests
+node --test tests/*.js
+```
+
+The first command reads the CSVs, the zone and language assumptions in `indicators.json` and the two translation files. The roof and travel generators use the supplied [network snapshot](data/country/network.json). If origin or site coordinates, roads, crossings or speeds change, refresh that snapshot from the source atlas before running `build_landuse.py` and `build_travel.py`. Add `--app-map /path/to/web/public/map` to the first three commands to copy their viewer assets to a premises web app. To refresh a separate copy of the context project, run `build_qgis.py` with `--directory /path/to/atlas`. With Playwright and Chromium installed, use `node tests/explore.mjs` to check the viewer. Set `SOLMARA_PLAYWRIGHT` to the absolute path of Playwright’s `index.mjs` when using a separate installation.
+
+## Household economy
+
+The [January 2026 budgets](HOUSEHOLD-ECONOMY.md) use whole stelo (XSL). Join the three files to [households](data/country/households.csv) on `householdId` → `id`. Each household has one budget, one record of opening resources and one or more sources of income.
+
+| File | How to read it |
+| --- | --- |
+| [Livelihoods](data/country/livelihoods.csv) | Sum `receipts − workCosts` by household **before** joining to spending. Salaries are take-home pay. Enterprise receipts are sales. Costs cover operations, with loan instalments recorded separately. `personId` names the earner or benefit recipient in [people](data/country/people.csv). Nyra is the child covered by the grant and Orra collects it. A blank person identifies a joint enterprise |
+| [Resources](data/country/resources.csv) | On 1 January, `cash + bankFunds + walletFunds = openingFunds`. Bank and wallet codes refer to [institutions](data/country/institutions.csv). A blank provider means no account of that type in this example. Family tenure means rent-free use of family housing. Assets are descriptive. A loan purpose identifies the purchase being repaid |
+| [Budgets](data/country/budgets.csv) | `received` and `sent` are transfers between households. Government benefits appear only in livelihoods. Living expenses are `food + rent + utilities + transport + school + health + other`. Utilities include cooking fuel and communications. Other includes clothing, household supplies and personal spending. `ownFood` values food produced and eaten at home at local replacement prices |
+
+Add net income and transfers received to opening funds. Subtract transfers sent, living expenses and `loanPayments` to get `closingFunds` on 31 January. Leave `ownFood` out of this calculation. No rental value is assigned to owned or rent-free homes. Funds include liquid savings, so drawing on them creates no income. Moving money between a bank, a wallet and a purse leaves the total unchanged.
+
+The budgets describe January only. School purchases and the weather vary by season. Later timeline events and the alternative scenarios in the guide are separate from these balances.

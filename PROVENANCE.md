@@ -5,3 +5,7 @@ The geography adapts the islands Weytes, Nor and Pyr from the Azgaar Fantasy Map
 The Solmara atlas snapshot and viewer are distributed under the source project's [Apache 2.0 licence](LICENSE). The viewer bundles [Leaflet 1.9.4](https://leafletjs.com/) under the [BSD 2-Clause licence](licenses/Leaflet-BSD-2-Clause.txt). It uses local vector data, with no remote base tiles.
 
 Cite *Solmara Atlas, DPG Collaborative, version 2026.4, synthetic baseline of 1 January 2026* alongside the link to the snapshot commit you used. The atlas is an independently distributed snapshot of the Solmara geography. It contains public scenario data and map display assets.
+
+The [country scenarios](COUNTRY.md) and [household economy](HOUSEHOLD-ECONOMY.md) describe the choices behind the fictional residents, events, service network and January budgets. The illustrative site coordinates use the settlement, land and water layers in the atlas. Service lines and household links are schematic. The source travel model retains its original settlement anchors. The web translations use English source text, with proper names and identifiers shared across languages.
+
+The [facility trips](DATA.md#facility-trips-and-land-use) use the regional roads, footpaths, crossings and seasonal speeds with authored local streets and approaches. The neighbourhood outlines use population, terrain and site locations to separate homes, services and fields. All streets, land uses and durations are simulated.

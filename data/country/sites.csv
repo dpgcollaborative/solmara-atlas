@@ -1,0 +1,48 @@
+id,name,settlementId,operator,kind,services,access
+SC-001,Marindi Primary,ST-0516,MOE,primary-school,Primary classes and school meals,The school opens for enrolment before the first term.
+SC-002,Riverside Primary Marindi,ST-0516,MOE,primary-school,Primary classes and after-school reading groups,The riverside footpath floods in heavy rain. Use the upper gate.
+SC-003,Marindi Secondary,ST-0516,MOE,secondary-school,Lower and upper secondary classes,Valley buses stop outside the school before morning classes.
+SC-004,Osnor Primary,ST-0325,MOE,primary-school,Primary classes and a lending library,Children from the surrounding farms walk in along field paths.
+SC-005,Pyr Island School,ST-0739,MOE,combined-school,Primary and lower secondary classes,School supplies come by ferry from Carrowen Harbour. There is no mobile signal.
+SC-006,Carrowen Harbour Primary,ST-0271,MOE,primary-school,Primary classes and emergency shelter,The hall has a separate entrance for families during cyclone alerts.
+SC-007,Navaro Secondary,ST-0649,MOE,secondary-school,Lower and upper secondary classes and evening study,The city bus serves the evening session.
+SC-008,Eastmere Technical College,ST-0012,MOE,technical-college,Electrical installation and marine engine repair courses,Evening workshops take enrolments at the port gate.
+SC-009,Navaro University,ST-0649,NU,university,Degree courses and a public reference library,Day visitors sign in at the library desk.
+SC-010,Fenyr Primary,ST-0901,MOE,primary-school,Multigrade primary classes,Reach the school on foot. Solar panels power the off-grid classroom and there is no mobile signal.
+SC-011,Nor Village Primary,ST-0187,MOE,primary-school,Primary classes and school meals,The school takes calls and SMS. Books arrive by ferry from Salvet Quay.
+SW-001,Marindi District Social Welfare Office,ST-0516,MSP,welfare-office,Social registry updates and benefit applications,The ground-floor counter accepts walk-ins on market days.
+SW-002,Navaro District Social Welfare Office,ST-0649,MSP,welfare-office,Disability Allowance applications and pension enquiries,Accessible by city bus. A ramp leads to the interview rooms.
+SW-003,Turga Welfare Outreach,ST-0721,MSP,welfare-outreach,Child Support Grant applications and household updates,The team posts visit dates at the meeting hall when the seasonal road opens.
+SW-004,Orivale District Social Welfare Office (South Cape),ST-0703,MSP,welfare-office,Pension applications and Cyclone Recovery Cash enquiries,An extra intake desk opens at the bus stand after a cyclone.
+BK-001,Marindi Community Bank,ST-0516,MCB,bank-branch,"Savings and business accounts, pension deposits and seasonal farm loans",The branch opens early on produce market days.
+BK-002,Solmara National Bank Navaro,ST-0649,SNB,bank-branch,Personal and business accounts and transfers,Use the public banking hall for counter service.
+BK-003,Solmara National Bank Eastmere,ST-0012,SNB,bank-branch,Payroll accounts and business deposits,The branch serves port workers before the morning shift.
+BK-004,Marindi Community Bank Strenga,ST-0384,MCB,bank-branch,Deposits and cooperative loan repayments,The counter is on the main road beside the bus stop.
+BK-005,Solmara National Bank Mero Quay,ST-0013,SNB,bank-branch,Savings accounts and merchant deposits,The public entrance faces the market.
+BK-006,Solmara National Bank Carrowen Harbour,ST-0271,SNB,bank-branch,Over-the-counter pension payments and account withdrawals,The counter near the wharf opens early on ferry days. Pension recipients can collect cash without an account.
+AT-001,Navaro Central Bus Station ATM,ST-0649,SNB,atm,Cash withdrawals and balance enquiries,Available while the bus station concourse is open.
+AT-002,Marindi Market Hall ATM,ST-0516,MCB,atm,Cash withdrawals and balance enquiries,Use the outside wall of the hall after the market closes.
+MM-001,Ketterin General Store,ST-0370,NMM,agent-shop,Mobile money deposits and withdrawals,Ask about available cash before travelling. Mobile data is patchy.
+MM-002,Ridgegate Farm Supplies,ST-0457,NMM,agent-shop,Mobile money transfers and withdrawals,The shop is on the main road. Service depends on the mobile signal.
+MM-003,Vestrel Bus Stand Kiosk,ST-0272,NMM,agent-shop,Mobile money deposits and transfers,The kiosk opens for the first commuter buses.
+MK-001,Marindi Market Hall,ST-0516,MMC,market,Produce stalls and wholesale auctions,Use the loading yard for deliveries before the morning auction.
+AG-001,Osnor Collection Point,ST-0325,MFC,collection-point,Produce weighing and collection for Marindi Farmers’ Cooperative,Growers bring crates to the village shed on collection days.
+AG-002,Odrena Irrigation Store,ST-0692,MFC,collection-point,Seed distribution and vegetable collection,The lorry collects from the local road beside the canal.
+AG-003,Marindi Fresh Packing House,ST-0014,MF,packing-house,Produce grading and refrigerated storage,Delivery trucks enter from the main road in Varen.
+HC-001,Marindi Community Health Centre,ST-0516,MOH,health-centre,"Antenatal care, immunisation and outpatient care",The morning clinic takes walk-ins. Emergency cases go to Marindi District Hospital.
+HC-002,Ketterin Health Centre,ST-0370,MOH,health-centre,Antenatal visits and outpatient care,The clinic opens after the morning catch comes ashore.
+HC-003,Arnyr Visiting Clinic,ST-0905,MOH,health-outreach,Child health checks and antenatal visits,Nurses walk in with supplies. The village has no mobile signal.
+ID-001,Navaro National ID Centre,ST-0649,NIA,id-centre,National ID enrolment and card replacement,A separate queue serves people collecting cards.
+ID-002,Marindi National ID Centre,ST-0516,NIA,id-centre,National ID enrolment and card collection,Walk-ins can enrol and collect cards at the same counter.
+ID-003,Carrowen National ID Centre,ST-0271,NIA,id-centre,"National ID enrolment, card replacement and collection",The front desk posts dates for visits to Pyr.
+ID-004,Pyr National ID Outreach,ST-0739,NIA,id-outreach,Offline national ID enrolment and card replacement requests,The team travels by ferry from Carrowen Harbour and syncs records on return. Rough seas can delay visits.
+ID-005,Eastmere National ID Centre,ST-0012,NIA,id-centre,National ID enrolment and card replacement,Early appointments are available for shift workers.
+CR-001,Ketterin Civil Registration Outreach,ST-0370,CRPD,civil-registration-outreach,Birth and death registration intake,The team from Mero Quay holds sessions at the village hall.
+CR-002,Brenholm Quay Civil Registration Office,ST-0511,CRPD,civil-registration-office,Birth and death registration,The public counter faces the local road above the quay.
+CR-003,Velcor Civil Registration Office,ST-0566,CRPD,civil-registration-office,Birth and death registration,The district hospital gives families directions to the office in town.
+CR-004,South Cape Civil Registration Office,ST-0703,CRPD,civil-registration-office,Birth and death registration,The counter is a short walk from the district bus stand.
+CR-005,Vestrel Civil Registration Office,ST-0272,CRPD,civil-registration-office,Birth and death registration,The office opens before the morning commuter buses leave.
+TR-001,Carrowen Harbour Ferry Terminal,ST-0271,IL,ferry-terminal,Passenger tickets and freight to Pyr,Walk from the road to the wharf. Check sailing notices during rough weather.
+TR-002,Salvet Quay Ferry Terminal,ST-0208,IL,ferry-terminal,Passenger tickets and freight to Nor,Allow extra waiting time during the rainy season.
+PO-001,Lydessa Post Office,ST-0238,POST,post-office,Registered mail and parcel collection,Visitors from the hills can collect held mail at the town counter.
+EM-001,Eastmere Emergency Supply Store,ST-0012,NDMO,emergency-store,Shelter supplies and cyclone relief dispatch,Response crews collect supplies at the loading bay. There is no public counter.

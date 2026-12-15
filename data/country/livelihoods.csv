@@ -1,0 +1,15 @@
+id,householdId,personId,source,description,receipts,workCosts
+L-001,HH-0000001,P-001,enterprise,Vegetable stall sales with costs for produce and the stall,11400,8600
+L-002,HH-0000001,P-002,salary,Workshop mechanic,8200,0
+L-003,HH-0000002,,enterprise,Joint farm sales with costs for seed and collection,6400,1950
+L-004,HH-0000002,P-006,casual,Seven days of field work for a neighbouring farm,2100,0
+L-005,HH-0000002,P-009,grant,Child Support Grant for Nyra paid to Orra,600,0
+L-006,HH-0000003,P-010,pension,Old-Age Social Pension collected at Carrowen Harbour,1600,0
+L-007,HH-0000004,P-012,casual,Eighteen kitchen shifts at a market café,6300,0
+L-008,HH-0000005,P-013,enterprise,"Fish sales with costs for fuel, ice and landing fees",7100,4100
+L-009,HH-0000005,P-014,salary,Primary school teacher,12500,0
+L-010,HH-0000006,P-016,salary,Bank teller,13800,0
+L-011,HH-0000007,P-018,casual,Eleven days packing vegetables,3300,0
+L-012,HH-0000008,P-020,salary,District social worker,11900,0
+L-013,HH-0000008,P-021,salary,Civil registrar,11200,0
+L-014,HH-0000008,P-022,salary,Midwife including shift pay,14500,0

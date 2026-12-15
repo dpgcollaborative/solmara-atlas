@@ -1,0 +1,517 @@
+{
+  "A separate queue serves people collecting cards.": {
+    "fr": "Une file distincte est réservée au retrait des cartes.",
+    "eo": "Por repreni kartojn estas aparta vico.",
+    "ar": "يوجد صف منفصل لاستلام البطاقات."
+  },
+  "Accessible by city bus. A ramp leads to the interview rooms.": {
+    "fr": "Accès en bus urbain. Une rampe mène aux salles d’entretien.",
+    "eo": "Alirebla per urba buso. Ramplo kondukas al la intervjuaj ĉambroj.",
+    "ar": "يمكن الوصول بالحافلة الحضرية. يؤدي منحدر إلى غرف المقابلات."
+  },
+  "Allow extra waiting time during the rainy season.": {
+    "fr": "Prévoyez plus d’attente en saison des pluies.",
+    "eo": "Dum la pluvsezono atendado povas daŭri pli longe.",
+    "ar": "توقّع وقت انتظار أطول خلال موسم الأمطار."
+  },
+  "An extra intake desk opens at the bus stand after a cyclone.": {
+    "fr": "Après un cyclone, un guichet supplémentaire reçoit les demandes à la gare routière.",
+    "eo": "Post ciklono plia giĉeto akceptas petojn ĉe la busstacio.",
+    "ar": "بعد الإعصار يُفتح شباك إضافي لتلقّي الطلبات في محطة الحافلات."
+  },
+  "Antenatal care, immunisation and outpatient care": {
+    "fr": "Soins prénatals, vaccination et soins ambulatoires",
+    "eo": "Antaŭnaska prizorgo, vakcinado kaj ambulatoria kuracado",
+    "ar": "رعاية ما قبل الولادة والتطعيم وخدمات العيادات الخارجية"
+  },
+  "Antenatal visits and outpatient care": {
+    "fr": "Consultations prénatales et soins ambulatoires",
+    "eo": "Antaŭnaskaj konsultoj kaj ambulatoria kuracado",
+    "ar": "زيارات متابعة الحمل وخدمات العيادات الخارجية"
+  },
+  "Ask about available cash before travelling. Mobile data is patchy.": {
+    "fr": "Vérifiez la disponibilité des espèces avant de partir. La connexion mobile est instable.",
+    "eo": "Antaŭ la vojaĝo demandu pri disponebla kontanta mono. Poŝtelefona interreto funkcias sporade.",
+    "ar": "استفسر عن توفر النقد قبل السفر. اتصال الإنترنت عبر الهاتف متقطع."
+  },
+  "Available while the bus station concourse is open.": {
+    "fr": "Accessible pendant les heures d’ouverture du hall de la gare routière.",
+    "eo": "Alirebla dum la halo de la busstacio estas malfermita.",
+    "ar": "الخدمة متاحة خلال ساعات فتح صالة محطة الحافلات."
+  },
+  "Birth and death registration": {
+    "fr": "Enregistrement des naissances et des décès",
+    "eo": "Registrado de naskiĝoj kaj mortoj",
+    "ar": "تسجيل المواليد والوفيات"
+  },
+  "Birth and death registration intake": {
+    "fr": "Réception des demandes d’enregistrement des naissances et des décès",
+    "eo": "Akcepto de petoj pri registrado de naskiĝoj kaj mortoj",
+    "ar": "تلقّي طلبات تسجيل المواليد والوفيات"
+  },
+  "Cash withdrawals and balance enquiries": {
+    "fr": "Retraits d’espèces et consultation du solde",
+    "eo": "Kontantaj monretiroj kaj kontrolo de kontosaldo",
+    "ar": "السحب النقدي والاستعلام عن الرصيد"
+  },
+  "Child Support Grant applications and household updates": {
+    "fr": "Demandes d’allocation pour enfants et mise à jour des données des ménages",
+    "eo": "Petoj pri infansubteno kaj ĝisdatigo de hejmanaraj datumoj",
+    "ar": "طلبات إعانة الأطفال وتحديث بيانات الأسر"
+  },
+  "Child health checks and antenatal visits": {
+    "fr": "Bilans de santé des enfants et consultations prénatales",
+    "eo": "Sankontroloj de infanoj kaj antaŭnaskaj konsultoj",
+    "ar": "فحوصات صحة الأطفال وزيارات متابعة الحمل"
+  },
+  "Children from the surrounding farms walk in along field paths.": {
+    "fr": "Les enfants des fermes voisines viennent à pied par les sentiers à travers champs.",
+    "eo": "Infanoj de la apudaj bienoj piediras laŭ kampaj vojetoj.",
+    "ar": "يأتي أطفال المزارع المجاورة سيرًا عبر ممرات الحقول."
+  },
+  "Day visitors sign in at the library desk.": {
+    "fr": "Les visiteurs à la journée s’inscrivent à l’accueil de la bibliothèque.",
+    "eo": "Tagvizitantoj registriĝas ĉe la biblioteka giĉeto.",
+    "ar": "يسجّل زوار اليوم الواحد أسماءهم عند مكتب المكتبة."
+  },
+  "Degree courses and a public reference library": {
+    "fr": "Formations diplômantes et bibliothèque de consultation ouverte au public",
+    "eo": "Universitataj studprogramoj kaj publika biblioteko por surloka konsultado",
+    "ar": "برامج للحصول على درجات جامعية ومكتبة مراجع مفتوحة للجمهور"
+  },
+  "Delivery trucks enter from the main road in Varen.": {
+    "fr": "À Varen, les camions de livraison entrent par la route principale.",
+    "eo": "En Varen liverkamionoj eniras de la ĉefvojo.",
+    "ar": "تدخل شاحنات التوصيل من الطريق الرئيسي في Varen."
+  },
+  "Deposits and cooperative loan repayments": {
+    "fr": "Dépôts et remboursement des prêts de la coopérative",
+    "eo": "Enpagoj kaj repago de kooperativaj pruntoj",
+    "ar": "الإيداع وسداد قروض التعاونية"
+  },
+  "Disability Allowance applications and pension enquiries": {
+    "fr": "Demandes d’allocation de handicap et renseignements sur les pensions",
+    "eo": "Petoj pri handikaphelpo kaj informoj pri pensioj",
+    "ar": "طلبات بدل الإعاقة والاستفسار عن المعاشات"
+  },
+  "Early appointments are available for shift workers.": {
+    "fr": "Des rendez-vous tôt le matin sont proposés aux personnes travaillant par roulement.",
+    "eo": "Por homoj laborantaj laŭ deĵorhoraro disponeblas frumatenaj rendevuoj.",
+    "ar": "تتوفر مواعيد مبكرة للعاملين بنظام المناوبات."
+  },
+  "Electrical installation and marine engine repair courses": {
+    "fr": "Formations en installation électrique et en réparation de moteurs marins",
+    "eo": "Kursoj pri elektra instalado kaj riparado de ŝipmotoroj",
+    "ar": "دورات في التركيبات الكهربائية وإصلاح المحركات البحرية"
+  },
+  "Evening workshops take enrolments at the port gate.": {
+    "fr": "Les inscriptions aux ateliers du soir se font à l’entrée du port.",
+    "eo": "Aliĝo al vesperaj metiejoj okazas ĉe la pordego de la haveno.",
+    "ar": "التسجيل في ورش العمل المسائية عند بوابة الميناء."
+  },
+  "Growers bring crates to the village shed on collection days.": {
+    "fr": "Les jours de collecte, les producteurs apportent leurs caisses au hangar du village.",
+    "eo": "En kolektotagoj kultivistoj alportas kestojn al la vilaĝa ŝedo.",
+    "ar": "ينقل المزارعون الصناديق إلى مخزن القرية في أيام الجمع."
+  },
+  "Lower and upper secondary classes": {
+    "fr": "Premier et second cycles du secondaire",
+    "eo": "Malsupra kaj supra niveloj de mezlernejo",
+    "ar": "التعليم الإعدادي والثانوي"
+  },
+  "Lower and upper secondary classes and evening study": {
+    "fr": "Premier et second cycles du secondaire et étude du soir",
+    "eo": "Malsupra kaj supra niveloj de mezlernejo kaj vespera studado",
+    "ar": "التعليم الإعدادي والثانوي والمذاكرة المسائية"
+  },
+  "Mobile money deposits and transfers": {
+    "fr": "Dépôts et transferts par portefeuille mobile",
+    "eo": "Enpagoj kaj ĝiroj per poŝtelefona monujo",
+    "ar": "الإيداع والتحويل عبر محفظة الهاتف المحمول"
+  },
+  "Mobile money deposits and withdrawals": {
+    "fr": "Dépôts et retraits par portefeuille mobile",
+    "eo": "Enpagoj kaj monretiroj per poŝtelefona monujo",
+    "ar": "الإيداع والسحب عبر محفظة الهاتف المحمول"
+  },
+  "Mobile money transfers and withdrawals": {
+    "fr": "Transferts et retraits par portefeuille mobile",
+    "eo": "Ĝiroj kaj monretiroj per poŝtelefona monujo",
+    "ar": "التحويل والسحب عبر محفظة الهاتف المحمول"
+  },
+  "Multigrade primary classes": {
+    "fr": "Classes primaires à plusieurs niveaux",
+    "eo": "Bazlernejaj klasoj kun pluraj lernojaroj",
+    "ar": "صفوف ابتدائية متعددة المستويات"
+  },
+  "National ID enrolment and card collection": {
+    "fr": "Inscription pour la carte nationale d’identité et retrait de la carte",
+    "eo": "Registriĝo por nacia identigilo kaj repreno de la karto",
+    "ar": "التسجيل للحصول على بطاقة الهوية الوطنية واستلامها"
+  },
+  "National ID enrolment and card replacement": {
+    "fr": "Inscription pour la carte nationale d’identité et remplacement de la carte",
+    "eo": "Registriĝo por nacia identigilo kaj anstataŭigo de la karto",
+    "ar": "التسجيل للحصول على بطاقة الهوية الوطنية واستبدالها"
+  },
+  "National ID enrolment, card replacement and collection": {
+    "fr": "Inscription pour la carte nationale d’identité, remplacement et retrait de la carte",
+    "eo": "Registriĝo por nacia identigilo, anstataŭigo kaj repreno de la karto",
+    "ar": "التسجيل للحصول على بطاقة الهوية الوطنية واستبدالها واستلامها"
+  },
+  "Nurses walk in with supplies. The village has no mobile signal.": {
+    "fr": "Le personnel infirmier vient à pied avec le matériel. Le village n’a pas de réseau mobile.",
+    "eo": "La flegistoj venas piede kun provizoj. En la vilaĝo mankas poŝtelefona signalo.",
+    "ar": "يصل طاقم التمريض سيرًا مع المستلزمات. لا توجد تغطية للهاتف المحمول في القرية."
+  },
+  "Offline national ID enrolment and card replacement requests": {
+    "fr": "Inscription hors ligne pour la carte nationale d’identité et demandes de remplacement",
+    "eo": "Senkonekta registriĝo por nacia identigilo kaj petoj pri anstataŭigo de la karto",
+    "ar": "التسجيل للهوية الوطنية دون اتصال بالإنترنت وتلقّي طلبات استبدال البطاقة"
+  },
+  "Over-the-counter pension payments and account withdrawals": {
+    "fr": "Versement des pensions et retraits sur compte au guichet",
+    "eo": "Elpago de pensioj kaj monretiroj el kontoj ĉe la giĉeto",
+    "ar": "صرف المعاشات والسحب من الحسابات عند الشباك"
+  },
+  "Passenger tickets and freight to Nor": {
+    "fr": "Billets passagers et fret vers Nor",
+    "eo": "Pasaĝerbiletoj kaj vartransporto al Nor",
+    "ar": "تذاكر الركاب وشحن البضائع إلى Nor"
+  },
+  "Passenger tickets and freight to Pyr": {
+    "fr": "Billets passagers et fret vers Pyr",
+    "eo": "Pasaĝerbiletoj kaj vartransporto al Pyr",
+    "ar": "تذاكر الركاب وشحن البضائع إلى Pyr"
+  },
+  "Payroll accounts and business deposits": {
+    "fr": "Comptes de versement des salaires et dépôts des entreprises",
+    "eo": "Salajrokontoj kaj enpagoj de entreprenoj",
+    "ar": "حسابات الرواتب وإيداعات الشركات"
+  },
+  "Pension applications and Cyclone Recovery Cash enquiries": {
+    "fr": "Demandes de pension et renseignements sur l’aide financière après un cyclone",
+    "eo": "Petoj pri pensio kaj informoj pri monhelpo por resaniĝo post ciklono",
+    "ar": "طلبات المعاشات والاستفسار عن المساعدات النقدية للتعافي بعد الإعصار"
+  },
+  "Personal and business accounts and transfers": {
+    "fr": "Comptes et virements pour particuliers et entreprises",
+    "eo": "Kontoj kaj ĝiroj por individuoj kaj entreprenoj",
+    "ar": "حسابات وتحويلات للأفراد والشركات"
+  },
+  "Primary and lower secondary classes": {
+    "fr": "Primaire et premier cycle du secondaire",
+    "eo": "Bazlernejaj klasoj kaj malsupra nivelo de mezlernejo",
+    "ar": "التعليم الابتدائي والإعدادي"
+  },
+  "Primary classes and a lending library": {
+    "fr": "Classes primaires et bibliothèque de prêt",
+    "eo": "Bazlernejaj klasoj kaj pruntobiblioteko",
+    "ar": "صفوف ابتدائية ومكتبة للإعارة"
+  },
+  "Primary classes and after-school reading groups": {
+    "fr": "Classes primaires et groupes de lecture après les cours",
+    "eo": "Bazlernejaj klasoj kaj legogrupoj post la lecionoj",
+    "ar": "صفوف ابتدائية ومجموعات قراءة بعد الدوام المدرسي"
+  },
+  "Primary classes and emergency shelter": {
+    "fr": "Classes primaires et abri d’urgence",
+    "eo": "Bazlernejaj klasoj kaj krizŝirmejo",
+    "ar": "صفوف ابتدائية ومأوى للطوارئ"
+  },
+  "Primary classes and school meals": {
+    "fr": "Classes primaires et repas scolaires",
+    "eo": "Bazlernejaj klasoj kaj lernejaj manĝoj",
+    "ar": "صفوف ابتدائية ووجبات مدرسية"
+  },
+  "Produce grading and refrigerated storage": {
+    "fr": "Classement des produits agricoles par qualité et stockage frigorifique",
+    "eo": "Klasado de agrikulturaj produktoj laŭ kvalito kaj fridigita stokado",
+    "ar": "فرز المحاصيل حسب الجودة وتخزينها بالتبريد"
+  },
+  "Produce stalls and wholesale auctions": {
+    "fr": "Étals de produits agricoles et ventes aux enchères en gros",
+    "eo": "Budoj de agrikulturaj produktoj kaj pograndaj aŭkcioj",
+    "ar": "أكشاك للمنتجات الزراعية ومزادات بالجملة"
+  },
+  "Produce weighing and collection for Marindi Farmers’ Cooperative": {
+    "fr": "Pesée et collecte des récoltes pour la coopérative agricole de Marindi",
+    "eo": "Pesado kaj kolektado de rikoltoj por la terkultura kooperativo de Marindi",
+    "ar": "وزن المحاصيل وجمعها لصالح تعاونية مزارعي Marindi"
+  },
+  "Reach the school on foot. Solar panels power the off-grid classroom and there is no mobile signal.": {
+    "fr": "Accès à pied. Des panneaux solaires alimentent la salle de classe hors réseau. Aucun réseau mobile.",
+    "eo": "Iru al la lernejo piede. Sunpaneloj provizas la klasĉambron per elektro ekster la elektroreto. Mankas poŝtelefona signalo.",
+    "ar": "الوصول إلى المدرسة سيرًا. تغذّي الألواح الشمسية الفصل غير المتصل بشبكة الكهرباء. لا توجد تغطية للهاتف المحمول."
+  },
+  "Registered mail and parcel collection": {
+    "fr": "Courrier recommandé et retrait de colis",
+    "eo": "Registrita poŝto kaj repreno de pakaĵoj",
+    "ar": "البريد المسجّل واستلام الطرود"
+  },
+  "Response crews collect supplies at the loading bay. There is no public counter.": {
+    "fr": "Les équipes de secours retirent les fournitures au quai de chargement. Aucun guichet public.",
+    "eo": "Savteamoj prenas provizojn ĉe la ŝarĝejo. Ne estas giĉeto por la publiko.",
+    "ar": "تستلم فرق الاستجابة الإمدادات عند رصيف التحميل. لا يوجد شباك للجمهور."
+  },
+  "Savings accounts and merchant deposits": {
+    "fr": "Comptes d’épargne et dépôts des commerçants",
+    "eo": "Ŝparkontoj kaj enpagoj de komercistoj",
+    "ar": "حسابات التوفير وإيداعات التجار"
+  },
+  "Savings and business accounts, pension deposits and seasonal farm loans": {
+    "fr": "Comptes d’épargne et d’entreprise, versements de pensions sur compte et prêts agricoles saisonniers",
+    "eo": "Ŝparkontoj kaj entreprenaj kontoj, enpagoj de pensioj kaj laŭsezonaj agrikulturaj pruntoj",
+    "ar": "حسابات التوفير والشركات وإيداع المعاشات والقروض الزراعية الموسمية"
+  },
+  "School supplies come by ferry from Carrowen Harbour. There is no mobile signal.": {
+    "fr": "Les fournitures scolaires arrivent par ferry depuis Carrowen Harbour. Aucun réseau mobile.",
+    "eo": "Lernejaj provizoj venas prame de Carrowen Harbour. Mankas poŝtelefona signalo.",
+    "ar": "تصل اللوازم المدرسية بالعبّارة من Carrowen Harbour. لا توجد تغطية للهاتف المحمول."
+  },
+  "Seed distribution and vegetable collection": {
+    "fr": "Distribution de semences et collecte de légumes",
+    "eo": "Distribuado de semoj kaj kolektado de legomoj",
+    "ar": "توزيع البذور وجمع الخضروات"
+  },
+  "Shelter supplies and cyclone relief dispatch": {
+    "fr": "Fournitures pour les abris et expédition de secours après un cyclone",
+    "eo": "Provizoj por ŝirmejoj kaj sendo de helpaĵoj post ciklono",
+    "ar": "مستلزمات المآوي وإرسال الإغاثة بعد الإعصار"
+  },
+  "Social registry updates and benefit applications": {
+    "fr": "Mise à jour du registre social et demandes de prestations",
+    "eo": "Ĝisdatigo de la socia registro kaj petoj pri subvencioj",
+    "ar": "تحديث السجل الاجتماعي وطلبات الاستحقاقات"
+  },
+  "The branch opens early on produce market days.": {
+    "fr": "L’agence ouvre tôt les jours de marché agricole.",
+    "eo": "La filio malfermiĝas frue en tagoj de la agrikultura merkato.",
+    "ar": "يفتح الفرع مبكرًا في أيام سوق المحاصيل."
+  },
+  "The branch serves port workers before the morning shift.": {
+    "fr": "L’agence accueille les employés du port avant leur service du matin.",
+    "eo": "La filio servas havenlaboristojn antaŭ la matena deĵoro.",
+    "ar": "يخدم الفرع عمال الميناء قبل المناوبة الصباحية."
+  },
+  "The city bus serves the evening session.": {
+    "fr": "Le bus urbain dessert le site pour la séance du soir.",
+    "eo": "La urba buso veturas al la loko por la vespera sesio.",
+    "ar": "تخدم حافلة المدينة الموقع وقت الفترة المسائية."
+  },
+  "The clinic opens after the morning catch comes ashore.": {
+    "fr": "La clinique ouvre après le débarquement de la pêche du matin.",
+    "eo": "La kliniko malfermiĝas post la surterigo de la matena fiŝkaptaĵo.",
+    "ar": "تفتح العيادة بعد إنزال صيد الصباح إلى البر."
+  },
+  "The counter is a short walk from the district bus stand.": {
+    "fr": "Le guichet est à quelques minutes à pied de la gare routière du district.",
+    "eo": "La giĉeto estas je mallonga piediro de la distrikta busstacio.",
+    "ar": "يبعد الشباك مسافة قصيرة سيرًا عن محطة حافلات المنطقة."
+  },
+  "The counter is on the main road beside the bus stop.": {
+    "fr": "Le guichet se trouve sur la route principale, à côté de l’arrêt de bus.",
+    "eo": "La giĉeto estas ĉe la ĉefvojo apud la bushaltejo.",
+    "ar": "يقع الشباك على الطريق الرئيسي بجوار موقف الحافلات."
+  },
+  "The counter near the wharf opens early on ferry days. Pension recipients can collect cash without an account.": {
+    "fr": "Le guichet près du quai ouvre tôt les jours de ferry. Les bénéficiaires peuvent retirer leur pension en espèces sans compte.",
+    "eo": "La giĉeto apud la kajo malfermiĝas frue en pramtagoj. Pensiuloj povas ricevi kontantan monon sen konto.",
+    "ar": "يفتح الشباك قرب الرصيف مبكرًا في أيام رحلات العبّارة. يمكن لأصحاب المعاشات استلام مبالغ نقدية دون حساب."
+  },
+  "The district hospital gives families directions to the office in town.": {
+    "fr": "L’hôpital du district indique aux familles le chemin du bureau en ville.",
+    "eo": "La distrikta hospitalo montras al familioj la vojon al la oficejo en la urbo.",
+    "ar": "يرشد مستشفى المنطقة الأسر إلى مقر المكتب في المدينة."
+  },
+  "The front desk posts dates for visits to Pyr.": {
+    "fr": "L’accueil affiche les dates des visites à Pyr.",
+    "eo": "La akceptejo afiŝas la datojn de vizitoj al Pyr.",
+    "ar": "يعلن مكتب الاستقبال مواعيد الزيارات إلى Pyr."
+  },
+  "The ground-floor counter accepts walk-ins on market days.": {
+    "fr": "Le guichet du rez-de-chaussée reçoit sans rendez-vous les jours de marché.",
+    "eo": "En merkattagoj la teretaĝa giĉeto akceptas vizitantojn sen rendevuo.",
+    "ar": "يستقبل شباك الطابق الأرضي المراجعين دون موعد في أيام السوق."
+  },
+  "The hall has a separate entrance for families during cyclone alerts.": {
+    "fr": "En cas d’alerte cyclonique, une entrée distincte de la salle est réservée aux familles.",
+    "eo": "Dum ciklonaj avertoj la halo havas apartan enirejon por familioj.",
+    "ar": "للقاعة مدخل منفصل للأسر أثناء التحذيرات من الأعاصير."
+  },
+  "The kiosk opens for the first commuter buses.": {
+    "fr": "Le kiosque ouvre dès les premiers bus de banlieue.",
+    "eo": "La kiosko malfermiĝas ĉe la alveno de la unuaj busoj por navedantoj.",
+    "ar": "يفتح الكشك مع أولى حافلات نقل العاملين."
+  },
+  "The lorry collects from the local road beside the canal.": {
+    "fr": "Le camion effectue la collecte sur la route locale qui longe le canal.",
+    "eo": "La kamiono kolektas la varojn ĉe la loka vojo apud la kanalo.",
+    "ar": "تجمع الشاحنة البضائع على الطريق المحلي بمحاذاة القناة."
+  },
+  "The morning clinic takes walk-ins. Emergency cases go to Marindi District Hospital.": {
+    "fr": "Consultations sans rendez-vous le matin. Les urgences sont orientées vers l’hôpital de district de Marindi.",
+    "eo": "Matene la kliniko akceptas pacientojn sen rendevuo. Urĝaj kazoj iras al la distrikta hospitalo de Marindi.",
+    "ar": "تستقبل العيادة المراجعين صباحًا دون موعد. تُحال حالات الطوارئ إلى مستشفى منطقة Marindi."
+  },
+  "The office opens before the morning commuter buses leave.": {
+    "fr": "Le bureau ouvre avant le départ des bus de banlieue du matin.",
+    "eo": "La oficejo malfermiĝas antaŭ la foriro de la matenaj busoj por navedantoj.",
+    "ar": "يفتح المكتب قبل مغادرة حافلات نقل العاملين الصباحية."
+  },
+  "The public counter faces the local road above the quay.": {
+    "fr": "Le guichet public donne sur la route locale qui surplombe le quai.",
+    "eo": "La publika giĉeto frontas al la loka vojo super la kajo.",
+    "ar": "يطل شباك الجمهور على الطريق المحلي فوق الرصيف."
+  },
+  "The public entrance faces the market.": {
+    "fr": "L’entrée du public fait face au marché.",
+    "eo": "La publika enirejo frontas al la merkato.",
+    "ar": "يقابل مدخل الجمهور السوق."
+  },
+  "The riverside footpath floods in heavy rain. Use the upper gate.": {
+    "fr": "Par forte pluie, le sentier au bord de la rivière est inondé. Passez par le portail du haut.",
+    "eo": "Dum pluvego la apudrivera pado inundiĝas. Uzu la supran pordegon.",
+    "ar": "تغمر المياه الممر المحاذي للنهر عند هطول أمطار غزيرة. استخدم البوابة العلوية."
+  },
+  "The school opens for enrolment before the first term.": {
+    "fr": "L’école ouvre les inscriptions avant la première période scolaire.",
+    "eo": "La lernejo akceptas aliĝojn antaŭ la unua lernoperiodo.",
+    "ar": "تفتح المدرسة باب التسجيل قبل الفصل الدراسي الأول."
+  },
+  "The school takes calls and SMS. Books arrive by ferry from Salvet Quay.": {
+    "fr": "L’école reçoit les appels et les SMS. Les livres arrivent par ferry depuis Salvet Quay.",
+    "eo": "La lernejo ricevas vokojn kaj SMS-ojn. Libroj venas prame de Salvet Quay.",
+    "ar": "تستقبل المدرسة المكالمات والرسائل النصية. تصل الكتب بالعبّارة من Salvet Quay."
+  },
+  "The shop is on the main road. Service depends on the mobile signal.": {
+    "fr": "La boutique est sur la route principale. Le service dépend du réseau mobile.",
+    "eo": "La vendejo estas ĉe la ĉefvojo. La servo dependas de la poŝtelefona signalo.",
+    "ar": "يقع المتجر على الطريق الرئيسي. تعتمد الخدمة على تغطية الهاتف المحمول."
+  },
+  "The team from Mero Quay holds sessions at the village hall.": {
+    "fr": "L’équipe de Mero Quay tient des permanences à la salle du village.",
+    "eo": "La teamo de Mero Quay akceptas vizitantojn en la vilaĝa kunvenejo.",
+    "ar": "يستقبل فريق Mero Quay المراجعين في قاعة القرية."
+  },
+  "The team posts visit dates at the meeting hall when the seasonal road opens.": {
+    "fr": "À l’ouverture de la route saisonnière, l’équipe affiche les dates de visite à la salle de réunion.",
+    "eo": "Kiam la laŭsezona vojo malfermiĝas, la teamo afiŝas la vizitdatojn ĉe la kunvenejo.",
+    "ar": "يعلّق الفريق مواعيد الزيارات في قاعة الاجتماعات عند فتح الطريق الموسمي."
+  },
+  "The team travels by ferry from Carrowen Harbour and syncs records on return. Rough seas can delay visits.": {
+    "fr": "L’équipe vient en ferry de Carrowen Harbour et synchronise les dossiers au retour. Une mer agitée peut retarder les visites.",
+    "eo": "La teamo venas prame de Carrowen Harbour kaj sinkronigas la registrojn post reveno. Malglata maro povas prokrasti vizitojn.",
+    "ar": "يأتي الفريق بالعبّارة من Carrowen Harbour ويزامن السجلات عند العودة. قد يؤخر اضطراب البحر الزيارات."
+  },
+  "Use the loading yard for deliveries before the morning auction.": {
+    "fr": "Avant la vente aux enchères du matin, livrez dans la cour de chargement.",
+    "eo": "Por liveroj antaŭ la matena aŭkcio uzu la ŝarĝokorton.",
+    "ar": "استخدم ساحة التحميل للتسليم قبل المزاد الصباحي."
+  },
+  "Use the outside wall of the hall after the market closes.": {
+    "fr": "Après la fermeture du marché, utilisez le distributeur sur le mur extérieur de la halle.",
+    "eo": "Post la fermo de la merkato uzu la bankaŭtomaton ĉe la ekstera muro de la halo.",
+    "ar": "بعد إغلاق السوق استخدم الصرّاف الآلي على الجدار الخارجي للقاعة."
+  },
+  "Use the public banking hall for counter service.": {
+    "fr": "Pour les opérations au guichet, entrez dans le hall public de la banque.",
+    "eo": "Por servo ĉe giĉeto iru al la publika halo de la banko.",
+    "ar": "للحصول على خدمة الشباك توجّه إلى صالة الجمهور في البنك."
+  },
+  "Valley buses stop outside the school before morning classes.": {
+    "fr": "Les bus de la vallée s’arrêtent devant l’école avant les cours du matin.",
+    "eo": "Busoj el la valo haltas antaŭ la lernejo antaŭ la matenaj lecionoj.",
+    "ar": "تتوقف حافلات الوادي أمام المدرسة قبل حصص الصباح."
+  },
+  "Visitors from the hills can collect held mail at the town counter.": {
+    "fr": "Les visiteurs des collines peuvent retirer leur courrier en attente au guichet en ville.",
+    "eo": "Vizitantoj el la montetoj povas repreni konservitan poŝton ĉe la urba giĉeto.",
+    "ar": "يمكن للقادمين من التلال استلام البريد المحفوظ لهم عند شباك البلدة."
+  },
+  "Walk from the road to the wharf. Check sailing notices during rough weather.": {
+    "fr": "Rejoignez le quai à pied depuis la route. Par mauvais temps, consultez les avis de départ.",
+    "eo": "Iru piede de la vojo al la kajo. Dum malbona vetero kontrolu la anoncojn pri ŝipveturoj.",
+    "ar": "امشِ من الطريق إلى الرصيف. راجع إعلانات الإبحار عند سوء الأحوال الجوية."
+  },
+  "Walk-ins can enrol and collect cards at the same counter.": {
+    "fr": "Inscription et retrait des cartes au même guichet, sans rendez-vous.",
+    "eo": "Sen rendevuo eblas registriĝi kaj repreni kartojn ĉe la sama giĉeto.",
+    "ar": "يمكن التسجيل واستلام البطاقات عند الشباك نفسه دون موعد."
+  },
+  "antenatal, immunisation, outpatient": {
+    "fr": "Soins prénatals, vaccination et soins ambulatoires",
+    "eo": "Antaŭnaska prizorgo, vakcinado kaj ambulatoria kuracado",
+    "ar": "رعاية ما قبل الولادة والتطعيم وخدمات العيادات الخارجية"
+  },
+  "antenatal, immunisation, outpatient, stabilisation": {
+    "fr": "Soins prénatals, vaccination, soins ambulatoires et stabilisation des patients",
+    "eo": "Antaŭnaska prizorgo, vakcinado, ambulatoria kuracado kaj stabiligo de pacientoj",
+    "ar": "رعاية ما قبل الولادة والتطعيم وخدمات العيادات الخارجية وتثبيت حالة المرضى"
+  },
+  "antenatal, immunisation, stabilisation": {
+    "fr": "Soins prénatals, vaccination et stabilisation des patients",
+    "eo": "Antaŭnaska prizorgo, vakcinado kaj stabiligo de pacientoj",
+    "ar": "رعاية ما قبل الولادة والتطعيم وتثبيت حالة المرضى"
+  },
+  "birth notification, death notification, emergency, planned delivery": {
+    "fr": "Notification des naissances et des décès, urgences et accouchements programmés",
+    "eo": "Sciigo pri naskiĝoj kaj mortoj, urĝa kuracado kaj planitaj akuŝoj",
+    "ar": "الإبلاغ عن المواليد والوفيات والطوارئ والولادات المخطط لها"
+  },
+  "birth notification, death notification, emergency, planned delivery, specialist care": {
+    "fr": "Notification des naissances et des décès, urgences, accouchements programmés et soins spécialisés",
+    "eo": "Sciigo pri naskiĝoj kaj mortoj, urĝa kuracado, planitaj akuŝoj kaj faka kuracado",
+    "ar": "الإبلاغ عن المواليد والوفيات والطوارئ والولادات المخطط لها والرعاية التخصصية"
+  },
+  "birth registration, death registration": {
+    "fr": "Enregistrement des naissances et des décès",
+    "eo": "Registrado de naskiĝoj kaj mortoj",
+    "ar": "تسجيل المواليد والوفيات"
+  },
+  "civil intake": {
+    "fr": "Réception des demandes d’état civil",
+    "eo": "Akcepto de petoj pri civila registrado",
+    "ar": "تلقّي طلبات الأحوال المدنية"
+  },
+  "fixed · grid": {
+    "fr": "Connexion fixe · réseau électrique",
+    "eo": "Fiksa konekto · elektroreto",
+    "ar": "اتصال ثابت · شبكة الكهرباء"
+  },
+  "fixed · grid-backup": {
+    "fr": "Connexion fixe · réseau électrique avec secours",
+    "eo": "Fiksa konekto · elektroreto kun rezerva elektroprovizo",
+    "ar": "اتصال ثابت · شبكة الكهرباء مع مصدر احتياطي"
+  },
+  "intermittent · grid": {
+    "fr": "Connexion intermittente · réseau électrique",
+    "eo": "Intermita konekto · elektroreto",
+    "ar": "اتصال متقطع · شبكة الكهرباء"
+  },
+  "intermittent · grid-backup": {
+    "fr": "Connexion intermittente · réseau électrique avec secours",
+    "eo": "Intermita konekto · elektroreto kun rezerva elektroprovizo",
+    "ar": "اتصال متقطع · شبكة الكهرباء مع مصدر احتياطي"
+  },
+  "intermittent · solar-battery": {
+    "fr": "Connexion intermittente · énergie solaire et batterie",
+    "eo": "Intermita konekto · sunenergio kaj baterio",
+    "ar": "اتصال متقطع · طاقة شمسية وبطارية"
+  },
+  "offline · solar-battery": {
+    "fr": "Hors ligne · énergie solaire et batterie",
+    "eo": "Senkonekta · sunenergio kaj baterio",
+    "ar": "دون اتصال بالإنترنت · طاقة شمسية وبطارية"
+  },
+  "offline-radio · solar-battery": {
+    "fr": "Hors ligne avec liaison radio · énergie solaire et batterie",
+    "eo": "Senkonekta kun radioligo · sunenergio kaj baterio",
+    "ar": "دون إنترنت مع اتصال لاسلكي · طاقة شمسية وبطارية"
+  },
+  "permit intake": {
+    "fr": "Réception des demandes de permis",
+    "eo": "Akcepto de petoj pri permesiloj",
+    "ar": "تلقّي طلبات التصاريح"
+  }
+}

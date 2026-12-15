@@ -2,3 +2,5 @@
 *.gpkg-shm
 *.gpkg-wal
 *.qgz~
+__pycache__/
+*.gpkg.aux.xml

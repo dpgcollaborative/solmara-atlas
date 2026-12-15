@@ -1,0 +1,28 @@
+code,name,kind,role
+PMO,Office of the Prime Minister,office,Coordinates the geographic authority and national statistics and disaster offices
+MHA,Ministry of Home Affairs,ministry,Oversees civil registration and national identity
+CRPD,Civil Registration and Population Department,department,Registers vital events and maintains the population register
+NIA,National Identity Agency,agency,Enrols residents for national ID cards and provides authentication
+MTI,Ministry of Trade and Industry,ministry,Oversees business registration
+CO,Companies Office,agency,Registers companies and issues company numbers
+MMC,Marindi Municipal Council,local-authority,Operates the market hall and licenses business premises in Marindi
+GEO,Solmara Geographic Authority,agency,Maintains administrative boundaries and area codes
+MOH,Ministry of Health,ministry,Runs public health facilities and the health information system
+MSP,Ministry of Social Protection,ministry,Maintains the social registry and administers benefits
+NDMO,National Disaster Management Office,office,Coordinates disaster response and declares affected communes
+SSO,Solmara Statistics Office,agency,Conducts the census and household surveys
+MOE,Ministry of Education,ministry,Runs public schools and tracks enrolment
+MOF,Ministry of Finance,ministry,Manages the treasury and authorises government disbursements
+CBS,Central Bank of Solmara,central-bank,Issues the stelo and supervises payment providers
+SNB,Solmara National Bank,commercial-bank,Holds treasury accounts and serves households and employers
+MCB,Marindi Community Bank,community-bank,Offers savings accounts and seasonal loans to farmers and small businesses
+NMM,Navaro Mobile Money,mobile-money-provider,Operates mobile wallets and a network of cash agents
+MFC,Marindi Farmers’ Cooperative,cooperative,Collects produce from smallholders and sells it at the market
+MF,Marindi Fresh,company,Grades and packs produce for retailers
+IL,IslandLink,company,Operates passenger and freight ferries to Nor and Pyr
+POST,Solmara Post,postal-service,Handles letters and parcels including collections for remote settlements
+NU,Navaro University,university,Provides degree courses and a reference library
+STEL,SolTel,company,Operates the national telephone network and mobile services
+LUMA,Luma,company,Provides competing mobile services in towns and along main roads
+SE,Solmara Energy,utility,Operates the electricity grid
+SW,Solmara Water,utility,Provides piped water and maintains municipal supply networks

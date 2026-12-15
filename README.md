@@ -6,14 +6,27 @@ Solmara is a fictional island country for public-service demonstrations. The DPG
 
 | What you want to do | Download |
 | --- | --- |
+| Pick a family, school, bank or public service | [Life in Solmara](COUNTRY.md) · [District figures, institutions, sites, residents and stories](DATA.md#country-and-people) |
+| Explore how families earn and spend | [January household budgets](HOUSEHOLD-ECONOMY.md) · [Income, spending and resources CSVs](DATA.md#household-economy) |
+| Compare dry and rainy journeys to all 70 sites | [Facility trips CSV](data/country/facility-travel.csv) · [Routes and land use](DATA.md#facility-trips-and-land-use) |
 | Browse maps offline in a browser | [Offline HTML map bundle](data/solmara-web-map.zip). Unzip it and open `index.html`. |
-| Open layers, inspect attributes or print in QGIS | [QGIS bundle](data/solmara-qgis.zip). Unzip it and open `solmara-context.qgz` while both GeoPackages are alongside it. |
+| Open layers, inspect attributes or print in QGIS | [QGIS bundle](data/solmara-qgis.zip). Unzip it and open `solmara-context.qgz` with the three GeoPackages alongside it. |
 | Load administrative areas or places into a demo | [Excel workbook](data/administrative/solmara-administrative-areas.xlsx), [area CSV](data/administrative/solmara-administrative-areas.csv), [gazetteer CSV](data/administrative/solmara-gazetteer.csv). |
 | Import boundaries | GeoJSON [ADM0](data/administrative/solmara-adm0.geojson), [ADM1](data/administrative/solmara-adm1.geojson), [ADM2](data/administrative/solmara-adm2.geojson), [ADM3](data/administrative/solmara-adm3.geojson), or [all four as shapefiles](data/administrative/solmara-administrative-boundaries-shapefile.zip). |
 | Build scenarios around facilities, connectivity or travel | [Context datasets](data/context) and [field notes](DATA.md#service-and-access-scenarios). |
 | Add a map to a presentation | [Country map](maps/country.png) or [Marindi Valley map](maps/marindi-valley.png). |
 
-The data describes 1 country, 4 provinces, 12 districts, 66 communes, 415 named places and 23 sample public facilities. Start with one CSV or one GIS layer and join on its published code. For example, `XS-0402` identifies Navaro district across the tables and maps.
+The data describes 1 country, 4 provinces, 12 districts, 66 communes, 415 named places and 70 example service locations. Start with one CSV or one GIS layer and join on its published code. For example, `XS-0402` identifies Navaro district across the tables and maps.
+
+## Try the map
+
+Open [Marindi Valley](https://dpgcollaborative.github.io/solmara-atlas/?view=marindi#map) to see the town between Lake Indara and the fields. A numbered marker groups nearby places. Select it to zoom in. The **Built-up areas** and **Farmland** controls let you inspect town blocks, parks and roofs separately from fields.
+
+In [the local viewer](index.html), choose Elvessa Corgan for the walk to Marindi District Hospital or Lina Corgan for the walk to school. Select a season to draw its route in blue. Try Marindi Market Hall to see how the route itself changes in the rain. Choose **Show all story links** to see the family’s other stops. English, Esperanto, French and Arabic are available. The language menu keeps the current trip.
+
+The [service directory](data/country/services.csv) includes schools, banks, market and transport sites, welfare and identity offices, health services, civil registration and emergency support. District figures include the wider network. **Nearest hospital or office** compares settlement centres using a sample of 23 public facilities. **Same settlement** means the service is in town. Choose a resident or place above to see the journey to the facility itself.
+
+In QGIS use the **Marindi services** project bookmark. Open **Demo context → Facility trips** and turn on a walk for either season. Under **People and services**, enable households to see the starting points. Try the **Pyr services** bookmark for island outreach. The **Timeline** table separates past events from demo scenarios. Under **Area shading**, compare account access, livelihoods, poverty and cyclone exposure.
 
 The map and datasets are synthetic and intended for testing and demonstrations. Their coordinates sit in the Indian Ocean. Treat the codes as local to this fictional country and keep the dataset out of production reference lists.
 

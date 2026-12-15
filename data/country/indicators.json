@@ -1,0 +1,84 @@
+{
+  "languages": {
+    "national": "eo",
+    "official": [
+      "eo",
+      "en",
+      "fr",
+      "ar"
+    ],
+    "default": "en"
+  },
+  "zones": {
+    "metropolitan": {
+      "livelihoods": "Government, finance, trade, health and education services, hospitality and office work.",
+      "accounts": 88,
+      "poverty": "3–8%",
+      "low": 3,
+      "high": 8
+    },
+    "industrial-port": {
+      "livelihoods": "Port handling, power generation, fish and food processing, warehousing, transport and shift work.",
+      "accounts": 80,
+      "poverty": "5–12%",
+      "low": 5,
+      "high": 12
+    },
+    "peri-urban": {
+      "livelihoods": "Wage work in town, small trade, construction, home gardens and small livestock.",
+      "accounts": 72,
+      "poverty": "12–22%",
+      "low": 12,
+      "high": 22
+    },
+    "market-town": {
+      "livelihoods": "Market trade, district administration, small workshops, agro-processing and transport.",
+      "accounts": 70,
+      "poverty": "15–25%",
+      "low": 15,
+      "high": 25
+    },
+    "irrigated-farming": {
+      "livelihoods": "Commercial and smallholder irrigated rice and vegetables, seasonal farm labour and crop trade.",
+      "accounts": 62,
+      "poverty": "15–30%",
+      "low": 15,
+      "high": 30
+    },
+    "coastal-fishing": {
+      "livelihoods": "Inshore fishing, fish drying and sale, coconut and mixed farming, boat repair.",
+      "accounts": 55,
+      "poverty": "25–40%",
+      "low": 25,
+      "high": 40
+    },
+    "rural-smallholder": {
+      "livelihoods": "Rain-fed root crops, spices, tea and livestock on small plots, with casual labour.",
+      "accounts": 48,
+      "poverty": "30–45%",
+      "low": 30,
+      "high": 45
+    },
+    "remote-highland": {
+      "livelihoods": "Subsistence gardens, small livestock, forest products and carrying goods for others. Speaks its own older language variety.",
+      "accounts": 20,
+      "poverty": "45–70%",
+      "low": 45,
+      "high": 70
+    },
+    "outer-island": {
+      "livelihoods": "Household fishing and gardens, small trade with the mainland and money sent by relatives.",
+      "accounts": 40,
+      "poverty": "30–50%",
+      "low": 30,
+      "high": 50
+    }
+  },
+  "cycloneDistricts": [
+    "XS-0402",
+    "XS-0401",
+    "XS-0403",
+    "XS-0303",
+    "XS-0302"
+  ]
+}

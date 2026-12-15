@@ -1,0 +1,9 @@
+householdId,tenure,assets,travel,cash,bank,bankFunds,wallet,walletFunds,loanPurpose
+HH-0000001,rent,Market cart and mechanic’s tools,Elvessa walks to the market. Torv takes the bus to work.,650,MCB,1000,NMM,300,
+HH-0000002,own,Hillside plot and hand tools,The family walks to school and the collection point. A shared truck takes passengers to town.,350,MCB,600,,0,Irrigation pump
+HH-0000003,family,Kitchen garden and rainwater tank,Eska walks to school. Halvi takes the ferry to Carrowen Harbour for cash.,600,,0,,0,
+HH-0000004,rent,Kitchen equipment and a bicycle,Marindi cycles to the café and takes a bus for bulk purchases.,600,MCB,11000,NMM,400,
+HH-0000005,own,Small fishing boat and nets,Belvina walks to school with Galvo. The family uses buses and shared vans for longer trips.,1200,SNB,6000,,0,Boat engine
+HH-0000006,rent,Refrigerator and home computer,Delmira commutes by city bus. Veran uses the bus for college visits.,400,SNB,8200,NMM,600,
+HH-0000007,rent,Handset and second-hand furniture,Favina walks to packing shifts near the market and takes Casimo on the bus to appointments.,1100,,0,NMM,3500,
+HH-0000008,rent,Two scooters and household appliances,The three adults share scooters and pay for late rides after clinic shifts.,1900,SNB,42000,NMM,2000,Second scooter

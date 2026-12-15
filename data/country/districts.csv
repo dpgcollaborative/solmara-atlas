@@ -1,0 +1,13 @@
+districtCode,district,residents,households,urbanResidents,primarySchools,secondarySchools,hospitals,healthCentres,nursingStations,idCentres,bankBranches,atms,moneyAgents,civilOffices,welfareOffices
+XS-0101,Ketterin,21900,4660,0,16,5,0,2,5,1,2,3,12,0,1
+XS-0102,Ovasse,89400,19572,32800,47,18,1,7,12,2,6,19,38,2,1
+XS-0103,Brenholm,55800,11538,0,39,12,0,5,13,1,3,6,22,1,1
+XS-0201,Salvet,79500,17512,27000,43,16,1,6,12,2,5,16,33,1,1
+XS-0202,Marindi,194400,45864,104400,83,33,2,14,18,4,16,54,99,3,1
+XS-0203,Velcor,73800,16767,27600,41,14,1,7,12,2,5,14,32,1,1
+XS-0301,Lydessa,64200,14415,18400,38,13,1,6,13,2,4,10,27,1,1
+XS-0302,Orivale,75600,16394,23400,46,16,1,7,14,2,5,12,31,1,1
+XS-0303,Carrowen,79800,17350,34200,47,17,1,8,16,2,6,17,36,2,1
+XS-0401,Eastmere,170400,40350,79200,71,30,2,12,13,4,16,58,86,3,1
+XS-0402,Navaro,307800,84063,247200,95,48,3,20,5,6,37,162,165,5,1
+XS-0403,Vestrel,105600,24748,36400,54,20,1,8,12,2,8,27,55,2,1

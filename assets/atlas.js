@@ -3,9 +3,49 @@
   const { atlas, context, travel, gazetteer } = globalThis.solmara;
   const L = globalThis.L;
   const get = (id) => document.getElementById(id);
-  const fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
-  const label = (value) => value?.replaceAll("-", " ").replace(/^./, (letter) => letter.toUpperCase());
-  const map = L.map("map", { zoomSnap: 0.25, maxZoom: 15 });
+  const url = new URL(location.href);
+  const { language, direction, t } = globalThis.atlasLocale(url.searchParams.get("lang"));
+  document.documentElement.lang = language;
+  document.documentElement.dir = direction;
+  document.title = t("brand") + " | DPG Collaborative";
+  document.querySelector('meta[name="description"]').content = t("lede");
+  document.querySelector(".brand").href = url.href.split("#")[0];
+  for (const node of document.querySelectorAll("[data-i18n]")) {
+    node.textContent = t(node.dataset.i18n);
+  }
+  for (const node of document.querySelectorAll("[data-i18n-aria]")) {
+    node.setAttribute("aria-label", t(node.dataset.i18nAria));
+  }
+  const languageSelect = get("atlas-language");
+  const mapToggles = "input[name=layer], .ce-grid input";
+  languageSelect.value = language;
+  languageSelect.addEventListener("change", () => {
+    const next = new URL(location.href);
+    next.searchParams.set("lang", languageSelect.value);
+    const view = document.querySelector('[data-view][aria-pressed="true"]')?.dataset.view;
+    const center = map.getCenter();
+    const changed = [...document.querySelectorAll(mapToggles)]
+      .filter(input => input.checked !== input.defaultChecked).map(input => input.id || input.value);
+    const state = {
+      view: view === "country" ? "" : view,
+      camera: view ? "" : [center.lat.toFixed(6), center.lng.toFixed(6), map.getZoom()].join(","),
+      shading: shadingSelect.value === "relief" ? "" : shadingSelect.value,
+      toggle: changed.join(","),
+      ...explorer.state(),
+    };
+    for (const [key,value] of Object.entries(state)) {
+      if (value) next.searchParams.set(key,value);
+      else next.searchParams.delete(key);
+    }
+    location.assign(next);
+  });
+
+  const fmt = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+  const map = L.map("map", { zoomSnap: 0.25, maxZoom: 18, zoomControl: false });
+  L.control.zoom({ zoomInTitle: t("zoomIn"), zoomOutTitle: t("zoomOut") }).addTo(map);
+  map.on("popupopen", ({ popup }) => {
+    popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", t("close"));
+  });
   L.control.scale({ imperial: false }).addTo(map);
   for (const [name, depth] of [["land", 300], ["shade", 310], ["water", 320], ["transport", 330], ["borders", 340], ["selection", 350], ["places", 410]]) {
     map.createPane(name).style.zIndex = String(depth);
@@ -38,61 +78,9 @@
     });
   }
 
-  function facilityLayers(features) {
-    const sites = new Map();
-    for (const { geometry: { coordinates }, properties } of features) {
-      const key = coordinates.join(",");
-      if (!sites.has(key)) sites.set(key, { coordinates, health: [], government: [] });
-      const kind = properties.id.startsWith("HF-") ? "health" : "government";
-      sites.get(key)[kind].push(properties);
-    }
-
-    const types = {
-      health: { title: "Health facilities", symbol: "+" },
-      government: { title: "Government offices", symbol: "G" },
-    };
-    const layers = { health: L.layerGroup(), government: L.layerGroup() };
-    for (const site of sites.values()) {
-      const [lon, lat] = site.coordinates;
-      for (const [kind, type] of Object.entries(types)) {
-        const facilities = site[kind];
-        if (!facilities.length) continue;
-        const [first] = facilities;
-        const title = facilities.length === 1 ? first.name : `${type.title} in ${first.anchorName}`;
-        const badge = document.createElement("span");
-        badge.className = `facility-symbol facility-symbol--${kind}`;
-        badge.textContent = type.symbol;
-        badge.setAttribute("aria-hidden", "true");
-        // At shared sites, give each marker its own hit target at the same geographic point.
-        const offset = kind === "health" && site.government.length ? 22 : 0;
-        const marker = L.marker([lat, lon], {
-          title,
-          icon: L.divIcon({
-            html: badge,
-            className: `facility-marker facility-marker--${kind}`,
-            iconSize: [20, 20],
-            iconAnchor: [24 + offset, 10],
-            popupAnchor: [-14 - offset, -10],
-          }),
-        });
-        marker.on("add", () => marker.getElement().setAttribute("aria-label", title));
-        marker.bindPopup(() => {
-          const popup = document.createElement("div");
-          popup.className = "facility-popup";
-          for (const p of facilities) {
-            popup.append(detail(p.name, [`${label(p.level)} · ${p.id}`, p.districtCode,
-              p.connection && `Connectivity: ${label(p.connection)}`]));
-          }
-          return popup;
-        }).addTo(layers[kind]);
-      }
-    }
-    return layers;
-  }
-
   const land = geo(atlas.land, "land", { color: "#5d807b", fillColor: "#ece5c9", weight: 1.6, fillOpacity: 1 }).addTo(map);
   const bounds = land.getBounds();
-  geo(atlas.provinces, "borders", { color: "#344e48", weight: 2.2, fill: false }, (p) => [`Province · ${p.code}`]).addTo(map);
+  geo(atlas.provinces, "borders", { color: "#344e48", weight: 2.2, fill: false }, (p) => [`${t("province")} · ${p.code}`]).addTo(map);
   const prominent = new Set(["Marindi", "Eastmere", "Lydessa", "Ketterin", "Carrowen Harbour", "Pyr Village", "Nor Village"]);
   const places = L.geoJSON(atlas.settlements, {
     pane: "places",
@@ -107,7 +95,7 @@
       return marker;
     },
     onEachFeature({ properties: p }, marker) {
-      marker.bindPopup(() => detail(p.name, [p.isCapital ? "Capital and main port" : p.kind, p.id]));
+      marker.on("click", () => explorer.place(p.id));
     },
   }).addTo(map);
 
@@ -117,8 +105,11 @@
       const visible = isCapital || prominent.has(name) && map.getZoom() >= 8.5 || map.getZoom() >= 10.75;
       const tooltip = marker.getTooltip();
       if (tooltip.options.permanent !== visible) {
+        // Keep the village name clear of the service cluster to its east.
+        const west = name === "Nor Village";
         marker.unbindTooltip().bindTooltip(name, {
-          className: "settlement-label", direction: "right", offset: [4, 0], permanent: visible,
+          className: "settlement-label", direction: west ? "left" : "right",
+          offset: [west ? -16 : 16, 0], permanent: visible,
         });
       }
     }
@@ -131,60 +122,85 @@
   const coverageColor = { "reliable-4g": "#287b78", "patchy-4g": "#edb451", "voice-only": "#aa7359", none: "#958ba7" };
   const heightColors = ["#eae5c5", "#d5d4ac", "#b5b992", "#939b77", "#6c765d"];
   const densityColors = ["#dde8c6", "#aed8cf", "#6db6af", "#378e91", "#225a70"];
-  const densityRank = (density) => [100, 250, 500, 1000].filter((edge) => density >= edge).length;
+  const densityEdges = [100, 250, 500, 1000];
+  const densityRank = (density) => densityEdges.filter((edge) => density >= edge).length;
   const stats = (p) => [
     p.code ?? p.districtCode,
-    p.zone && label(p.zone),
-    Number.isFinite(p.residents) && `${fmt.format(p.residents)} residents`,
-    Number.isFinite(p.density) && `${fmt.format(p.density)} residents/km²`,
+    p.zone && t(p.zone),
+    Number.isFinite(p.residents) && `${fmt.format(p.residents)} ${t("residents")}`,
+    Number.isFinite(p.density) && `${fmt.format(p.density)} ${t("density")}`,
   ];
 
-  function shading(data, color, fields, opacity = 0.86) {
+  function shading(data, color, fields, opacity = 0.65) {
     return geo(data, "shade", ({ properties }) => ({
       stroke: false, fillColor: color(properties), fillOpacity: opacity,
     }), fields);
   }
 
+  function intervals(edges, unit, colors, limit) {
+    return colors.map((color, i) => {
+      const low = edges[i - 1];
+      const high = edges[i] === undefined ? limit : edges[i] - 1;
+      const range = i === 0 ? t("below") + " " + fmt.format(edges[0])
+        : high === undefined ? fmt.format(low) + "+"
+        : fmt.format(low) + "–" + fmt.format(high);
+      return [range + " " + unit, color];
+    });
+  }
+
   const themes = {
     relief: {
       layer: shading(atlas.relief, (p) => heightColors[p.band], null, 1),
-      legend: ["Below 200 m", "200–599 m", "600–1,499 m", "1,500–2,299 m", "2,300–3,000 m"].map((name, i) => [name, heightColors[i]]),
+      legend: intervals([200, 600, 1500, 2300], t("meters"), heightColors, 3000),
     },
     zones: {
       layer: shading(atlas.communes, (p) => zoneColor[communeStats.get(p.code).zone], (p) => stats({ ...p, ...communeStats.get(p.code) })),
-      legend: context.developmentZones.map((zone) => [label(zone.id), zone.color]),
+      legend: context.developmentZones.map((zone) => [t(zone.id), zone.color]),
     },
     population: {
       layer: shading(context.population, (p) => densityColors[densityRank(p.density)], stats),
-      legend: ["Below 100 residents/km²", "100–249 residents/km²", "250–499 residents/km²", "500–999 residents/km²", "1,000+ residents/km²"].map((name, i) => [name, densityColors[i]]),
+      legend: intervals(densityEdges, t("density"), densityColors),
     },
     coverage: {
-      layer: shading(context.coverage, (p) => coverageColor[p.mobile], (p) => [coverageNames[p.mobile]]),
-      legend: [["Reliable 4G", coverageColor["reliable-4g"]], ["Patchy 4G", coverageColor["patchy-4g"]], ["Calls and SMS", coverageColor["voice-only"]], ["No mobile signal", coverageColor.none]],
+      layer: shading(context.coverage, (p) => coverageColor[p.mobile], (p) => [t(p.mobile)]),
+      legend: Object.entries(coverageColor).map(([key, color]) => [t(key), color]),
     },
     none: { legend: [] },
   };
-  const coverageNames = Object.fromEntries(Object.keys(coverageColor).map((key, i) => [key, themes.coverage.legend[i][0]]));
 
+  const sites = new Map(globalThis.solmaraCountry.sites.map(site => [site.id, site]));
+  const serviceLinks = L.layerGroup();
+  for (const site of sites.values()) {
+    if (!site.link) continue;
+    const target = sites.get(site.link);
+    const health = site.category === "health";
+    L.polyline([[site.latitude, site.longitude], [target.latitude, target.longitude]], {
+      className: "service-link", color: health ? "#315b83" : "#996125",
+      weight: 2.6, dashArray: health ? "10 3" : "3 5",
+    }).bindPopup(() => detail(t(health ? "referral" : "handoff"), [site.name, t("to") + " " + target.name]))
+      .addTo(serviceLinks);
+  }
+  const {farms, built, streets} = globalThis.createLandLayers(map, L);
   const layers = {
+    serviceLinks,
     districts: geo(atlas.districts, "borders", { color: "#61746a", weight: 1.1, fill: false, dashArray: "4 4" }, (p) => stats({ ...p, ...districtStats.get(p.code) })),
     communes: geo(atlas.communes, "borders", { color: "#65665d", weight: 0.8, fill: false, dashArray: "2 4" }, (p) => stats({ ...p, ...communeStats.get(p.code) })),
     transport: L.layerGroup([
       geo(atlas.roads, "transport", ({ properties: p }) => ({ color: "#945d43", opacity: 0.72, weight: p.class === "main road" ? 1.75 : 0.95, dashArray: p.class.includes("trail") ? "3 3" : null })),
-      geo(atlas.ferries, "transport", { color: "#166677", weight: 1.6, dashArray: "5 5" }, (p) => [`${p.origin} to ${p.destination}`, `${fmt.format(p.lengthKm)} km · ${p.code}`]),
+      geo(atlas.ferries, "transport", { color: "#166677", weight: 1.6, dashArray: "5 5" }, (p) => [`${p.origin} ${t("to")} ${p.destination}`, `${fmt.format(p.lengthKm)} ${t("km")} · ${p.code}`]),
     ]),
     water: L.layerGroup([
       geo(atlas.rivers, "water", ({ properties: p }) => ({ color: "#39869b", weight: (p.importance ?? 1) / 2 + 0.5, opacity: 0.72 })),
-      geo(atlas.lakes, "water", { color: "#488ca1", fillColor: "#9dcbd3", fillOpacity: 1, weight: 1.2 }, () => ["Freshwater lake"]),
+      geo(atlas.lakes, "water", { color: "#488ca1", fillColor: "#9dcbd3", fillOpacity: 1, weight: 1.2 }, () => [t("lake")]),
     ]),
-    farmland: geo(atlas.farmland, "water", { color: "#81965d", fillColor: "#b2c28b", fillOpacity: 0.67, weight: 0.7 }),
-    ...facilityLayers(context.facilities.features),
+    built,
+    farmland: farms,
     gazetteer: L.geoJSON(gazetteer, {
       pointToLayer(_feature, latlng) {
         return L.circleMarker(latlng, { pane: "places", radius: 2.8, color: "#31453b", weight: 1, fillColor: "#fcf9ed", fillOpacity: 1 });
       },
       onEachFeature({ properties: p }, marker) {
-        marker.bindPopup(() => detail(p.name, [`${label(p.place_type)} · ${p.place_id}`, `${p.commune_name} · ${p.commune_code}`, `${fmt.format(p.residents)} residents`]));
+        marker.bindPopup(() => detail(p.name, [`${t(p.place_type)} · ${p.place_id}`, `${p.commune_name} · ${p.commune_code}`, `${fmt.format(p.residents)} ${t("residents")}`]));
       },
     }),
   };
@@ -193,6 +209,8 @@
   function updateShading() {
     activeTheme?.layer?.remove();
     activeTheme = themes[shadingSelect.value];
+    // Keep terrain behind the town, and thematic fills above it but below water and transport.
+    map.getPane("shade").style.zIndex = activeTheme === themes.relief ? "310" : "319";
     activeTheme.layer?.addTo(map);
     const items = activeTheme.legend.map(([name, color]) => {
       const item = document.createElement("li");
@@ -205,26 +223,30 @@
     });
     get("legend").replaceChildren(...items);
   }
-  shadingSelect.addEventListener("change", updateShading);
+  shadingSelect.addEventListener("change", () => {
+    explorer.clearTheme();
+    updateShading();
+  });
   updateShading();
-  const facilityKey = get("facility-key");
   for (const checkbox of document.querySelectorAll("input[name=layer]")) {
-    const key = facilityKey.querySelector(`[data-facility-key="${checkbox.value}"]`);
     const update = () => {
+      if (checkbox.value === "built") document.querySelector(".land-key").hidden = !checkbox.checked;
       if (checkbox.checked) layers[checkbox.value].addTo(map);
       else layers[checkbox.value].remove();
-      if (key) {
-        key.hidden = !checkbox.checked;
-        facilityKey.hidden = !facilityKey.querySelector("li:not([hidden])");
-      }
     };
     checkbox.addEventListener("change", update);
     update();
   }
 
+  function updateStreets() {
+    if (map.getZoom() >= 12 && map.hasLayer(layers.transport)) streets.addTo(map);
+    else streets.remove();
+  }
+  layers.transport.on("add remove", updateStreets);
+  map.on("zoomend", updateStreets);
   const areaSelect = get("find-area");
   const areas = new Map();
-  for (const [level, features] of [["Provinces", atlas.provinces.features], ["Districts", atlas.districts.features], ["Communes", atlas.communes.features]]) {
+  for (const [level, features] of [[t("provinces"), atlas.provinces.features], [t("districts"), atlas.districts.features], [t("communes"), atlas.communes.features]]) {
     const group = document.createElement("optgroup");
     group.label = level;
     for (const f of [...features].sort((a, b) => a.properties.name.localeCompare(b.properties.name))) {
@@ -238,23 +260,41 @@
   const views = {
     country: bounds.pad(0.04),
     navaro: L.latLngBounds([[-10.185, 80.085], [-10.067, 80.220]]),
-    marindi: L.latLngBounds([[-10.375, 79.125], [-10.286, 79.259]]),
+    marindi: L.latLngBounds([[-10.356, 79.168], [-10.302, 79.214]]),
   };
   function chooseView(view) {
     for (const button of document.querySelectorAll("[data-view]")) {
       button.setAttribute("aria-pressed", String(button.dataset.view === view));
     }
   }
+  map.fitBounds(views.country, { padding: [16, 16], maxZoom: 12.5, animate: false });
+  map.on("moveend", () => chooseView(null));
+  const explorer = globalThis.mountExplorer({
+    map, L, container: get("country-explorer"), language,
+    communes: atlas.communes, districts: atlas.districts,
+    onFocus: () => {
+      get("travel").open = false;
+      chooseView(null);
+    },
+    onTheme: () => {
+      shadingSelect.value = "none";
+      updateShading();
+    },
+  });
   const showView = (view) => {
+    get("travel").open = false;
+    explorer.reset();
     selectedArea?.remove();
     areaSelect.value = "";
     map.closePopup();
-    map.fitBounds(views[view], { padding: [16, 16], maxZoom: 12.5, animate: false });
+    map.fitBounds(views[view], { padding: [16, 16], maxZoom: view === "marindi" ? 14 : 12.5, animate: false });
     chooseView(view);
   };
   for (const button of document.querySelectorAll("[data-view]")) {
     button.addEventListener("click", () => showView(button.dataset.view));
   }
+  const initialView = url.searchParams.get("view");
+  if (Object.hasOwn(views, initialView)) showView(initialView);
   areaSelect.addEventListener("change", () => {
     selectedArea?.remove();
     const area = areas.get(areaSelect.value);
@@ -267,6 +307,7 @@
     map.fitBounds(extent, { padding: [35, 35], maxZoom: 13, animate: false });
     chooseView(null);
     const p = area.properties;
+    explorer.area(p.code);
     const nameAndCounts = communeStats.get(p.code) ?? districtStats.get(p.code) ?? {};
     L.popup({ autoPan: false }).setLatLng(extent.getCenter())
       .setContent(detail(p.name, stats({ ...p, ...nameAndCounts }))).openOn(map);
@@ -280,10 +321,10 @@
   const routes = new Map(travel.routes.features.map((feature) => [feature.properties.travelId, feature]));
   const times = new Map(travel.times.features.map((feature) => [feature.properties.travelId, feature]));
   const travelLayer = L.layerGroup().addTo(map);
-  const reasons = { unreachable: "No route for this mode", "off-network": "Community lies beyond the mapped network", "not-applicable": "Mode does not apply" };
   function duration(minutes) {
     const hours = Math.floor(minutes / 60);
-    return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+    const minutesText = fmt.format(minutes % 60) + " " + t("minute");
+    return hours ? fmt.format(hours) + " " + t("hour") + " " + minutesText : minutesText;
   }
   function updateTravel() {
     const [community, destination, mode, selected] = travelOptions.map((select) => select.value);
@@ -291,20 +332,24 @@
     const output = get("travel-result");
     output.replaceChildren();
     if (!get("travel").open) return;
+    explorer.reset();
     const start = context.communities.features.find((f) => f.properties.settlementId === community);
     const [lon, lat] = start.geometry.coordinates;
     const paintedBounds = L.latLngBounds([[lat, lon], [lat, lon]]);
-    L.circleMarker([lat, lon], { pane: "places", color: "#fff", weight: 2, radius: 6, fillColor: "#812d47", fillOpacity: 1 }).addTo(travelLayer);
-    for (const [season, name] of [["dry", "Dry season"], ["rainy", "Rainy season"]]) {
+    L.circleMarker([lat, lon], { pane: "places", color: "#fff", weight: 2, radius: 6, fillColor: "#116866", fillOpacity: 1 }).addTo(travelLayer);
+    for (const [season, name] of [["dry", t("dry")], ["rainy", t("rainy")]]) {
       const id = [community, destination, season, mode].join("/");
       const result = times.get(id)?.properties;
       const line = document.createElement("p");
       const caption = document.createElement("strong");
       caption.textContent = name + " ";
-      line.append(caption, result?.status === "reachable" ? `${duration(result.minutes)} to ${result.destinationName}` : reasons[result?.status] ?? "No scenario");
+      const label = result?.status !== "reachable" ? t(result?.status ?? "missing")
+        : result.minutes === 0 ? t("sameSettlement") + " · " + result.destinationName
+        : `${duration(result.minutes)} ${t("to")} ${result.destinationName}`;
+      line.append(caption, label);
       output.append(line);
       if (season === selected && routes.has(id)) {
-        const route = geo(routes.get(id), "selection", { color: "#962951", weight: 4.6, opacity: 0.9 }).addTo(travelLayer);
+        const route = geo(routes.get(id), "selection", { color: "#116866", weight: 4.6, opacity: 0.9 }).addTo(travelLayer);
         paintedBounds.extend(route.getBounds());
       }
     }
@@ -314,6 +359,22 @@
   }
   get("travel").addEventListener("toggle", updateTravel);
   travelOptions.forEach((select) => select.addEventListener("change", updateTravel));
-  showView("country");
   updatePlaceLabels();
+  const shadingKey = url.searchParams.get("shading");
+  if (Object.hasOwn(themes, shadingKey)) {
+    shadingSelect.value = shadingKey;
+    updateShading();
+  }
+  const changed = new Set((url.searchParams.get("toggle") || "").split(","));
+  for (const input of document.querySelectorAll(mapToggles)) {
+    if (!changed.has(input.id || input.value)) continue;
+    input.checked = !input.defaultChecked;
+    input.dispatchEvent(new Event("change"));
+  }
+  explorer.restore(url.searchParams);
+  const [lat, lon, zoom] = (url.searchParams.get("camera") || "").split(",").map(Number);
+  if ([lat, lon, zoom].every(Number.isFinite) && bounds.pad(0.2).contains([lat, lon])
+      && zoom >= map.getMinZoom() && zoom <= map.getMaxZoom()) {
+    map.setView([lat, lon], zoom, { animate: false });
+  }
 })();

@@ -46,6 +46,21 @@ test("the fallback page matches the English labels and lists every language", ()
   assert.deepEqual(languages.sort(), ["ar", "en", "eo", "fr"]);
 });
 
+test("service stories link to each table with localized download labels", () => {
+  const downloads = new Map(Array.from(html.matchAll(
+    /<a href="data\/country\/([\w-]+)\.csv" download data-i18n="(\w+)">/g
+  ), m => [m[1], m[2]]));
+  const tables = ["scenarios", "case-steps", "timeline", "people", "staff", "rules",
+    "businesses", "business-roles", "premises"];
+  for (const table of tables) {
+    const key = downloads.get(table);
+    assert.ok(key, table);
+    const labels = ["en", "fr", "eo", "ar"].map(code => globalThis.atlasLocale(code).t(key));
+    assert.equal(new Set(labels).size, 4, table);
+    for (const label of labels) assert.match(label, /CSV ↓$/);
+  }
+});
+
 test("the standalone atlas loads explorer dependencies before initialising the map", () => {
   const sources = Array.from(html.matchAll(/<script defer src="assets\/([^"?]+)/g), m => m[1]);
   assert.deepEqual(sources, [

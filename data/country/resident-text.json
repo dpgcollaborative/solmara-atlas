@@ -1,4 +1,19 @@
 {
+  "A scooter and a home computer": {
+    "fr": "Un scooter et un ordinateur familial",
+    "eo": "Skotero kaj hejma komputilo",
+    "ar": "دراجة نارية صغيرة وحاسوب منزلي"
+  },
+  "An independent reviewer approves the 2027 licence. The pharmacy joins the public list and the company hires Ivo.": {
+    "fr": "Une examinatrice indépendante approuve la licence pour 2027. La pharmacie figure désormais sur la liste publique et la société embauche Ivo.",
+    "eo": "Sendependa ekzamenantino aprobas la licencon por 2027. La apoteko aperas en la publika listo kaj la societo dungas Ivo.",
+    "ar": "توافق مراجِعة مستقلة على ترخيص عام 2027. وتُدرج الصيدلية في القائمة العامة وتوظّف الشركة Ivo."
+  },
+  "Apply for a premises permit": {
+    "fr": "Demander une autorisation pour un local",
+    "eo": "Peti permeson por komerca ejo",
+    "ar": "طلب تصريح لمحل تجاري"
+  },
   "Aurela sees Elvessa for an antenatal visit and they plan a hospital delivery.": {
     "fr": "Aurela reçoit Elvessa en consultation prénatale. Elles prévoient un accouchement à l’hôpital.",
     "eo": "Aurela ekzamenas Elvessa dum antaŭnaska konsulto. Ili planas akuŝon en hospitalo.",
@@ -34,6 +49,31 @@
     "eo": "Irigacia kultivado de rizo kaj legomoj en komercaj kaj malgrandaj bienoj, laŭsezona kamplaboro kaj komerco de rikoltoj.",
     "ar": "زراعة الأرز والخضراوات بالري في المزارع التجارية والحيازات الصغيرة، والعمل الزراعي الموسمي وتجارة المحاصيل."
   },
+  "Company owner and director": {
+    "fr": "Propriétaire et directrice d’entreprise",
+    "eo": "Posedanto kaj direktoro de firmao",
+    "ar": "مالكة الشركة ومديرتها"
+  },
+  "Company registrar": {
+    "fr": "Responsable du registre des sociétés",
+    "eo": "Registristo de firmaoj",
+    "ar": "مسؤول تسجيل الشركات"
+  },
+  "Council supervisor": {
+    "fr": "Responsable du service municipal",
+    "eo": "Urba kontrolisto",
+    "ar": "مشرفة المجلس البلدي"
+  },
+  "Declare a new address": {
+    "fr": "Déclarer une nouvelle adresse",
+    "eo": "Deklari novan adreson",
+    "ar": "التصريح بعنوان جديد"
+  },
+  "Deliver beans from Osnor": {
+    "fr": "Livrer des haricots d’Osnor",
+    "eo": "Liveri fabojn el Osnor",
+    "ar": "تسليم الفاصوليا من Osnor"
+  },
   "Delmira commutes by city bus. Veran uses the bus for college visits.": {
     "fr": "Delmira va au travail en bus de ville. Veran prend le bus pour visiter des établissements d’enseignement supérieur.",
     "eo": "Delmira veturas al la laboro per urba buso. Veran uzas la buson por viziti altlernejojn.",
@@ -44,15 +84,35 @@
     "eo": "Delmira laboras en banko en Navaro kaj loĝas kun sia filo Veran, kiu ĵus finis la mezlernejon. Ŝia filino Eska loĝas sur Pyr kun Halvi, la patrino de Delmira.",
     "ar": "تعمل Delmira في مصرف في Navaro وتعيش مع ابنها Veran الذي أنهى للتو دراسته الثانوية. وتعيش ابنتها Eska في جزيرة Pyr مع Halvi، والدة Delmira."
   },
+  "Elvessa already sells vegetables. She needs a permit for the next trading period.": {
+    "fr": "Elvessa vend déjà des légumes. Elle a besoin d’une autorisation pour la prochaine période de vente.",
+    "eo": "Elvessa jam vendas legomojn. Ŝi bezonas permeson por la venonta vendoperiodo.",
+    "ar": "تبيع Elvessa الخضروات بالفعل. وتحتاج إلى تصريح لفترة البيع المقبلة."
+  },
   "Elvessa gives birth to Nela Corgan. The hospital notifies the registrar.": {
     "fr": "Elvessa donne naissance à Nela Corgan. L’hôpital en informe l’officier d’état civil.",
     "eo": "Elvessa naskas bebon nomatan Nela Corgan. La hospitalo sciigas la registriston de civila stato pri la naskiĝo.",
     "ar": "تلد Elvessa طفلتها Nela Corgan. ويبلغ المستشفى موظف السجل المدني بالولادة."
   },
+  "Elvessa has a valid trading permit but nowhere to keep her scales.": {
+    "fr": "Elvessa a une autorisation de vente valide mais n’a pas de place pour ranger sa balance.",
+    "eo": "Elvessa havas validan vendopermeson sed neniun lokon por konservi sian pesilon.",
+    "ar": "لدى Elvessa تصريح بيع ساري المفعول، ولكن ليس لديها مكان لحفظ ميزانها."
+  },
   "Elvessa sells vegetables at Marindi Market Hall and is expecting a baby in March. She and Torv are getting Lina ready for her first term at Marindi Primary. Torv’s mother Mira lives with them.": {
     "fr": "Elvessa vend des légumes à Marindi Market Hall et attend un bébé pour mars. Avec Torv, elle prépare Lina à sa première rentrée à Marindi Primary. Mira, la mère de Torv, vit avec eux.",
     "eo": "Elvessa vendas legomojn ĉe Marindi Market Hall kaj atendas bebon en marto. Ŝi kaj Torv helpas al Lina prepariĝi por sia unua lerneja periodo ĉe Marindi Primary. Mira, la patrino de Torv, loĝas kun ili.",
     "ar": "تبيع Elvessa الخضراوات في Marindi Market Hall وتتوقع الولادة في مارس. وتساعد هي وTorv الطفلة Lina على الاستعداد لأول فصل دراسي لها في Marindi Primary. وتعيش معهم Mira، والدة Torv."
+  },
+  "Elvessa shares her trading permit and saves a locker request as a draft.": {
+    "fr": "Elvessa communique son autorisation de vente et enregistre un brouillon de sa demande de casier.",
+    "eo": "Elvessa dividas sian vendopermeson kaj konservas malneton de peto pri ŝranketo.",
+    "ar": "تشارك Elvessa تصريح البيع وتحفظ طلب خزانة كمسودة."
+  },
+  "Elvessa submits her application for the July market period.": {
+    "fr": "Elvessa dépose sa demande pour la période de marché qui commence en juillet.",
+    "eo": "Elvessa prezentas sian peton por la bazarperiodo komenciĝanta en julio.",
+    "ar": "تقدّم Elvessa طلبها لفترة البيع في السوق التي تبدأ في يوليو."
   },
   "Elvessa walks to the market. Torv takes the bus to work.": {
     "fr": "Elvessa va au marché à pied. Torv prend le bus pour aller travailler.",
@@ -63,6 +123,21 @@
     "fr": "Eska va à l’école à pied. Halvi prend le ferry jusqu’à Carrowen Harbour pour retirer de l’argent.",
     "eo": "Eska iras piede al la lernejo. Halvi veturas per pramo al Carrowen Harbour por ricevi kontantan monon.",
     "ar": "تسير Eska إلى المدرسة. وتستقل Halvi العبّارة إلى Carrowen Harbour للحصول على النقود."
+  },
+  "Favina declares Orchard Lane as her address but leaves out the house number.": {
+    "fr": "Favina déclare habiter Orchard Lane sans préciser le numéro de la maison.",
+    "eo": "Favina indikas Orchard Lane kiel sian adreson sed preterlasas la domnumeron.",
+    "ar": "تذكر Favina في إقرارها أنها تقيم في Orchard Lane من دون تحديد رقم المنزل."
+  },
+  "Favina files again with number 6. Home Affairs records the declaration. The population register stays unchanged.": {
+    "fr": "Favina dépose une nouvelle déclaration en indiquant le numéro 6. Le ministère de l’Intérieur l’enregistre. Le registre de la population reste inchangé.",
+    "eo": "Favina denove prezentas la deklaron kun la domnumero 6. La Ministerio pri Internaj Aferoj registras la deklaron. La loĝantara registro restas senŝanĝa.",
+    "ar": "تقدّم Favina الإقرار مجددًا وتذكر رقم المنزل 6. تسجّل وزارة الداخلية الإقرار. ويبقى سجل السكان من دون تغيير."
+  },
+  "Favina has moved next door to her sister Elvessa. Her form lacks a house number.": {
+    "fr": "Favina a emménagé à côté de sa sœur Elvessa. Il manque le numéro de la maison sur le formulaire.",
+    "eo": "Favina ekloĝis apud sia fratino Elvessa. En ŝia formularo mankas la domnumero.",
+    "ar": "انتقلت Favina إلى المنزل المجاور لمنزل أختها Elvessa. ينقص استمارتها رقم المنزل."
   },
   "Favina has returned to Marindi with her son Casimo, who was born while she was working abroad. They rent a house next door to Favina’s sister Elvessa.": {
     "fr": "Favina est rentrée à Marindi avec son fils Casimo, né pendant qu’elle travaillait à l’étranger. Ils louent une maison à côté de celle d’Elvessa, la sœur de Favina.",
@@ -94,6 +169,11 @@
     "eo": "Halvi loĝas kun sia nepino Eska sur Pyr. Ĉar sur la insulo mankas poŝtelefona signalo, Eska sendas leterojn per pramo al sia patrino Delmira en Navaro.",
     "ar": "تعيش Halvi مع حفيدتها Eska في جزيرة Pyr. ولغياب تغطية الهاتف المحمول في الجزيرة، ترسل Eska رسائلها بالعبّارة إلى والدتها Delmira في Navaro."
   },
+  "Halvi needs a replacement card. The visiting team depends on the ferry.": {
+    "fr": "Halvi a besoin d’une nouvelle carte. L’équipe mobile dépend du ferry.",
+    "eo": "Halvi bezonas anstataŭan karton. La vizitanta teamo dependas de la pramo.",
+    "ar": "تحتاج Halvi إلى بطاقة بديلة. يعتمد الفريق المتنقل على العبّارة."
+  },
   "Handset and second-hand furniture": {
     "fr": "Téléphone portable et meubles d’occasion",
     "eo": "Poŝtelefono kaj uzitaj mebloj",
@@ -103,6 +183,11 @@
     "fr": "Parcelle à flanc de colline et outils à main",
     "eo": "Terpeco sur monteta deklivo kaj maniloj",
     "ar": "قطعة أرض على سفح تل وأدوات يدوية"
+  },
+  "Home Affairs refuses the declaration and explains which detail is missing.": {
+    "fr": "Le ministère de l’Intérieur refuse la déclaration et précise quel renseignement manque.",
+    "eo": "La Ministerio pri Internaj Aferoj rifuzas la deklaron kaj klarigas, kiu informo mankas.",
+    "ar": "ترفض وزارة الداخلية الإقرار وتوضّح ما هي المعلومة الناقصة."
   },
   "Household fishing and gardens, small trade with the mainland and money sent by relatives.": {
     "fr": "Pêche et potagers familiaux, petit commerce avec le continent et envois d’argent des proches.",
@@ -119,6 +204,11 @@
     "eo": "Marborda fiŝkaptado, sekigado kaj vendado de fiŝoj, kultivado de kokospalmoj, miksita terkultivado kaj riparado de boatoj.",
     "ar": "الصيد الساحلي وتجفيف الأسماك وبيعها وزراعة جوز الهند والزراعة المختلطة وإصلاح القوارب."
   },
+  "Inspector": {
+    "fr": "Inspecteur",
+    "eo": "Inspektisto",
+    "ar": "مفتش"
+  },
   "Jorv fishes out of Carrowen Harbour. His wife Belvina teaches at their son Galvo’s school. On ferry days Jorv collects letters from his niece Eska and posts them to Navaro.": {
     "fr": "Jorv part pêcher depuis Carrowen Harbour. Sa femme Belvina enseigne à l’école de leur fils Galvo. Les jours de ferry, Jorv récupère les lettres de sa nièce Eska et les poste à destination de Navaro.",
     "eo": "Jorv eliras el Carrowen Harbour por fiŝkapti. Lia edzino Belvina instruas en la lernejo de ilia filo Galvo. En la tagoj kiam la pramo alvenas, Jorv kolektas la leterojn de sia nevino Eska kaj poŝtas ilin al Navaro.",
@@ -134,10 +224,25 @@
     "eo": "Legomĝardeno kaj pluvakvujo",
     "ar": "حديقة خضراوات وخزان لمياه الأمطار"
   },
+  "Licence reviewer": {
+    "fr": "Examinatrice des licences",
+    "eo": "Revizianto de permesiloj",
+    "ar": "مراجعة التراخيص"
+  },
+  "Licensing officer": {
+    "fr": "Agente chargée des licences",
+    "eo": "Oficisto pri permesiloj",
+    "ar": "موظفة التراخيص"
+  },
   "Lina starts her first term at Marindi Primary.": {
     "fr": "Lina entame son premier trimestre à Marindi Primary.",
     "eo": "Lina komencas sian unuan lernejan periodon ĉe Marindi Primary.",
     "ar": "تبدأ Lina أول فصل دراسي لها في Marindi Primary."
+  },
+  "Link an existing company": {
+    "fr": "Rattacher une entreprise existante",
+    "eo": "Ligi ekzistantan firmaon",
+    "ar": "ربط شركة قائمة"
   },
   "Lisvena helps Elvessa update her household and apply for child support. The decision is pending.": {
     "fr": "Lisvena aide Elvessa à mettre à jour les informations sur son ménage et à demander une allocation pour enfant. La demande est en attente de décision.",
@@ -164,20 +269,65 @@
     "eo": "Marindi Santos aĉetas fabojn de Elvessa por provi recepton por sia tagmanĝejo.",
     "ar": "تشتري Marindi Santos الفاصولياء من Elvessa لتجربة وصفة لكشك الغداء."
   },
+  "Marindi Santos has tested her recipe and visited the bank. Her company has no number yet.": {
+    "fr": "Marindi Santos a testé sa recette et s’est rendue à la banque. Son entreprise n’a pas encore de numéro.",
+    "eo": "Marindi Santos provis sian recepton kaj vizitis la bankon. Ŝia firmao ankoraŭ ne havas numeron.",
+    "ar": "جرّبت Marindi Santos وصفتها وزارت البنك. لم تحصل شركتها على رقم بعد."
+  },
   "Marindi Santos lives alone near the market. She wants to open a lunch counter and has been pricing vegetables at Elvessa’s stall and fish from Jorv in Carrowen Harbour.": {
     "fr": "Marindi Santos vit seule près du marché. Elle veut ouvrir un comptoir de restauration le midi. Elle se renseigne sur le prix des légumes à l’étal d’Elvessa et du poisson auprès de Jorv à Carrowen Harbour.",
     "eo": "Marindi Santos loĝas sola proksime de la bazaro. Ŝi volas malfermi tagmanĝejon kaj esploras la prezojn de legomoj ĉe la budo de Elvessa kaj de fiŝoj ĉe Jorv en Carrowen Harbour.",
     "ar": "تعيش Marindi Santos وحدها قرب السوق. وتريد فتح كشك لوجبات الغداء، فتستطلع أسعار الخضراوات في بسطة Elvessa وأسعار السمك لدى Jorv في Carrowen Harbour."
+  },
+  "Marindi applies to register Santos Lunch Counter Ltd.": {
+    "fr": "Marindi demande l’immatriculation de Santos Lunch Counter Ltd.",
+    "eo": "Marindi petas la registradon de Santos Lunch Counter Ltd.",
+    "ar": "تتقدّم Marindi بطلب تسجيل شركة Santos Lunch Counter Ltd."
+  },
+  "Marindi asks to use the counter for an evening supper.": {
+    "fr": "Marindi demande à utiliser le comptoir pour servir un dîner.",
+    "eo": "Marindi petas uzi la vendotablon por servi vespermanĝon.",
+    "ar": "تطلب Marindi استخدام الكشك لتقديم وجبة عشاء."
   },
   "Marindi cycles to the café and takes a bus for bulk purchases.": {
     "fr": "Marindi va au café à vélo et prend le bus pour les achats en gros.",
     "eo": "Marindi biciklas al la kafejo kaj veturas per buso por aĉeti grandajn kvantojn.",
     "ar": "تذهب Marindi إلى المقهى بالدراجة وتستقل الحافلة للشراء بالجملة."
   },
+  "Marindi has saved her company registration. She still needs permission to open the counter.": {
+    "fr": "Marindi a enregistré son justificatif d’immatriculation. Elle doit encore obtenir l’autorisation d’ouvrir son comptoir.",
+    "eo": "Marindi konservis la registrilon de sia firmao. Ŝi ankoraŭ bezonas permeson por malfermi la manĝejon.",
+    "ar": "حفظت Marindi وثيقة تسجيل شركتها. ولا تزال تحتاج إلى تصريح لفتح المحل."
+  },
+  "Marindi names herself as the contact on the same filing.": {
+    "fr": "Marindi se désigne comme personne à contacter dans le même dossier.",
+    "eo": "Marindi indikas sin kiel kontaktpersonon en la sama peto.",
+    "ar": "تحدّد Marindi نفسها بصفتها جهة الاتصال في الطلب نفسه."
+  },
+  "Marindi saves the company registration in her wallet.": {
+    "fr": "Marindi enregistre le justificatif d’immatriculation de la société dans son portefeuille numérique.",
+    "eo": "Marindi konservas la registran atestilon de la societo en sia cifereca monujo.",
+    "ar": "تحفظ Marindi شهادة تسجيل الشركة في محفظتها الرقمية."
+  },
+  "Marindi shares the registered name and number. She has yet to apply.": {
+    "fr": "Marindi communique la dénomination et le numéro d’immatriculation de la société. Elle n’a pas encore déposé sa demande.",
+    "eo": "Marindi dividas la oficialan nomon kaj la registran numeron de la societo. Ŝi ankoraŭ ne prezentis peton.",
+    "ar": "تشارك Marindi اسم الشركة المسجّل ورقم تسجيلها. ولم تقدّم طلبها بعد."
+  },
+  "Marindi wants extra evening hours. Another event already has that slot.": {
+    "fr": "Marindi souhaite ouvrir aussi le soir. Ce créneau est déjà réservé à une autre activité.",
+    "eo": "Marindi volas pliajn vesperajn horojn. Alia aranĝo jam okupas tiun tempon.",
+    "ar": "تريد Marindi العمل لساعات إضافية في المساء. هذا الموعد محجوز لفعالية أخرى."
+  },
   "Market cart and mechanic’s tools": {
     "fr": "Charrette de marché et outils de mécanicien",
     "eo": "Bazara ĉareto kaj iloj de mekanikisto",
     "ar": "عربة سوق وأدوات ميكانيكي"
+  },
+  "Market officer": {
+    "fr": "Agent du marché",
+    "eo": "Merkata oficisto",
+    "ar": "موظف السوق"
   },
   "Market trade, district administration, small workshops, agro-processing and transport.": {
     "fr": "Commerce sur les marchés, administration du district, petits ateliers, transformation agricole et transport.",
@@ -204,6 +354,41 @@
     "eo": "Mira elprenas 400 stelo el la bankaŭtomato en la bazarhalo.",
     "ar": "تسحب Mira مبلغ 400 stelo من الصراف الآلي في قاعة السوق."
   },
+  "Mirela already directs Venn Health Supplies. Her online account is still separate.": {
+    "fr": "Mirela dirige déjà Venn Health Supplies. Son compte en ligne est encore séparé.",
+    "eo": "Mirela jam direktas Venn Health Supplies. Ŝia reta konto ankoraŭ estas aparta.",
+    "ar": "تدير Mirela شركة Venn Health Supplies بالفعل. ولا يزال حسابها الإلكتروني منفصلاً."
+  },
+  "Mirela applies to open Lydessa Hill Pharmacy with Ivo as pharmacist.": {
+    "fr": "Mirela demande l’autorisation d’ouvrir Lydessa Hill Pharmacy avec Ivo comme pharmacien.",
+    "eo": "Mirela petas permeson malfermi Lydessa Hill Pharmacy kun Ivo kiel apotekisto.",
+    "ar": "تطلب Mirela ترخيصًا لفتح صيدلية Lydessa Hill Pharmacy وتسمّي Ivo صيدليًا لها."
+  },
+  "Mirela claims access to the company using the invitation from the office.": {
+    "fr": "Mirela utilise l’invitation du bureau pour demander l’accès au dossier de la société.",
+    "eo": "Mirela uzas la inviton de la oficejo por peti aliron al la dosiero de la societo.",
+    "ar": "تستخدم Mirela دعوة المكتب لطلب الوصول إلى ملف الشركة."
+  },
+  "Mirela has a registered company. Her brother Ivo is a pharmacist. The new shop has no licence.": {
+    "fr": "Mirela a une entreprise immatriculée. Son frère Ivo est pharmacien. Le nouveau local n’a pas de licence.",
+    "eo": "Mirela havas registritan firmaon. Ŝia frato Ivo estas apotekisto. La nova ejo ankoraŭ ne havas permesilon.",
+    "ar": "لدى Mirela شركة مسجلة. أخوها Ivo صيدلي. لم يحصل المحل الجديد على ترخيص."
+  },
+  "Mirela owns and runs Venn Health Supplies Ltd. She shares a home in Lydessa with her brother Ivo, a registered pharmacist who works for another employer. They plan to open Lydessa Hill Pharmacy through Mirela’s company.": {
+    "fr": "Mirela possède et dirige Venn Health Supplies Ltd. Elle vit à Lydessa avec son frère Ivo, pharmacien inscrit au tableau qui travaille pour un autre employeur. Ils comptent ouvrir Lydessa Hill Pharmacy avec la société de Mirela.",
+    "eo": "Mirela posedas kaj direktas Venn Health Supplies Ltd. Ŝi loĝas en Lydessa kun sia frato Ivo, registrita apotekisto kiu laboras por alia dunganto. Ili planas malfermi Lydessa Hill Pharmacy pere de la firmao de Mirela.",
+    "ar": "تمتلك Mirela شركة Venn Health Supplies Ltd وتديرها. تسكن في Lydessa مع شقيقها Ivo، وهو صيدلي مسجل يعمل لدى جهة أخرى. يخططان لافتتاح Lydessa Hill Pharmacy من خلال شركة Mirela."
+  },
+  "Mirela rides her scooter to work. Ivo takes the bus and pays for a ride home after late shifts.": {
+    "fr": "Mirela se rend au travail en scooter. Ivo prend le bus et paie le trajet du retour quand il termine tard.",
+    "eo": "Mirela veturas al la laborejo per skotero. Ivo uzas la buson kaj pagas por veturo hejmen post malfrua laboro.",
+    "ar": "تذهب Mirela إلى العمل بدراجتها. يستقل Ivo الحافلة ويدفع أجرة رحلة العودة بعد المناوبات المتأخرة."
+  },
+  "Open a pharmacy in Lydessa": {
+    "fr": "Ouvrir une pharmacie à Lydessa",
+    "eo": "Malfermi apotekon en Lydessa",
+    "ar": "فتح صيدلية في Lydessa"
+  },
   "Orlan registers Nela’s birth after checking the declaration.": {
     "fr": "Orlan enregistre la naissance de Nela après avoir vérifié la déclaration.",
     "eo": "Orlan registras la naskiĝon de Nela post kontrolo de la deklaro.",
@@ -214,15 +399,30 @@
     "eo": "Orra kaj Aurin kun siaj tri infanoj kultivas terpecon sur monteta deklivo en Osnor. Ili portas fabojn al la kooperativo ĉe Osnor Collection Point. Elvessa aĉetas parton de la rikolto por sia budo.",
     "ar": "يزرع Orra وAurin مع أطفالهما الثلاثة قطعة أرض على سفح تل في Osnor. وينقلون الفاصولياء إلى التعاونية في Osnor Collection Point. وتشتري Elvessa جزءًا من المحصول لبسطتها."
   },
+  "Orra and Aurin have beans to sell. The cooperative collects them in Osnor.": {
+    "fr": "Orra et Aurin ont des haricots à vendre. La coopérative les collecte à Osnor.",
+    "eo": "Orra kaj Aurin havas fabojn por vendi. La kooperativo kolektas ilin en Osnor.",
+    "ar": "لدى Orra وAurin فاصوليا للبيع. تجمعها التعاونية في Osnor."
+  },
   "Orra delivers beans to the cooperative for its next consignment to Marindi.": {
     "fr": "Orra livre des haricots à la coopérative pour son prochain envoi à Marindi.",
     "eo": "Orra liveras fabojn al la kooperativo por ĝia sekva sendaĵo al Marindi.",
     "ar": "تتسلم التعاونية من Orra الفاصولياء لشحنتها المقبلة إلى Marindi."
   },
+  "Outreach officer": {
+    "fr": "Agente de l’équipe mobile",
+    "eo": "Oficisto de la vizitanta teamo",
+    "ar": "موظفة الفريق المتنقل"
+  },
   "Port handling, power generation, fish and food processing, warehousing, transport and shift work.": {
     "fr": "Manutention portuaire, production d’électricité, transformation du poisson et d’autres aliments, entreposage, transport et travail posté.",
     "eo": "Havena ŝarĝado kaj malŝarĝado, elektroproduktado, prilaborado de fiŝoj kaj aliaj manĝaĵoj, stokado, transporto kaj deĵoroj laŭ vicoj.",
     "ar": "مناولة البضائع في الميناء وتوليد الكهرباء وتصنيع الأسماك والأغذية والتخزين والنقل والعمل بنظام المناوبات."
+  },
+  "Premises officer": {
+    "fr": "Agent chargé des locaux",
+    "eo": "Oficisto pri komercaj ejoj",
+    "ar": "موظف تصاريح المحال"
   },
   "Preschool child": {
     "fr": "Enfant d’âge préscolaire",
@@ -254,6 +454,41 @@
     "eo": "Fridujo kaj hejma komputilo",
     "ar": "ثلاجة وحاسوب منزلي"
   },
+  "Register a lunch counter": {
+    "fr": "Immatriculer une entreprise de petite restauration",
+    "eo": "Registri tagmanĝejon",
+    "ar": "تسجيل محل لتقديم الغداء"
+  },
+  "Registered pharmacist": {
+    "fr": "Pharmacien inscrit au tableau",
+    "eo": "Registrita apotekisto",
+    "ar": "صيدلي مسجل"
+  },
+  "Registry clerk": {
+    "fr": "Agente du registre",
+    "eo": "Registra oficisto",
+    "ar": "موظفة السجل"
+  },
+  "Replace an island identity card": {
+    "fr": "Remplacer une carte d’identité sur une île",
+    "eo": "Anstataŭigi identigilon sur insulo",
+    "ar": "استبدال بطاقة هوية في جزيرة"
+  },
+  "Request storage for a stall": {
+    "fr": "Demander un casier pour un étal",
+    "eo": "Peti ŝrankon por budo",
+    "ar": "طلب خزانة لبسطة في السوق"
+  },
+  "Residence officer": {
+    "fr": "Agent des déclarations de résidence",
+    "eo": "Oficisto pri loĝdeklaroj",
+    "ar": "موظف شؤون السكن"
+  },
+  "Resolve a booking conflict": {
+    "fr": "Régler un conflit de réservation",
+    "eo": "Solvi konflikton inter rezervoj",
+    "ar": "حل تعارض في الحجز"
+  },
   "Returning migrant": {
     "fr": "Migrante de retour au pays",
     "eo": "Reveninta migrantino",
@@ -268,6 +503,16 @@
     "fr": "Jeune ayant terminé ses études secondaires",
     "eo": "Junulo kiu finis mezlernejon",
     "ar": "خرّيج المرحلة الثانوية"
+  },
+  "She requests a small locker for her scales and folding crates.": {
+    "fr": "Elle demande un petit casier pour sa balance et ses caisses pliantes.",
+    "eo": "Ŝi petas malgrandan ŝranketon por sia pesilo kaj siaj faldeblaj kestoj.",
+    "ar": "تطلب خزانة صغيرة لميزانها وصناديقها القابلة للطي."
+  },
+  "She reviews the details and submits one application for counter 4.": {
+    "fr": "Elle vérifie les renseignements et dépose une seule demande pour le comptoir 4.",
+    "eo": "Ŝi kontrolas la detalojn kaj prezentas unu peton por la vendotablo numero 4.",
+    "ar": "تراجع التفاصيل وتقدّم طلبًا واحدًا للكشك رقم 4."
   },
   "Small fishing boat and nets": {
     "fr": "Petit bateau de pêche et filets",
@@ -289,6 +534,11 @@
     "eo": "La teamo revenas al Carrowen Harbour kaj transdonas la peton.",
     "ar": "يعود الفريق إلى Carrowen Harbour ويقدّم الطلب."
   },
+  "Storage officer": {
+    "fr": "Agente chargée des casiers",
+    "eo": "Oficisto pri stokejoj",
+    "ar": "موظفة التخزين"
+  },
   "Subsistence gardens, small livestock, forest products and carrying goods for others. Speaks its own older language variety.": {
     "fr": "Potagers vivriers, petit élevage, produits forestiers et transport de marchandises pour autrui. Les habitants parlent une variété locale plus ancienne de la langue.",
     "eo": "Ĝardenkultivado por propra konsumo, bredado de malgrandaj bestoj, arbaraj produktoj kaj portado de varoj por aliaj. La loĝantoj parolas propran pli malnovan lingvovariaĵon.",
@@ -298,6 +548,11 @@
     "fr": "Le bureau de Carrowen commence à envoyer une équipe en ferry à Pyr pour recueillir les demandes de carte d’identité.",
     "eo": "La oficejo de Carrowen komencas sendi teamon per pramo al Pyr por akcepti petojn pri identigiloj.",
     "ar": "يبدأ مكتب Carrowen بإيفاد فريق بالعبّارة إلى Pyr لتلقّي طلبات بطاقات الهوية."
+  },
+  "The Ministry checks the company and Ivo’s registration and books an inspection.": {
+    "fr": "Le ministère vérifie la société et l’inscription d’Ivo au registre des pharmaciens, puis fixe une date d’inspection.",
+    "eo": "La ministerio kontrolas la societon kaj la registriĝon de Ivo kiel apotekisto, poste fiksas daton por inspekto.",
+    "ar": "تتحقّق الوزارة من الشركة ومن قيد Ivo في سجل الصيادلة، ثم تحدّد موعدًا للتفتيش."
   },
   "The Statistics Office counts households across the three islands.": {
     "fr": "L’office de statistique recense les ménages des trois îles.",
@@ -314,6 +569,26 @@
     "eo": "La banko kreditas la konton de Mira per ŝia unua pago de 1 600 stelo el la ŝtata kaso.",
     "ar": "يضيف المصرف إلى حساب Mira أول دفعة لها من الخزانة العامة وقدرها 1,600 stelo."
   },
+  "The clerk confirms the account link. The existing director appointment stays unchanged.": {
+    "fr": "L’agente confirme le rattachement du compte à la société. La nomination de la directrice reste inchangée.",
+    "eo": "La oficistino konfirmas la ligon inter la konto kaj la societo. La antaŭa nomumo de la direktorino restas senŝanĝa.",
+    "ar": "تؤكّد الموظفة ربط الحساب بالشركة. ويبقى تعيين المديرة الحالي من دون تغيير."
+  },
+  "The cooperative sends Orra’s beans to Elvessa for sale in Marindi.": {
+    "fr": "La coopérative envoie les haricots d’Orra à Elvessa pour qu’elle les vende à Marindi.",
+    "eo": "La kooperativo sendas la fabojn de Orra al Elvessa por ke ŝi vendu ilin en Marindi.",
+    "ar": "ترسل التعاونية محصول Orra من الفاصولياء إلى Elvessa لتبيعه في Marindi."
+  },
+  "The council checks the permit and assigns locker 7 until December.": {
+    "fr": "Le conseil municipal vérifie l’autorisation et lui attribue le casier 7 jusqu’en décembre.",
+    "eo": "La urba konsilio kontrolas la permeson kaj asignas al ŝi la ŝranketon numero 7 ĝis decembro.",
+    "ar": "يتحقق المجلس البلدي من التصريح ويخصّص لها الخزانة رقم 7 حتى ديسمبر."
+  },
+  "The council issues a trading permit for July through December.": {
+    "fr": "Le conseil municipal délivre une autorisation de vente valable de juillet à décembre inclus.",
+    "eo": "La urba konsilio donas vendopermeson validan de julio ĝis la fino de decembro.",
+    "ar": "يصدر المجلس البلدي تصريح بيع يسري من يوليو حتى نهاية ديسمبر."
+  },
   "The district expands enrolment in the Child Support Grant.": {
     "fr": "Le district étend les inscriptions au programme d’allocation pour enfant.",
     "eo": "La distrikto vastigas la aliĝon al la programo de infansubvencioj.",
@@ -323,6 +598,46 @@
     "fr": "La famille va à pied à l’école et au point de collecte. Un camion collectif transporte les passagers en ville.",
     "eo": "La familio iras piede al la lernejo kaj al la kolektejo. Komuna kamiono transportas pasaĝerojn al la urbo.",
     "ar": "تسير الأسرة إلى المدرسة ونقطة التجميع. وتنقل شاحنة مشتركة الركاب إلى المدينة."
+  },
+  "The inspector records a successful visit to 5 Hill Street.": {
+    "fr": "L’inspecteur consigne le résultat favorable de sa visite au 5 Hill Street.",
+    "eo": "La inspektisto registras la favoran rezulton de sia vizito al 5 Hill Street.",
+    "ar": "يسجّل المفتش النتيجة الإيجابية لزيارته إلى 5 Hill Street."
+  },
+  "The licensing officer sends the inspection and proposal for independent review.": {
+    "fr": "L’agente chargée des licences transmet le rapport d’inspection et la proposition pour examen indépendant.",
+    "eo": "La oficistino pri licencoj sendas la raporton pri la inspekto kaj la proponon por sendependa ekzameno.",
+    "ar": "تحيل موظفة التراخيص تقرير التفتيش والمقترح إلى مراجعة مستقلة."
+  },
+  "The officer checks the company and Marindi’s authority. The map shows the daytime grant for 2027.": {
+    "fr": "L’agent vérifie la société et le droit de Marindi d’agir en son nom. La carte indique l’autorisation de jour pour 2027.",
+    "eo": "La oficisto kontrolas la firmaon kaj la rajton de Marindi agi por ĝi. La mapo montras la tagan permeson por 2027.",
+    "ar": "يتحقق الموظف من الشركة ومن صلاحية Marindi للتصرف باسمها. وتعرض الخريطة التصريح النهاري لعام 2027."
+  },
+  "The officer refuses the evening slot. The daytime grant for 2027 stays unchanged.": {
+    "fr": "L’agent refuse le créneau du soir. L’autorisation de jour pour 2027 reste inchangée.",
+    "eo": "La oficisto rifuzas la vesperan peton. La taga permeso por 2027 restas senŝanĝa.",
+    "ar": "يرفض الموظف طلب الفترة المسائية. ويظل التصريح النهاري لعام 2027 كما هو."
+  },
+  "The registrar approves the filing. The Companies Office issues a company number.": {
+    "fr": "Le responsable du registre approuve la demande. Le Bureau des sociétés attribue un numéro d’immatriculation à la société.",
+    "eo": "La registristo aprobas la peton. La Oficejo pri Societoj asignas registran numeron al la societo.",
+    "ar": "يوافق أمين السجل على الطلب. ويمنح مكتب الشركات الشركة رقم تسجيل."
+  },
+  "The registrar asks who can receive official notices.": {
+    "fr": "Le responsable du registre demande qui peut recevoir les notifications officielles.",
+    "eo": "La registristo demandas, kiu rajtas ricevi oficialajn sciigojn.",
+    "ar": "يسأل أمين السجل عمّن يحق له تلقّي الإشعارات الرسمية."
+  },
+  "The registrar records Marindi’s appointment as director.": {
+    "fr": "Le responsable du registre inscrit la nomination de Marindi au poste de directrice.",
+    "eo": "La registristo registras la nomumon de Marindi kiel direktorino.",
+    "ar": "يسجّل أمين السجل تعيين Marindi مديرة للشركة."
+  },
+  "The simulated checkout confirms payment of 1,200 stelo. The request awaits review.": {
+    "fr": "Le simulateur de paiement confirme le versement de 1 200 stelo. La demande est en attente d’examen.",
+    "eo": "La pagsimulilo konfirmas pagon de 1 200 stelo. La peto atendas ekzamenon.",
+    "ar": "تؤكّد محاكاة الدفع سداد 1,200 stelo. ولا يزال الطلب بانتظار المراجعة."
   },
   "The team arrives and takes Halvi’s card replacement application offline.": {
     "fr": "L’équipe arrive et recueille hors ligne la demande de remplacement de carte de Halvi.",
@@ -338,6 +653,11 @@
     "fr": "Le service social accorde à Mira la pension sociale de vieillesse après avoir vérifié son âge et son numéro au registre de la population et confirmé qu’elle ne touche aucune pension contributive.",
     "eo": "La oficejo pri sociala helpo aprobas la socialan maljunulan pension de Mira post kontrolo de ŝiaj aĝo kaj numero en la loĝantarregistro kaj konfirmo, ke ŝi ne ricevas pension bazitan sur kotizoj.",
     "ar": "يوافق مكتب الرعاية الاجتماعية على منح Mira معاش الشيخوخة الاجتماعي بعد التحقق من عمرها ورقمها في سجل السكان والتأكد من أنها لا تتقاضى معاشًا قائمًا على الاشتراكات."
+  },
+  "Trade at Marindi Market Hall": {
+    "fr": "Vendre aux halles de Marindi",
+    "eo": "Vendi en la merkathalo de Marindi",
+    "ar": "البيع في سوق Marindi المغطى"
   },
   "Two scooters and household appliances": {
     "fr": "Deux scooters et des appareils électroménagers",

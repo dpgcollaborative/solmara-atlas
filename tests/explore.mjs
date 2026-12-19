@@ -104,7 +104,9 @@ try {
   assert.match(await detail.innerText(), /11,250/);
   assert.match(await detail.innerText(), /Nela/);
   assert.match(await detail.innerText(), /Esperanto/);
-  assert.equal(await page.locator("#ce-timeline li").count(),20);
+  const eventCount=await page.evaluate(()=>globalThis.solmaraCountry.events.length);
+  assert.ok(eventCount>20);
+  assert.equal(await page.locator("#ce-timeline li").count(),eventCount);
   assert.ok(await page.locator(".ce-caption").count() >= 5);
   // Leaflet fades the old labels out while changing the focus.
   await page.waitForFunction(()=>[...document.querySelectorAll(".ce-caption")]
@@ -196,7 +198,7 @@ try {
   }
   await page.locator("#ce-person").selectOption("P-010");
   assert.match(await detail.innerText(), /Pyr/);
-  assert.equal(await page.locator("#ce-person option").count(), 23);
+  assert.equal(await page.locator("#ce-person option").count(),25);
   assert.equal(await page.locator("#ce-site option").count(),71);
   assert.equal(await page.locator("#ce-place option").count(),67);
   if (process.env.SOLMARA_CAPTURE) {
@@ -211,11 +213,72 @@ try {
       await page.screenshot({path:process.env.SOLMARA_SCHOOL});
     }
   }
+  const picker=page.getByRole("combobox",{name:"Explore a service story"});
+  await picker.selectOption("SCN-04");
+  assert.equal(await page.inputValue("#ce-person"),"P-012");
+  assert.match(await detail.innerText(),/Register a lunch counter/);
+  assert.match(await detail.innerText(),/Santos Lunch Counter Ltd/);
+  assert.ok(await detail.evaluate(panel=>panel.scrollHeight<=panel.clientHeight+1),
+    "A service story should be readable with the page scrollbar alone");
+  await detail.getByRole("button",{name:"Marindi Santos"}).click();
+  assert.equal(await picker.inputValue(),"");
+  await detail.locator('[data-scenario="SCN-05"]').press("Enter");
+  assert.equal(await picker.inputValue(),"SCN-05");
+  assert.match(await detail.innerText(),/Counter 4/);
+  assert.ok(await picker.evaluate(el=>el===document.activeElement));
+  await page.selectOption("#atlas-language","fr");
+  await page.locator('html[lang="fr"] #ce-scenario').waitFor();
+  assert.equal(await page.inputValue("#ce-scenario"),"SCN-05");
+  await page.locator("#ce-reset").click();
+  assert.equal(await page.inputValue("#ce-scenario"),"");
+  await page.selectOption("#atlas-language","en");
+  await page.locator('html[lang="en"] #ce-scenario').waitFor();
+  await picker.selectOption("SCN-01");
+  await checkWalk("HH-0000001","MK-001");
+  await page.selectOption("#ce-scenario","SCN-08");
+  assert.match(await detail.innerText(),/Lydessa Hill Pharmacy/);
+  assert.match(await detail.innerText(),/This address has no map marker/);
+  assert.equal(await destination.count(),0);
+  assert.equal(await route.count(),0);
+  assert.equal(await page.locator(".ce-endpoint").count(),0);
   for (const lang of ["fr","eo","ar","en"]) {
     const target=new URL(url);
     target.searchParams.set("lang",lang);
+    target.searchParams.set("scenario","SCN-01");
     await page.goto(target.href);
+    assert.equal(await page.inputValue("#ce-person"),"P-001");
+    assert.equal(await destination.inputValue(),"MK-001");
+    const stories=await page.evaluate(lang=>{
+      const {scenarios,events,caseSteps,staff,businesses,premises,translations}=globalThis.solmaraCountry;
+      const translated=value=>lang==="en" ? value : translations[value][lang];
+      return scenarios.map(s=>{
+        const steps=caseSteps.filter(step=>step.scenarioId===s.id).map(step=>{
+          const event=events.find(e=>e.id===step.eventId);
+          const worker=staff.find(p=>p.id===step.staffId);
+          const fields=[event.date,translated(event.event)];
+          if (worker) fields.push(worker.name,translated(worker.role));
+          return fields;
+        });
+        const site=premises.find(p=>p.id===s.premisesId);
+        const business=businesses.find(b=>b.id===s.businessId);
+        return {id:s.id,person:s.personId,steps,labels:[translated(s.title),translated(s.initialState),
+          site?.name,site?.address,business?.name].filter(Boolean)};
+      });
+    },lang);
+    assert.ok(stories.length>=9);
+    for (const story of stories) {
+      await page.selectOption("#ce-scenario",story.id);
+      assert.equal(await page.inputValue("#ce-person"),story.person);
+      const content=await detail.textContent();
+      for (const label of story.labels) assert.ok(content.includes(label),label);
+      const items=await detail.locator("ol li").allTextContents();
+      assert.equal(items.length,story.steps.length);
+      story.steps.forEach((step,i)=>{
+        for (const field of step) assert.ok(items[i].includes(field),field);
+      });
+    }
     await page.locator("#ce-person").selectOption("P-001");
+    assert.equal(await page.inputValue("#ce-scenario"),"");
     assert.equal(await destination.inputValue(),"HF-002");
     await season("rainy").click();
     assert.equal(await route.count(),1);
@@ -243,12 +306,33 @@ try {
       }
       return counts;
     });
-    assert.deepEqual(visits,{place:66,person:22,site:70});
+    assert.deepEqual(visits,{place:66,person:24,site:70});
     assert.equal(await page.locator("html").getAttribute("lang"),lang);
     if (lang==="ar") assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),lang);
   }
+  // The permit reader can still supply a country snapshot without service stories.
+  const embedded=await page.evaluate(()=>{
+    const current=globalThis.solmaraCountry;
+    const {scenarios,caseSteps,businessRoles,premises,businesses,rules,staff,...legacy}=current;
+    globalThis.solmaraCountry=legacy;
+    const panel=document.createElement("aside");
+    panel.id="public-map";
+    const container=document.createElement("div");
+    panel.append(container);
+    const frame=document.createElement("div");
+    frame.style.height="400px";
+    document.body.append(frame);
+    const map=L.map(frame,{maxZoom:18}).setView([-10,80],10);
+    const explorer=mountExplorer({map,L,container,language:"en"});
+    globalThis.solmaraCountry=current;
+    explorer.restore(new URLSearchParams("scenario=SCN-01&person=P-001"));
+    const result=[container.querySelector("#ce-scenario")===null,explorer.state().destination];
+    map.remove();
+    return result;
+  });
+  assert.deepEqual(embedded,[true,"HF-002"]);
   assert.deepEqual(errors,[]);
   console.log("Atlas journeys passed in four languages.");
 } finally {

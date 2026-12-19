@@ -23,7 +23,8 @@ class FacilityTrips(unittest.TestCase):
         origins = {r["place_id"]: point(r) for r in self.country["places"]}
         origins.update({r["id"]: point(r) for r in self.country["homes"]})
         sites = {r["id"]: point(r) for r in self.country["sites"]}
-        self.assertEqual(len(self.trips), 74 * 70 * 2 * 2)
+        self.assertEqual(len(origins), 75)
+        self.assertEqual(len(self.trips), 75 * 70 * 2 * 2)
         for origin, start in origins.items():
             for site, end in sites.items():
                 for mode in ("mixed", "foot"):
@@ -67,6 +68,11 @@ class FacilityTrips(unittest.TestCase):
             self.assertEqual(self.trips[key]["status"], "reachable", key)
 
     def test_family_walks_use_local_streets(self):
+        for season in ("dry", "rainy"):
+            walk = self.trips[f"HH-0000009/HF-006/{season}/foot"]
+            self.assertEqual(walk["status"], "reachable")
+            self.assertTrue(500 < walk["metres"] < 800)
+
         home = "HH-0000001"
         for site in ("SC-001", "HF-002"):
             dry, rain = (

@@ -1,0 +1,11 @@
+id,service,officeCode,feeXsl,validity,requirements,outcome
+R-01,Market trading permit,MMC,0,1 July to 31 December 2026,"Check the market, goods and trading period",One permit for the approved period at that market
+R-02,Market locker,MMC,0,Through the end of the trading permit,Check the applicant’s current permit at the same market and locker availability,A separate allocation to that trader
+R-03,Residence declaration,MHA,0,Until superseded,"Require the house number, street and settlement",Record a declaration in Home Affairs only
+R-04,Company registration,CO,0,Until dissolution,"Check the district, office, ownership and reply to any question",Issue a company number on registration and record appointments separately
+R-05,Premises permit,MMC,0,1 January to 31 December 2027,"Check the activity, site, current company and right to represent it",Publish the approved premises after grant
+R-06,Additional premises use,MMC,1200,Requested dates in 2027,Confirm simulated payment before review and check for a conflicting use,Return the decision and publish only a grant
+R-07,Company account claim,CO,0,One use of the claim code,Match the claimant to the existing company and a valid office invitation,Link the account without conveying authority to act
+R-08,Pharmacy licence,MOH,0,1 January to 31 December 2027,"Check current company authority and pharmacist registration, inspect the site and obtain independent review",Issue a dated licence and list the pharmacy together
+R-09,Produce consignment,MFC,0,One consignment,Match the farm and the produce to this collection,Record delivery to the cooperative
+R-10,Identity card replacement,NIA,0,One visit and return,Accept an offline request and submit it at the connected office,A submitted application awaiting a decision

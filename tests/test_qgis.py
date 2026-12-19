@@ -276,8 +276,12 @@ class AtlasProjectTests(unittest.TestCase):
             if node.get("checked") == "Qt::Checked"
         ]
         self.assertEqual(visible, ["Facilities"])
-        self.assertEqual(family.find("./layer-tree-layer[@name='Facilities']").get("expanded"), "1")
-        home = document.find("./projectlayers/maplayer[layername='Households (approximate)']")
+        self.assertEqual(
+            family.find("./layer-tree-layer[@name='Facilities']").get("expanded"), "1"
+        )
+        home = document.find(
+            "./projectlayers/maplayer[layername='Households (approximate)']"
+        )
         self.assertIn("Home · ", home.find(".//labeling//text-style").get("fieldName"))
         totals = family.find("./layer-tree-layer[@name='District service totals']")
         self.assertEqual(totals.get("checked"), "Qt::Unchecked")
@@ -309,7 +313,103 @@ class AtlasProjectTests(unittest.TestCase):
             {node.get("value") for node in categories},
             {site["category"] for site in COUNTRY["sites"]},
         )
-        self.assertEqual(len(document.findall("./relations/relation")), 5)
+
+    def test_service_story_tables_match_the_map_and_open_by_name(self):
+        with ZipFile(QGIS / "solmara-context.qgz") as project:
+            document = ET.fromstring(project.read("solmara-context.qgs"))
+        group = document.find(
+            "./layer-tree-group/layer-tree-group[@name='Demo context']"
+            "/layer-tree-group[@name='People and services']"
+        )
+        with closing(
+            sqlite3.connect(
+                (QGIS / "solmara-country.gpkg").as_uri() + "?mode=ro", uri=True
+            )
+        ) as db:
+            attributes = dict(
+                db.execute(
+                    "SELECT table_name, identifier FROM gpkg_contents "
+                    "WHERE data_type='attributes'"
+                )
+            )
+            for key, table, title, display in (
+                ("businesses", "businesses", "Businesses", "name"),
+                ("businessRoles", "business_roles", "Business roles", "role"),
+                ("staff", "staff", "Staff", "name"),
+                ("premises", "premises", "Premises", "name"),
+                ("rules", "rules", "Service rules", "service"),
+                ("scenarios", "scenarios", "Scenarios", "title"),
+                ("caseSteps", "case_steps", "Case steps", "action"),
+            ):
+                with self.subTest(table=table):
+                    self.assertEqual(attributes.get(table), title)
+                    node = group.find(f"layer-tree-layer[@name='{title}']")
+                    self.assertEqual(
+                        node.get("source"), f"./solmara-country.gpkg|layername={table}"
+                    )
+                    layer = document.find(
+                        f"./projectlayers/maplayer[layername='{title}']"
+                    )
+                    self.assertEqual(
+                        layer.findtext("previewExpression"), f'"{display}"'
+                    )
+                    rows = db.execute(f"SELECT * FROM {table}")
+                    fid, *fields = [column[0] for column in rows.description]
+                    self.assertEqual(fid, "fid")
+                    self.assertCountEqual(fields, COUNTRY[key][0])
+                    self.assertCountEqual(
+                        [row[1:] for row in rows],
+                        [
+                            tuple(row[field] or None for field in fields)
+                            for row in COUNTRY[key]
+                        ],
+                    )
+
+    def test_people_and_services_relations_use_the_right_keys(self):
+        with ZipFile(QGIS / "solmara-context.qgz") as project:
+            document = ET.fromstring(project.read("solmara-context.qgs"))
+        names = {
+            layer.findtext("id"): layer.findtext("layername")
+            for layer in document.findall("./projectlayers/maplayer")
+        }
+        actual = []
+        for relation in document.findall("./relations/relation"):
+            parent = names[relation.get("referencedLayer")]
+            child = names[relation.get("referencingLayer")]
+            (pair,) = relation.findall("fieldRef")
+            self.assertEqual(
+                pair.get("referencedField"),
+                "settlement_id" if parent == "Settlements" else "id",
+            )
+            actual.append((parent, child, pair.get("referencingField")))
+        people = "People (by household)"
+        links = "Story links (schematic)"
+        self.assertCountEqual(
+            actual,
+            [
+                ("Households (approximate)", people, "householdId"),
+                (people, links, "personId"),
+                ("Facilities", links, "siteId"),
+                ("Facilities", "Timeline", "siteId"),
+                (people, "Timeline", "personId"),
+                ("Settlements", "Premises", "settlementId"),
+                ("Facilities", "Premises", "siteId"),
+                ("Premises", "Businesses", "premisesId"),
+                ("Businesses", "Business roles", "businessId"),
+                (people, "Business roles", "personId"),
+                ("Timeline", "Business roles", "fromEventId"),
+                ("Premises", "Staff", "workplaceId"),
+                ("Staff", "Staff", "reportsTo"),
+                (people, "Scenarios", "personId"),
+                ("Businesses", "Scenarios", "businessId"),
+                ("Premises", "Scenarios", "premisesId"),
+                ("Service rules", "Scenarios", "ruleId"),
+                ("Timeline", "Scenarios", "startsAfter"),
+                ("Scenarios", "Case steps", "scenarioId"),
+                ("Timeline", "Case steps", "eventId"),
+                ("Staff", "Case steps", "staffId"),
+            ],
+        )
 
     def test_people_services_and_stories_match_the_map(self):
         with closing(

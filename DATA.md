@@ -31,7 +31,7 @@ All counts, services and travel conditions describe fictional scenarios. The atl
 
 ## Country and people
 
-[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, eight approximate household locations, 22 residents and 20 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
+[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
 
 [Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 facilities in `data/context` retain their original settlement anchors for seasonal travel. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
 
@@ -52,9 +52,27 @@ The `P-` keys link fictional stories across files. Keep them separate from natio
 
 For example, `P-011` belongs to `HH-0000003`. The household lives in Pyr Village (`ST-0739`) and the school (`SC-005`) is there too. Her mother lives in another household. Use the child’s home when counting residents in Carrowen district.
 
+## Service stories
+
+To replay [one of the ten cases](COUNTRY.md#follow-a-case), open the downloaded map and choose **Explore a service story**. The CSVs below and the [map JSON](data/country/map.json) describe the same cases. In QGIS, expand **Demo context → People and services** and open **Scenarios**. Follow the related **Case steps** and **Timeline** rows for the resident and officer handoffs.
+
+| Table | Join and meaning |
+|---|---|
+| [Scenarios](data/country/scenarios.csv) | Choose an `id` and read `initialState`, `firstAction` and `repeat`. The optional `startsAfter` refers to a prerequisite timeline event. Keep its outcome when starting this scene. |
+| [Case steps](data/country/case-steps.csv) | Select by `scenarioId`. Join `eventId` to the timeline. Read by date, then event ID. A blank `staffId` means no named officer acts in that step. |
+| [Businesses](data/country/businesses.csv) | `startingStatus` applies on 1 January. A proposed company has a story key before it has any registration number. `premisesId` names its base. The application can concern a different address. |
+| [Business roles](data/country/business-roles.csv) | Join `businessId` and `personId`. A role with an empty `fromEventId` is present at the baseline. Apply other roles only after the named event has occurred in the chosen story. One person can hold several roles. |
+| [Premises](data/country/premises.csv) | Match `settlementId` to the gazetteer. Use the optional `siteId` to find a shared map point. Different stalls can share an address. Keep the `unit` and premises ID. An address without a marker has no estimated trip. |
+| [Staff](data/country/staff.csv) | Match `officeCode` to [institutions](data/country/institutions.csv), `workplaceId` to premises and `reportsTo` to another staff ID. A blank supervisor is the top of this example team. These staff sit outside the sample household budgets. |
+| [Rules](data/country/rules.csv) | Match `ruleId` to `id` and `officeCode` to the responsible institution. `feeXsl` is a whole number of stelo. Zero means no fee in that exercise. Requirements, validity and outcomes are fictional examples. |
+
+For example, take `SCN-05`. Start after `E-034`, when Marindi has saved the registration of `B-003`. Her application concerns `SOL-PRM-001` at the market. Her registered office is `PR-003`. The shared facts arrive at `E-035`, the application at `E-036` and the decision at `E-037`. For a second take, keep the same business and appointment, create a fresh example request and repeat the last three steps.
+
+Treat these IDs as joins between fictional examples. Let each service issue its own identifiers, bind signed-in users to its own roles and enforce its own rules. A starting scenario describes what to prepare. It never supplies a login, proof, role grant or payment confirmation. Keep different takes in separate copies of the starting state.
+
 ## Facility trips and land use
 
-[Facility trips](data/country/facility-travel.csv) contains 20,720 one-way estimates and access outcomes. Each of the eight homes and 66 settlement centres has a row for every site, season (`dry` or `rainy`) and mode (`foot` or `mixed`). Join `originId` to a household ID or gazetteer `place_id` and `siteId` to the service directory. Residents share their household’s starting point.
+[Facility trips](data/country/facility-travel.csv) contains 21,000 one-way estimates and access outcomes. Each of the nine homes and 66 settlement centres has a row for every site, season (`dry` or `rainy`) and mode (`foot` or `mixed`). Join `originId` to a household ID or gazetteer `place_id` and `siteId` to the service directory. Residents share their household’s starting point.
 
 The quickest path uses the mapped roads, trails, [local streets](data/country/streets.geojson) and short walking approaches. The model uses 4 km/h on local streets in the dry season and 3 km/h in the rains. On trails the speeds are 3 and 2 km/h. Mixed trips assume a vehicle is available where roads are open and allow walking and ferry crossings. `minutes` includes `ferryWait` in minutes. It excludes queues, parking, appointments and individual differences in walking speed.
 

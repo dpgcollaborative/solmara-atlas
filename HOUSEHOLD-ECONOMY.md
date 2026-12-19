@@ -2,9 +2,9 @@
 
 Orra and Aurin Salvane grow almost a third of the food their family eats. In January they still need cash for two children starting a school term, a pump instalment and a ride into town. They start with 950 stelo and finish with 590. If their 600-stelo child grant arrives a month late, they come up 10 stelo short.
 
-This is **January 2026**, the first month of the [Solmara stories](COUNTRY.md). It falls in the rainy season and includes [Lina’s first day of school](data/country/timeline.csv) on 26 January. All amounts are fictional Solmaran stelo (XSL). The eight households were chosen for their different circumstances. They cannot tell us the national average income or poverty rate.
+This is **January 2026**, the first month of the [Solmara stories](COUNTRY.md). It falls in the rainy season and includes [Lina’s first day of school](data/country/timeline.csv) on 26 January. All amounts are fictional Solmaran stelo (XSL). The nine households were chosen for their different circumstances. They cannot tell us the national average income or poverty rate.
 
-## A month in eight homes
+## A month in nine homes
 
 Money in includes take-home pay, business income after operating costs, benefits and family support received. Money out includes living expenses, loan instalments and support sent to relatives. The last column shows money left across cash, bank accounts and mobile wallets, including savings from before January.
 
@@ -18,6 +18,7 @@ Money in includes take-home pay, business income after operating costs, benefits
 | Delmira and Veran Tellen, Navaro | 2 | 9,200 | 13,800 | 12,910 | +890 | 10,090 |
 | Peravel, Marindi | 2 | 4,600 | 3,300 | 5,150 | −1,850 | 2,750 |
 | Aldaven, Marindi | 3 | 45,900 | 37,600 | 26,300 | +11,300 | 57,200 |
+| Venn, Lydessa | 2 | 36,000 | 31,000 | 18,000 | +13,000 | 49,000 |
 
 [Income sources](data/country/livelihoods.csv) · [Spending and balances](data/country/budgets.csv) · [Housing, assets, transport and savings](data/country/resources.csv) · [Import notes](DATA.md#household-economy)
 
@@ -30,6 +31,12 @@ Money in includes take-home pay, business income after operating costs, benefits
 **Favina Peravel** has returned from abroad with her son Casimo. Eleven days packing vegetables pay 3,300. She draws 1,850 from savings to cover the gap. Seven more days at 300 would put her 250 ahead if her costs stayed the same. Finding those shifts and arranging care for Casimo are separate problems.
 
 **The Aldavens** share a rented house and two scooters. Three salaries cover the rent, the second scooter instalment and late rides after shifts. Their combined 37,600 is household income. Lisvena, Orlan and Aurela each earn a separate salary.
+
+### Planning a pharmacy in Lydessa
+
+**Mirela Venn** owns Venn Health Supplies Ltd and takes home 16,000 as its director. Sales and stock stay in the company’s accounts. Her brother **Ivo**, a registered pharmacist, takes home 15,000 from another employer. They share a rented home and add 13,000 to their savings in January.
+
+Mirela’s company plans to apply to open Lydessa Hill Pharmacy with Ivo as its pharmacist. The shop has yet to open. If Ivo leaves his job a month before the shop can pay him, how much of their savings will they need?
 
 ### Farm and harbour
 
@@ -54,6 +61,7 @@ Keep the other entries fixed for each exercise. A negative result shows **how mu
 | The ferry stops for the month | Neither payment reaches Halvi. She saves the 360 fare but still faces 2,860 in other expenses with just 600 available. Her garden continues to supply food |
 | Mira’s first pension arrives in May | In the [timeline](data/country/timeline.csv), the bank credits 1,600. Withdrawing 400 moves it into Mira’s purse. The household still gained 1,600 before any purchases |
 | Elvessa applies for child support in March | The decision is pending. Only an approval and payment add 600 for that month. A birth registration alone changes no balance |
+| Ivo goes a month without pay | Mirela’s 16,000 covers all but 2,000 of their 18,000 in expenses. Starting with January’s closing balance of 49,000, the siblings would have 47,000 left |
 
 ## How we set the amounts
 

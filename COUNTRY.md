@@ -90,7 +90,7 @@ The [institution directory](data/country/institutions.csv) names the organisatio
 
 ## Try a story
 
-The [22 residents](data/country/people.csv) form eight deliberately connected households. They illustrate particular situations. Use the district table for population proportions.
+The [24 residents](data/country/people.csv) form nine deliberately connected households. They illustrate particular situations. Use the district table for population proportions.
 
 | Story | Start with | Follow the people |
 | --- | --- | --- |
@@ -102,4 +102,25 @@ The [22 residents](data/country/people.csv) form eight deliberately connected ho
 | A route to market | Orra Salvane, P-005 | Follow beans from AG-001 to Elvessa’s stall at MK-001. Marindi Santos, P-012, tests a lunch recipe before approaching BK-001 about a business account |
 | A return from abroad | Favina Peravel, P-018 | Her son Casimo was born overseas. Start with the documents the family brings to the registrar, without assuming a local hospital notification |
 
-The [timeline](data/country/timeline.csv) separates the history leading up to January from optional events that can be played independently. At the starting date Elvessa is pregnant. Nela appears only if the birth story runs. For keys and joins see the [import guide](DATA.md#country-and-people).
+The [timeline](data/country/timeline.csv) separates the history leading up to January from later events that each demonstration can choose to include. At the starting date Elvessa is pregnant. Nela appears only if the birth story runs. For keys and joins see the [import guide](DATA.md#country-and-people).
+
+## Follow a case
+
+A bag of beans connects three businesses. Orra and Aurin Salvane farm in Osnor. The cooperative takes their beans to Elvessa Corgan in Marindi. Marindi Santos buys some to try a recipe. She needs a registered company and a place to serve lunch. The market trader and the lunch counter have different owners, different spaces and separate permissions.
+
+Open **Explore a service story** on the map. The dates below belong to the fictional calendar. Follow the whole sequence or use the [starting conditions](data/country/scenarios.csv) for just one scene.
+
+| Story | What the resident does | What happens across the desk |
+|---|---|---|
+| SCN-09 · Deliver beans | Orra takes the April harvest to Osnor Collection Point. | The cooperative sends the beans to Elvessa. On 10 April Marindi buys them at the hall. |
+| SCN-01 · Sell vegetables | Elvessa already runs Corgan Produce at stall 12. She applies for July to December. | Sorin Palves checks the market and the goods. Only the issued permit covers the new term. |
+| SCN-02 · Store equipment | On 1 July Elvessa shares her permit, saves a draft and requests storage. | Alva Tiren checks the permit and allocates locker 7. The trading permit alone gives her no locker. |
+| SCN-04 · Register a company | Marindi files for Santos Lunch Counter Ltd and answers a question about notices. | Ysel Havrik registers the business. After the director appointment Marindi saves the registration in her wallet. |
+| SCN-05 · Open the counter | Marindi shares her registration, checks the answers and applies for counter 4. | Aurin Belcaren checks current authority and approves the daytime use for 2027. This example has no application fee. |
+| SCN-06 · Request extra hours | Marindi tries to book an evening slot and pays a simulated fee of 1,200 stelo. | The officer refuses the request because the slot is taken. The daytime grant stands. |
+| SCN-03 · Correct an address | Favina Peravel declares her address next door to Elvessa. She leaves off the house number. | Evan Dorel explains the refusal. A new declaration gives the full address. Home Affairs records it separately from Population. |
+| SCN-07 · Link a company | In Lydessa, Mirela Venn links her existing company to her online account. | Talia Meran checks the invitation. Mirela was already a director. An account link confers no new right to represent the company. |
+| SCN-08 · Open a pharmacy | Mirela’s company applies for Lydessa Hill Pharmacy with her brother Ivo as pharmacist. | Mila Norven checks with the Companies Office and Pharmacy Council. Renan Sorell inspects. Lidia Parven decides independently. Approval adds a public listing with a 2027 licence. |
+| SCN-10 · Replace a card | Halvi Tellen waits for the visiting team after the ferry is delayed. | Elda Sorin takes the request offline and submits it on return to Carrowen Harbour. The story ends before a decision. |
+
+In January Mirela owns Venn Health Supplies Ltd and Ivo works elsewhere. The [family budget](HOUSEHOLD-ECONOMY.md#planning-a-pharmacy-in-lydessa) reflects that starting point. The licence, job change and proposed counter belong to later scenes. The service stories describe fictional applications. Opening one in the atlas leaves the starting data untouched.

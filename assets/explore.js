@@ -26,6 +26,9 @@
     title: ["Life in Solmara", "La vie à Solmara", "Vivo en Solmara", "الحياة في سولمارا"],
     place: ["Explore a place", "Explorer une localité", "Esplori lokon", "استكشف مكانًا"],
     person: ["Follow a resident", "Suivre un habitant", "Sekvi loĝanton", "تتبّع أحد السكان"],
+    exploreStory: ["Explore a service story", "Explorer un parcours dans les services publics", "Esplori rakonton pri publika servo", "استكشف قصة خدمة عامة"],
+    stories: ["Service stories", "Parcours dans les services publics", "Rakontoj pri publikaj servoj", "قصص الخدمات العامة"],
+    unmappedAddress: ["This address has no map marker.", "Cette adresse n’a pas de repère sur la carte.", "Tiu adreso ne havas markilon sur la mapo.", "لا توجد علامة لهذا العنوان على الخريطة."],
     sites: ["Service locations", "Lieux de service", "Servejoj", "مواقع الخدمات"],
     layers: ["Show on the map", "Afficher sur la carte", "Montri sur la mapo", "إظهار على الخريطة"],
     select: ["Choose a place", "Choisir une localité", "Elektu lokon", "اختر مكانًا"],
@@ -119,12 +122,14 @@
 
   globalThis.mountExplorer = function ({map,L,container,language,communes,districts,onTheme,onFocus}) {
     const data = globalThis.solmaraCountry;
-    const {sites,homes,people,events,places,zones} = data;
+    const {sites,homes,people,events,places,zones,scenarios=[],caseSteps=[]} = data;
     const byId = new Map([...homes,...sites,...people].map(p=>[p.id,p]));
+    const caseEvents = new Set(caseSteps.map(step=>step.eventId));
     const zoneNames = Object.keys(zones);
     const members = home => people.filter(p=>p.householdId===home.id);
     const t = key => words[key][["en","fr","eo","ar"].indexOf(language)];
-    const localized = text => node("p",language==="en" ? text : data.translations[text][language]);
+    const translate = text => language==="en" ? text : data.translations[text][language];
+    const localized = text => node("p",translate(text));
     const number = n => n.toLocaleString(language);
     const text = (key,n) => t(key)+" · "+number(n);
     const serviceTypes = Object.keys(categories).filter(key=>key!=="homes");
@@ -142,7 +147,7 @@
     const lines = map.createPane("country-connections");
     lines.style.zIndex = "510";
     lines.style.pointerEvents = "none";
-    let selection, details, pointSelect, residentSelect, siteSelect, themeSelect, legend, filters, hint;
+    let selection, details, pointSelect, residentSelect, siteSelect, scenarioSelect, themeSelect, legend, filters, hint;
 
     function rows(parent, items) {
       const dl=node("dl");
@@ -253,6 +258,7 @@
       details.replaceChildren();
       details.scrollTop=0;
       pointSelect.value=residentSelect.value=siteSelect.value="";
+      if (scenarioSelect) scenarioSelect.value="";
       draw();
     }
     function focus(kind,id,title,points,fit) {
@@ -283,9 +289,56 @@
       }
     }
     function story(p) {
-      const items = events.filter(e=>e.personId===p.id);
+      const items = events.filter(e=>e.personId===p.id && !caseEvents.has(e.id));
       for (const e of items) {
         details.append(node("small",t(e.phase)+" · "+e.date),localized(e.event));
+      }
+    }
+    function serviceStory(id) {
+      if (!id) return resident(residentSelect.value);
+      const scenario=scenarios.find(s=>s.id===id);
+      const person=byId.get(scenario.personId);
+      const home=byId.get(person.householdId);
+      const business=data.businesses.find(b=>b.id===scenario.businessId);
+      const premises=data.premises.find(p=>p.id===scenario.premisesId);
+      const steps=caseSteps.filter(step=>step.scenarioId===id).map(step=>({
+        event:events.find(e=>e.id===step.eventId),
+        staff:data.staff.find(s=>s.id===step.staffId),
+      }));
+      const stops=new Set([premises?.siteId,...steps.map(step=>step.event.siteId)].filter(Boolean));
+      const visits=[...stops].map(siteId=>byId.get(siteId));
+      focus("person",person.id,translate(scenario.title),[home,...visits],true);
+      selection.scenarioId=id;
+      scenarioSelect.value=id;
+      residentSelect.value=person.id;
+      pointSelect.value=home.settlementId;
+      details.append(button(person.name,()=>{
+        resident(person.id);
+        residentSelect.focus();
+      }));
+      if (business && business.name!==premises?.name) details.append(node("bdi",business.name));
+      if (premises) {
+        const address=node("p");
+        address.append(node("bdi",[premises.name,premises.unit,premises.address].filter(Boolean).join(" · ")));
+        details.append(address);
+        if (!premises.siteId) details.append(node("small",t("unmappedAddress")));
+      }
+      if (scenario.initialState) details.append(localized(scenario.initialState));
+      const sequence=node("ol",null,"ce-steps");
+      for (const {event,staff} of steps) {
+        const item=node("li");
+        const line=node("small");
+        const date=node("time",event.date);
+        date.dir="ltr";
+        line.append(date);
+        if (staff) line.append(" · "+translate(staff.role)+" · ",node("bdi",staff.name));
+        item.append(line,localized(event.event));
+        sequence.append(item);
+      }
+      details.append(sequence);
+      if (visits.length) {
+        travel(home,visits[0].id);
+        list(visits);
       }
     }
     function drawTrip(origin,site,trip,season,fit) {
@@ -390,6 +443,16 @@
       pointSelect.value=home.settlementId;
       const preference={eo:"Esperanto",en:"English",fr:"Français",ar:"العربية"}[p.preferredLanguage];
       details.append(node("small",t("area")+" · "+home.place));
+      const stories=scenarios.filter(s=>s.personId===id);
+      if (stories.length) details.append(node("h4",t("stories")));
+      for (const scenario of stories) {
+        const link=button(translate(scenario.title),()=>{
+          serviceStory(scenario.id);
+          scenarioSelect.focus();
+        });
+        link.dataset.scenario=scenario.id;
+        details.append(link);
+      }
       travel(home,id==="P-001" ? "HF-002" : p.siteIds[0]);
       details.append(node("small",t("preference")+" · "+preference),localized(p.role),localized(home.description));
       details.append(node("h4",t("budget")));
@@ -501,6 +564,9 @@
         siteSelect.value=id;
         goSite(site);
       });
+      if (scenarios.length) {
+        scenarioSelect=select("scenario",null,"exploreStory",scenarios.map(s=>[s.id,translate(s.title)]),serviceStory);
+      }
       details=node("section");
       details.id="ce-details";
       details.setAttribute("aria-live","polite");
@@ -557,7 +623,8 @@
       timeline.append(node("summary",text("timeline",events.length)),entries);
       container.append(timeline);
       shade(currentTheme);
-      if (previous?.kind==="person") resident(previous.id);
+      if (previous?.scenarioId) serviceStory(previous.scenarioId);
+      else if (previous?.kind==="person") resident(previous.id);
       else if (previous?.kind==="place") place(previous.id,false);
       else if (previous) area(previous.id);
       else draw();
@@ -567,19 +634,20 @@
     render();
     return {place,area,reset,clearTheme:()=>shade(""),
       state:()=>({person:residentSelect.value,place:pointSelect.value,site:siteSelect.value,
+        ...(scenarioSelect ? {scenario:scenarioSelect.value} : {}),
         destination:selection?.trip?.destination,mode:selection?.trip?.mode,season:selection?.trip?.season,
         district:selection?.kind==="district" ? selection.id : "",theme:themeSelect.value}),
       restore(params) {
         const selectValue=(input,key)=>{
           const id=params.get(key);
-          if (!id || ![...input.options].some(o=>o.value===id)) return false;
+          if (!input || !id || ![...input.options].some(o=>o.value===id)) return false;
           input.value=id;
           input.dispatchEvent(new Event("change"));
           return true;
         };
         selectValue(themeSelect,"theme");
         if (params.get("district")) area(params.get("district"),true);
-        else if (!selectValue(residentSelect,"person")) selectValue(pointSelect,"place");
+        else if (!selectValue(scenarioSelect,"scenario") && !selectValue(residentSelect,"person")) selectValue(pointSelect,"place");
         if (params.has("season")) selection?.restoreTrip?.({destination:params.get("destination") || "",mode:params.get("mode"),season:params.get("season")});
         const site=byId.get(params.get("site"));
         if (site?.category) goSite(site);

@@ -45,6 +45,66 @@ PACKAGE = "solmara-country.gpkg"
 GROUP = "People and services"
 TRIPS = "Facility trips"
 
+# Map collection, GeoPackage table, project title, display field and description.
+STORY_TABLES = (
+    (
+        "events",
+        "events",
+        "Timeline",
+        "event",
+        "Dated events in each story, distinguishing history from demonstration scenarios.",
+    ),
+    (
+        "businesses",
+        "businesses",
+        "Businesses",
+        "name",
+        "Business activities, premises and status at the start of each story.",
+    ),
+    (
+        "businessRoles",
+        "business_roles",
+        "Business roles",
+        "role",
+        "Residents and their roles in businesses, including when a role begins.",
+    ),
+    (
+        "staff",
+        "staff",
+        "Staff",
+        "name",
+        "Service staff, their responsibilities, supervisors and workplaces.",
+    ),
+    (
+        "premises",
+        "premises",
+        "Premises",
+        "name",
+        "Addresses of businesses and workplaces, linked to settlements and facilities.",
+    ),
+    (
+        "rules",
+        "rules",
+        "Service rules",
+        "service",
+        "Fictional service requirements, fees in stelo, validity and outcomes.",
+    ),
+    (
+        "scenarios",
+        "scenarios",
+        "Scenarios",
+        "title",
+        "Starting conditions and first actions for demonstrations.",
+    ),
+    (
+        "caseSteps",
+        "case_steps",
+        "Case steps",
+        "action",
+        "Actions in each scenario linked to staff and the timeline.",
+    ),
+)
+
 SITE_STYLES = {
     "health": ("#ad3645", "cross_fill"),
     "education": ("#285ba6", "square"),
@@ -270,13 +330,8 @@ def create_package(directory, data):
         ogr.wkbLineString,
         stories,
     )
-    table(
-        "events",
-        "Timeline",
-        "Dated events in each story, distinguishing history from demonstration scenarios.",
-        ogr.wkbNone,
-        [(event, None) for event in data["events"]],
-    )
+    for key, name, title, _, description in STORY_TABLES:
+        table(name, title, description, ogr.wkbNone, ((row, None) for row in data[key]))
 
     # Reuse the atlas's exact commune boundaries and existing referral attributes.
     context = ogr.Open(str(directory / "solmara-context.gpkg"))
@@ -357,13 +412,13 @@ def labels(layer, expression='"name"', distance=3.3, color="#1f3344"):
     layer.setLabelsEnabled(True)
 
 
-def relate(project, parent, child, key, name):
+def relate(project, parent, child, key, name, *, parent_key="id"):
     relation = QgsRelation()
     relation.setId(name.replace(" ", "_").lower())
     relation.setName(name)
     relation.setReferencedLayer(parent.id())
     relation.setReferencingLayer(child.id())
-    relation.addFieldPair(key, "id")
+    relation.addFieldPair(key, parent_key)
     if not relation.isValid():
         raise ValueError(f"Invalid atlas relationship {name}")
     project.relationManager().addRelation(relation)
@@ -642,7 +697,11 @@ def extend_project(project, directory, data):
         )
     )
     stories.setDisplayExpression('"name" || \' · \' || "siteName"')
-    events = add("events", "Timeline")
+    tables = {}
+    for _, name, title, display, _ in STORY_TABLES:
+        layer = add(name, title)
+        layer.setDisplayExpression(f'"{display}"')
+        tables[name] = layer
     totals = add("districts", "District service totals")
     totals.setDisplayExpression('"district"')
     totals.setRenderer(
@@ -656,11 +715,41 @@ def extend_project(project, directory, data):
             )
         )
     )
+    events = tables["events"]
+    businesses = tables["businesses"]
+    roles = tables["business_roles"]
+    staff = tables["staff"]
+    premises = tables["premises"]
+    scenarios = tables["scenarios"]
+    steps = tables["case_steps"]
     relate(project, homes, people, "householdId", "Residents")
     relate(project, people, stories, "personId", "Places in this story")
     relate(project, sites, stories, "siteId", "People at this site")
     relate(project, sites, events, "siteId", "Events at this site")
     relate(project, people, events, "personId", "Personal timeline")
+    relate(
+        project,
+        settlements,
+        premises,
+        "settlementId",
+        "Premises in this settlement",
+        parent_key="settlement_id",
+    )
+    relate(project, sites, premises, "siteId", "Premises at this site")
+    relate(project, premises, businesses, "premisesId", "Businesses at this address")
+    relate(project, businesses, roles, "businessId", "Roles in this business")
+    relate(project, people, roles, "personId", "Business roles")
+    relate(project, events, roles, "fromEventId", "Roles starting at this event")
+    relate(project, premises, staff, "workplaceId", "Staff at this address")
+    relate(project, staff, staff, "reportsTo", "Direct reports")
+    relate(project, people, scenarios, "personId", "Scenarios for this person")
+    relate(project, businesses, scenarios, "businessId", "Scenarios for this business")
+    relate(project, premises, scenarios, "premisesId", "Scenarios at this address")
+    relate(project, tables["rules"], scenarios, "ruleId", "Scenarios using this rule")
+    relate(project, events, scenarios, "startsAfter", "Scenarios after this event")
+    relate(project, scenarios, steps, "scenarioId", "Steps in this scenario")
+    relate(project, events, steps, "eventId", "Steps at this event")
+    relate(project, staff, steps, "staffId", "Steps handled by this staff member")
 
     def shade(name, field, styles):
         layer = add("communes", name, shading)
@@ -726,7 +815,7 @@ def extend_project(project, directory, data):
             },
         ),
     ]
-    order[0:0] = [shelters, people, homes, sites, *routes, stories, events]
+    order[0:0] = [shelters, people, homes, sites, *routes, stories, *tables.values()]
     coverage = project.mapLayersByName("Mobile coverage")[0]
     # Show the local land uses and streets clearly at neighbourhood scales.
     coverage.setScaleBasedVisibility(True)

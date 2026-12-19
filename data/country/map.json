@@ -1389,6 +1389,22 @@
       "closingFunds": 57200,
       "assets": "Two scooters and household appliances",
       "travel": "The three adults share scooters and pay for late rides after clinic shifts."
+    },
+    {
+      "id": "HH-0000009",
+      "settlementId": "ST-0238",
+      "place": "Lydessa",
+      "districtCode": "XS-0301",
+      "longitude": 79.58531582,
+      "latitude": -10.52383486,
+      "placement": "approximate home area",
+      "name": "Mirela Venn",
+      "description": "Mirela owns and runs Venn Health Supplies Ltd. She shares a home in Lydessa with her brother Ivo, a registered pharmacist who works for another employer. They plan to open Lydessa Hill Pharmacy through Mirela’s company.",
+      "income": 31000,
+      "spending": 18000,
+      "closingFunds": 49000,
+      "assets": "A scooter and a home computer",
+      "travel": "Mirela rides her scooter to work. Ivo takes the bus and pays for a ride home after late shifts."
     }
   ],
   "people": [
@@ -1407,7 +1423,9 @@
         "SW-001"
       ],
       "stories": [
-        "Marindi birth"
+        "Marindi birth",
+        "Trade at Marindi Market Hall",
+        "Request storage for a stall"
       ]
     },
     {
@@ -1550,7 +1568,10 @@
         "BK-001"
       ],
       "stories": [
-        "Market supplier"
+        "Market supplier",
+        "Register a lunch counter",
+        "Apply for a premises permit",
+        "Resolve a booking conflict"
       ]
     },
     {
@@ -1624,7 +1645,9 @@
       "siteIds": [
         "PS-002"
       ],
-      "stories": []
+      "stories": [
+        "Declare a new address"
+      ]
     },
     {
       "id": "P-019",
@@ -1669,6 +1692,27 @@
         "HC-001",
         "HF-002"
       ],
+      "stories": []
+    },
+    {
+      "id": "P-023",
+      "name": "Mirela Venn",
+      "role": "Company owner and director",
+      "preferredLanguage": "en",
+      "householdId": "HH-0000009",
+      "siteIds": [],
+      "stories": [
+        "Link an existing company",
+        "Open a pharmacy in Lydessa"
+      ]
+    },
+    {
+      "id": "P-024",
+      "name": "Ivo Venn",
+      "role": "Registered pharmacist",
+      "preferredLanguage": "eo",
+      "householdId": "HH-0000009",
+      "siteIds": [],
       "stories": []
     }
   ],
@@ -1746,6 +1790,24 @@
       "event": "Aurela sees Elvessa for an antenatal visit and they plan a hospital delivery."
     },
     {
+      "id": "E-026",
+      "date": "2026-02-04",
+      "phase": "scenario",
+      "story": "Declare a new address",
+      "personId": "P-018",
+      "siteId": "",
+      "event": "Favina declares Orchard Lane as her address but leaves out the house number."
+    },
+    {
+      "id": "E-027",
+      "date": "2026-02-05",
+      "phase": "scenario",
+      "story": "Declare a new address",
+      "personId": "P-018",
+      "siteId": "",
+      "event": "Home Affairs refuses the declaration and explains which detail is missing."
+    },
+    {
       "id": "E-009",
       "date": "2026-02-09",
       "phase": "scenario",
@@ -1753,6 +1815,15 @@
       "personId": "P-010",
       "siteId": "ID-004",
       "event": "Rough seas delay the visiting team. Halvi checks the next visit date at the nursing station."
+    },
+    {
+      "id": "E-028",
+      "date": "2026-02-09",
+      "phase": "scenario",
+      "story": "Declare a new address",
+      "personId": "P-018",
+      "siteId": "",
+      "event": "Favina files again with number 6. Home Affairs records the declaration. The population register stays unchanged."
     },
     {
       "id": "E-010",
@@ -1809,6 +1880,15 @@
       "event": "Orra delivers beans to the cooperative for its next consignment to Marindi."
     },
     {
+      "id": "E-048",
+      "date": "2026-04-08",
+      "phase": "scenario",
+      "story": "Market supplier",
+      "personId": "P-005",
+      "siteId": "AG-001",
+      "event": "The cooperative sends Orra’s beans to Elvessa for sale in Marindi."
+    },
+    {
       "id": "E-016",
       "date": "2026-04-10",
       "phase": "scenario",
@@ -1827,6 +1907,78 @@
       "event": "Marindi Santos asks what she will need to open a business account."
     },
     {
+      "id": "E-029",
+      "date": "2026-04-20",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "Marindi applies to register Santos Lunch Counter Ltd."
+    },
+    {
+      "id": "E-030",
+      "date": "2026-04-21",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "The registrar asks who can receive official notices."
+    },
+    {
+      "id": "E-031",
+      "date": "2026-04-22",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "Marindi names herself as the contact on the same filing."
+    },
+    {
+      "id": "E-032",
+      "date": "2026-04-23",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "The registrar approves the filing. The Companies Office issues a company number."
+    },
+    {
+      "id": "E-033",
+      "date": "2026-04-24",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "The registrar records Marindi’s appointment as director."
+    },
+    {
+      "id": "E-034",
+      "date": "2026-04-28",
+      "phase": "scenario",
+      "story": "Register a lunch counter",
+      "personId": "P-012",
+      "siteId": "",
+      "event": "Marindi saves the company registration in her wallet."
+    },
+    {
+      "id": "E-035",
+      "date": "2026-04-28",
+      "phase": "scenario",
+      "story": "Apply for a premises permit",
+      "personId": "P-012",
+      "siteId": "MK-001",
+      "event": "Marindi shares the registered name and number. She has yet to apply."
+    },
+    {
+      "id": "E-036",
+      "date": "2026-04-28",
+      "phase": "scenario",
+      "story": "Apply for a premises permit",
+      "personId": "P-012",
+      "siteId": "MK-001",
+      "event": "She reviews the details and submits one application for counter 4."
+    },
+    {
       "id": "E-018",
       "date": "2026-05-04",
       "phase": "scenario",
@@ -1834,6 +1986,42 @@
       "personId": "P-004",
       "siteId": "SW-001",
       "event": "The welfare office approves Mira’s Old-Age Social Pension after checking her age and population number and confirming she receives no contributory pension."
+    },
+    {
+      "id": "E-037",
+      "date": "2026-05-04",
+      "phase": "scenario",
+      "story": "Apply for a premises permit",
+      "personId": "P-012",
+      "siteId": "PS-007",
+      "event": "The officer checks the company and Marindi’s authority. The map shows the daytime grant for 2027."
+    },
+    {
+      "id": "E-038",
+      "date": "2026-05-07",
+      "phase": "scenario",
+      "story": "Resolve a booking conflict",
+      "personId": "P-012",
+      "siteId": "MK-001",
+      "event": "Marindi asks to use the counter for an evening supper."
+    },
+    {
+      "id": "E-039",
+      "date": "2026-05-08",
+      "phase": "scenario",
+      "story": "Resolve a booking conflict",
+      "personId": "P-012",
+      "siteId": "MK-001",
+      "event": "The simulated checkout confirms payment of 1,200 stelo. The request awaits review."
+    },
+    {
+      "id": "E-040",
+      "date": "2026-05-11",
+      "phase": "scenario",
+      "story": "Resolve a booking conflict",
+      "personId": "P-012",
+      "siteId": "PS-007",
+      "event": "The officer refuses the evening slot. The daytime grant for 2027 stays unchanged."
     },
     {
       "id": "E-019",
@@ -1852,6 +2040,860 @@
       "personId": "P-004",
       "siteId": "AT-002",
       "event": "Mira withdraws 400 stelo at the market hall ATM."
+    },
+    {
+      "id": "E-021",
+      "date": "2026-06-01",
+      "phase": "scenario",
+      "story": "Trade at Marindi Market Hall",
+      "personId": "P-001",
+      "siteId": "MK-001",
+      "event": "Elvessa submits her application for the July market period."
+    },
+    {
+      "id": "E-022",
+      "date": "2026-06-03",
+      "phase": "scenario",
+      "story": "Trade at Marindi Market Hall",
+      "personId": "P-001",
+      "siteId": "MK-001",
+      "event": "The council issues a trading permit for July through December."
+    },
+    {
+      "id": "E-023",
+      "date": "2026-07-01",
+      "phase": "scenario",
+      "story": "Request storage for a stall",
+      "personId": "P-001",
+      "siteId": "MK-001",
+      "event": "Elvessa shares her trading permit and saves a locker request as a draft."
+    },
+    {
+      "id": "E-024",
+      "date": "2026-07-02",
+      "phase": "scenario",
+      "story": "Request storage for a stall",
+      "personId": "P-001",
+      "siteId": "MK-001",
+      "event": "She requests a small locker for her scales and folding crates."
+    },
+    {
+      "id": "E-025",
+      "date": "2026-07-03",
+      "phase": "scenario",
+      "story": "Request storage for a stall",
+      "personId": "P-001",
+      "siteId": "MK-001",
+      "event": "The council checks the permit and assigns locker 7 until December."
+    },
+    {
+      "id": "E-041",
+      "date": "2026-08-03",
+      "phase": "scenario",
+      "story": "Link an existing company",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "Mirela claims access to the company using the invitation from the office."
+    },
+    {
+      "id": "E-042",
+      "date": "2026-08-04",
+      "phase": "scenario",
+      "story": "Link an existing company",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "The clerk confirms the account link. The existing director appointment stays unchanged."
+    },
+    {
+      "id": "E-043",
+      "date": "2026-08-10",
+      "phase": "scenario",
+      "story": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "Mirela applies to open Lydessa Hill Pharmacy with Ivo as pharmacist."
+    },
+    {
+      "id": "E-044",
+      "date": "2026-08-11",
+      "phase": "scenario",
+      "story": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "The Ministry checks the company and Ivo’s registration and books an inspection."
+    },
+    {
+      "id": "E-045",
+      "date": "2026-08-14",
+      "phase": "scenario",
+      "story": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "The inspector records a successful visit to 5 Hill Street."
+    },
+    {
+      "id": "E-046",
+      "date": "2026-08-17",
+      "phase": "scenario",
+      "story": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "The licensing officer sends the inspection and proposal for independent review."
+    },
+    {
+      "id": "E-047",
+      "date": "2026-08-18",
+      "phase": "scenario",
+      "story": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "siteId": "",
+      "event": "An independent reviewer approves the 2027 licence. The pharmacy joins the public list and the company hires Ivo."
+    }
+  ],
+  "businesses": [
+    {
+      "id": "B-001",
+      "name": "Corgan Produce",
+      "form": "sole trader",
+      "activity": "Vegetables at Marindi Market Hall",
+      "premisesId": "PR-001",
+      "startingStatus": "trading"
+    },
+    {
+      "id": "B-002",
+      "name": "Salvane Family Farm",
+      "form": "partnership",
+      "activity": "Beans and seasonal vegetables for the cooperative",
+      "premisesId": "PR-002",
+      "startingStatus": "trading"
+    },
+    {
+      "id": "B-003",
+      "name": "Santos Lunch Counter Ltd",
+      "form": "limited company",
+      "activity": "Prepared lunches for market customers",
+      "premisesId": "PR-003",
+      "startingStatus": "proposed"
+    },
+    {
+      "id": "B-004",
+      "name": "Venn Health Supplies Ltd",
+      "form": "limited company",
+      "activity": "Retail health supplies in Lydessa",
+      "premisesId": "PR-004",
+      "startingStatus": "registered"
+    }
+  ],
+  "businessRoles": [
+    {
+      "id": "BR-001",
+      "businessId": "B-001",
+      "personId": "P-001",
+      "role": "owner",
+      "fromEventId": ""
+    },
+    {
+      "id": "BR-002",
+      "businessId": "B-002",
+      "personId": "P-005",
+      "role": "owner",
+      "fromEventId": ""
+    },
+    {
+      "id": "BR-003",
+      "businessId": "B-002",
+      "personId": "P-006",
+      "role": "owner",
+      "fromEventId": ""
+    },
+    {
+      "id": "BR-004",
+      "businessId": "B-003",
+      "personId": "P-012",
+      "role": "owner",
+      "fromEventId": "E-032"
+    },
+    {
+      "id": "BR-005",
+      "businessId": "B-003",
+      "personId": "P-012",
+      "role": "director",
+      "fromEventId": "E-033"
+    },
+    {
+      "id": "BR-006",
+      "businessId": "B-004",
+      "personId": "P-023",
+      "role": "owner",
+      "fromEventId": ""
+    },
+    {
+      "id": "BR-007",
+      "businessId": "B-004",
+      "personId": "P-023",
+      "role": "director",
+      "fromEventId": ""
+    },
+    {
+      "id": "BR-008",
+      "businessId": "B-004",
+      "personId": "P-024",
+      "role": "employee",
+      "fromEventId": "E-047"
+    },
+    {
+      "id": "BR-009",
+      "businessId": "B-004",
+      "personId": "P-024",
+      "role": "pharmacist",
+      "fromEventId": "E-047"
+    }
+  ],
+  "premises": [
+    {
+      "id": "PR-001",
+      "name": "Corgan Produce",
+      "address": "1 Market Square, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "MK-001",
+      "unit": "Stall 12"
+    },
+    {
+      "id": "PR-002",
+      "name": "Salvane Family Farm",
+      "address": "3 Terrace Lane, Osnor",
+      "settlementId": "ST-0325",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-003",
+      "name": "Santos registered office",
+      "address": "14 Market Road, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-004",
+      "name": "Venn Health Supplies",
+      "address": "22 North Road, Lydessa",
+      "settlementId": "ST-0238",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-005",
+      "name": "Lydessa Hill Pharmacy",
+      "address": "5 Hill Street, Lydessa",
+      "settlementId": "ST-0238",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-006",
+      "name": "Produce storage",
+      "address": "1 Market Square, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "MK-001",
+      "unit": "Locker 7"
+    },
+    {
+      "id": "PR-007",
+      "name": "Favina Peravel’s rented home",
+      "address": "6 Orchard Lane, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-008",
+      "name": "Marindi Municipal Permits Office",
+      "address": "9 Registry Road, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "PS-007",
+      "unit": ""
+    },
+    {
+      "id": "PR-009",
+      "name": "Companies Office",
+      "address": "2 Port Avenue, Navaro",
+      "settlementId": "ST-0649",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-010",
+      "name": "Home Affairs district desk",
+      "address": "11 Registry Road, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-011",
+      "name": "Ministry of Health licensing desk",
+      "address": "7 North Road, Lydessa",
+      "settlementId": "ST-0238",
+      "siteId": "",
+      "unit": ""
+    },
+    {
+      "id": "PR-012",
+      "name": "Osnor Collection Point",
+      "address": "8 Cooperative Road, Osnor",
+      "settlementId": "ST-0325",
+      "siteId": "AG-001",
+      "unit": ""
+    },
+    {
+      "id": "PR-013",
+      "name": "Pyr National ID Outreach",
+      "address": "1 Landing Road, Pyr Village",
+      "settlementId": "ST-0739",
+      "siteId": "ID-004",
+      "unit": ""
+    },
+    {
+      "id": "PR-014",
+      "name": "Carrowen National ID Centre",
+      "address": "3 Ferry Road, Carrowen Harbour",
+      "settlementId": "ST-0271",
+      "siteId": "ID-003",
+      "unit": ""
+    },
+    {
+      "id": "PR-015",
+      "name": "Market administration",
+      "address": "1 Market Square, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "MK-001",
+      "unit": "Council desk"
+    },
+    {
+      "id": "PR-016",
+      "name": "Pyr Nursing Station",
+      "address": "2 Landing Road, Pyr Village",
+      "settlementId": "ST-0739",
+      "siteId": "HF-012",
+      "unit": ""
+    },
+    {
+      "id": "SOL-PRM-001",
+      "name": "Marindi Market Hall",
+      "address": "1 Market Square, Marindi",
+      "settlementId": "ST-0516",
+      "siteId": "MK-001",
+      "unit": "Counter 4"
+    }
+  ],
+  "staff": [
+    {
+      "id": "STF-01",
+      "name": "Nela Veyran",
+      "officeCode": "MMC",
+      "role": "Council supervisor",
+      "reportsTo": "",
+      "workplaceId": "PR-008",
+      "responsibility": "Assign the council caseload and resolve conflicting bookings"
+    },
+    {
+      "id": "STF-02",
+      "name": "Sorin Palves",
+      "officeCode": "MMC",
+      "role": "Market officer",
+      "reportsTo": "STF-01",
+      "workplaceId": "PR-015",
+      "responsibility": "Check the goods and trading period and decide the market permit"
+    },
+    {
+      "id": "STF-03",
+      "name": "Alva Tiren",
+      "officeCode": "MMC",
+      "role": "Storage officer",
+      "reportsTo": "STF-01",
+      "workplaceId": "PR-015",
+      "responsibility": "Check the permit and allocate a locker"
+    },
+    {
+      "id": "STF-04",
+      "name": "Aurin Belcaren",
+      "officeCode": "MMC",
+      "role": "Premises officer",
+      "reportsTo": "STF-01",
+      "workplaceId": "PR-008",
+      "responsibility": "Review company checks, conditions and any fee before deciding"
+    },
+    {
+      "id": "STF-05",
+      "name": "Ysel Havrik",
+      "officeCode": "CO",
+      "role": "Company registrar",
+      "reportsTo": "",
+      "workplaceId": "PR-009",
+      "responsibility": "Ask for missing details, register companies and record appointments"
+    },
+    {
+      "id": "STF-06",
+      "name": "Talia Meran",
+      "officeCode": "CO",
+      "role": "Registry clerk",
+      "reportsTo": "STF-05",
+      "workplaceId": "PR-009",
+      "responsibility": "Handle account claims without appointing directors"
+    },
+    {
+      "id": "STF-07",
+      "name": "Evan Dorel",
+      "officeCode": "MHA",
+      "role": "Residence officer",
+      "reportsTo": "",
+      "workplaceId": "PR-010",
+      "responsibility": "Review addresses and record residence declarations"
+    },
+    {
+      "id": "STF-08",
+      "name": "Lidia Parven",
+      "officeCode": "MOH",
+      "role": "Licence reviewer",
+      "reportsTo": "",
+      "workplaceId": "PR-011",
+      "responsibility": "Decide a licence proposal independently of its author"
+    },
+    {
+      "id": "STF-09",
+      "name": "Renan Sorell",
+      "officeCode": "MOH",
+      "role": "Inspector",
+      "reportsTo": "STF-08",
+      "workplaceId": "PR-011",
+      "responsibility": "Visit the proposed pharmacy and record the inspection"
+    },
+    {
+      "id": "STF-10",
+      "name": "Mila Norven",
+      "officeCode": "MOH",
+      "role": "Licensing officer",
+      "reportsTo": "STF-08",
+      "workplaceId": "PR-011",
+      "responsibility": "Check eligibility and prepare the licence proposal"
+    },
+    {
+      "id": "STF-11",
+      "name": "Elda Sorin",
+      "officeCode": "NIA",
+      "role": "Outreach officer",
+      "reportsTo": "",
+      "workplaceId": "PR-014",
+      "responsibility": "Take offline replacement applications and submit them on return"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-01",
+      "service": "Market trading permit",
+      "officeCode": "MMC",
+      "feeXsl": "0",
+      "validity": "1 July to 31 December 2026",
+      "requirements": "Check the market, goods and trading period",
+      "outcome": "One permit for the approved period at that market"
+    },
+    {
+      "id": "R-02",
+      "service": "Market locker",
+      "officeCode": "MMC",
+      "feeXsl": "0",
+      "validity": "Through the end of the trading permit",
+      "requirements": "Check the applicant’s current permit at the same market and locker availability",
+      "outcome": "A separate allocation to that trader"
+    },
+    {
+      "id": "R-03",
+      "service": "Residence declaration",
+      "officeCode": "MHA",
+      "feeXsl": "0",
+      "validity": "Until superseded",
+      "requirements": "Require the house number, street and settlement",
+      "outcome": "Record a declaration in Home Affairs only"
+    },
+    {
+      "id": "R-04",
+      "service": "Company registration",
+      "officeCode": "CO",
+      "feeXsl": "0",
+      "validity": "Until dissolution",
+      "requirements": "Check the district, office, ownership and reply to any question",
+      "outcome": "Issue a company number on registration and record appointments separately"
+    },
+    {
+      "id": "R-05",
+      "service": "Premises permit",
+      "officeCode": "MMC",
+      "feeXsl": "0",
+      "validity": "1 January to 31 December 2027",
+      "requirements": "Check the activity, site, current company and right to represent it",
+      "outcome": "Publish the approved premises after grant"
+    },
+    {
+      "id": "R-06",
+      "service": "Additional premises use",
+      "officeCode": "MMC",
+      "feeXsl": "1200",
+      "validity": "Requested dates in 2027",
+      "requirements": "Confirm simulated payment before review and check for a conflicting use",
+      "outcome": "Return the decision and publish only a grant"
+    },
+    {
+      "id": "R-07",
+      "service": "Company account claim",
+      "officeCode": "CO",
+      "feeXsl": "0",
+      "validity": "One use of the claim code",
+      "requirements": "Match the claimant to the existing company and a valid office invitation",
+      "outcome": "Link the account without conveying authority to act"
+    },
+    {
+      "id": "R-08",
+      "service": "Pharmacy licence",
+      "officeCode": "MOH",
+      "feeXsl": "0",
+      "validity": "1 January to 31 December 2027",
+      "requirements": "Check current company authority and pharmacist registration, inspect the site and obtain independent review",
+      "outcome": "Issue a dated licence and list the pharmacy together"
+    },
+    {
+      "id": "R-09",
+      "service": "Produce consignment",
+      "officeCode": "MFC",
+      "feeXsl": "0",
+      "validity": "One consignment",
+      "requirements": "Match the farm and the produce to this collection",
+      "outcome": "Record delivery to the cooperative"
+    },
+    {
+      "id": "R-10",
+      "service": "Identity card replacement",
+      "officeCode": "NIA",
+      "feeXsl": "0",
+      "validity": "One visit and return",
+      "requirements": "Accept an offline request and submit it at the connected office",
+      "outcome": "A submitted application awaiting a decision"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-01",
+      "title": "Trade at Marindi Market Hall",
+      "personId": "P-001",
+      "businessId": "B-001",
+      "premisesId": "PR-001",
+      "ruleId": "R-01",
+      "startsAfter": "",
+      "initialState": "Elvessa already sells vegetables. She needs a permit for the next trading period.",
+      "firstAction": "Resume her saved produce draft for July.",
+      "repeat": "Use a fresh draft in a copy with no permit for the new term."
+    },
+    {
+      "id": "SCN-02",
+      "title": "Request storage for a stall",
+      "personId": "P-001",
+      "businessId": "B-001",
+      "premisesId": "PR-006",
+      "ruleId": "R-02",
+      "startsAfter": "E-022",
+      "initialState": "Elvessa has a valid trading permit but nowhere to keep her scales.",
+      "firstAction": "Choose a small locker and show which permit will be shared.",
+      "repeat": "Start with an unallocated locker and a new offer for the same eligible trader."
+    },
+    {
+      "id": "SCN-03",
+      "title": "Declare a new address",
+      "personId": "P-018",
+      "businessId": "",
+      "premisesId": "PR-007",
+      "ruleId": "R-03",
+      "startsAfter": "",
+      "initialState": "Favina has moved next door to her sister Elvessa. Her form lacks a house number.",
+      "firstAction": "File the incomplete declaration and read the reason for refusal.",
+      "repeat": "Start from a fresh draft. Keep the first refusal when correcting it."
+    },
+    {
+      "id": "SCN-04",
+      "title": "Register a lunch counter",
+      "personId": "P-012",
+      "businessId": "B-003",
+      "premisesId": "PR-003",
+      "ruleId": "R-04",
+      "startsAfter": "E-017",
+      "initialState": "Marindi Santos has tested her recipe and visited the bank. Her company has no number yet.",
+      "firstAction": "Choose the district for her registered office.",
+      "repeat": "Use a fresh example with the company still proposed and a registrar available."
+    },
+    {
+      "id": "SCN-05",
+      "title": "Apply for a premises permit",
+      "personId": "P-012",
+      "businessId": "B-003",
+      "premisesId": "SOL-PRM-001",
+      "ruleId": "R-05",
+      "startsAfter": "E-034",
+      "initialState": "Marindi has saved her company registration. She still needs permission to open the counter.",
+      "firstAction": "Review the requested facts before consenting to share.",
+      "repeat": "Use a current registration and appointment. Obtain a fresh wallet request for each attempt."
+    },
+    {
+      "id": "SCN-06",
+      "title": "Resolve a booking conflict",
+      "personId": "P-012",
+      "businessId": "B-003",
+      "premisesId": "SOL-PRM-001",
+      "ruleId": "R-06",
+      "startsAfter": "E-037",
+      "initialState": "Marindi wants extra evening hours. Another event already has that slot.",
+      "firstAction": "File a separate evening request and open the simulated checkout.",
+      "repeat": "Use a new unpaid request and keep the daytime grant in place."
+    },
+    {
+      "id": "SCN-07",
+      "title": "Link an existing company",
+      "personId": "P-023",
+      "businessId": "B-004",
+      "premisesId": "PR-004",
+      "ruleId": "R-07",
+      "startsAfter": "",
+      "initialState": "Mirela already directs Venn Health Supplies. Her online account is still separate.",
+      "firstAction": "Choose the company claim service and use the office invitation privately.",
+      "repeat": "Prepare a new invitation for an unlinked copy of the company."
+    },
+    {
+      "id": "SCN-08",
+      "title": "Open a pharmacy in Lydessa",
+      "personId": "P-023",
+      "businessId": "B-004",
+      "premisesId": "PR-005",
+      "ruleId": "R-08",
+      "startsAfter": "E-042",
+      "initialState": "Mirela has a registered company. Her brother Ivo is a pharmacist. The new shop has no licence.",
+      "firstAction": "Apply for the Hill Street site and name Ivo as pharmacist.",
+      "repeat": "Start with an active company, current pharmacist and no published pharmacy at this address."
+    },
+    {
+      "id": "SCN-09",
+      "title": "Deliver beans from Osnor",
+      "personId": "P-005",
+      "businessId": "B-002",
+      "premisesId": "PR-012",
+      "ruleId": "R-09",
+      "startsAfter": "",
+      "initialState": "Orra and Aurin have beans to sell. The cooperative collects them in Osnor.",
+      "firstAction": "Follow the harvest to the collection point.",
+      "repeat": "Choose the same farm and a fresh consignment."
+    },
+    {
+      "id": "SCN-10",
+      "title": "Replace an island identity card",
+      "personId": "P-010",
+      "businessId": "",
+      "premisesId": "PR-016",
+      "ruleId": "R-10",
+      "startsAfter": "",
+      "initialState": "Halvi needs a replacement card. The visiting team depends on the ferry.",
+      "firstAction": "Check the next outreach date at the nursing station after rough seas.",
+      "repeat": "Return to the delayed visit with no application submitted."
+    }
+  ],
+  "caseSteps": [
+    {
+      "eventId": "E-021",
+      "scenarioId": "SCN-01",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-022",
+      "scenarioId": "SCN-01",
+      "staffId": "STF-02",
+      "action": "issue"
+    },
+    {
+      "eventId": "E-023",
+      "scenarioId": "SCN-02",
+      "staffId": "",
+      "action": "share"
+    },
+    {
+      "eventId": "E-024",
+      "scenarioId": "SCN-02",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-025",
+      "scenarioId": "SCN-02",
+      "staffId": "STF-03",
+      "action": "allocate"
+    },
+    {
+      "eventId": "E-026",
+      "scenarioId": "SCN-03",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-027",
+      "scenarioId": "SCN-03",
+      "staffId": "STF-07",
+      "action": "refuse"
+    },
+    {
+      "eventId": "E-028",
+      "scenarioId": "SCN-03",
+      "staffId": "STF-07",
+      "action": "record"
+    },
+    {
+      "eventId": "E-029",
+      "scenarioId": "SCN-04",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-030",
+      "scenarioId": "SCN-04",
+      "staffId": "STF-05",
+      "action": "question"
+    },
+    {
+      "eventId": "E-031",
+      "scenarioId": "SCN-04",
+      "staffId": "",
+      "action": "reply"
+    },
+    {
+      "eventId": "E-032",
+      "scenarioId": "SCN-04",
+      "staffId": "STF-05",
+      "action": "register"
+    },
+    {
+      "eventId": "E-033",
+      "scenarioId": "SCN-04",
+      "staffId": "STF-05",
+      "action": "appoint"
+    },
+    {
+      "eventId": "E-034",
+      "scenarioId": "SCN-04",
+      "staffId": "",
+      "action": "save"
+    },
+    {
+      "eventId": "E-035",
+      "scenarioId": "SCN-05",
+      "staffId": "",
+      "action": "share"
+    },
+    {
+      "eventId": "E-036",
+      "scenarioId": "SCN-05",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-037",
+      "scenarioId": "SCN-05",
+      "staffId": "STF-04",
+      "action": "grant"
+    },
+    {
+      "eventId": "E-038",
+      "scenarioId": "SCN-06",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-039",
+      "scenarioId": "SCN-06",
+      "staffId": "",
+      "action": "pay"
+    },
+    {
+      "eventId": "E-040",
+      "scenarioId": "SCN-06",
+      "staffId": "STF-04",
+      "action": "refuse"
+    },
+    {
+      "eventId": "E-041",
+      "scenarioId": "SCN-07",
+      "staffId": "",
+      "action": "claim"
+    },
+    {
+      "eventId": "E-042",
+      "scenarioId": "SCN-07",
+      "staffId": "STF-06",
+      "action": "link"
+    },
+    {
+      "eventId": "E-043",
+      "scenarioId": "SCN-08",
+      "staffId": "",
+      "action": "submit"
+    },
+    {
+      "eventId": "E-044",
+      "scenarioId": "SCN-08",
+      "staffId": "STF-10",
+      "action": "check"
+    },
+    {
+      "eventId": "E-045",
+      "scenarioId": "SCN-08",
+      "staffId": "STF-09",
+      "action": "inspect"
+    },
+    {
+      "eventId": "E-046",
+      "scenarioId": "SCN-08",
+      "staffId": "STF-10",
+      "action": "propose"
+    },
+    {
+      "eventId": "E-047",
+      "scenarioId": "SCN-08",
+      "staffId": "STF-08",
+      "action": "issue"
+    },
+    {
+      "eventId": "E-015",
+      "scenarioId": "SCN-09",
+      "staffId": "",
+      "action": "collect"
+    },
+    {
+      "eventId": "E-048",
+      "scenarioId": "SCN-09",
+      "staffId": "",
+      "action": "deliver"
+    },
+    {
+      "eventId": "E-009",
+      "scenarioId": "SCN-10",
+      "staffId": "",
+      "action": "delay"
+    },
+    {
+      "eventId": "E-010",
+      "scenarioId": "SCN-10",
+      "staffId": "STF-11",
+      "action": "receive"
+    },
+    {
+      "eventId": "E-011",
+      "scenarioId": "SCN-10",
+      "staffId": "STF-11",
+      "action": "submit"
     }
   ],
   "districts": [

@@ -1,0 +1,5 @@
+id,name,form,activity,premisesId,startingStatus
+B-001,Corgan Produce,sole trader,Vegetables at Marindi Market Hall,PR-001,trading
+B-002,Salvane Family Farm,partnership,Beans and seasonal vegetables for the cooperative,PR-002,trading
+B-003,Santos Lunch Counter Ltd,limited company,Prepared lunches for market customers,PR-003,proposed
+B-004,Venn Health Supplies Ltd,limited company,Retail health supplies in Lydessa,PR-004,registered

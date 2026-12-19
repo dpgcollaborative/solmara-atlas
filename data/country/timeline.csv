@@ -7,15 +7,43 @@ E-005,2025-02-11,history,Cyclone shelter,P-014,SC-006,Belvina helps open the sch
 E-006,2025-12-05,history,School leaver,P-017,SC-007,Veran finishes secondary school in Navaro.
 E-007,2026-01-26,scenario,First term,P-003,SC-001,Lina starts her first term at Marindi Primary.
 E-008,2026-02-03,scenario,Marindi birth,P-001,HC-001,Aurela sees Elvessa for an antenatal visit and they plan a hospital delivery.
+E-026,2026-02-04,scenario,Declare a new address,P-018,,Favina declares Orchard Lane as her address but leaves out the house number.
+E-027,2026-02-05,scenario,Declare a new address,P-018,,Home Affairs refuses the declaration and explains which detail is missing.
 E-009,2026-02-09,scenario,Island identity,P-010,ID-004,Rough seas delay the visiting team. Halvi checks the next visit date at the nursing station.
+E-028,2026-02-09,scenario,Declare a new address,P-018,,Favina files again with number 6. Home Affairs records the declaration. The population register stays unchanged.
 E-010,2026-02-16,scenario,Island identity,P-010,ID-004,The team arrives and takes Halvi’s card replacement application offline.
 E-011,2026-02-17,scenario,Island identity,P-010,ID-003,Staff return to Carrowen Harbour and submit the application.
 E-012,2026-03-12,scenario,Marindi birth,P-001,HF-002,Elvessa gives birth to Nela Corgan. The hospital notifies the registrar.
 E-013,2026-03-17,scenario,Marindi birth,P-001,PS-002,Orlan registers Nela’s birth after checking the declaration.
 E-014,2026-03-24,scenario,Marindi birth,P-001,SW-001,Lisvena helps Elvessa update her household and apply for child support. The decision is pending.
 E-015,2026-04-07,scenario,Market supplier,P-005,AG-001,Orra delivers beans to the cooperative for its next consignment to Marindi.
+E-048,2026-04-08,scenario,Market supplier,P-005,AG-001,The cooperative sends Orra’s beans to Elvessa for sale in Marindi.
 E-016,2026-04-10,scenario,Market supplier,P-012,MK-001,Marindi Santos buys beans from Elvessa to test a recipe for the lunch counter.
 E-017,2026-04-14,scenario,Market supplier,P-012,BK-001,Marindi Santos asks what she will need to open a business account.
+E-029,2026-04-20,scenario,Register a lunch counter,P-012,,Marindi applies to register Santos Lunch Counter Ltd.
+E-030,2026-04-21,scenario,Register a lunch counter,P-012,,The registrar asks who can receive official notices.
+E-031,2026-04-22,scenario,Register a lunch counter,P-012,,Marindi names herself as the contact on the same filing.
+E-032,2026-04-23,scenario,Register a lunch counter,P-012,,The registrar approves the filing. The Companies Office issues a company number.
+E-033,2026-04-24,scenario,Register a lunch counter,P-012,,The registrar records Marindi’s appointment as director.
+E-034,2026-04-28,scenario,Register a lunch counter,P-012,,Marindi saves the company registration in her wallet.
+E-035,2026-04-28,scenario,Apply for a premises permit,P-012,MK-001,Marindi shares the registered name and number. She has yet to apply.
+E-036,2026-04-28,scenario,Apply for a premises permit,P-012,MK-001,She reviews the details and submits one application for counter 4.
 E-018,2026-05-04,scenario,First pension,P-004,SW-001,The welfare office approves Mira’s Old-Age Social Pension after checking her age and population number and confirming she receives no contributory pension.
+E-037,2026-05-04,scenario,Apply for a premises permit,P-012,PS-007,The officer checks the company and Marindi’s authority. The map shows the daytime grant for 2027.
+E-038,2026-05-07,scenario,Resolve a booking conflict,P-012,MK-001,Marindi asks to use the counter for an evening supper.
+E-039,2026-05-08,scenario,Resolve a booking conflict,P-012,MK-001,"The simulated checkout confirms payment of 1,200 stelo. The request awaits review."
+E-040,2026-05-11,scenario,Resolve a booking conflict,P-012,PS-007,The officer refuses the evening slot. The daytime grant for 2027 stays unchanged.
 E-019,2026-05-29,scenario,First pension,P-004,BK-001,"The bank credits Mira’s account with her first 1,600 stelo payment from the treasury."
 E-020,2026-05-30,scenario,First pension,P-004,AT-002,Mira withdraws 400 stelo at the market hall ATM.
+E-021,2026-06-01,scenario,Trade at Marindi Market Hall,P-001,MK-001,Elvessa submits her application for the July market period.
+E-022,2026-06-03,scenario,Trade at Marindi Market Hall,P-001,MK-001,The council issues a trading permit for July through December.
+E-023,2026-07-01,scenario,Request storage for a stall,P-001,MK-001,Elvessa shares her trading permit and saves a locker request as a draft.
+E-024,2026-07-02,scenario,Request storage for a stall,P-001,MK-001,She requests a small locker for her scales and folding crates.
+E-025,2026-07-03,scenario,Request storage for a stall,P-001,MK-001,The council checks the permit and assigns locker 7 until December.
+E-041,2026-08-03,scenario,Link an existing company,P-023,,Mirela claims access to the company using the invitation from the office.
+E-042,2026-08-04,scenario,Link an existing company,P-023,,The clerk confirms the account link. The existing director appointment stays unchanged.
+E-043,2026-08-10,scenario,Open a pharmacy in Lydessa,P-023,,Mirela applies to open Lydessa Hill Pharmacy with Ivo as pharmacist.
+E-044,2026-08-11,scenario,Open a pharmacy in Lydessa,P-023,,The Ministry checks the company and Ivo’s registration and books an inspection.
+E-045,2026-08-14,scenario,Open a pharmacy in Lydessa,P-023,,The inspector records a successful visit to 5 Hill Street.
+E-046,2026-08-17,scenario,Open a pharmacy in Lydessa,P-023,,The licensing officer sends the inspection and proposal for independent review.
+E-047,2026-08-18,scenario,Open a pharmacy in Lydessa,P-023,,An independent reviewer approves the 2027 licence. The pharmacy joins the public list and the company hires Ivo.

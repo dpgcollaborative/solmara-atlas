@@ -71,6 +71,10 @@ class MapTests(unittest.TestCase):
         }
         narrative.update(p["role"] for p in data["people"])
         narrative.update(e["event"] for e in data["events"])
+        narrative.update(s["role"] for s in data["staff"])
+        narrative.update(
+            s[field] for s in data["scenarios"] for field in ("title", "initialState")
+        )
         narrative.update(z["livelihoods"] for z in data["zones"].values())
         sites = {s[k] for s in data["sites"] for k in ("services", "access")}
         for name, expected in (("site", sites), ("resident", narrative)):

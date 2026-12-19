@@ -1,0 +1,18 @@
+id,name,address,settlementId,siteId,unit
+PR-001,Corgan Produce,"1 Market Square, Marindi",ST-0516,MK-001,Stall 12
+PR-002,Salvane Family Farm,"3 Terrace Lane, Osnor",ST-0325,,
+PR-003,Santos registered office,"14 Market Road, Marindi",ST-0516,,
+PR-004,Venn Health Supplies,"22 North Road, Lydessa",ST-0238,,
+PR-005,Lydessa Hill Pharmacy,"5 Hill Street, Lydessa",ST-0238,,
+PR-006,Produce storage,"1 Market Square, Marindi",ST-0516,MK-001,Locker 7
+PR-007,Favina Peravel’s rented home,"6 Orchard Lane, Marindi",ST-0516,,
+PR-008,Marindi Municipal Permits Office,"9 Registry Road, Marindi",ST-0516,PS-007,
+PR-009,Companies Office,"2 Port Avenue, Navaro",ST-0649,,
+PR-010,Home Affairs district desk,"11 Registry Road, Marindi",ST-0516,,
+PR-011,Ministry of Health licensing desk,"7 North Road, Lydessa",ST-0238,,
+PR-012,Osnor Collection Point,"8 Cooperative Road, Osnor",ST-0325,AG-001,
+PR-013,Pyr National ID Outreach,"1 Landing Road, Pyr Village",ST-0739,ID-004,
+PR-014,Carrowen National ID Centre,"3 Ferry Road, Carrowen Harbour",ST-0271,ID-003,
+PR-015,Market administration,"1 Market Square, Marindi",ST-0516,MK-001,Council desk
+PR-016,Pyr Nursing Station,"2 Landing Road, Pyr Village",ST-0739,HF-012,
+SOL-PRM-001,Marindi Market Hall,"1 Market Square, Marindi",ST-0516,MK-001,Counter 4

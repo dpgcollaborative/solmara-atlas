@@ -1,0 +1,12 @@
+id,name,officeCode,role,reportsTo,workplaceId,responsibility
+STF-01,Nela Veyran,MMC,Council supervisor,,PR-008,Assign the council caseload and resolve conflicting bookings
+STF-02,Sorin Palves,MMC,Market officer,STF-01,PR-015,Check the goods and trading period and decide the market permit
+STF-03,Alva Tiren,MMC,Storage officer,STF-01,PR-015,Check the permit and allocate a locker
+STF-04,Aurin Belcaren,MMC,Premises officer,STF-01,PR-008,"Review company checks, conditions and any fee before deciding"
+STF-05,Ysel Havrik,CO,Company registrar,,PR-009,"Ask for missing details, register companies and record appointments"
+STF-06,Talia Meran,CO,Registry clerk,STF-05,PR-009,Handle account claims without appointing directors
+STF-07,Evan Dorel,MHA,Residence officer,,PR-010,Review addresses and record residence declarations
+STF-08,Lidia Parven,MOH,Licence reviewer,,PR-011,Decide a licence proposal independently of its author
+STF-09,Renan Sorell,MOH,Inspector,STF-08,PR-011,Visit the proposed pharmacy and record the inspection
+STF-10,Mila Norven,MOH,Licensing officer,STF-08,PR-011,Check eligibility and prepare the licence proposal
+STF-11,Elda Sorin,NIA,Outreach officer,,PR-014,Take offline replacement applications and submit them on return

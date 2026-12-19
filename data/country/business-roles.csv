@@ -1,0 +1,10 @@
+id,businessId,personId,role,fromEventId
+BR-001,B-001,P-001,owner,
+BR-002,B-002,P-005,owner,
+BR-003,B-002,P-006,owner,
+BR-004,B-003,P-012,owner,E-032
+BR-005,B-003,P-012,director,E-033
+BR-006,B-004,P-023,owner,
+BR-007,B-004,P-023,director,
+BR-008,B-004,P-024,employee,E-047
+BR-009,B-004,P-024,pharmacist,E-047

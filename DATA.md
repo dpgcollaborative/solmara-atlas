@@ -109,6 +109,7 @@ The first command reads the CSVs, the zone and language assumptions in `indicato
 | [Facilities](data/health/facilities.csv) | All 261 permanent health facilities. Join `settlementId` to gazetteer `place_id` and `communeCode` to ADM3. `refersTo` is another facility `id`. This file includes the 15 facilities on the map |
 | [Catchments](data/health/catchments.csv) | Residents of each named place by first-contact facility. The total is 1,318,200 |
 | [Staffing](data/health/staffing.csv) | Midwives and nurses for each facility |
+| [Hospital access](data/health/hospital-access.csv) | Minutes from each commune seat to the nearest of all 14 hospitals. The older travel samples know five |
 | [Coverage](data/health/coverage.csv), [rates](data/health/condition-rates.csv), [seasonality](data/health/seasonality.csv), [reporting](data/health/reporting.csv) and [vaccine supply](data/health/vaccine-supply.csv) | Assumptions for generating health data. Join `zone` to the gazetteer |
 | [Stories](data/health/stories.csv), [timeline](data/health/timeline.csv) and [staff](data/health/staff.csv) | Join `storyId` to a story, `staffId` to health staff and `siteId` to a facility |
 

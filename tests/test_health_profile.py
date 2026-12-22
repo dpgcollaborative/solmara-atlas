@@ -2,7 +2,9 @@
 
 import csv
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from collections import defaultdict
 from datetime import date
@@ -156,19 +158,40 @@ class HealthProfileTests(unittest.TestCase):
                 midwives[f["districtCode"]] += int(staffing[key]["midwives"])
         load = {d: births[d] / midwives[d] for d in births}
         walk = dict.fromkeys(births, 0)
-        for r in rows("context/travel-times.csv"):
-            if (
-                r["districtCode"] in births
-                and r["destinationType"] == "hospital"
-                and (r["season"], r["mode"]) == ("rainy", "foot")
-                and r["minutes"]
-            ):
-                walk[r["districtCode"]] = max(
-                    walk[r["districtCode"]], int(r["minutes"])
-                )
+        places = {
+            p["place_id"]: p for p in rows("administrative/solmara-gazetteer.csv")
+        }
+        for r in rows("health/hospital-access.csv"):
+            district = places[r["settlementId"]]["district_code"]
+            if district in births and r["season"] == "rainy" and r["minutes"]:
+                if r["mode"] == "mixed":
+                    walk[district] = max(walk[district], int(r["minutes"]))
         self.assertEqual(max(load, key=load.get), "XS-0103")
         self.assertEqual(max(births, key=births.get), "XS-0303")
         self.assertEqual(max(walk, key=walk.get), "XS-0302")
+
+    def test_hospital_access_covers_every_commune_seat(self):
+        access = rows("health/hospital-access.csv")
+        self.assertEqual(len(access), 66 * 2 * 2)
+        for r in access:
+            self.assertEqual(bool(r["minutes"]), bool(r["hospitalId"]))
+            if r["hospitalId"]:
+                self.assertIn("hospital", self.facilities[r["hospitalId"]]["level"])
+        quickest = {
+            (r["settlementId"], r["season"], r["mode"]): r["minutes"] for r in access
+        }
+        self.assertEqual(quickest["ST-0516", "dry", "foot"], "0")
+        with tempfile.TemporaryDirectory() as temp:
+            script = ROOT / "scripts/build_hospital_access.py"
+            subprocess.run(
+                [sys.executable, "-B", str(script), "--output", temp],
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(
+                (Path(temp) / "hospital-access.csv").read_bytes(),
+                (ROOT / "data/health/hospital-access.csv").read_bytes(),
+            )
 
     def test_guide_links_and_wording(self):
         text = (ROOT / "HEALTH.md").read_text(encoding="utf-8")

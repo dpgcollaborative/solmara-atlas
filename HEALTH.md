@@ -14,7 +14,7 @@ This page describes the health network and the figures behind such stories. **Ev
 - **Ten remote health centres** have a midwife and a small delivery room, marked `planned-delivery`.
 - **Ridgegate** is the busiest nursing station by far. It is the first stop for 11,022 people.
 
-[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility.
+[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
 
 Hospitals in Eastmere, Lydessa, Salvet Quay and Vestrel are new to the list. The older health centre in each of those towns still shows the referral used in the [travel examples](DATA.md#service-and-access-scenarios).
 
@@ -56,16 +56,17 @@ Each [story](data/health/stories.csv) starts with a person and a question. The [
 
 **SCN-37 · Too good to be true.** Odrena reports 130 first antenatal visits in September 2025. A place that size has about 14 a month. *The surprise:* the paper form says 13. One extra zero moved the whole district.
 
-**SCN-38 · Where to put the next midwife.** Brenholm has the most births for each midwife. Carrowen has the most births. Orivale has the longest walk to a hospital. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
+**SCN-38 · Where to put the next midwife.** Brenholm has the most births for each midwife. Carrowen has the most births. Orivale has the longest trip to a hospital, from Murek in the hills. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
 
 Keep health details out of the other stories. The registrar needs the facts of a birth, never a test result. The welfare office needs no health record at all.
 
 ## Change it
 
-Edit the CSV files for the assumptions and stories. Facilities, catchments and staffing come from a script with a fixed seed, so it writes the same files every time:
+Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing and hospital access come from two scripts. The first uses a fixed seed, so it writes the same files every time:
 
 ```sh
 python3 -B scripts/build_health_facilities.py
+python3 -B scripts/build_hospital_access.py
 python3 -B -m unittest discover -s tests
 ```
 

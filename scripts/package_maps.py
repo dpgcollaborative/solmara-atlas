@@ -91,6 +91,7 @@ def package():
                         ".js",
                         ".css",
                         ".png",
+                        ".svg",
                         ".txt",
                     }
                 ):

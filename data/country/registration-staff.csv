@@ -1,0 +1,59 @@
+id,personId,givenName,familyName,officeCode,role,reportsTo,siteId,responsibility
+STF-12,,Rosvela,Dalmarin,CRPD,Registrar General,,CR-017,Lead the department and set registration policy
+STF-13,,Dimaro,Galdene,CRPD,Operations manager,STF-12,CR-017,Follow registration figures and support slow offices
+STF-14,,Elvaro,Mork,CRPD,National system administrator,STF-12,CR-017,"Manage offices, users and settings"
+STF-15,,Valmar,Dorv,CRPD,Provincial registrar,STF-12,CR-018,Supervise registrars and approve escalated records
+STF-16,,Belvar,Severan,CRPD,System administrator,STF-15,CR-018,Manage users in the province
+STF-17,,Talvena,Ilvaren,CRPD,Provincial registrar,STF-12,CR-019,Supervise registrars and approve escalated records
+STF-18,,Casena,Ostrevan,CRPD,System administrator,STF-17,CR-019,Manage users in the province
+STF-19,,Amvera,Gorr,CRPD,Provincial registrar,STF-12,CR-020,Supervise registrars and approve escalated records
+STF-20,,Savenna,Lyrane,CRPD,System administrator,STF-19,CR-020,Manage users in the province
+STF-21,,Lisvar,Tavernel,CRPD,Provincial registrar,STF-12,CR-021,Supervise registrars and approve escalated records
+STF-22,,Maravel,Calverin,CRPD,System administrator,STF-21,CR-021,Manage users in the province
+STF-23,,Rosvan,Marvelle,CRPD,Registrar,STF-21,PS-001,"Check declarations, register events and issue certificates"
+STF-24,P-021,Orlan,Aldaven,CRPD,Registrar,STF-17,PS-002,"Check declarations, register events and issue certificates"
+STF-25,,Galessa,Grisk,CRPD,Registrar,STF-15,PS-003,"Check declarations, register events and issue certificates"
+STF-26,,Kesh,Bryth,CRPD,Registrar,STF-19,PS-004,"Check declarations, register events and issue certificates"
+STF-27,,Delka,Telgar,CRPD,Registrar,STF-19,PS-005,"Check declarations, register events and issue certificates"
+STF-28,,Morv,Corvalen,CRPD,Registrar,STF-17,PS-006,"Check declarations, register events and issue certificates"
+STF-29,,Peravia,Mendaris,CRPD,Registrar,STF-21,PS-010,"Check declarations, register events and issue certificates"
+STF-30,,Telk,Norrin,CRPD,Registrar,STF-15,CR-002,"Check declarations, register events and issue certificates"
+STF-31,,Hesra,Gessaro,CRPD,Registrar,STF-17,CR-003,"Check declarations, register events and issue certificates"
+STF-32,,Orlena,Pallarin,CRPD,Registrar,STF-19,CR-004,"Check declarations, register events and issue certificates"
+STF-33,,Ilvaro,Lovaris,CRPD,Registrar,STF-21,CR-005,"Check declarations, register events and issue certificates"
+STF-34,,Valessa,Felvarine,CRPD,Registrar,STF-15,CR-006,"Check declarations, register events and issue certificates"
+STF-35,,Favian,Orsaline,CRPD,Registrar,STF-17,CR-007,"Check declarations, register events and issue certificates"
+STF-36,,Nevisa,Valdrane,CRPD,Registrar,STF-17,CR-008,"Check declarations, register events and issue certificates"
+STF-37,,Yrrin,Ferovan,CRPD,Registrar,STF-19,CR-009,"Check declarations, register events and issue certificates"
+STF-38,,Maravo,Vescarin,CRPD,Registrar,STF-21,CR-010,"Check declarations, register events and issue certificates"
+STF-39,,Nesvar,Estravel,CRPD,Registrar,STF-21,CR-011,"Check declarations, register events and issue certificates"
+STF-40,,Divella,Belcaren,CRPD,Registrar,STF-21,CR-012,"Check declarations, register events and issue certificates"
+STF-41,,Talvo,Elmarin,CRPD,Registrar,STF-21,CR-013,"Check declarations, register events and issue certificates"
+STF-42,,Savren,Ennek,CRPD,Registrar,STF-21,CR-014,"Check declarations, register events and issue certificates"
+STF-43,,Corvan,Ulvessa,CRPD,Registrar,STF-21,CR-015,"Check declarations, register events and issue certificates"
+STF-44,,Peravo,Rovaline,CRPD,Registrar,STF-21,CR-016,"Check declarations, register events and issue certificates"
+STF-45,,Verenna,Nevarin,CRPD,Registration officer,STF-23,PS-001,Take declarations at the counter and prepare them for the registrar
+STF-46,,Ilvara,Quessane,CRPD,Registration officer,STF-24,PS-002,Take declarations at the counter and prepare them for the registrar
+STF-47,,Delvan,Davesse,CRPD,Registration officer,STF-25,PS-003,Take declarations at the counter and prepare them for the registrar
+STF-48,,Fyra,Dalmarin,CRPD,Registration officer,STF-26,PS-004,Take declarations at the counter and prepare them for the registrar
+STF-49,,Tolva,Narv,CRPD,Registration officer,STF-27,PS-005,Take declarations at the counter and prepare them for the registrar
+STF-50,,Bryla,Varr,CRPD,Registration officer,STF-28,PS-006,Take declarations at the counter and prepare them for the registrar
+STF-51,,Rosvela,Galdene,CRPD,Registration officer,STF-29,PS-010,Take declarations at the counter and prepare them for the registrar
+STF-52,,Lytha,Caskel,CRPD,Registration officer,STF-31,CR-003,Take declarations at the counter and prepare them for the registrar
+STF-53,,Dimaro,Severan,CRPD,Registration officer,STF-33,CR-005,Take declarations at the counter and prepare them for the registrar
+STF-54,,Elvaro,Ilvaren,CRPD,Community registration worker,STF-25,CR-001,Take birth and death declarations during outreach visits
+STF-55,,Lorr,Tursk,CRPD,Community registration worker,STF-26,PS-008,Take birth and death declarations during outreach visits
+STF-56,,Kesra,Orrek,CRPD,Community registration worker,STF-28,PS-009,Take birth and death declarations during outreach visits
+STF-57,,Valmar,Ostrevan,CRPD,Embassy official,STF-12,CR-022,Take declarations from Solmarans abroad
+STF-58,,Belvar,Lyrane,CRPD,Embassy official,STF-12,CR-022,Take declarations from Solmarans abroad
+STF-59,,Talvena,Tavernel,MOH,Health records administrator,,HF-001,Follow up notifications sent to civil registration
+STF-60,,Casena,Calverin,MOH,Hospital registration clerk,STF-59,HF-001,Notify births and deaths to civil registration
+STF-61,,Amvera,Marvelle,MOH,Health records administrator,,HF-002,Follow up notifications sent to civil registration
+STF-62,,Savenna,Corvalen,MOH,Hospital registration clerk,STF-61,HF-002,Notify births and deaths to civil registration
+STF-63,,Lisvar,Mendaris,MOH,Health records administrator,,HF-003,Follow up notifications sent to civil registration
+STF-64,,Maravel,Hollek,MOH,Hospital registration clerk,STF-63,HF-003,Notify births and deaths to civil registration
+STF-65,,Gyra,Helk,MOH,Health records administrator,,HF-004,Follow up notifications sent to civil registration
+STF-66,,Bryk,Gessaro,MOH,Hospital registration clerk,STF-65,HF-004,Notify births and deaths to civil registration
+STF-67,,Corra,Vesk,MOH,Health records administrator,,HF-008,Follow up notifications sent to civil registration
+STF-68,,Yssa,Kesk,MOH,Hospital registration clerk,STF-67,HF-008,Notify births and deaths to civil registration
+STF-69,P-022,Aurela,Aldaven,MOH,Midwife,,HC-001,Provide antenatal and postnatal care and notify home births

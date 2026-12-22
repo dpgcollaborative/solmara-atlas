@@ -84,6 +84,34 @@ In QGIS enable **Demo context → Facility trips → All facility trips (select 
 
 Zoom in to see [blocks and parks](data/country/blocks.geojson) and [roof groups](data/country/roofs.geojson). The extra detail illustrates settlement patterns, especially around Marindi. Use the household and site records for counts and locations. Gaps between blocks suggest lanes. Only the mapped roads, paths, crossings and walking approaches determine travel times.
 
+## Civil registration
+
+These tables describe population, registration offices, staff, codes and formats. Every figure is modelled. All are dated 1 January 2026 unless a row gives another year.
+
+| File | How to use it |
+| --- | --- |
+| [Facts](data/country/facts.csv) | Country codes, calling code, currency, time zone and domain, one per row |
+| [Formats](data/country/formats.csv) | A pattern, two valid examples and one invalid example for each number. `issuer` joins to the institution code |
+| [Population by age](data/country/population-by-age.csv) | Residents by sex and five-year age band. Filter `admLevel` first, then join `areaCode` to the area code. Adding all levels counts everyone four times |
+| [Population by year](data/country/population-by-year.csv) | Residents by sex on 1 January of each year from 2007 to 2026, with estimated births |
+| [Registration coverage](data/country/registration-coverage.csv) | Estimated births, births registered within one year, and children under five whose birth is registered |
+| [Registration offices](data/country/registration-offices.csv) | The 11 permanent offices missing from the map, the headquarters, four provincial offices and an embassy desk. `responsibleArea` is the area each one serves |
+| [Registration staff](data/country/registration-staff.csv) | Staff at registration offices and at the hospitals that notify births. `siteId` joins to an office here or to a [service](data/country/services.csv). `personId` marks someone who is also a [resident](data/country/people.csv) |
+
+**How the figures are made.** The national table by age and sex is in [age-bands.csv](data/country/age-bands.csv). [Zone rates](data/country/zone-rates.csv) give births and registration by type of place. Communes with higher birth rates receive more children and fewer older residents. Every table is then rounded so that communes add up to districts, provinces and the country.
+
+**Earlier years.** The model takes growth of 1.1% a year in every area, which is births minus deaths in 2026. It holds births at 23,728 a year, because the age bands from 0 to 19 are nearly equal in size. The birth rate therefore falls from 22.2 per 1,000 in 2007 to 18.0 in 2026. The series ignores migration, storms and boundary changes.
+
+**Two coverage figures.** Nationally 90.2% of births are registered within one year. Among children under five 91.0% are registered, because some families register late. The five highland communes have the lowest figures. Births recorded in a health facility are a third number and belong to the health system.
+
+**Offices.** With the 11 permanent offices on the map, the new ones match the count for each district. New offices stand in the largest communes that had none. Navaro city holds three of its district’s five. The headquarters and the provincial offices supervise others and have no counter, so the total of 22 leaves them out. Coordinates are those of the settlement. The map, the trip tables and the QGIS files do not show these offices yet.
+
+**Numbers for people.** The population number and the national ID number are different identifiers. A newborn has neither when the hospital notifies the birth. The registrar issues the birth registration number.
+
+**Symbols.** The [flag](assets/symbols/solmara-flag.svg) and [emblem](assets/symbols/solmara-emblem.svg) are proposed designs. The three peaks stand for the three islands.
+
+Run `python3 -B scripts/build_population.py` after changing the gazetteer, the age bands or the zone rates.
+
 ## Rebuild the downloads
 
 Run the following from the source repository. Use the Python bundled with QGIS 4.4 for `build_landuse.py` and `build_qgis.py`. Keep the QGIS project closed during the refresh.

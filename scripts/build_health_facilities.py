@@ -1,6 +1,7 @@
 """Place every hospital, health centre and nursing station in the district totals.
 
-The 15 facilities already named in the atlas keep their ids and values. The
+Writes the facilities, their catchments and their staff to data/health. The
+15 facilities already named in the atlas keep their ids and values. The
 script adds the others, then gives every resident one first-contact facility.
 Straight-line distances are used because small places have no mapped roads.
 """
@@ -471,6 +472,24 @@ class Network:
             f["catchmentPopulation"] = load[f["id"]]
         return sorted(rows, key=lambda r: (r["placeId"], r["facilityId"]))
 
+    def staffing(self):
+        """Give each facility midwives and nurses that suit its size."""
+        for f in self.facilities:
+            rng = Random(f"{SEED}/{f['id']}/staff")
+            people = f["catchmentPopulation"]
+            if f["level"] == "referral-hospital":
+                midwives, nurses = 42, 180
+            elif f["level"] == "district-hospital":
+                midwives, nurses = rng.randint(8, 14), rng.randint(38, 70)
+            elif f["level"] == "health-centre":
+                midwives, nurses = (
+                    max(1, round(people / 6000)),
+                    2 + round(people / 3000),
+                )
+            else:
+                midwives, nurses = int(people > 2500), 1 + int(people > 3500)
+            yield {"facilityId": f["id"], "midwives": midwives, "nurses": nurses}
+
     def rows(self):
         for f in self.facilities:
             place = self.places[f["settlementId"]]
@@ -504,3 +523,4 @@ if __name__ == "__main__":
     links = network.catchments()
     write(args.output / "facilities.csv", list(network.rows()))
     write(args.output / "catchments.csv", links)
+    write(args.output / "staffing.csv", list(network.staffing()))

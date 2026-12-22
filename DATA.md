@@ -100,6 +100,18 @@ node --test tests/*.js
 
 The first command reads the CSVs, the zone and language assumptions in `indicators.json` and the two translation files. The roof and travel generators use the supplied [network snapshot](data/country/network.json). If origin or site coordinates, roads, crossings or speeds change, refresh that snapshot from the source atlas before running `build_landuse.py` and `build_travel.py`. Add `--app-map /path/to/web/public/map` to the first three commands to copy their viewer assets to a premises web app. To refresh a separate copy of the context project, run `build_qgis.py` with `--directory /path/to/atlas`. With Playwright and Chromium installed, use `node tests/explore.mjs` to check the viewer. Set `SOLMARA_PLAYWRIGHT` to the absolute path of Playwright’s `index.mjs` when using a separate installation.
 
+## Health network
+
+[Health in Solmara](HEALTH.md) explains the network, the assumptions and eight stories. All files are in `data/health`.
+
+| File | How to use it |
+| --- | --- |
+| [Facilities](data/health/facilities.csv) | All 261 permanent health facilities. Join `settlementId` to gazetteer `place_id` and `communeCode` to ADM3. `refersTo` is another facility `id`. This file includes the 15 facilities on the map |
+| [Catchments](data/health/catchments.csv) | Residents of each named place by first-contact facility. The total is 1,318,200 |
+| [Staffing](data/health/staffing.csv) | Midwives and nurses for each facility |
+| [Coverage](data/health/coverage.csv), [rates](data/health/condition-rates.csv), [seasonality](data/health/seasonality.csv), [reporting](data/health/reporting.csv) and [vaccine supply](data/health/vaccine-supply.csv) | Assumptions for generating health data. Join `zone` to the gazetteer |
+| [Stories](data/health/stories.csv), [timeline](data/health/timeline.csv) and [staff](data/health/staff.csv) | Join `storyId` to a story, `staffId` to health staff and `siteId` to a facility |
+
 ## Household economy
 
 The [January 2026 budgets](HOUSEHOLD-ECONOMY.md) use whole stelo (XSL). Join the three files to [households](data/country/households.csv) on `householdId` → `id`. Each household has one budget, one record of opening resources and one or more sources of income.

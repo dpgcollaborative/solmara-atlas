@@ -1,0 +1,7 @@
+id,name,underFivePercent,note
+respiratory,Acute respiratory infection,40,Most visits are mild. Cool dry months bring more cases.
+diarrhoea,Diarrhoea,55,Rises with the first heavy rains.
+malaria,Malaria,25,Low and local. Transmission continues around Lake Indara and the irrigated fields.
+skin,Skin infection,35,Slightly higher in the hot months.
+injury,Injury,15,"Even through the year, with a small rise in the storm months."
+hypertension,High blood pressure follow-up,0,Adults only. Even through the year.

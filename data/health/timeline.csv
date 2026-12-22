@@ -1,0 +1,17 @@
+id,date,phase,storyId,personId,staffId,siteId,event
+E-151,2025-02-14,history,SCN-35,,STF-201,,Divella starts a weekly situation report for the five districts in the path of the cyclone.
+E-152,2025-03-10,history,SCN-35,,STF-201,,The February reports are due. Divella separates the closed facilities from the ones that are only late.
+E-153,2025-09-02,history,SCN-36,,STF-208,HF-055,Porters bring the last measles vaccine before the rains to Fenyr.
+E-154,2025-10-07,history,SCN-37,,STF-205,HF-085,Nevisa enters the September report and types 130 first antenatal visits. The paper form says 13.
+E-155,2025-10-31,history,SCN-36,,STF-208,HF-055,The stock in Fenyr falls below the reorder level. No order is sent.
+E-156,2025-12-31,history,SCN-36,,STF-208,HF-055,Dyvo uses the last dose of measles vaccine.
+E-157,2026-02-09,scenario,SCN-33,,STF-206,HF-012,The crossing is cancelled again and the vaccine for Pyr stays in Carrowen Harbour.
+E-158,2026-02-17,scenario,SCN-32,P-019,,HC-001,Favina brings Casimo’s vaccination card. Aurela records the foreign doses and gives the missing measles vaccine.
+E-159,2026-03-12,scenario,SCN-31,P-001,STF-203,HF-002,Verenna attends the birth of Nela Corgan and records it at the hospital.
+E-160,2026-03-16,scenario,SCN-34,,STF-204,HF-096,Tolva sends the weekly report from Talmera. It is above the alert level.
+E-161,2026-03-17,scenario,SCN-32,P-019,,HC-001,Casimo has his second measles vaccine and the plan is complete.
+E-162,2026-03-20,scenario,SCN-34,,STF-202,HF-096,"Corvan’s team visits Talmera, tests households near the lake and brings bed nets."
+E-163,2026-03-24,scenario,SCN-36,,STF-209,HF-055,Peravia sends porters to Fenyr with a new supply of vaccine.
+E-164,2026-04-21,scenario,SCN-33,,STF-206,HF-012,Ruvi’s team crosses to Pyr and vaccinates children who missed a dose.
+E-165,2026-04-23,scenario,SCN-31,P-001,,HC-001,Aurela gives Nela her first vaccines at six weeks and notes that the birth is registered.
+E-166,2026-05-11,scenario,SCN-38,,STF-201,,"Divella and the district managers compare Brenholm, Orivale and Carrowen for one midwife post."

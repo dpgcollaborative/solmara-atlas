@@ -48,7 +48,7 @@ Each [story](data/health/stories.csv) starts with a person and a question. The [
 
 **SCN-33 · The children the ferry missed.** Rough seas stop supplies for Pyr from January to March. Fewer children are vaccinated, although the nurse is at her post every day. *The surprise:* one April visit reaches many of them, and the list shows exactly who is still waiting.
 
-**SCN-34 · Fever after the rains.** In the week of 9 March malaria cases in Talmera pass the alert level. *The surprise:* the district total still looks normal. You find it only when you look commune by commune.
+**SCN-34 · Fever after the rains.** In the week of 9 March malaria cases in Talmera pass the alert level. *The surprise:* the whole district line rises, yet the rest of the valley has an ordinary season. You see that only when you look commune by commune.
 
 **SCN-35 · The storm.** After the cyclone of 11 February 2025 many facilities fall silent in five districts. *The surprise:* most were open and could not send a report. A missing report is a question.
 
@@ -56,7 +56,7 @@ Each [story](data/health/stories.csv) starts with a person and a question. The [
 
 **SCN-37 · Too good to be true.** Odrena reports 130 first antenatal visits in September 2025. A place that size has about 14 a month. *The surprise:* the paper form says 13. One extra zero moved the whole district.
 
-**SCN-38 · Where to put the next midwife.** Brenholm has the most births for each midwife. Carrowen has the most births. Orivale has the longest trip to a hospital, from Murek in the hills. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
+**SCN-38 · Where to put the next midwife.** Brenholm has the most births for each midwife. Carrowen has the most births. Orivale has the longest mapped trip to a hospital, from Murek in the hills. Corga in Carrowen has no mapped route at all. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
 
 Keep health details out of the other stories. The registrar needs the facts of a birth, never a test result. The welfare office needs no health record at all.
 

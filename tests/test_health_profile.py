@@ -113,12 +113,19 @@ class HealthProfileTests(unittest.TestCase):
                 key = self.facilities[key]["refersTo"]
             served[key] += int(f["catchmentPopulation"])
             if f["level"] == "health-centre" and "planned-delivery" in f["services"]:
-                # A delivery room is open day and night.
+                # One midwife cannot always be on call.
                 self.assertGreaterEqual(staffing[f["id"]], 2, f["id"])
                 served[f["id"]] = communes[f["communeCode"]]
         for key, people in served.items():
             births = people * 23728 / 1318200
             self.assertLess(births / staffing[key], 200, key)
+
+    def test_hospital_nurses_follow_the_beds(self):
+        staffing = {r["facilityId"]: int(r["nurses"]) for r in rows("health/staffing.csv")}
+        for r in rows("health/infrastructure.csv"):
+            if "hospital" in self.facilities[r["facilityId"]]["level"]:
+                ratio = staffing[r["facilityId"]] / int(r["beds"])
+                self.assertTrue(0.85 <= ratio <= 1.5, (r["facilityId"], ratio))
 
     def test_infrastructure_covers_every_facility(self):
         table = {r["facilityId"]: r for r in rows("health/infrastructure.csv")}

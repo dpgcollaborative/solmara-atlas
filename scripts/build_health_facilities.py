@@ -36,6 +36,7 @@ HOSPITALS = ("referral-hospital", "district-hospital")
 # One midwife for each 10,000 people is about 150 births a year in a facility.
 PEOPLE_PER_MIDWIFE = 10000
 BEDS_PER_1000 = 0.6
+FEWEST_HOSPITAL_NURSES = 30  # Enough for every shift in a small hospital.
 # The national hospital keeps beds for other districts. In the capital, adults go to
 # the harbour hospital, and the mother and child hospital is smaller.
 BEDS = {"HF-001": 160, "HF-213": 80, "HF-214": 40}
@@ -394,7 +395,7 @@ class Network:
                 away = min(metres(f["point"], h["point"]) for h in hospitals)
                 if away > 5000:
                     f["services"] += ",stabilisation"
-                # Remote centres have a midwife and a small delivery room.
+                # Centres far from a hospital have a small delivery room.
                 if away > 15000 and f["settlementId"] not in with_midwife:
                     with_midwife.add(f["settlementId"])
                     f["services"] = (
@@ -514,7 +515,11 @@ class Network:
             if f["level"] == "referral-hospital":
                 midwives, nurses = 42, 180
             elif f["level"] == "district-hospital":
-                midwives, nurses = rng.randint(8, 14), rng.randint(38, 70)
+                midwives = rng.randint(8, 14)
+                nurses = max(
+                    FEWEST_HOSPITAL_NURSES,
+                    hospital_beds(f["id"], served) + rng.randint(-4, 6),
+                )
             elif f["level"] == "health-centre":
                 midwives, nurses = (
                     max(1, round(people / 6000)),
@@ -522,7 +527,7 @@ class Network:
                 )
             else:
                 midwives, nurses = int(people > 2500), 1 + int(people > 3500)
-            if f["id"] in served:  # A delivery room is open day and night.
+            if f["id"] in served:  # One midwife cannot always be on call.
                 enough = math.ceil(served[f["id"]] / PEOPLE_PER_MIDWIFE)
                 midwives = max(2, midwives, enough)
             yield {"facilityId": f["id"], "midwives": midwives, "nurses": nurses}
@@ -575,9 +580,7 @@ class Network:
             else:
                 water = rng.choices(("borehole", "rainwater", "carried"), (6, 3, 1))[0]
             if hospital:
-                beds = BEDS.get(f["id"]) or 5 * math.ceil(
-                    served[f["id"]] * BEDS_PER_1000 / 1000 / 5
-                )
+                beds = hospital_beds(f["id"], served)
             else:
                 beds = 2 * midwives_room(served[f["id"]]) if f["id"] in served else 0
             yield {
@@ -601,6 +604,11 @@ class Network:
                 districtCode=place["district_code"],
             )
             yield {k: f[k] for k in FIELDS}
+
+
+def hospital_beds(key, served):
+    """Beds for the people sent to this hospital, in steps of five."""
+    return BEDS.get(key) or 5 * math.ceil(served[key] * BEDS_PER_1000 / 1000 / 5)
 
 
 def midwives_room(people):

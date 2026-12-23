@@ -11,12 +11,12 @@ This page describes the health network and the figures behind such stories. **Ev
 - **Health centres** stand in the larger towns and villages. **Nursing stations** serve smaller places that are far from a centre.
 - **Every commune but one** has a health centre or a nursing station. Nurses walk to Arnyr for a visiting clinic, `HC-003`, which is outside the 261. The records of its 2,898 residents belong to nearby facilities in Vestrel.
 - **Ketterin and Brenholm have no hospital.** Ketterin refers patients to Marindi and Brenholm refers them to Mero Quay.
-- **Ten remote health centres** have a small delivery room for their commune, marked `planned-delivery`. Two to four midwives keep it open day and night.
+- **Ten health centres more than 15 km from a hospital** have a small delivery room for their commune, marked `planned-delivery`. Two to four midwives share the work and are on call at night.
 - **Ridgegate** is the busiest nursing station by far. It is the first stop for 11,022 people.
 
-[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. A delivery room or hospital has at least one midwife for each 10,000 people it serves, or about 150 births a year. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
+[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. A delivery room or hospital has at least one midwife for each 10,000 people it serves, or about 150 births a year. Hospitals have about one nurse for each bed. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
 
-[Infrastructure](data/health/infrastructure.csv) gives beds, power, water and connection for each facility. The 14 hospitals have 890 beds and the ten delivery rooms have 48, about 0.7 for each 1,000 people. A connection follows the [mobile coverage](data/context/mobile-coverage.geojson) of the place. 37 facilities have only a radio, among them Fenyr and Pyr. 53 nursing stations have no running water, and 43 facilities depend on a rural grid that often fails. The 13 facilities in the travel examples keep their published power and connection. The rest are design choices.
+[Infrastructure](data/health/infrastructure.csv) gives beds, power, water and connection for each facility. The 14 hospitals have 890 beds and the ten delivery rooms have 48, about 0.7 for each 1,000 people. Hospitals and facilities in towns and connected zones have steady internet. Elsewhere the connection follows the [mobile coverage](data/context/mobile-coverage.geojson), where it is mapped. 37 facilities have no internet and report by radio or voice call, among them Fenyr and Pyr. 53 nursing stations have no running water, and 43 facilities depend on a rural grid that often fails. The 13 facilities in the travel examples keep their published power and connection. The rest are design choices.
 
 Hospitals in Eastmere, Lydessa, Salvet Quay and Vestrel are new to the list. The older health centre in each of those towns still shows the referral used in the [travel examples](DATA.md#service-and-access-scenarios).
 
@@ -58,7 +58,7 @@ Each [story](data/health/stories.csv) starts with a person and a question. The [
 
 **SCN-37 · Too good to be true.** Odrena reports 130 first antenatal visits in September 2025. A place that size has about 14 a month. *The surprise:* the paper form says 13. One extra zero moved the whole district.
 
-**SCN-38 · Where to put the next midwife.** Brenholm has the most births for each midwife. Carrowen has the most births. Orivale has the longest mapped trip to a hospital, from Murek in the hills. Corga in Carrowen has no mapped route at all. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
+**SCN-38 · Where to put the next midwife.** Three districts ask for the post. Among them, Brenholm has the most births for each midwife, and Carrowen has the most births. Orivale has the longest mapped trip to a hospital, from Murek in the hills. Corga in Carrowen has no mapped route at all. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
 
 Keep health details out of the other stories. The registrar needs the facts of a birth, never a test result. The welfare office needs no health record at all.
 

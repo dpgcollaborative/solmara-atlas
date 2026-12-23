@@ -37,6 +37,7 @@ from qgis.core import (
     QgsVectorLayerSimpleLabeling,
 )
 
+from build_health_map import facilities
 from build_travel import route_coordinates
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -126,6 +127,42 @@ LIVELIHOODS = {
     "remote-highland": ("Highland gardens and livestock", "#867049"),
     "outer-island": ("Island fishing and gardens", "#4776b1"),
 }
+
+
+HEALTH_LEVELS = {
+    "referral-hospital": ("National referral hospital", "#8f1d3f", 5.2),
+    "district-hospital": ("District hospital", "#8f1d3f", 4.4),
+    "health-centre": ("Health centre", "#e0708f", 3.2),
+    "nursing-station": ("Nursing station", "#f9d3dc", 2.3),
+}
+
+
+def refresh_travel(directory):
+    """Copy the published regional travel table and routes into the context package."""
+    crs = osr.SpatialReference()
+    crs.ImportFromEPSG(32744)
+    wgs84 = osr.SpatialReference()
+    wgs84.ImportFromEPSG(4326)
+    wgs84.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    project = osr.CoordinateTransformation(wgs84, crs)
+    package = ogr.Open(str(directory / "solmara-context.gpkg"), 1)
+    for kind in ("times", "routes"):
+        layer = package.GetLayerByName(f"demo_travel_{kind}")
+        path = DATA / f"context/travel-{kind}.geojson"
+        layer.StartTransaction()
+        for fid in [feature.GetFID() for feature in layer]:
+            layer.DeleteFeature(fid)
+        for row in json.loads(path.read_text(encoding="utf-8"))["features"]:
+            feature = ogr.Feature(layer.GetLayerDefn())
+            for field, value in row["properties"].items():
+                if value is not None:
+                    feature.SetField(field, value)
+            geometry = ogr.CreateGeometryFromJson(json.dumps(row["geometry"]))
+            geometry.Transform(project)
+            geometry.FlattenTo2D()
+            feature.SetGeometry(geometry)
+            layer.CreateFeature(feature)
+        layer.CommitTransaction()
 
 
 def create_package(directory, data):
@@ -282,6 +319,21 @@ def create_package(directory, data):
         "Sample services at illustrative positions near their settlements. A shelter can share a school.",
         ogr.wkbPoint,
         [(site, points[site["id"]]) for site in data["sites"]],
+    )
+    table(
+        "health_facilities",
+        "All health facilities",
+        "Every permanent health facility with its beds, staff, power, water and connection.",
+        ogr.wkbPoint,
+        [
+            (record, point({"longitude": x, "latitude": y}))
+            # Later rows are drawn on top, so hospitals come last.
+            for record, (x, y) in sorted(
+                facilities(),
+                key=lambda row: list(HEALTH_LEVELS).index(row[0]["level"]),
+                reverse=True,
+            )
+        ],
     )
     table(
         "homes",
@@ -678,6 +730,17 @@ def extend_project(project, directory, data):
     root.findLayer(sites.id()).setExpanded(True)
     labels(sites, 'CASE WHEN @map_scale < 16000 THEN "name" END')
     service_bookmarks(project, sites)
+    health = add("health_facilities", "All health facilities")
+    health.setRenderer(
+        QgsCategorizedSymbolRenderer(
+            "level",
+            [
+                QgsRendererCategory(level, marker(color, size=size), title)
+                for level, (title, color, size) in HEALTH_LEVELS.items()
+            ],
+        )
+    )
+    labels(health, 'CASE WHEN @map_scale < 60000 THEN "name" END')
     # Reserve space for the counts where sites cluster around a settlement.
     settlements = project.mapLayersByName("Settlements")[0]
     placement = settlements.labeling().settings()
@@ -815,7 +878,16 @@ def extend_project(project, directory, data):
             },
         ),
     ]
-    order[0:0] = [shelters, people, homes, sites, *routes, stories, *tables.values()]
+    order[0:0] = [
+        shelters,
+        people,
+        homes,
+        sites,
+        health,
+        *routes,
+        stories,
+        *tables.values(),
+    ]
     coverage = project.mapLayersByName("Mobile coverage")[0]
     # Show the local land uses and streets clearly at neighbourhood scales.
     coverage.setScaleBasedVisibility(True)
@@ -873,6 +945,7 @@ def build(directory, scratch):
     project = QgsProject.instance()
     for name in (PROJECT, "solmara.gpkg", "solmara-context.gpkg"):
         shutil.copyfile(directory / name, scratch / name)
+    refresh_travel(scratch)
     create_package(scratch, data)
     if not project.read(str(scratch / PROJECT)):
         raise ValueError(project.error())
@@ -909,5 +982,6 @@ if __name__ == "__main__":
         finally:
             QgsProject.instance().clear()
             app.exitQgis()
-        shutil.copyfile(scratch / PACKAGE, directory / PACKAGE)
+        for name in (PACKAGE, "solmara-context.gpkg"):
+            shutil.copyfile(scratch / name, directory / name)
         shutil.copyfile(scratch / "portable.qgz", directory / PROJECT)

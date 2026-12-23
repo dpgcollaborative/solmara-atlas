@@ -18,8 +18,12 @@ panel for the service symbols. Numbers count nearby sites. For any of the 70 sit
 enable All facility trips (select rows) and select individual journeys in
 its attribute table. Use originName, siteId, season and mode to find a trip.
 
-Story links show schematic connections. Travel time compares the nearest
-hospital or office using a separate sample of 23 sites at settlement anchors.
+Turn on All health facilities to see the 14 hospitals, 102 health centres and
+145 nursing stations with their beds, staff, power, water and connection.
+
+Story links show schematic connections. Travel time gives the trip between
+settlement centres to the nearest of the 14 hospitals, or to the nearest of a
+sample of offices.
 
 Open solmara.qgz for physical geography only. The print layouts for Country
 and Marindi valley have keys for the base geography.
@@ -61,6 +65,7 @@ def package():
             "DATA.md",
             "COUNTRY.md",
             "HOUSEHOLD-ECONOMY.md",
+            "HEALTH.md",
             "PROVENANCE.md",
             "LICENSE",
             "data/solmara-qgis.zip",
@@ -76,6 +81,7 @@ def package():
             "data/administrative",
             "data/context",
             "data/country",
+            "data/health",
         ):
             for path in sorted((ROOT / directory).rglob("*")):
                 if (

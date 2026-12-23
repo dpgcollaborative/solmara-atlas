@@ -180,8 +180,36 @@
     }).bindPopup(() => detail(t(health ? "referral" : "handoff"), [site.name, t("to") + " " + target.name]))
       .addTo(serviceLinks);
   }
+  const healthStyle = {
+    "referral-hospital": [7.5, "#8f1d3f"], "district-hospital": [6.5, "#8f1d3f"],
+    "health-centre": [4.8, "#e0708f"], "nursing-station": [3.4, "#f9d3dc"],
+  };
+  const healthRank = Object.keys(healthStyle);
+  const byRank = (a, b) => healthRank.indexOf(b.properties.level) - healthRank.indexOf(a.properties.level);
+  // Hospitals come last, so they stay on top of the smaller facilities nearby.
+  const healthNetwork = L.geoJSON([...globalThis.solmaraHealth.features].sort(byRank), {
+    pointToLayer({ properties: { level } }, latlng) {
+      const [radius, fillColor] = healthStyle[level];
+      return L.circleMarker(latlng, {
+        pane: "places", className: "health-facility", radius, fillColor, fillOpacity: 1, color: "#4d1226", weight: 1.1,
+      });
+    },
+    onEachFeature({ properties: p }, marker) {
+      const power = p.power === "grid" && p.reliablePower === "no" ? "weakGrid" : p.power;
+      const line = (key, value) => `${t(key)} · ${value}`;
+      marker.bindPopup(() => detail(p.name, [
+        `${t(p.level)} · ${p.settlementName} · ${p.id}`,
+        p.catchmentPopulation && line("firstContact", fmt.format(p.catchmentPopulation)),
+        p.beds && line("beds", fmt.format(p.beds)),
+        [["midwives", p.midwives], ["nurses", p.nurses]].filter(([, n]) => n).map(([key, n]) => line(key, fmt.format(n))).join(" · "),
+        line("power", t(power)), line("supply", t(p.water)), line("internet", t(p.connection)),
+        p.refersTo && line("refersTo", p.refersToName),
+      ]));
+    },
+  });
   const {farms, built, streets} = globalThis.createLandLayers(map, L);
   const layers = {
+    healthNetwork,
     serviceLinks,
     districts: geo(atlas.districts, "borders", { color: "#61746a", weight: 1.1, fill: false, dashArray: "4 4" }, (p) => stats({ ...p, ...districtStats.get(p.code) })),
     communes: geo(atlas.communes, "borders", { color: "#65665d", weight: 0.8, fill: false, dashArray: "2 4" }, (p) => stats({ ...p, ...communeStats.get(p.code) })),
@@ -231,6 +259,7 @@
   for (const checkbox of document.querySelectorAll("input[name=layer]")) {
     const update = () => {
       if (checkbox.value === "built") document.querySelector(".land-key").hidden = !checkbox.checked;
+      if (checkbox.value === "healthNetwork") document.querySelector(".health-key").hidden = !checkbox.checked;
       if (checkbox.checked) layers[checkbox.value].addTo(map);
       else layers[checkbox.value].remove();
     };

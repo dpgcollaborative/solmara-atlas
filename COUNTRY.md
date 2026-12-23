@@ -50,13 +50,13 @@ The [trip estimates](DATA.md#facility-trips-and-land-use) use a common walking p
 
 ## How many services fit?
 
-The [district table](data/country/districts.csv) gives one plausible distribution for the whole country. Population and household counts come from the atlas. The service counts are design assumptions. They include the named examples. The [70 named sites on the map](data/country/services.geojson) include the [23 facilities used for travel estimates](data/context/facilities.csv) and [47 additional sites](data/country/sites.csv).
+The [district table](data/country/districts.csv) gives one plausible distribution for the whole country. Population and household counts come from the atlas. The service counts are design assumptions. They include the named examples. The [70 named sites on the map](data/country/services.geojson) include the [23 sample facilities](data/context/facilities.csv) and [47 additional sites](data/country/sites.csv).
 
 | Service | National model | How it works |
 | --- | ---: | --- |
 | Schools teaching primary grades | 620 | About 139,000 pupils, with smaller classes and combined grades in remote areas |
 | Schools teaching secondary grades | 242 | About 114,000 pupils. A combined school like Pyr counts at both levels |
-| Hospitals | 14 | Includes the national referral hospital in Navaro. The sample routes take Ketterin residents to Marindi by road and Brenholm Quay residents to Mero Quay in Ovasse |
+| Hospitals | 14 | Includes the national referral hospital in Navaro. Two districts have none. Ketterin refers its patients to Marindi, and Brenholm refers its patients to Mero Quay in Ovasse. From Brenholm Quay, Vellano Hospital in Eastmere is about as close by road |
 | Health centres | 102 | Outpatient care, antenatal visits and immunisation |
 | Nursing stations | 145 | Smaller communities, first contact and referrals |
 | Civil registration offices | 22 | Permanent offices. Visiting teams take declarations elsewhere, including Ketterin |
@@ -74,7 +74,7 @@ These are counts of services. A school used as a cyclone shelter is still one sc
 
 For comparison, [Fiji’s national plan](https://www.finance.gov.fj/wp-content/uploads/2024/09/NPDF_final.pdf#page=112) implies about 210 and 418 pupils per school. [Mauritius in 2024, table 1](https://statsmauritius.govmu.org/Documents/Statistics/ESI/2024/EI1815/Edu_Yr24_230924.pdf#page=11) gives about 246 and 541. The countries cover different grades. School size gives a useful check on the scale. Solmara gives rural districts more schools per resident to shorten trips. Brenholm has one primary school per 1,431 residents and Navaro one per 3,240.
 
-**Health.** [Timor-Leste’s 2022 census](https://timor-leste.unfpa.org/sites/default/files/pub-pdf/final-main-report_tlphc-census_2022.pdf#page=39) counted 1,341,737 residents. Its [health strategy](https://cdn.who.int/media/docs/default-source/timor-leste-docs/6_national-strategic-plan-for-leprosy_clean_03apri2023.pdf?download=true#page=11) describes six hospitals, 70 community health centres and 309 active health posts. [Fiji’s fiscal review](https://www.fiji.gov.fj/getattachment/834ca037-330c-4eb7-816b-cb41c5c61fcd/Fiscal-Review-Committee-Report.aspx#page=41) describes a network including 19 subdivisional hospitals, 89 health centres and 100 nursing stations. Solmara uses the Fijian service names and keeps a substantial network of small posts for the rural half of its population. The hospital counts include facilities outside the sample travel model.
+**Health.** [Timor-Leste’s 2022 census](https://timor-leste.unfpa.org/sites/default/files/pub-pdf/final-main-report_tlphc-census_2022.pdf#page=39) counted 1,341,737 residents. Its [health strategy](https://cdn.who.int/media/docs/default-source/timor-leste-docs/6_national-strategic-plan-for-leprosy_clean_03apri2023.pdf?download=true#page=11) describes six hospitals, 70 community health centres and 309 active health posts. [Fiji’s fiscal review](https://www.fiji.gov.fj/getattachment/834ca037-330c-4eb7-816b-cb41c5c61fcd/Fiscal-Review-Committee-Report.aspx#page=41) describes a network including 19 subdivisional hospitals, 89 health centres and 100 nursing stations. Solmara uses the Fijian service names and keeps a substantial network of small posts for the rural half of its population. All 261 facilities are in the [health network](HEALTH.md).
 
 **Banking.** Solmara has 8.6 branches and 30.2 ATMs per 100,000 residents. The [IMF’s Fiji profile](https://www.elibrary.imf.org/downloadpdf/view/journals/087/2024/003/article-A001-en.pdf#page=36) reports 10.7 branches or offices and 53 ATMs per 100,000 people. We chose a smaller branch and ATM network with shop agents in connected villages. An agent in Ketterin may run short of cash. A resident of Pyr cannot count on a mobile transaction at home.
 

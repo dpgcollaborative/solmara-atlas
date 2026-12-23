@@ -21,17 +21,17 @@ The exchange layout follows the COD-AB pattern of one boundary resource per leve
 
 ## Service and access scenarios
 
-- **Health:** use `facilities.geojson` or `facilities.csv`. Facility `id` is stable; `settlementId` links to `place_id` in the gazetteer, `districtCode` links to ADM2 and `refersTo` links to another facility. Try Marindi District Hospital and its referral to Navaro National Referral Hospital.
+- **Health:** for the full network of 261 facilities, use the [health network](#health-network). For the smaller sample used in the travel scenarios, use `facilities.geojson` or `facilities.csv`. Facility `id` is stable; `settlementId` links to `place_id` in the gazetteer, `districtCode` links to ADM2 and `refersTo` links to another facility. Try Marindi District Hospital and its referral to Navaro National Referral Hospital.
 - **Civil registration and government:** use the office facilities and `responsibleOfficeId` where present. The same point and area identifiers can anchor a birth notification, a district office follow-up and an offline visit.
 - **Connectivity:** `mobile-coverage.geojson` holds authored coverage polygons. Use `communities.geojson` for settlement-level access and household internet, and the facilities' `connection` field for facility connectivity. Unshaded land has no defined coverage scenario.
-- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
+- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. Hospital trips go to the nearest of the 14 hospitals in the [health network](#health-network). Office trips use the sample in `facilities.csv`. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
 - **Development zones:** `commune-profiles.geojson` links each commune's zone, residents, households and density to its area code. The view spans the capital, industrial port, farming valley, remote highlands and ferry islands.
 
 All counts, services and travel conditions describe fictional scenarios. The atlas provides use cases and shared geography for partner demos. Each product still needs its own import mapping and integration test.
 
 ## Country and people
 
-[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
+[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, an optional layer with all 261 health facilities, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
 
 [Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 facilities in `data/context` retain their original settlement anchors for seasonal travel. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
 
@@ -106,11 +106,11 @@ The first command reads the CSVs, the zone and language assumptions in `indicato
 
 | File | How to use it |
 | --- | --- |
-| [Facilities](data/health/facilities.csv) | All 261 permanent health facilities. Join `settlementId` to gazetteer `place_id` and `communeCode` to ADM3. `refersTo` is another facility `id`. This file includes the 15 facilities on the map |
+| [Facilities](data/health/facilities.csv) | All 261 permanent health facilities. Join `settlementId` to gazetteer `place_id` and `communeCode` to ADM3. `refersTo` is another facility `id`. This file includes the 15 facilities among the 70 service points. [GeoJSON](data/health/facilities.geojson) joins it with staffing and infrastructure for maps |
 | [Catchments](data/health/catchments.csv) | Residents of each named place by first-contact facility. The total is 1,318,200 |
 | [Staffing](data/health/staffing.csv) | Midwives and nurses for each facility |
 | [Infrastructure](data/health/infrastructure.csv) | Join on `facilityId`. `power` and `connection` use the same words as the mapped facilities. `fixed` means steady internet, and `offline-radio` means none, so reports go by radio or voice call. `reliablePower` and `runningWater` are yes or no. A `borehole` has a pump and taps, so it counts as running water. `beds` is zero where nobody stays overnight |
-| [Hospital access](data/health/hospital-access.csv) | Minutes from each commune seat to the nearest of all 14 hospitals. The older travel samples know five |
+| [Hospital access](data/health/hospital-access.csv) | Minutes from each commune seat to the nearest of all 14 hospitals. The [regional travel times](data/context/travel-times.csv) use the same hospitals, with separate road, walking and ferry trips for 33 communities. The [trips to the 70 sites](data/country/facility-travel.csv) cover five hospitals |
 | [Coverage](data/health/coverage.csv), [rates](data/health/condition-rates.csv), [seasonality](data/health/seasonality.csv), [reporting](data/health/reporting.csv) and [vaccine supply](data/health/vaccine-supply.csv) | Assumptions for generating health data. Join `zone` to the gazetteer |
 | [Stories](data/health/stories.csv), [timeline](data/health/timeline.csv) and [staff](data/health/staff.csv) | Join `storyId` to a story, `staffId` to health staff and `siteId` to a facility |
 

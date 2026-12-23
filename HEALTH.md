@@ -64,12 +64,14 @@ Keep health details out of the other stories. The registrar needs the facts of a
 
 ## Change it
 
-Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from two scripts. The first uses a fixed seed, so it writes the same files every time:
+Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from the first two scripts. The first uses a fixed seed, so it writes the same files every time. The next two refresh the maps and the nearest-hospital trips:
 
 ```sh
 python3 -B scripts/build_health_facilities.py
 python3 -B scripts/build_hospital_access.py
+python3 -B scripts/build_hospital_travel.py
+python3 -B scripts/build_health_map.py
 python3 -B -m unittest discover -s tests
 ```
 
-The map, the trip tables, the QGIS files and the offline downloads do not show these additions yet.
+Then run `build_qgis.py` and `package_maps.py` as described in [the data guide](DATA.md#facility-trips-and-land-use) to refresh the QGIS files and the offline downloads. The home and town trips in `facility-travel.csv` still go to the 70 service points only, because the other facilities have no mapped street or path to their door.

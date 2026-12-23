@@ -101,6 +101,49 @@ class HealthProfileTests(unittest.TestCase):
         # Aurela Aldaven works here.
         self.assertGreaterEqual(int(staffing["HC-001"]["midwives"]), 1)
 
+    def test_midwives_can_attend_the_births_they_serve(self):
+        staffing = {r["facilityId"]: int(r["midwives"]) for r in rows("health/staffing.csv")}
+        served = defaultdict(int)
+        communes = defaultdict(int)
+        for p in rows("administrative/solmara-gazetteer.csv"):
+            communes[p["commune_code"]] += int(p["residents"])
+        for f in self.facilities.values():
+            key = f["id"]
+            while "hospital" not in self.facilities[key]["level"]:
+                key = self.facilities[key]["refersTo"]
+            served[key] += int(f["catchmentPopulation"])
+            if f["level"] == "health-centre" and "planned-delivery" in f["services"]:
+                # A delivery room is open day and night.
+                self.assertGreaterEqual(staffing[f["id"]], 2, f["id"])
+                served[f["id"]] = communes[f["communeCode"]]
+        for key, people in served.items():
+            births = people * 23728 / 1318200
+            self.assertLess(births / staffing[key], 200, key)
+
+    def test_infrastructure_covers_every_facility(self):
+        table = {r["facilityId"]: r for r in rows("health/infrastructure.csv")}
+        self.assertEqual(set(table), set(self.facilities))
+        known = {r["id"]: r for r in rows("context/facilities.csv")}
+        for key, r in table.items():
+            f = self.facilities[key]
+            hospital = "hospital" in f["level"]
+            self.assertIn(r["power"], {"grid", "grid-backup", "solar-battery"}, key)
+            self.assertIn(r["connection"], {"fixed", "intermittent", "offline-radio"}, key)
+            self.assertIn(r["water"], {"piped", "borehole", "rainwater", "carried"}, key)
+            for column in ("reliablePower", "runningWater"):
+                self.assertIn(r[column], {"yes", "no"}, key)
+            if r["power"] != "grid":
+                self.assertEqual(r["reliablePower"], "yes", key)
+            self.assertEqual(r["runningWater"] == "yes", r["water"] in {"piped", "borehole"})
+            if key in known:
+                for column in ("power", "connection"):
+                    self.assertEqual(r[column], known[key][column], key)
+            self.assertEqual(int(r["beds"]) > 0, "planned-delivery" in f["services"], key)
+            if hospital:
+                self.assertEqual(r["power"], "grid-backup", key)
+        # The atlas says that Fenyr has no road or mobile signal.
+        self.assertEqual(table["HF-055"]["connection"], "offline-radio")
+
     def test_story_people_and_events(self):
         people = {p["id"]: p for p in rows("country/people.csv")}
         staff = {s["id"]: s for s in rows("health/staff.csv")}

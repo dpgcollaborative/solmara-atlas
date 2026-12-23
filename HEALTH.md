@@ -11,10 +11,12 @@ This page describes the health network and the figures behind such stories. **Ev
 - **Health centres** stand in the larger towns and villages. **Nursing stations** serve smaller places that are far from a centre.
 - **Every commune but one** has a health centre or a nursing station. Nurses walk to Arnyr for a visiting clinic, `HC-003`, which is outside the 261. The records of its 2,898 residents belong to nearby facilities in Vestrel.
 - **Ketterin and Brenholm have no hospital.** Ketterin refers patients to Marindi and Brenholm refers them to Mero Quay.
-- **Ten remote health centres** have a midwife and a small delivery room, marked `planned-delivery`.
+- **Ten remote health centres** have a small delivery room for their commune, marked `planned-delivery`. Two to four midwives keep it open day and night.
 - **Ridgegate** is the busiest nursing station by far. It is the first stop for 11,022 people.
 
-[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
+[Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. A delivery room or hospital has at least one midwife for each 10,000 people it serves, or about 150 births a year. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
+
+[Infrastructure](data/health/infrastructure.csv) gives beds, power, water and connection for each facility. The 14 hospitals have 890 beds and the ten delivery rooms have 48, about 0.7 for each 1,000 people. A connection follows the [mobile coverage](data/context/mobile-coverage.geojson) of the place. 37 facilities have only a radio, among them Fenyr and Pyr. 53 nursing stations have no running water, and 43 facilities depend on a rural grid that often fails. The 13 facilities in the travel examples keep their published power and connection. The rest are design choices.
 
 Hospitals in Eastmere, Lydessa, Salvet Quay and Vestrel are new to the list. The older health centre in each of those towns still shows the referral used in the [travel examples](DATA.md#service-and-access-scenarios).
 
@@ -62,7 +64,7 @@ Keep health details out of the other stories. The registrar needs the facts of a
 
 ## Change it
 
-Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing and hospital access come from two scripts. The first uses a fixed seed, so it writes the same files every time:
+Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from two scripts. The first uses a fixed seed, so it writes the same files every time:
 
 ```sh
 python3 -B scripts/build_health_facilities.py

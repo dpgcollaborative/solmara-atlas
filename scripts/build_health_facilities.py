@@ -1,6 +1,6 @@
 """Place every hospital, health centre and nursing station in the district totals.
 
-Writes the facilities, their catchments and their staff to data/health. The
+Writes the facilities, their catchments, staff and infrastructure to data/health. The
 15 facilities already named in the atlas keep their ids and values. The
 script adds the others, then gives every resident one first-contact facility.
 Straight-line distances are used because small places have no mapped roads.
@@ -33,6 +33,20 @@ FIELDS = (
     "catchmentPopulation",
 )
 HOSPITALS = ("referral-hospital", "district-hospital")
+# One midwife for each 10,000 people is about 150 births a year in a facility.
+PEOPLE_PER_MIDWIFE = 10000
+BEDS_PER_1000 = 0.6
+# The national hospital keeps beds for other districts. In the capital, adults go to
+# the harbour hospital, and the mother and child hospital is smaller.
+BEDS = {"HF-001": 160, "HF-213": 80, "HF-214": 40}
+CONNECTED_ZONES = ("metropolitan", "industrial-port", "peri-urban", "market-town")
+FAR_ZONES = ("remote-highland", "outer-island")
+SIGNAL = {
+    "reliable-4g": "fixed",
+    "patchy-4g": "intermittent",
+    "voice-only": "offline-radio",
+    "none": "offline-radio",
+}
 URBAN = ("port-city", "market-town", "town")
 # A new district hospital stands in the first place listed for its district.
 NEW_HOSPITALS = {
@@ -472,8 +486,28 @@ class Network:
             f["catchmentPopulation"] = load[f["id"]]
         return sorted(rows, key=lambda r: (r["placeId"], r["facilityId"]))
 
+    def served(self):
+        """People sent to each hospital, and the commune of each delivery room."""
+        by_id = {f["id"]: f for f in self.facilities}
+        people = defaultdict(int)
+        for f in self.facilities:
+            key = f["id"]
+            while by_id[key]["level"] not in HOSPITALS:
+                key = by_id[key]["refersTo"]
+            people[key] += f["catchmentPopulation"]
+        for f in self.facilities:
+            if f["level"] == "health-centre" and "planned-delivery" in f["services"]:
+                commune = self.places[f["settlementId"]]["commune_code"]
+                people[f["id"]] = sum(
+                    int(p["residents"])
+                    for p in self.places.values()
+                    if p["commune_code"] == commune
+                )
+        return people
+
     def staffing(self):
         """Give each facility midwives and nurses that suit its size."""
+        served = self.served()
         for f in self.facilities:
             rng = Random(f"{SEED}/{f['id']}/staff")
             people = f["catchmentPopulation"]
@@ -488,7 +522,75 @@ class Network:
                 )
             else:
                 midwives, nurses = int(people > 2500), 1 + int(people > 3500)
+            if f["id"] in served:  # A delivery room is open day and night.
+                enough = math.ceil(served[f["id"]] / PEOPLE_PER_MIDWIFE)
+                midwives = max(2, midwives, enough)
             yield {"facilityId": f["id"], "midwives": midwives, "nurses": nurses}
+
+    def infrastructure(self):
+        """Beds, power, water and connection. Facilities on the map keep theirs."""
+        known = {r["id"]: r for r in read("context/facilities.csv")}
+        coverage = json.loads(
+            (DATA / "context/mobile-coverage.geojson").read_text(encoding="utf-8")
+        )["features"]
+        served = self.served()
+        for f in self.facilities:
+            rng = Random(f"{SEED}/{f['id']}/infrastructure")
+            zone = self.places[f["settlementId"]]["zone"]
+            hospital = f["level"] in HOSPITALS
+            signal = next(
+                (
+                    c["properties"]["mobile"]
+                    for c in coverage
+                    if contains(c["geometry"], f["point"])
+                ),
+                None,
+            )
+            if hospital or zone in CONNECTED_ZONES:
+                connection = "fixed"
+            elif signal:
+                connection = SIGNAL[signal]
+            else:
+                connection = "offline-radio" if zone in FAR_ZONES else "intermittent"
+            urgent = "stabilisation" in f["services"] or f["id"] in served
+            if hospital:
+                power = "grid-backup"
+            elif connection == "offline-radio":
+                power = "solar-battery"
+            elif f["level"] == "health-centre":
+                power = "grid-backup" if urgent else "grid"
+            elif connection == "fixed":
+                power = "grid"
+            else:
+                power = "solar-battery" if rng.random() < 0.5 else "grid"
+            if f["id"] in known:
+                power = known[f["id"]]["power"]
+                connection = known[f["id"]]["connection"]
+            if hospital or zone in CONNECTED_ZONES:
+                water = "piped"
+            elif f["level"] == "health-centre":
+                water = "piped" if rng.random() < 0.5 else "borehole"
+            elif zone in FAR_ZONES:
+                water = "rainwater" if rng.random() < 0.7 else "carried"
+            else:
+                water = rng.choices(("borehole", "rainwater", "carried"), (6, 3, 1))[0]
+            if hospital:
+                beds = BEDS.get(f["id"]) or 5 * math.ceil(
+                    served[f["id"]] * BEDS_PER_1000 / 1000 / 5
+                )
+            else:
+                beds = 2 * midwives_room(served[f["id"]]) if f["id"] in served else 0
+            yield {
+                "facilityId": f["id"],
+                "beds": beds,
+                "power": power,
+                "reliablePower": "yes"
+                if power != "grid" or zone in CONNECTED_ZONES
+                else "no",
+                "water": water,
+                "runningWater": "yes" if water in ("piped", "borehole") else "no",
+                "connection": connection,
+            }
 
     def rows(self):
         for f in self.facilities:
@@ -499,6 +601,11 @@ class Network:
                 districtCode=place["district_code"],
             )
             yield {k: f[k] for k in FIELDS}
+
+
+def midwives_room(people):
+    """Midwives on the staff of a small delivery room."""
+    return max(2, math.ceil(people / PEOPLE_PER_MIDWIFE))
 
 
 def write(path, rows):
@@ -524,3 +631,4 @@ if __name__ == "__main__":
     write(args.output / "facilities.csv", list(network.rows()))
     write(args.output / "catchments.csv", links)
     write(args.output / "staffing.csv", list(network.staffing()))
+    write(args.output / "infrastructure.csv", list(network.infrastructure()))

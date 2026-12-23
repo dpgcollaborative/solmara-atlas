@@ -239,7 +239,7 @@ class HealthFacilityTests(unittest.TestCase):
                 capture_output=True,
                 text=True,
             )
-            for name in ("facilities.csv", "catchments.csv", "staffing.csv"):
+            for name in ("facilities.csv", "catchments.csv", "staffing.csv", "infrastructure.csv"):
                 self.assertEqual(
                     (Path(temp) / name).read_bytes(),
                     (ROOT / "data/health" / name).read_bytes(),

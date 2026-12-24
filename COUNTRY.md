@@ -59,7 +59,7 @@ The [district table](data/country/districts.csv) gives one plausible distributio
 | Hospitals | 14 | Includes the national referral hospital in Navaro. Two districts have none. Ketterin refers its patients to Marindi, and Brenholm refers its patients to Mero Quay in Ovasse. From Brenholm Quay, Vellano Hospital in Eastmere is about as close by road |
 | Health centres | 102 | Outpatient care, antenatal visits and immunisation |
 | Nursing stations | 145 | Smaller communities, first contact and referrals |
-| Civil registration offices | 22 | Permanent offices. Visiting teams take declarations elsewhere, including Ketterin |
+| Civil registration offices | 22 | [Eleven on the map and eleven more](DATA.md#civil-registration). Visiting teams take declarations elsewhere, including Ketterin |
 | National ID centres | 30 | Enrolment and card collection. A visiting team reports back to its centre |
 | District welfare offices | 12 | One district office each, supported by outreach visits |
 | Bank branches | 113 | Nearly a third are in the capital district |
@@ -82,7 +82,7 @@ For comparison, [Fiji’s national plan](https://www.finance.gov.fj/wp-content/u
 
 The [institution directory](data/country/institutions.csv) names the organisations used in stories. It lists a selection of firms. Other providers can operate in the national totals.
 
-- The **Civil Registration and Population Department** registers births, maintains the population register and assigns population numbers. The **National Identity Agency** issues ID cards carrying that number. A birth notification, a registered birth and an issued card are three different events.
+- The **Civil Registration and Population Department** registers births, maintains the population register and assigns population numbers. The **National Identity Agency** issues ID cards. The card has its own [ten-digit number](DATA.md#civil-registration), separate from the population number. A birth notification, a registered birth and an issued card are three different events.
 - The **Ministry of Social Protection** decides benefits. The Child Support Grant requires a registered birth and a household below the social registry threshold. The benefit is 600 stelo per eligible child under five each month.
 - Residents aged 65 or older with a population number and no contributory pension qualify for the Old-Age Social Pension of 1,600 stelo a month.
 - The **Ministry of Finance** authorises payments. **Solmara National Bank** holds treasury accounts and also serves households. **Marindi Community Bank** offers savings and seasonal loans. **Navaro Mobile Money** runs wallets and cash agents. The **Central Bank of Solmara** issues the currency and supervises providers.

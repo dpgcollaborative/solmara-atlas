@@ -1,0 +1,18 @@
+id,name,kind,operator,settlementId,communeCode,responsibleArea,longitude,latitude,access
+CR-006,Ovasse Civil Registration Office,civil-registration-office,CRPD,ST-0408,XS-010202,XS-0102,79.336462,-9.939474,"Serves the north of the district, away from the Mero Quay office."
+CR-007,Strenga Civil Registration Office,civil-registration-office,CRPD,ST-0384,XS-020202,XS-0202,79.197090,-10.220688,Serves the towns and villages on the northern valley road.
+CR-008,Varen Civil Registration Office,civil-registration-office,CRPD,ST-0014,XS-020201,XS-0202,79.257937,-10.337839,Serves the industrial area east of Marindi town.
+CR-009,Cala Harbour Civil Registration Office,civil-registration-office,CRPD,ST-0615,XS-030307,XS-0303,80.079423,-10.341095,Serves the northern coast of the district.
+CR-010,Vellano Civil Registration Office,civil-registration-office,CRPD,ST-0908,XS-040104,XS-0401,79.757608,-9.923760,Serves the largest inland commune in the west of the district.
+CR-011,Dormela Civil Registration Office,civil-registration-office,CRPD,ST-0910,XS-040106,XS-0401,79.916897,-10.035588,Serves the inland south of the district.
+CR-012,Rivesa Civil Registration Office,civil-registration-office,CRPD,LC-040204-03,XS-040204,XS-0402,80.154514,-10.089467,City branch for the northern neighbourhoods.
+CR-013,Rava Civil Registration Office,civil-registration-office,CRPD,LC-040204-05,XS-040204,XS-0402,80.125385,-10.121582,City branch for the western neighbourhoods.
+CR-014,Torreval Civil Registration Office,civil-registration-office,CRPD,ST-0392,XS-040201,XS-0402,80.068915,-10.081989,Serves the western edge of the district.
+CR-015,Esmera Civil Registration Office,civil-registration-office,CRPD,ST-0562,XS-040203,XS-0402,80.125215,-10.171407,Serves the southern edge of the district.
+CR-016,Onvera Civil Registration Office,civil-registration-office,CRPD,ST-0115,XS-040302,XS-0403,79.991991,-10.168619,Serves the communes west of Vestrel.
+CR-017,Civil Registration and Population Department Headquarters,headquarters,CRPD,ST-0649,XS-040204,XS,80.158409,-10.119035,Head office of the Registrar General. It has no public counter.
+CR-018,Anvela Provincial Registrar’s Office,provincial-office,CRPD,ST-0013,XS-010201,XS-01,79.354912,-10.210065,Supervises the registration offices in the province. It has no public counter.
+CR-019,Tolara Provincial Registrar’s Office,provincial-office,CRPD,ST-0516,XS-020205,XS-02,79.191008,-10.332713,Supervises the registration offices in the province. It has no public counter.
+CR-020,Mendira Provincial Registrar’s Office,provincial-office,CRPD,ST-0271,XS-030303,XS-03,80.061556,-10.472624,Supervises the registration offices in the province. It has no public counter.
+CR-021,Corvala Provincial Registrar’s Office,provincial-office,CRPD,ST-0649,XS-040204,XS-04,80.158409,-10.119035,Supervises the registration offices in the province. It has no public counter.
+CR-022,Solmara Embassy Registration Desk,embassy-desk,CRPD,,,XS,,,Takes declarations from Solmarans abroad. The host country is left open.

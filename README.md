@@ -7,6 +7,7 @@ Solmara is a fictional island country for public-service demonstrations. The DPG
 | What you want to do | Download |
 | --- | --- |
 | Pick a family, school, bank or public service | [Life in Solmara](COUNTRY.md) · [District figures, institutions, sites, residents and stories](DATA.md#country-and-people) |
+| Set up civil registration: codes, formats, offices, staff and population | [Civil registration tables](DATA.md#civil-registration) |
 | Follow an application from both desks | [Ten service stories](COUNTRY.md#follow-a-case) · [Starting cases](data/country/scenarios.csv) · [Businesses, staff, addresses and rules](DATA.md#service-stories) |
 | Explore how families earn and spend | [January household budgets](HOUSEHOLD-ECONOMY.md) · [Income, spending and resources CSVs](DATA.md#household-economy) |
 | Compare dry and rainy journeys to all 70 sites | [Facility trips CSV](data/country/facility-travel.csv) · [Routes and land use](DATA.md#facility-trips-and-land-use) |

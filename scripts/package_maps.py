@@ -21,9 +21,11 @@ its attribute table. Use originName, siteId, season and mode to find a trip.
 Turn on All health facilities to see the 14 hospitals, 102 health centres and
 145 nursing stations with their beds, staff, power, water and connection.
 
+Turn on All 22 civil registration offices to see where births and deaths are
+registered, with the births and registration rate of each district.
+
 Story links show schematic connections. Travel time gives the trip between
-settlement centres to the nearest of the 14 hospitals, or to the nearest of a
-sample of offices.
+settlement centres to the nearest hospital or civil registration office.
 
 Open solmara.qgz for physical geography only. The print layouts for Country
 and Marindi valley have keys for the base geography.

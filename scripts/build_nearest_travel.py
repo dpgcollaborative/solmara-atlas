@@ -1,8 +1,9 @@
-"""Refresh the nearest-hospital trips in the regional travel tables and the web map.
+"""Refresh the nearest hospital and office trips in the regional travel tables and the web map.
 
 The regional comparison has 33 communities and starts and ends at settlement
-centres. Office trips come from the source atlas and stay as they are. Hospital
-trips are routed again, so they know all 14 hospitals.
+centres. Trips go to the nearest of the 14 hospitals and of the 22 civil
+registration offices. The two branch offices inside Navaro city have no point of
+their own in the road network, so the main Navaro office stands for all three.
 """
 
 import csv
@@ -10,6 +11,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from build_registration_map import offices
 from build_travel import SEASONS, route_coordinates, shortest_paths
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,8 +47,8 @@ def network_for(edges, mode, season):
     return graph
 
 
-def nearest(network, rows, hospitals):
-    """Give each hospital row its result, and the path when there is one to draw."""
+def nearest(network, rows, destinations):
+    """Give each trip its result, and the path when there is one to draw."""
     points = {k: tuple(v) for k, v in network["points"].items()}
     edges = network["edges"]
     shapes = {"edges": [edge["points"] for edge in edges]}
@@ -56,15 +58,15 @@ def nearest(network, rows, hospitals):
         for index, season in enumerate(SEASONS)
     }
     for row in rows:
-        if row["destinationType"] != "hospital" or row["status"] == "not-applicable":
+        if row["status"] == "not-applicable":
             continue
         graph = graphs[row["mode"], row["season"]]
         best, previous = shortest_paths(graph, points[row["settlementId"]])
         choices = []
-        for h in hospitals:
-            end = points[h["settlementId"]]
+        for site in destinations[row["destinationType"]]:
+            end = points.get(site["settlementId"])
             if end in best:
-                choices.append((best[end][0], h["id"], h["name"], end))
+                choices.append((best[end][0], site["id"], site["name"], end))
         if not choices:
             if row["status"] == "reachable":
                 raise ValueError(f"Lost the trip {row['travelId']}")
@@ -89,12 +91,12 @@ def nearest(network, rows, hospitals):
 
 
 def update(collection, table, lines=None, digits=7):
-    """Replace hospital features and keep the order of the table."""
+    """Replace the trips and routes in the order of the table."""
     old = {f["properties"]["travelId"]: f for f in collection["features"]}
     features = []
     for key, row in table.items():
         feature = old.get(key)
-        if lines is not None and row["destinationType"] == "hospital":
+        if lines is not None:
             if not lines.get(key):
                 continue
             route = [[round(v, digits) for v in point] for point in lines[key]]
@@ -123,7 +125,8 @@ def main():
         f["properties"]["travelId"]: dict(f["properties"])
         for f in saved["times"]["features"]
     }
-    lines = dict(nearest(network, table.values(), hospitals))
+    destinations = {"hospital": hospitals, "office": [r for r, _ in offices()]}
+    lines = dict(nearest(network, table.values(), destinations))
 
     for kind, collection in saved.items():
         update(collection, table, lines if kind == "routes" else None)

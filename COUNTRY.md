@@ -59,7 +59,7 @@ The [district table](data/country/districts.csv) gives one plausible distributio
 | Hospitals | 14 | Includes the national referral hospital in Navaro. Two districts have none. Ketterin refers its patients to Marindi, and Brenholm refers its patients to Mero Quay in Ovasse. From Brenholm Quay, Vellano Hospital in Eastmere is about as close by road |
 | Health centres | 102 | Outpatient care, antenatal visits and immunisation |
 | Nursing stations | 145 | Smaller communities, first contact and referrals |
-| Civil registration offices | 22 | [Eleven on the map and eleven more](DATA.md#civil-registration). Visiting teams take declarations elsewhere, including Ketterin |
+| Civil registration offices | 22 | [Eleven among the 70 sites and eleven more](DATA.md#civil-registration), all on an optional map layer. Visiting teams take declarations elsewhere, including Ketterin |
 | National ID centres | 30 | Enrolment and card collection. A visiting team reports back to its centre |
 | District welfare offices | 12 | One district office each, supported by outreach visits |
 | Bank branches | 113 | Nearly a third are in the capital district |

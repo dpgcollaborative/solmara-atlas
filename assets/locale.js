@@ -2,6 +2,12 @@
   "use strict";
   const languages = ["en", "fr", "eo", "ar"];
   const messages = {
+    "registrationOffices": ["All 22 civil registration offices", "Les 22 bureaux d’état civil", "Ĉiuj 22 oficejoj de civila registrado", "جميع مكاتب السجل المدني وعددها 22"],
+    "registrationData": ["Civil registration offices GeoJSON ↓", "Bureaux d’état civil GeoJSON ↓", "Oficejoj de civila registrado GeoJSON ↓", "مكاتب السجل المدني GeoJSON ↓"],
+    "registrationOffice": ["Civil registration office", "Bureau d’état civil", "Oficejo de civila registrado", "مكتب السجل المدني"],
+    "officeDistrict": ["District", "District", "Distrikto", "المنطقة"],
+    "districtBirths": ["Births a year in the district", "Naissances par an dans le district", "Naskiĝoj jare en la distrikto", "الولادات سنويًا في المنطقة"],
+    "registeredInYear": ["Registered within a year", "Enregistrées dans l’année", "Registritaj ene de unu jaro", "المسجَّلة خلال سنة"],
     "healthNetwork": ["All 261 health facilities", "Les 261 établissements de santé", "Ĉiuj 261 sanservejoj", "جميع المرافق الصحية وعددها 261"],
     "healthData": ["Health facilities GeoJSON ↓", "Établissements de santé GeoJSON ↓", "Sanservejoj GeoJSON ↓", "المرافق الصحية GeoJSON ↓"],
     "hospitals": ["Hospitals", "Hôpitaux", "Hospitaloj", "المستشفيات"],

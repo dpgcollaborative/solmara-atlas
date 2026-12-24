@@ -207,9 +207,24 @@
       ]));
     },
   });
+  const registrationOffices = L.geoJSON(globalThis.solmaraRegistration, {
+    pointToLayer({ properties: { name } }, latlng) {
+      const icon = L.divIcon({ className: "registration-office", iconSize: [20, 20], html: '<span class="office-diamond"></span>' });
+      return L.marker(latlng, { icon, title: name, alt: name });
+    },
+    onEachFeature({ properties: p }, marker) {
+      marker.bindPopup(() => detail(p.name, [
+        `${t("registrationOffice")} · ${p.settlementName} · ${p.id}`,
+        `${t("officeDistrict")} · ${p.districtName}`,
+        `${t("districtBirths")} · ${fmt.format(p.districtBirths)}`,
+        `${t("registeredInYear")} · ${fmt.format(p.registeredWithinOneYearPercent)}%`,
+      ]));
+    },
+  });
   const {farms, built, streets} = globalThis.createLandLayers(map, L);
   const layers = {
     healthNetwork,
+    registrationOffices,
     serviceLinks,
     districts: geo(atlas.districts, "borders", { color: "#61746a", weight: 1.1, fill: false, dashArray: "4 4" }, (p) => stats({ ...p, ...districtStats.get(p.code) })),
     communes: geo(atlas.communes, "borders", { color: "#65665d", weight: 0.8, fill: false, dashArray: "2 4" }, (p) => stats({ ...p, ...communeStats.get(p.code) })),

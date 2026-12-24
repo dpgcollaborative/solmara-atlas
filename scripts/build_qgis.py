@@ -38,6 +38,7 @@ from qgis.core import (
 )
 
 from build_health_map import facilities
+from build_registration_map import offices
 from build_travel import route_coordinates
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -333,6 +334,16 @@ def create_package(directory, data):
                 key=lambda row: list(HEALTH_LEVELS).index(row[0]["level"]),
                 reverse=True,
             )
+        ],
+    )
+    table(
+        "registration_offices",
+        "All civil registration offices",
+        "The 22 offices with a public counter, with birth registration in their district.",
+        ogr.wkbPoint,
+        [
+            (record, point({"longitude": x, "latitude": y}))
+            for record, (x, y) in offices()
         ],
     )
     table(
@@ -741,6 +752,9 @@ def extend_project(project, directory, data):
         )
     )
     labels(health, 'CASE WHEN @map_scale < 60000 THEN "name" END')
+    registration = add("registration_offices", "All civil registration offices")
+    registration.setRenderer(QgsSingleSymbolRenderer(marker("#1f4e79", "diamond", 4.4)))
+    labels(registration, 'CASE WHEN @map_scale < 200000 THEN "name" END')
     # Reserve space for the counts where sites cluster around a settlement.
     settlements = project.mapLayersByName("Settlements")[0]
     placement = settlements.labeling().settings()
@@ -883,6 +897,7 @@ def extend_project(project, directory, data):
         people,
         homes,
         sites,
+        registration,
         health,
         *routes,
         stories,

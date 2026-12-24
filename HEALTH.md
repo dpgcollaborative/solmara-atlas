@@ -64,12 +64,12 @@ Keep health details out of the other stories. The registrar needs the facts of a
 
 ## Change it
 
-Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from the first two scripts. The first uses a fixed seed, so it writes the same files every time. The next two refresh the maps and the nearest-hospital trips:
+Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from the first two scripts. The first uses a fixed seed, so it writes the same files every time. The next two refresh the nearest-hospital trips and the map:
 
 ```sh
 python3 -B scripts/build_health_facilities.py
 python3 -B scripts/build_hospital_access.py
-python3 -B scripts/build_hospital_travel.py
+python3 -B scripts/build_nearest_travel.py
 python3 -B scripts/build_health_map.py
 python3 -B -m unittest discover -s tests
 ```

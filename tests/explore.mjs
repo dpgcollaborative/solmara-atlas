@@ -56,6 +56,13 @@ try {
   assert.match(await page.locator(".leaflet-popup-content").last().innerText(),/Beds · 70[\s\S]*Grid with backup[\s\S]*Piped[\s\S]*Steady[\s\S]*Navaro National Referral Hospital/);
   await network.uncheck();
   assert.equal(await page.locator(".health-facility").count(),0);
+  const registry=page.locator('input[value="registrationOffices"]');
+  assert.equal(await page.locator(".registration-office").count(),0);
+  await registry.check();
+  assert.equal(await page.locator(".registration-office").count(),22);
+  await page.locator('.registration-office[title="Varen Civil Registration Office"]').dispatchEvent("click");
+  assert.match(await page.locator(".leaflet-popup-content").last().innerText(),/Varen · CR-008[\s\S]*District · Marindi[\s\S]*3,504[\s\S]*91\.7%/);
+  await registry.uncheck();
   await page.locator('[data-view="marindi"]').click();
   // Compare living conditions in the town itself, including over opaque roofs.
   const depth = pane => page.locator(".leaflet-"+pane+"-pane").evaluate(el=>Number(getComputedStyle(el).zIndex));
@@ -195,6 +202,10 @@ try {
   assert.match(await page.innerText("#travel-result"),/Same settlement/);
   await page.selectOption("#travel-from","ST-0012");
   assert.match(await page.innerText("#travel-result"),/Same settlement · Eastmere District Hospital/);
+  await page.selectOption("#travel-from","ST-0703");
+  await page.selectOption("#travel-to","office");
+  assert.match(await page.innerText("#travel-result"),/Same settlement · South Cape Civil Registration Office/);
+  await page.selectOption("#travel-to","hospital");
   await page.selectOption("#travel-from","ST-0516");
   assert.doesNotMatch(await page.innerText("#travel-result"),/0 min/);
   await page.locator("#ce-person").selectOption("P-003");

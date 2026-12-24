@@ -16,6 +16,7 @@
   <script defer src="assets/land.js"></script>
   <script defer src="assets/travel-data.js"></script>
   <script defer src="assets/health-data.js"></script>
+  <script defer src="assets/registration-data.js"></script>
   <script defer src="assets/explore.js"></script>
   <script defer src="assets/atlas.js?v=4"></script>
 </head>
@@ -64,6 +65,7 @@
           <label><input type="checkbox" name="layer" value="communes"> <span data-i18n="communeBounds">Commune boundaries</span></label>
           <label><input type="checkbox" name="layer" value="healthNetwork"> <span data-i18n="healthNetwork">All 261 health facilities</span></label>
           <div class="health-key" hidden><span data-i18n="hospitals">Hospitals</span><span data-i18n="healthCentres">Health centres</span><span data-i18n="nursingStations">Nursing stations</span></div>
+          <label><input type="checkbox" name="layer" value="registrationOffices"> <span class="office-diamond" aria-hidden="true"></span> <span data-i18n="registrationOffices">All 22 civil registration offices</span></label>
           <label><input type="checkbox" name="layer" value="serviceLinks"> <span data-i18n="serviceLinks">Health referrals and civil registration handoffs</span></label>
           <label><input type="checkbox" name="layer" value="transport" checked> <span data-i18n="transport">Roads, paths and ferries</span></label>
           <label><input type="checkbox" name="layer" value="water" checked> <span data-i18n="water">Rivers and lakes</span></label>
@@ -101,6 +103,7 @@
         <article><h3 data-i18n="services">Service and access data</h3><p data-i18n="serviceNote">Choose a town or resident to compare dry and rainy travel times to all 70 sites.</p>
           <a href="data/country/services.csv" download data-i18n="facilities">Facilities CSV ↓</a>
           <a href="data/health/facilities.geojson" download data-i18n="healthData">Health facilities GeoJSON ↓</a>
+          <a href="data/country/registration-offices.geojson" download data-i18n="registrationData">Civil registration offices GeoJSON ↓</a>
           <a href="data/country/facility-travel.csv" download data-i18n="facilityTimes">All facility trips CSV ↓</a>
           <a href="data/context/travel-times.csv" download data-i18n="times">Nearest hospital or office CSV ↓</a>
           <a href="data/country/services.geojson" download data-i18n="context">Facilities GeoJSON ↓</a>

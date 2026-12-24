@@ -64,7 +64,7 @@ test("service stories link to each table with localized download labels", () => 
 test("the standalone atlas loads explorer dependencies before initialising the map", () => {
   const sources = Array.from(html.matchAll(/<script defer src="assets\/([^"?]+)/g), m => m[1]);
   assert.deepEqual(sources, [
-    "vendor/leaflet.js", "atlas-data.js", "locale.js", "country-data.js", "land-data.js", "land.js", "travel-data.js", "health-data.js", "explore.js", "atlas.js",
+    "vendor/leaflet.js", "atlas-data.js", "locale.js", "country-data.js", "land-data.js", "land.js", "travel-data.js", "health-data.js", "registration-data.js", "explore.js", "atlas.js",
   ]);
   assert.ok(html.includes('id="country-explorer"'));
   assert.ok(script.includes("maxZoom: 18"));

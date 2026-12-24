@@ -96,3 +96,5 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
 .health-key span::before { content:""; display:inline-block; width:.8rem; height:.8rem; margin-inline-end:.27rem; border-radius:50%; border:1px solid #4d1226; background:#8f1d3f; vertical-align:-.1rem; }
 .health-key span:nth-child(2)::before { width:.65rem; height:.65rem; background:#e0708f; }
 .health-key span:nth-child(3)::before { width:.5rem; height:.5rem; background:#f9d3dc; vertical-align:0; }
+.office-diamond { display:inline-block; width:.62rem; height:.62rem; margin:0 .2rem; background:#1f4e79; border:1.5px solid #fff; outline:1px solid #14324f; transform:rotate(45deg); }
+.registration-office { display:grid; place-items:center; }

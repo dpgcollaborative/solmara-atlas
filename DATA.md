@@ -24,14 +24,14 @@ The exchange layout follows the COD-AB pattern of one boundary resource per leve
 - **Health:** for the full network of 261 facilities, use the [health network](#health-network). For the smaller sample used in the travel scenarios, use `facilities.geojson` or `facilities.csv`. Facility `id` is stable; `settlementId` links to `place_id` in the gazetteer, `districtCode` links to ADM2 and `refersTo` links to another facility. Try Marindi District Hospital and its referral to Navaro National Referral Hospital.
 - **Civil registration and government:** use the office facilities and `responsibleOfficeId` where present. The same point and area identifiers can anchor a birth notification, a district office follow-up and an offline visit.
 - **Connectivity:** `mobile-coverage.geojson` holds authored coverage polygons. Use `communities.geojson` for settlement-level access and household internet, and the facilities' `connection` field for facility connectivity. Unshaded land has no defined coverage scenario.
-- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. Hospital trips go to the nearest of the 14 hospitals in the [health network](#health-network). Office trips use the sample in `facilities.csv`. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
+- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. Hospital trips go to the nearest of the 14 hospitals in the [health network](#health-network). Office trips go to the nearest [civil registration office](#civil-registration), which can be in another district. The main Navaro office stands for the two branches in the city. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
 - **Development zones:** `commune-profiles.geojson` links each commune's zone, residents, households and density to its area code. The view spans the capital, industrial port, farming valley, remote highlands and ferry islands.
 
 All counts, services and travel conditions describe fictional scenarios. The atlas provides use cases and shared geography for partner demos. Each product still needs its own import mapping and integration test.
 
 ## Country and people
 
-[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, an optional layer with all 261 health facilities, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
+[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, optional layers with all 261 health facilities and all 22 civil registration offices, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
 
 [Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 facilities in `data/context` retain their original settlement anchors for seasonal travel. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
 
@@ -95,7 +95,7 @@ These tables describe population, registration offices, staff, codes and formats
 | [Population by age](data/country/population-by-age.csv) | Residents by sex and five-year age band. Filter `admLevel` first, then join `areaCode` to the area code. Adding all levels counts everyone four times |
 | [Population by year](data/country/population-by-year.csv) | Residents by sex on 1 January of each year from 2007 to 2026, with estimated births |
 | [Registration coverage](data/country/registration-coverage.csv) | Estimated births, births registered within one year, and children under five whose birth is registered |
-| [Registration offices](data/country/registration-offices.csv) | The 11 permanent offices missing from the map, the headquarters, four provincial offices and an embassy desk. `responsibleArea` is the area each one serves |
+| [Registration offices](data/country/registration-offices.csv) | The 11 permanent offices outside the 70 service points, the headquarters, four provincial offices and an embassy desk. `responsibleArea` is the area each one serves. [GeoJSON](data/country/registration-offices.geojson) has all 22 permanent offices with the births and registration rate of their district |
 | [Registration staff](data/country/registration-staff.csv) | Staff at registration offices and at the hospitals that notify births. `siteId` joins to an office here or to a [service](data/country/services.csv). `personId` marks someone who is also a [resident](data/country/people.csv) |
 
 **How the figures are made.** The national table by age and sex is in [age-bands.csv](data/country/age-bands.csv). [Zone rates](data/country/zone-rates.csv) give births and registration by type of place. Communes with higher birth rates receive more children and fewer older residents. Every table is then rounded so that communes add up to districts, provinces and the country.
@@ -104,13 +104,13 @@ These tables describe population, registration offices, staff, codes and formats
 
 **Two coverage figures.** Nationally 90.2% of births are registered within one year. Among children under five 91.0% are registered, because some families register late. The five highland communes have the lowest figures. Births recorded in a health facility are a third number and belong to the health system.
 
-**Offices.** With the 11 permanent offices on the map, the new ones match the count for each district. New offices stand in the largest communes that had none. Navaro city holds three of its district’s five. The headquarters and the provincial offices supervise others and have no counter, so the total of 22 leaves them out. Coordinates are those of the settlement. The map, the trip tables and the QGIS files do not show these offices yet.
+**Offices.** With the 11 permanent offices on the map, the new ones match the count for each district. New offices stand in the largest communes that had none. Navaro city holds three of its district’s five. The headquarters and the provincial offices supervise others and have no counter, so the total of 22 leaves them out. Coordinates are those of the settlement. The map and QGIS have a layer with all 22 permanent offices. They leave out the headquarters, the provincial offices and the embassy desk.
 
 **Numbers for people.** The population number and the national ID number are different identifiers. A newborn has neither when the hospital notifies the birth. The registrar issues the birth registration number.
 
 **Symbols.** The [flag](assets/symbols/solmara-flag.svg) and [emblem](assets/symbols/solmara-emblem.svg) are proposed designs. The three peaks stand for the three islands.
 
-Run `python3 -B scripts/build_population.py` after changing the gazetteer, the age bands or the zone rates.
+Run `python3 -B scripts/build_population.py` after changing the gazetteer, the age bands or the zone rates. Then run `build_registration_map.py` and `build_nearest_travel.py` to refresh the office layer and trips, followed by `build_qgis.py` and `package_maps.py`.
 
 ## Rebuild the downloads
 

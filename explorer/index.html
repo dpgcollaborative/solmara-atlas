@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#193836">
+  <title>Explore Marindi · Solmara Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="../miniature/vendor/three/three.min.js"></script>
+  <script defer src="../marindi/kit.js"></script>
+  <script defer src="../marindi/flight.js"></script>
+  <script defer src="../marindi/palm.js"></script>
+  <script defer src="../marindi/truck.js"></script>
+  <script defer src="../marindi/houses.js"></script>
+  <script defer src="../marindi/square.js"></script>
+  <script defer src="../marindi/hall.js"></script>
+  <script defer src="../marindi/stall.js"></script>
+  <script defer src="../marindi/people.js"></script>
+  <script defer src="../marindi/vehicles.js"></script>
+  <script defer src="../marindi/flock.js"></script>
+  <script defer src="district.js"></script>
+  <script defer src="panoramas.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="journeys.js"></script>
+  <script defer src="surface.js"></script>
+  <script defer src="frontage.js"></script>
+  <script defer src="groves.js"></script>
+  <script defer src="atmosphere.js"></script>
+  <script defer src="life.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-mode="fly">
+  <main>
+    <canvas id="world" tabindex="0" aria-label="Explore Marindi in three dimensions. Drag to look around. Press question mark for help."></canvas>
+    <section id="loading"><div class="word">Solmara Atlas</div><h2>Marindi</h2><p id="loadText">Drawing the river and streets…</p></section>
+    <div id="hud">
+      <header>
+        <div class="identity">
+          <button id="home" data-stop="overview" aria-label="Back to Marindi overview">
+            <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 25 14 5l6 9 4-6 15 17M10 24l9-12 9 12M2 28q4-3 9 0t9 0 9 0 10 0M5 33q3-2 7 0t8 0 8 0 9 0"/><circle cx="33" cy="6" r="3.3"/></svg>
+            <span class="word">Solmara Atlas</span>
+          </button>
+          <h1>Marindi</h1>
+          <p id="context">Marindi River · Market district</p>
+          <button id="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>Fly to Stall 12</button>
+          <button id="door" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>View approach</button>
+        </div>
+        <nav class="tools" aria-label="Explorer">
+          <button id="find" aria-label="Find a place"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Find a place</span></button>
+          <button id="journeys" aria-label="Journeys"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M15.5 5H8a3.3 3.3 0 0 0 0 6.6h8a3.2 3.2 0 0 1 0 6.4H7.5"/></svg><span>Journeys</span></button>
+          <button id="season" aria-label="Change season"><span id="dry"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></span><span id="wet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 1 9m-9 0-1 3m5-3-2 6m6-4-1 3"/></svg></span><span id="seasonName">Dry</span></button>
+          <button id="help" class="round" aria-label="Controls and sources">?</button>
+          <button id="hide" class="round" aria-label="Hide controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12q11-16 22 0-11 16-22 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </nav>
+      </header>
+      <aside id="places" aria-label="Featured places">
+        <button data-stop="lane" aria-label="Orchard Lane" title="Orchard Lane"><img id="photo-lane" data-photo="lane" alt=""><span>Orchard Lane</span></button>
+        <button data-stop="bridge" aria-label="Island Road" title="Island Road"><img id="photo-bridge" data-photo="bridge" alt=""><span>Island Road</span></button>
+        <button data-stop="square" aria-label="Market Square" title="Market Square"><img id="photo-square" data-photo="square" alt=""><span>Market Square</span></button>
+        <button data-stop="stall" aria-label="Elvessa’s stall" title="Elvessa’s stall"><b>12</b><span>Elvessa’s stall</span></button>
+      </aside>
+      <div id="position">
+        <button id="map" aria-label="Open district map"><canvas id="mini"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        <div id="telemetry"><span id="metric"></span><span id="signal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-2m5 2v-6m5 6V9m5 10V4" stroke-width="2.8"/></svg><span id="coverage"></span></span></div>
+      </div>
+      <div id="viewTools">
+        <div id="guidance" hidden>
+          <button id="pause" aria-label="Pause">Ⅱ</button>
+          <input type="range" min="0" max="1000" value="0" id="progress" aria-label="Journey progress">
+          <button id="pace" aria-label="Change playback speed">1×</button>
+          <button id="end" aria-label="Leave journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+        </div>
+        <div id="photos" hidden><button id="previous" aria-label="Previous panorama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span>AI panorama · Dry morning</span><button id="next" aria-label="Next panorama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        <div id="prompt"></div>
+        <nav id="modes" aria-label="Travel mode"><button id="fly" data-mode="fly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 3 10l8 3 3 8zM11 13 22 2"/></svg><span>Fly</span></button><button id="walk" data-mode="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m6 22 4-6 2-8 3 5 4 1M5 14l2-4 5-2m-2 8 5 2 2 4"/></svg><span>Walk</span></button><button id="drive" data-mode="drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2-5h12l2 5m-17 1h18v7H3zm0 7v2h3v-2m12 0v2h3v-2M6 14h2m8 0h2"/></svg><span>Drive</span></button><button id="pano" data-mode="pano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q10 4 20 0v14q-10-4-20 0zM2 15l6-4 4 3 3-2 7 4"/><circle cx="16" cy="10" r="1"/></svg><span>Street view</span></button></nav>
+      </div>
+      <div id="buttons">
+        <button id="north" aria-label="Face north"><span>N</span><svg id="needle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 5 14l7-3 7 3z" fill="#ff845e"/><path d="m12 23-7-9 7-3 7 3z" fill="#f3edda"/></svg></button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="minus" aria-label="Zoom out">−</button>
+      </div>
+      <div id="touch"><button data-key="ArrowLeft" aria-label="Left">‹</button><button data-key="ArrowUp" aria-label="Forward">↑</button><button data-key="ArrowDown" aria-label="Back">↓</button><button data-key="ArrowRight" aria-label="Right">›</button></div>
+      <p id="notice" role="status" hidden></p>
+      <section id="finder" class="panel" aria-label="Find a place" hidden>
+        <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><h2>Find a place</h2>
+        <label id="filter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search a name or address" autocomplete="off"></label>
+        <p id="resultCount" class="caption"></p><div id="results"></div>
+      </section>
+      <section id="trips" class="panel" aria-label="Journeys to market" hidden>
+        <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><div class="word">To Marindi Market Hall</div><h2>Two journeys</h2>
+        <button class="switch" id="weather"></button>
+        <h3>From 4 Orchard Lane</h3>
+        <p id="walkTime"></p>
+        <p class="fine" id="startNote"></p>
+        <button class="action" id="followWalk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m6 22 4-6 2-8 3 5 4 1M5 14l2-4 5-2m-2 8 5 2 2 4"/></svg> Follow the walk</button>
+        <hr>
+        <h3>From Varen by road</h3>
+        <p id="impact"></p>
+        <canvas id="detour" aria-label="Varen drive and detour"></canvas>
+        <button id="closure" class="switch"></button>
+        <button class="action" id="followDrive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2-5h12l2 5m-17 1h18v7H3zm0 7v2h3v-2m12 0v2h3v-2M6 14h2m8 0h2"/></svg> Ride the local stretch</button>
+        <p class="fine" id="estimate"></p>
+      </section>
+      <section id="guide" class="panel" aria-label="Controls and sources" hidden>
+        <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><div class="word">Solmara Atlas</div><h2>Explore Marindi</h2>
+        <p>Travel a square kilometre of a fictional island town. Visit the stall marked 12 to meet Elvessa Corgan.</p>
+        <h3>Move around</h3>
+        <p>Drag to look. Use W A S D or the arrows to move and turn. Hold Shift to run or drive faster. Space brakes. Scroll or use + and − to change height or zoom. Tap a building to visit its entrance.</p>
+        <p>Open the map with M. Press H for a clear view. Use Escape to leave a journey or panel. Tap the image to bring controls back.</p>
+        <h3>What comes from the Atlas</h3><p id="source"></p>
+        <p>Road finishes, trees, people, passing vehicles and building details are illustrative. The three dry morning panoramas are AI interpretations. Their details can differ from the 3D streets.</p>
+        <p class="fine">The 400 m mobile grid describes outdoor coverage across a neighbourhood. It cannot predict service inside a building.</p>
+      </section>
+      <section id="plan" class="panel" aria-label="District map" hidden>
+        <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><div class="word">Marindi · 1 km²</div><h2>District map</h2>
+        <canvas id="atlas"></canvas><p class="fine">Tap a building to visit its entrance, or choose any point to look down on the street.</p>
+      </section>
+      <section id="detail" class="panel" aria-label="Entrance and gate" hidden>
+        <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+        <div class="word">From the street</div><h2 id="doorName"></h2>
+        <canvas id="approach" aria-label="Plan showing the modelled approach to the entrance"></canvas>
+        <div id="legend"><span>Door</span><span>Gate</span><span>Street or path</span><span id="meeting">Meeting point</span></div>
+        <p id="approachText"></p>
+        <p id="doorRef" class="fine"></p>
+        <button class="action" id="locate">See on district map</button>
+        <a id="register" target="_blank" rel="noopener" hidden>Open in the address register ↗</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

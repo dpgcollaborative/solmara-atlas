@@ -1,0 +1,40 @@
+// The independent reference package opens on file:// with no app server.
+import assert from "node:assert/strict";
+import {stat} from "node:fs/promises";
+const entry=new URL("../data/reference/explorer/index.html",import.meta.url);
+await stat(entry);
+const {chromium}=await import(process.env.SOLMARA_PLAYWRIGHT||"playwright");
+const browser=await chromium.launch({channel:process.env.SOLMARA_BROWSER_CHANNEL||"chromium"});
+const errors=[];
+try{
+  const p=await browser.newPage({viewport:{width:1440,height:940}});
+  p.on("pageerror",e=>errors.push(e.message));
+  p.on("requestfailed",r=>errors.push(r.url().slice(0,100)));
+  p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+  p.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+  const el=s=>p.locator("#"+s);
+  const position=async()=>(await el("position").getAttribute("data-xz")).split(",").map(Number);
+  await p.goto(entry.href);
+  await p.locator("#world[data-ready]").waitFor();
+  assert.match(await el("source").textContent(),/2026\.8-G2/);
+  await el("journeys").click();
+  assert.match(await el("walkTime").innerText(),/709 m · 11.5 min/);
+  await el("weather").click();
+  assert.match(await el("walkTime").innerText(),/709 m · 15.9 min/);
+  await el("followWalk").click();
+  await el("progress").fill("1000");
+  await p.waitForFunction(()=>document.querySelector("#context").textContent.includes("Arrived"));
+  const [x,z]=await position();
+  assert.ok(Math.hypot(x+.1,z-18)<.3);
+  await p.keyboard.press("Escape");
+  await el("journeys").click();
+  await el("closure").click();
+  assert.match(await el("impact").innerText(),/longer/);
+  await el("followDrive").click();
+  await el("progress").fill("1000");
+  await p.waitForFunction(()=>document.querySelector("#context").textContent.includes("Arrived"));
+  const [u,v]=await position();
+  assert.ok(Math.abs(u)>40||v>68||v< -44);
+  assert.deepEqual(errors,[]);
+  console.log("G2 Classic verified offline, dry and rainy walk to",x,z,"and detoured drive to",u,v);
+}finally{await browser.close()}

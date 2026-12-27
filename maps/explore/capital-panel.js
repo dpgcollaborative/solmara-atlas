@@ -128,6 +128,7 @@ function cityOverview() {
       [count(capital.areas.reduce((n, a) => n + a.doors, 0)), "doors"],
     ]) +
     cityRegistration("city") +
+    streetOverview() +
     '<div class="citySection"><h3>Neighbourhoods</h3><span>Residents</span></div>' +
     capital.areas
       .map(({ name, people }, i) => {
@@ -149,7 +150,7 @@ function cityOverview() {
         );
       })
       .join("") +
-    '<p class="cityFine">Colours follow registered entrances. These names describe neighbourhoods without drawing official boundaries.</p>' +
+    '<p class="cityFine">Each colour groups buildings by their registered neighbourhood. The proposal keeps the same groups when a building moves.</p>' +
     "<h3>Try a city story</h3>" +
     row("walk", "Delmira’s walk to work", "Follow a route from home to the bank", 'data-city="3"') +
     row("file", "Three public counters", "Find the right door in the civic quarter", 'data-city="2"') +
@@ -169,19 +170,23 @@ function cityDoorPanel(v) {
   return (
     '<button class="cityBack" id="cityReturn">' +
     icon("back") +
-    esc(cityChapter[state.step].title) +
+    esc(state.block ? cityStudySites[state.block].name : cityChapter[state.step].title) +
     "</button>" +
     "<h1>" +
     esc(name) +
     "</h1><p>" +
+    (v.moved && !v.locator ? "Registered address · " : "") +
+    (v.near ? "Near " + esc(v.near) + " · " : "") +
     esc(a.name) +
     " · Navaro</p>" +
+    streetSwitch() +
     cityBlockToggle() +
     cityFacts([
       [floors, floors === 1 ? "storey" : "storeys"],
       [profile[3], "built"],
       [roof, "roof form"],
     ]) +
+    (v.locator ? fact("Register locator", esc(v.locator)) : "") +
     fact("Building", esc(profile[1])) +
     fact("Roof", esc(material)) +
     unitInfo +
@@ -203,11 +208,17 @@ function cityDoorPanel(v) {
           true
         )
       : "") +
-    '<p class="cityFine">The footprint, floors and roof come from the register. Wall heights, windows and colours are illustrative. Select a neighbouring building to compare.</p>' +
+    '<p class="cityFine">' +
+    (cityPlanEnabled(state)
+      ? v.moved
+        ? "The proposal changes this building’s position. "
+        : "This building stays in place. "
+      : "This is the registered location. ") +
+    "The building shape, floors and roof come from the register. Wall heights, windows and colours are illustrative.</p>" +
     row(
       "compass",
       "View in Explore",
-      "See the address on the country map",
+      "See the registered site on the country map",
       'data-pick="' + capital.id + "." + v.index + '"'
     )
   );
@@ -232,7 +243,7 @@ function cityTour() {
         cityLink("office", "2 Port Avenue · " + A.office.floors + " storeys") +
         cityLink("station", "Inside the concourse") +
         cityLink("bank", "Solmara National Bank") +
-        '<p class="cityFine">Pick a building to see its roof and registered entrance. The coastline is modelled. No ferry terminal is mapped here.</p>'
+        '<p class="cityFine">Pick a building to compare its proposed and registered location. The coastline is modelled. No ferry terminal is mapped here.</p>'
       );
     case 2:
       return (
@@ -361,8 +372,9 @@ function cityTour() {
   }
 }
 function cityPanel() {
-  const top =
-    state.step || buildingVisit
+  const top = state.block
+    ? "Navaro · Street design"
+    : state.step || buildingVisit
       ? "Navaro · City guide"
       : state.extent === "city"
         ? "Corvala · Capital city"
@@ -372,7 +384,11 @@ function cityPanel() {
     (state.step + 1) +
     '">' +
     topLine(top) +
-    (buildingVisit ? cityDoorPanel(buildingVisit) : (state.step ? cityTitle() : "") + cityTour()) +
+    (buildingVisit
+      ? cityDoorPanel(buildingVisit)
+      : state.block
+        ? streetPanel()
+        : (state.step ? cityTitle() : "") + cityTour()) +
     "</div>"
   );
 }
@@ -394,8 +410,10 @@ async function visitBuilding(id, instant = false) {
     return;
   }
   if (seq !== selectionNumber) return;
-  if (state.mode !== "navaro") state = { ...storyState("#navaro/1"), base: state.base };
+  if (state.mode !== "navaro") state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
   state.extent = "city";
+  if (state.layout === "compare") state.layout = "proposed";
+  if (cityPlanEnabled(state)) d = proposedCity(d);
   const index = d.doors.findIndex((r) => r[4] === id);
   if (index < 0) {
     state.pick = "";
@@ -406,11 +424,15 @@ async function visitBuilding(id, instant = false) {
       b = door[1],
       [, , floors, material, , roof] = d.buildings[b];
     const profile = d.fabric.profiles[b];
+    const title = addressHeading(d, door);
     buildingVisit = {
       index,
       door: id,
       b,
-      name: door[0],
+      name: title.title,
+      near: title.near,
+      locator: title.locator,
+      moved: d.fabric.design && d.fabric.plan.moves.some((m) => m[0] === index),
       xy: entrance(d, door),
       area: profile[0],
       profile,

@@ -12,6 +12,7 @@ import { partitionBlocks } from "./regions.mjs";
 import { readLocal } from "./local.mjs";
 import { readCapital, readRegistration } from "./capital-data.mjs";
 import { mobilityDigest } from "./capital-walk.mjs";
+import { readUrban } from "./urban-source.mjs";
 import { readNela } from "./nela.mjs";
 import { normalize, entrance } from "./core.mjs";
 
@@ -23,6 +24,8 @@ export async function collect() {
   const { readHalvi } = await import("./halvi.mjs");
   const overview = readOverview();
   const { guide: capital, fabric } = readCapital(overview);
+  fabric.plan = readUrban(overview, capital, versions, fabric.trees);
+  capital.study = fabric.plan.stats;
   capital.registration = readRegistration(features, overview, capital.id);
   versions.m2 = mobilityDigest;
   const { roads, stops, doors: times } = hospitalReach(features);
@@ -123,6 +126,8 @@ export function assemble(data, scope = "portable", edition = "embedded") {
   const app = [
     "core.mjs",
     "capital.mjs",
+    "urban.mjs",
+    "urban-architecture.mjs",
     "thematic.mjs",
     "draw.js",
     "thematic-draw.js",
@@ -130,6 +135,8 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "capital-panel.js",
     "capital-draw.js",
     "capital-blocks.js",
+    "urban-draw.js",
+    "urban-panel.js",
     "ui.js",
   ]
     .map((f) => source(f).replace(/^export /gm, ""))

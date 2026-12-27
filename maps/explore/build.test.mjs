@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gunzipSync } from "node:zlib";
-import { collect } from "./build.mjs";
+import { collect, assemble } from "./build.mjs";
 
 test("the built atlas joins inhabited areas, destination stops and entrance time bands without age records on homes", async () => {
   const unpack = (data) => JSON.parse(gunzipSync(Buffer.from(data, "base64")));
@@ -40,6 +40,14 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
         r <= 4
     )
   );
+  assert.ok(city.fabric.plan, "Missing reversible Navaro plan");
+  assert.deepEqual(guide.study, city.fabric.plan.stats);
+  assert.equal(guide.study.gates, city.doors.length);
+  assert.equal(guide.study.fixed, 907);
+  assert.ok(guide.study.after.aligned > guide.study.before.aligned + 20);
+  assert.equal(guide.moves, undefined);
+  assert.equal(city.fabric.plan.paths.length, city.doors.length);
+  for (const i of city.fabric.plan.moves) assert.ok(!city.doors[i[0]][3], "A registered counter moved");
   const myrtle = city.doors[guide.anchors.myrtle.index][1];
   assert.deepEqual(
     city.fabric.lots[myrtle],
@@ -86,4 +94,19 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
     }
   }
   assert.equal(occupied, 251817);
+});
+
+test("the portable map includes the city study and accessible comparison", () => {
+  const text = assemble("{}");
+  for (const name of [
+    "streetDivider",
+    "openStreets",
+    "compareBlocks",
+    "urbanFacade",
+    "urbanGardens",
+    "urbanCourts",
+    "proposedCity",
+  ])
+    assert.ok(text.includes(name), name);
+  assert.match(text, /<input[^>]*id="streetDivider"[^>]*aria-label=/);
 });

@@ -48,13 +48,28 @@ export function storyState(url) {
       0,
       Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0, (Number(num) || 1) - 1)
     ) | 0;
+  const guide = mode === "navaro" && step !== 3 && step !== 5;
+  const extent =
+    mode === "navaro" && step === 0 && !q.get("pick")
+      ? choice("extent", ["city", "commune", "district"])
+      : "city";
+  const block =
+    guide && step === 0 && extent === "city"
+      ? choice("block", ["", "olive", "quay", "civic", "garden", "court", "hill"])
+      : "";
+  const layout =
+    guide && extent === "city"
+      ? choice(
+          "layout",
+          block && !q.get("pick") ? ["proposed", "register", "compare"] : ["proposed", "register"]
+        )
+      : "proposed";
   return {
     mode,
     step,
-    extent:
-      mode === "navaro" && step === 0 && !q.get("pick")
-        ? choice("extent", ["city", "commune", "district"])
-        : "city",
+    extent,
+    block,
+    layout,
     base: choice("base", ["map", "terrain", "aerial"]),
     weather: choice("weather", access ? ["rain", "dry"] : ["dry", "rain"]),
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
@@ -84,6 +99,8 @@ export function linkFor(s) {
     "buildings",
     "phase",
     "extent",
+    "block",
+    "layout",
     "pick",
   ]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);

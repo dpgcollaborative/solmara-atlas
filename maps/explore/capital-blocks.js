@@ -9,6 +9,11 @@ function cityCaption() {
       state.extent +
       " · G2 / P2 · Fictional"
     );
+  if (state.step !== 3 && state.step !== 5) {
+    const layer =
+      state.layout === "register" ? "Register" : state.layout === "compare" ? "Street design" : "Proposal";
+    return (night && !small ? "Illustrated aerial · " : "Navaro · ") + layer + " · Fictional";
+  }
   if (small)
     return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
   return (
@@ -35,7 +40,7 @@ function cacheCity(d) {
     greens.addPath(p);
   }
   for (const [kind, , flat] of d.lines) {
-    const type = kind === "road" || kind === "lane" ? kind : "path";
+    const type = ["road", "lane", "infill", "passage"].includes(kind) ? kind : "path";
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -57,6 +62,10 @@ function cacheCity(d) {
     p.closePath();
   }
   const geo = { roads, greens, smallRoofs, cells };
+  if (d.fabric.design) {
+    geo.lawns = urbanPatches(d, d.fabric.design.lawns);
+    geo.courts = urbanPatches(d, d.fabric.design.courts);
+  }
   cityGeometry.set(d, geo);
   return geo;
 }
@@ -65,19 +74,20 @@ function cityGround(d, geo, distant) {
   ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
   paint(geo.greens, night ? "#365f41" : "#92c289");
   ink(geo.greens, night ? "#708966" : "#73a775", 0.8);
-  const roadTypes = scale < 0.21 ? ["lane", "road"] : ["path", "lane", "road"];
+  const proposal = !!d.fabric.design;
+  const roadTypes = scale < 0.21 ? ["infill", "lane", "road"] : ["path", "passage", "infill", "lane", "road"];
   for (const layer of ["edge", "paving", "centre"]) {
     for (const kind of roadTypes) {
       const road = geo.roads.get(kind);
       if (!road) continue;
       const arterial = kind === "road",
-        minor = kind === "path";
-      const w = arterial ? 7.2 : minor ? 1.6 : 4.2;
+        minor = kind === "path" || kind === "passage";
+      const w = arterial ? 7.2 : minor ? 1.6 : kind === "infill" ? 5.25 : proposal ? 4.65 : 4.2;
       if (layer === "edge") {
         if (scale < 0.15 && !arterial) continue;
         ink(
           road,
-          night ? "#554e3e" : "#beb89f",
+          night ? "#554e3e" : proposal ? (minor ? "#b9a98b" : "#aaa284") : "#beb89f",
           Math.max(arterial ? 2.75 : 1, scale * (w + (minor ? 0.4 : 1.75))) + 0.9
         );
       } else if (layer === "paving") {
@@ -88,9 +98,13 @@ function cityGround(d, geo, distant) {
           : arterial
             ? "#ffdea2"
             : minor
-              ? "#f7ecce"
+              ? proposal
+                ? "#fff3d4"
+                : "#f7ecce"
               : "#fffef7";
-        if (scale > 1 && !minor) ink(road, night ? "#dac8a8" : "#fbf5df", scale * (w + 1.55));
+        if (scale > 1 && !minor)
+          ink(road, night ? "#dac8a8" : proposal ? "#eae1ca" : "#fbf5df", scale * (w + 1.55));
+        if (proposal && !minor && scale > 2.65) ink(road, night ? "#95866f" : "#c3b9a4", scale * (w + 0.25));
         ink(road, c, Math.max(arterial ? 1.55 : distant ? 0.52 : 1, scale * w));
       } else if (arterial && scale > 1.3)
         ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
@@ -150,7 +164,8 @@ function blockHit(point) {
   ctx.resetTransform();
   try {
     for (let i = blockTargets.length - 1; i >= 0; i--) {
-      const { x, y, w, h, body, door } = blockTargets[i];
+      const { x, y, w, h, body, door, layout } = blockTargets[i];
+      if (streetSplit !== null && point.x < streetSplit !== (layout === "register")) continue;
       if (Math.abs(x - point.x) > w || Math.abs(y - point.y) > h) continue;
       if (ctx.isPointInPath(body, point.x, point.y))
         return { kind: "door", value: door, block: blockTargets[i] };
@@ -170,6 +185,14 @@ function cityBlocks(d) {
   const geo = cityGeometry.get(d) || cacheCity(d);
   const distant = scale < 0.29;
   const list = distant ? [] : visibleBlocks(geo);
+  if (geo.lawns && scale > 0.38) {
+    ctx.save();
+    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+    paint(geo.lawns, night ? "#508855b8" : "#b3cf95");
+    urbanGardens(d, geo);
+    urbanCourts(d, geo);
+    ctx.restore();
+  }
   if (!distant && scale > 0.81) cityParcels(d, geo, list);
   cityGround(d, geo, distant);
   if (distant) return;
@@ -190,7 +213,7 @@ function cityBlocks(d) {
   const targets = [];
   ctx.save();
   for (const { i, x, y, door, doorIndex } of list) {
-    const [ring, use, floors, , colour, form] = d.buildings[i];
+    const [ring, use, floors, material, colour, form] = d.buildings[i];
     const points = cityPairs(ring).map(([x, y]) => pt(x, y));
     const base = polygon(points);
     const lit = door && (keyDoors.has(door[4]) || door[4] === selectedDoor);
@@ -202,6 +225,8 @@ function cityBlocks(d) {
       const p = new Path2D();
       for (let j = 0; j < flat.length; j += 2) p.lineTo(...pt(flat[j], flat[j + 1]));
       if (door[4] === selectedDoor) {
+        const more = d.fabric.design?.paths[doorIndex];
+        if (more) for (let k = 0; k < more.length; k += 2) p.lineTo(...pt(more[k] / 100, more[k + 1] / 100));
         let j = door[5];
         while (j !== null) {
           const [e, n, k] = d.nodes[j];
@@ -212,7 +237,28 @@ function cityBlocks(d) {
       stroke(p, lit ? "#af5726" : night ? "#e0cba5" : "#bcad93", lit ? 3.5 : Math.max(1.3, scale * 0.73));
     }
     const [sx, sy] = pixel([x, y]);
-    targets.push({ points, base, i, sx, sy, door, doorIndex, lit, profile, use, floors, colour, form });
+    const item = {
+      points,
+      base,
+      i,
+      sx,
+      sy,
+      door,
+      doorIndex,
+      lit,
+      profile,
+      use,
+      floors,
+      colour,
+      form,
+      material,
+    };
+    if (d.fabric.design) {
+      item.district = cityCharacters[+d.fabric.design.characters[doorIndex]];
+      item.materials = urbanMaterials(item);
+      if (door && lift >= 2.9) item.entry = urbanEntrance(ring, door[2]);
+    }
+    targets.push(item);
   }
   cityCanopy(d);
   if (active && state.step === 5) cityShelter();
@@ -237,7 +283,7 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
-    paint(roof, tone);
+    paint(roof, item.materials && scale > 1.3 ? item.materials.roof : tone);
     if (scale > 0.57 || lit)
       stroke(
         roof,
@@ -256,13 +302,15 @@ function cityBlocks(d) {
         h: (extents[3] - extents[1]) / 2 + Math.abs(up[1]) + 2,
         body,
         door: door[4],
-        label: door[0],
+        label: /^\d+ m /.test(door[0]) ? profile[1][0].toUpperCase() + profile[1].slice(1) : door[0],
+        layout: d.fabric.design ? "proposed" : "register",
         floors,
         type: profile[1],
       });
     }
     const number = door[0].match(/^\d+[A-Z]?\b/)?.[0];
-    if (!lift && number && scale > 4 && !lit) numbers.push([number, pt(door[2][0], door[2][1])]);
+    if (!d.fabric.design && !lift && number && scale > 4 && !lit)
+      numbers.push([number, pt(door[2][0], door[2][1])]);
     if (!lift && selectedDoor === door[4]) stroke(base, "#a84e27", 1.3);
     if (!active && scale > 0.72) {
       const [x, y] = pt(door[2][0], door[2][1]);
@@ -289,7 +337,7 @@ function cityWall(body, a, b, up, lift, item) {
       : use === "service"
         ? "#b6d2c8"
         : paintwork[i % paintwork.length];
-  paint(wall, tone);
+  paint(wall, item.materials?.wall || tone);
   ctx.save();
   ctx.globalAlpha = clamp(0.17 + sun * 0.21, 0.02, 0.4);
   paint(wall, "#253634");
@@ -304,6 +352,13 @@ function cityWall(body, a, b, up, lift, item) {
   ctx.save();
   ctx.clip(wall);
   ctx.transform(x / length, y / length, up[0] / floors, up[1] / floors, a[0], a[1]);
+  if (item.materials) {
+    const entry = item.entry;
+    const bay = entry && item.points[entry[0]] === a && item.points[entry[1]] === b ? entry[2] : null;
+    urbanFacade(ctx, item, length, lift, bay);
+    ctx.restore();
+    return;
+  }
   const glass = lit ? "#435454" : "#374b4c";
   ctx.fillStyle = "#3c423f55";
   ctx.fillRect(0, 0, length, 0.11);
@@ -370,6 +425,7 @@ function cityRoof(item, roof, [dx, dy]) {
     ctx.stroke(roof);
     ctx.restore();
   }
+  if (item.materials) urbanRoof(ctx, item, p, scale);
   if (scale > 3.1 && profile[2] !== "plain") {
     const [x, y] = p[0],
       [u, v] = p[1];
@@ -415,6 +471,22 @@ function blockPaths(d) {
     p.moveTo(east - originX, originY - north);
     p.lineTo(d.origin[0] + a / 100 - originX, originY - d.origin[1] - b / 100);
   }
+  if (d.fabric.design) {
+    for (const [i, path] of d.fabric.design.paths.entries()) {
+      if (!path.length) continue;
+      const gate = d.doors[i][2];
+      let x = gate.at(-2),
+        y = gate.at(-1);
+      for (let j = 0; j < path.length; j += 2) {
+        const a = path[j] / 100,
+          b = path[j + 1] / 100;
+        add(x, y, a, b);
+        x = a;
+        y = b;
+      }
+    }
+    return links;
+  }
   for (const [x, y, next] of d.nodes)
     if (next !== null) {
       const [a, b] = d.nodes[next];
@@ -433,7 +505,9 @@ function cityParcels(d, geo, list) {
     u = scale / 100;
   const tone = night
     ? ["#6d895e3d", "#a48b6a48", "#9eab6740", "#bdaf7940"]
-    : ["#e1e3bd99", "#e2d3b970", "#b2cfa560", "#ebe5cbb0"];
+    : d.fabric.design
+      ? ["#d4dfb8d4", "#e6d6c1d4", "#b5cc9bae", "#e8e2cacc"]
+      : ["#e1e3bd99", "#e2d3b970", "#b2cfa560", "#ebe5cbb0"];
   const outlines = new Path2D(),
     grounds = tone.map(() => new Path2D());
   for (const { i, door } of list) {
@@ -460,6 +534,11 @@ function cityParcels(d, geo, list) {
     for (let j = Math.floor((b - 220) / 220); j <= Math.floor((t + 220) / 220); j++) {
       const p = geo.links.get(i + "," + j);
       if (!p) continue;
+      if (d.fabric.design) {
+        ink(p, night ? "#bca689" : "#b9a987", clamp(1.25 * scale, 1.3, 18));
+        ink(p, night ? "#dac7ac" : "#fff7dd", clamp(1.03 * scale, 0.82, 15));
+        continue;
+      }
       ink(p, night ? "#e9d8b484" : "#b3a78a8c", clamp(0.65 * scale, 1.05, 9));
       if (scale > 2.5) ink(p, night ? "#d5c4a4b8" : "#fff7ddbd", clamp(0.51 * scale, 0.9, 7.2));
     }
@@ -479,6 +558,10 @@ function cityCanopy(d) {
     const [x, y] = pixel([e, n]);
     const size = Math.max(0.65, metres * scale);
     if (size < 2.8) {
+      if (d.fabric.design) {
+        circle(x, y, size, leaf[i % 4]);
+        continue;
+      }
       ctx.fillStyle = leaf[i % 4];
       ctx.fillRect(x - size, y - size, size * 2, size * 2);
       continue;

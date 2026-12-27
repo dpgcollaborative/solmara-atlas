@@ -138,3 +138,5 @@ export function cityTrees({ buildings, lines, areas, doors, nodes, site }, chart
       clear(x, y, radius)
   );
 }
+
+export { fits, bounds };

@@ -57,6 +57,8 @@ node tests/maps_entry.mjs
 node tests/maps_layers.mjs index.html
 node tests/maps_navaro.mjs index.html
 node tests/maps_navaro.mjs ../Solmara-Maps.html
+node tests/maps_urban.mjs index.html
+node tests/maps_urban.mjs ../Solmara-Maps.html
 node tests/maps_demos.mjs index.html site
 node tests/maps_companions.mjs index.html site
 node maps/explore/offline.mjs index.html
@@ -79,6 +81,8 @@ Arrow keys step through a story. Use the target to recover the view after pannin
 
 Start with [the capital](../../index.html#navaro/1). Switch from **City** to **Commune** to **District**. All three are called Navaro. The city has 247,200 residents. Five more settlements bring the commune to 262,200. The district has 307,800. The registration share uses resident children under five. The city count is a [P2 estimate](../../CIVIL-RECONCILED.md) within its commune. These figures cannot tell you how many people used a particular counter.
 
+Try [Old Olive Road](../../index.html#navaro/1?block=olive&layout=compare). Drag the handle across the street plan or use the arrow keys while the handle has focus. Compare the same entrance in both layouts. The guide shows a proposed street design. Explore, Delmira’s walk and the shelter exercise use the registered positions. [Read about the reference cities and how to rebuild the proposal](streets.md).
+
 Select a neighbourhood on the map or step through the guide.
 
 - In [Port centre](../../index.html#navaro/2), select **50 Old Myrtle Grove**. One door serves 25 flats. Switch between raised roofs and the street plan, then select a nearby building.
@@ -90,7 +94,7 @@ Select a neighbourhood on the map or step through the guide.
 
 For another address, search for **4 Finch Road, Navaro** and choose **See this block**. A city bookmark records the A4 door ID. The guide uses the selected base map and supports the same direct links on the single-file edition.
 
-Neighbourhood colours follow registered addresses. Only the commune and district views draw administrative outlines. The detailed city tile carries A4 footprints, lots, floors, roof forms, parks and access paths. Façade heights, windows, colours and trees illustrate the street. The browser draws raised buildings on the map without a 3D engine. The H3 exercise is separate from the resident totals.
+Neighbourhood colours follow registered addresses. Only the commune and district views draw administrative outlines. The detailed city tile carries the A4 and H3 records and a separate proposal for streets, gardens and the positions of buildings. Façade heights, windows, colours and trees illustrate the street. The browser draws raised buildings on the map without a 3D engine. The H3 exercise is separate from the resident totals.
 
 ## Reading the colours
 

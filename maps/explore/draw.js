@@ -869,6 +869,7 @@ function draw() {
   numbers = [];
   syncTheme();
   geography();
+  syncStreetControls();
   const showing = new Set();
   const showCity = cityContext() && scale >= 0.013;
   if (scale > streetScale || showCity)
@@ -877,7 +878,7 @@ function draw() {
         showing.add(p.id);
         if (localCache.has(p.id)) {
           const d = localCache.get(p.id);
-          if (p === navaro && showCity) cityBlocks(d);
+          if (p === navaro && showCity) compareBlocks(d);
           else localLayer(d);
         } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));

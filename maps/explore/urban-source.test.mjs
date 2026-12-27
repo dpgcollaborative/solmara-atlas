@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readOverview, checkInputs } from "./atlas.mjs";
+import { readCapital } from "./capital-data.mjs";
+import { urbanSource, sourceKey } from "./urban-source.mjs";
+
+test("the proposed layout respects every hosted service entrance and the full walk", () => {
+  const versions = checkInputs();
+  const chart = readOverview();
+  const { guide, fabric } = readCapital(chart);
+  const city = urbanSource(chart, guide, versions, fabric.trees);
+  assert.ok(city.trees?.length > 20000);
+  assert.deepEqual(city.trees, fabric.trees);
+  assert.equal(city.place, "ST-0649");
+  assert.deepEqual(city.walk, guide.walk.xy);
+  assert.equal(city.walk.length, 207);
+  const locks = new Set(city.lock);
+  const hosts = new Set(chart.sites.filter((t) => t.place === guide.id && t.door).map((t) => t.door));
+  assert.equal(hosts.size, 314);
+  for (const d of hosts) assert.ok(locks.has(d));
+  for (const a of Object.values(guide.anchors)) assert.ok(locks.has(a.id));
+  for (const id of ["D-0649-213157", "D-0649-282372"]) assert.ok(locks.has(id));
+  assert.equal(city.regional.length > 0, true);
+  assert.equal(city.rivers.length > 0, true);
+  assert.ok(city.coast.length > 0);
+  assert.ok(city.land.length > 0);
+  const key = sourceKey(city);
+  assert.match(key, /^[0-9a-f]{64}$/);
+  assert.notEqual(sourceKey({ ...city, walk: city.walk.slice(1) }), key);
+  assert.notEqual(sourceKey({ ...city, lock: city.lock.slice(1) }), key);
+});

@@ -59,6 +59,34 @@
       </div>
       <div id="mapTip" hidden></div>
       <div id="markers" role="group" aria-label="Map markers"></div>
+      <div id="streetCompare" hidden>
+        <div id="streetRule" aria-hidden="true">
+          <span>Register</span><span>Proposal</span
+          ><b
+            ><svg
+              width="26"
+              height="22"
+              viewBox="0 0 26 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 6l-5 5 5 5 M18 6l5 5-5 5 M13 4v14" /></svg
+          ></b>
+        </div>
+        <input
+          id="streetDivider"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="50"
+          aria-label="Compare register on left with proposal on right"
+        />
+      </div>
+      <button id="returnToDoor" data-icon="fit" hidden>Back to entrance</button>
       <section id="panel" aria-label="Story or place"></section>
       <button id="reopen" data-icon="panel" hidden>Show story</button>
       <aside class="tools" aria-label="Map controls">
@@ -127,10 +155,11 @@
       <h3>Inside Navaro</h3>
       <p>
         The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
-        map uses registered H3 footprints, storeys and roof forms. Wall heights, windows, trees and the
-        skyline illustration are artistic details. The dry walk uses M2 baseline paths from the Tellen home to
-        the bank. It models one possible journey. The dated H3 shelter exercise keeps its temporary units
-        separate from registered homes.
+        Register view keeps A4 positions and H3 building details. The street proposal moves and rotates
+        buildings, adds short streets and footways, and keeps service entrances fixed. Select a building to
+        compare positions. Wall heights, windows, trees and the skyline are illustrations. The dry walk uses
+        M2 baseline paths from the Tellen home to the bank. It models one possible journey. The dated H3
+        shelter exercise keeps its temporary units separate from registered homes.
       </p>
       <h3>Halvi · Journey costs K1</h3>
       <p>

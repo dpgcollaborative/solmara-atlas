@@ -11,7 +11,8 @@ function cityFrame() {
     ]);
   }
   if (buildingVisit) {
-    const d = localCache.get(capital.id);
+    const tile = localCache.get(capital.id);
+    const d = cityPlanEnabled(state) ? proposedCity(tile) : tile;
     const ring = d?.buildings[buildingVisit.b][0];
     const xy = ring ? cityMetres(d, ring) : [buildingVisit.xy];
     xy.push(buildingVisit.xy);
@@ -25,6 +26,12 @@ function cityFrame() {
       -9.6,
       4.2
     );
+  }
+  if (state.block) {
+    const [l, t, r, b] = range();
+    const available = Math.min(r - l, (b - t) / 0.65);
+    const view = streetFrame(cityStudySites[state.block], Math.max(120, available));
+    return target([view.xy], view.span);
   }
   const a = capital.anchors,
     points = (...keys) => keys.map((k) => a[k].xy);
@@ -71,7 +78,7 @@ function cityMetres(d, flat) {
   return cityPairs(flat).map(([x, y]) => [d.origin[0] + x / 100, d.origin[1] + y / 100]);
 }
 function cityClose() {
-  return state.mode === "navaro" && (state.step || buildingVisit);
+  return state.mode === "navaro" && (state.step || state.block || buildingVisit);
 }
 function cityContext() {
   return (
@@ -263,7 +270,7 @@ function cityBoundary(region) {
 function cityPins() {
   const region = cityRegion();
   if (region) return cityBoundary(region);
-  if (scale < 0.013) return;
+  if (scale < 0.013 || (state.block && !buildingVisit)) return;
   // A short phone can fit the full walk below the usual street scale.
   if (!cityClose() || scale < Math.min(0.163, 2 ** cityFrame()[2] * 0.76)) {
     const offsets =

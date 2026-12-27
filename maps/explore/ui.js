@@ -815,8 +815,9 @@ function render(move = true, instant = false, scroll = false) {
   document.title =
     (city
       ? (buildingVisit?.name ||
+          cityStudySites[state.block]?.name ||
           (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
-        (state.step || buildingVisit ? " · Navaro" : "")
+        (state.step || state.block || buildingVisit ? " · Navaro" : "")
       : state.mode === "halvi"
         ? "Halvi’s journey"
         : state.mode === "nela"
@@ -839,7 +840,7 @@ function go(mode, step = 0, extent = "city") {
     state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
-  state = { ...state, mode, step, extent, pick: "" };
+  state = { ...state, mode, step, extent, pick: "", block: "", layout: "proposed" };
   render();
 }
 function change(i) {
@@ -853,6 +854,8 @@ async function pick(id, instant = false) {
   buildingVisit = null;
   if (state.mode === "navaro") {
     state.extent = "city";
+    state.block = "";
+    state.layout = "proposed";
     state.phase = "initial";
     state.buildings = "raised";
   }
@@ -935,6 +938,7 @@ const examples = [
 ];
 const searchItems = [
   ...examples.slice(0, 4),
+  ["block", "olive", "city", "Old Olive Road", "Navaro · Compare street designs"],
   ["city", 3, "walk", "Delmira’s walk to work", "Navaro · Bank · 2 Market footway"],
   ["city", 7, "pin", capital.alias, "Navaro · Two matching entrances"],
   ["city", 2, "file", "Civic quarter", "Navaro · Registration, ID and welfare"],
@@ -1067,6 +1071,8 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (o.city != null) return go("navaro", +o.city);
+  if (o.block) return visitStreet(o.block);
+  if (o.layout) return setLayout(o.layout);
   if (o.door) return visitBuilding(o.door);
   if (o.cityAccess) {
     state.layer = "access";
@@ -1110,7 +1116,8 @@ document.addEventListener("click", async (e) => {
     case "walkPlay":
       return playWalk();
     case "cityReturn":
-      return go("navaro", state.step);
+      return returnToCity();
+    case "returnToDoor":
     case "frame":
     case "at":
       focus();
@@ -1190,7 +1197,8 @@ document.addEventListener("keydown", (e) => {
   if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
-    else if (buildingVisit) go("navaro", state.step);
+    else if (buildingVisit) returnToCity();
+    else if (state.block) go("navaro");
     else if (selected) go("explore");
     else if (collapsed) {
       collapsed = false;
@@ -1226,8 +1234,10 @@ map.on("mousemove", (e) => {
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
-  else if (item?.kind === "door") visitBuilding(item.value);
-  else if (item?.kind === "city") go("navaro", item.value);
+  else if (item?.kind === "door") {
+    if (streetSplit !== null && item.block) state.layout = item.block.layout;
+    visitBuilding(item.value);
+  } else if (item?.kind === "city") go("navaro", item.value);
   else if (item) item.kind === "step" ? change(item.value) : pick(item.value);
 });
 for (const type of ["wheel", "pointerdown"])
@@ -1251,6 +1261,7 @@ async function restore() {
   buildingVisit = null;
   $("#toast").hidden = true;
   state = storyState(location.hash);
+  streetRange.value = 50;
   collapsed = false;
   selected = null;
   if (state.mode === "navaro" && state.pick) await visitBuilding(state.pick, true);

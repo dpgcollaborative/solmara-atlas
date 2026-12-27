@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Address atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153d3f;--secondary:#506961;--line:#cbd6cc;--teal:#08665d;--paper:#fcfbf5;--blue:#1748a2;--shadow:0 2px 6px #123b4021,0 1px 2px #123b4020}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 "Avenir Next","Segoe UI",sans-serif}
+h1,h2,p{margin:0}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #afc1b6;border-radius:6px;min-height:42px}
+button,select,summary{cursor:pointer}
+select,input{width:100%;padding:7px 10px}
+select{font-weight:550;text-overflow:ellipsis}
+button:hover,select:hover{background:#edf5ee;border-color:var(--teal)}
+:focus-visible{outline:3px solid #bd6725;outline-offset:1px}
+[hidden]{display:none!important}
+header{height:64px;background:#113c40;color:#fff;display:flex;align-items:center;padding:0 24px;gap:14px}
+header svg{height:33px;width:36px}
+header strong{font:600 25px Georgia,serif;letter-spacing:-.3px}
+h1{font-size:15px;border-left:1px solid #648583;padding-left:14px;font-weight:500;color:#d4ede6}
+header small{margin-left:auto;color:#d4ede6}
+header select{background:#215255;border-color:#688e89;color:white;width:min(34vw,280px);font-size:14px}
+header select:hover{background:#2c6364;border-color:#95b9a7}
+header option{color:var(--ink);background:var(--paper)}
+main{display:grid;grid-template-columns:clamp(355px,30vw,425px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - 64px);min-height:515px;--pad:clamp(18px,2vw,30px)}
+#find{position:relative;padding:17px var(--pad) 19px;border-bottom:1px solid var(--line);z-index:3;background:#f1f3eb}
+.row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+label,.cap{font-size:12px;letter-spacing:.025em;font-weight:650;display:block}
+#stats{font-size:12px;color:var(--secondary)}
+#place{margin:5px 0 10px}
+#search{position:relative}
+#search svg{position:absolute;left:12px;top:11px;width:20px;pointer-events:none}
+#query{padding-left:40px;font-size:14px}
+#query::placeholder{color:#596e68}
+#results{position:absolute;inset:calc(100% + 4px) 0 auto;background:var(--paper);border:1px solid #aebfb4;border-radius:7px;box-shadow:0 6px 22px #143c3940;overflow:auto;max-height:min(53dvh,445px)}
+#results button{display:block;width:100%;border:0;border-top:1px solid #dde4db;border-radius:0;text-align:left;padding:8px 13px;font-size:14px;overflow-wrap:anywhere}
+#results button:focus-visible{outline-offset:-3px}
+#results small{display:block;color:var(--secondary);font-size:12px}
+#results p{font-size:13px;padding:10px 13px}
+#panel{padding:21px var(--pad) 30px;overflow:auto;scrollbar-width:thin}
+#record{overflow-wrap:anywhere}
+#kind{font-size:11px;letter-spacing:.095em;text-transform:uppercase;font-weight:750;color:var(--teal)}
+#kind:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px}
+h2{font:normal clamp(27px,2.4vw,36px)/1.13 Georgia,serif;letter-spacing:-.8px;margin:6px 0}
+#locality{font-size:14px;color:var(--secondary)}
+#units,#related{margin-top:13px}
+#unit,#entrance{font-size:14px;min-height:37px;margin-top:3px}
+#walk{display:flex;align-items:center;gap:12px;padding:14px 0;margin-top:16px;border-block:1px solid var(--line);font-size:14px}
+#walk svg{color:var(--blue);flex:none;width:35px}
+#walk small{display:block;color:var(--secondary);font-size:13px}
+#route{margin-left:auto;white-space:nowrap;min-height:36px;font-size:13px;color:var(--teal);font-weight:600}
+#landing{width:100%;margin-top:12px;background:#e6f0eb;border-color:#acc8bb;color:var(--teal);font-weight:600}
+#landing:hover{background:#d7e9e1}
+#notes{margin:16px 0;font-size:14px}
+#notes strong{display:block;margin-bottom:4px;font-size:16px}
+#notes p+p{margin-top:7px}
+#caution{color:#75451c;background:#f6eedb;padding:10px 13px;border-left:3px solid #b27b32;font-size:13px}
+dl{font-size:13px;line-height:1.55;display:grid;grid-template-columns:34% 1fr;gap:5px 12px;margin:15px 0}
+dt{color:var(--secondary)}
+dd{margin:0;font-weight:550}
+summary{font-size:13px;font-weight:650}
+#panel details{padding:11px 0;border-top:1px solid var(--line)}
+#panel details p{font-size:13px;margin:7px 0}
+#technical{font-variant-numeric:tabular-nums}
+#map{position:relative;grid-column:2;grid-row:1/3;min-width:0;min-height:0;isolation:isolate;overflow:hidden;background:#d6e5dc;box-shadow:-1px 0 #bac9c1}
+#sheet{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.drawing{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #d5dccd;margin:9px 0}
+#fabric{margin:15px 0;font-size:13px}
+#styleName{font-size:15px;font-weight:650}
+#fabricInfo,#siteStatus,#padNote{color:var(--secondary)}
+#profileZone,#profileCaption{font-size:11px;color:var(--teal);font-weight:600}
+#fabric #history{padding:9px 0;margin-top:8px}
+#siteVisit,#leave{font-weight:600;background:#e4efea;color:var(--teal);padding:8px 12px;width:100%}
+#siteVisit:hover,#leave:hover{background:#d6e8df}
+#exercise{font-size:14px}
+#exercise h2{margin-bottom:14px}
+#exercise select{margin:5px 0 12px}
+#exercise p{margin:8px 0 14px}
+#exercise .cap{color:#8e5227;letter-spacing:.07em;text-transform:uppercase}
+#siteCount{font-weight:650}
+#exerciseBadge{position:absolute;bottom:15px;left:15px;background:#613c25;color:#fff4d8;border-radius:5px;font-weight:600;font-size:13px;padding:8px 12px;pointer-events:none}
+#scope{border-left:3px solid #ad7940;background:#f6eedb;padding:10px 12px;color:#75451c;font-size:13px}
+#panel #history dl{margin-bottom:0}
+#panel #history dl dt{font-variant-numeric:tabular-nums}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-3px}
+#map button{border:0;background:#fffef9;color:#203e40;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+#map button:hover,#map button[aria-expanded=true]{background:#e8f4ec}
+#map button:focus-visible{outline-offset:-3px}
+#map svg{width:21px;height:21px}
+#options,#tools,#key,#scale,#tip,#status{position:absolute}
+#options{top:18px;left:18px}
+#tools{top:18px;right:18px;display:grid;gap:1px;background:#ced7ce;border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}
+#tools button{width:44px;border-radius:0}
+#layers{box-shadow:var(--shadow);padding:0 13px}
+#choices{margin-top:5px;padding:8px 13px;background:#fffef9;border-radius:7px;box-shadow:var(--shadow)}
+#choices label{font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:38px;letter-spacing:0}
+#choices input{width:17px;height:17px;min-height:0;accent-color:var(--teal)}
+#key,#scale{bottom:17px;pointer-events:none;color:#153637;font-weight:600}
+#key{left:18px;display:flex;align-items:center;gap:7px;font-size:12px;background:#fffef9ed;padding:9px 13px;border-radius:6px;box-shadow:var(--shadow)}
+#key i{display:block;background:var(--blue);width:10px;height:10px;border-radius:50%}
+#key .gate{border-radius:1px;transform:rotate(45deg);margin:0 1px 0 9px;width:9px;height:9px}
+#key .end{background:white;border:2px solid var(--blue);margin-left:9px}
+#scale{right:18px;text-align:right;font-size:12px;text-shadow:0 0 2px white,0 0 3px white,0 0 5px white}
+#scale:after{content:"";display:block;height:5px;border:2px solid currentColor;border-top:none;box-shadow:0 1px #fff}
+#tip{padding:6px 10px;font-size:13px;pointer-events:none;max-width:225px;background:#133e40f5;color:white;border-radius:5px}
+#status{top:16px;left:50%;transform:translateX(-50%);background:var(--paper);padding:12px 15px;border-radius:7px;box-shadow:var(--shadow);font-size:14px;max-width:65%;z-index:2}
+@media(min-width:781px) and (max-height:820px){
+  header{height:54px}main{height:calc(100dvh - 54px)}#find{padding-block:12px}#panel{padding-top:16px}
+  h2{font-size:28px}#walk,#notes,#facts{margin-block:12px}#walk{padding-block:10px}
+}
+@media(max-width:780px){
+  header{height:51px;gap:8px;padding:0 12px}header strong{font-size:20px}header svg{width:26px}header small,h1{display:none}
+  header select{width:min(53vw,250px);font-size:13px;margin-left:auto;min-height:36px;padding:5px 7px}
+  main{display:block;height:auto;--pad:16px}#find{padding:9px var(--pad) 11px}#place{margin:4px 0 6px}
+  input,select,#query{font-size:16px}#stats{font-size:11px}#map{height:clamp(300px,44dvh,550px)}#panel{padding-top:16px}
+  #options{top:9px;left:9px}#tools{top:9px;right:9px}#tools button{width:40px;min-height:40px}
+  #layers{padding:0 10px}#key{left:8px;bottom:9px;gap:4px;padding:7px 9px;font-size:11px}#scale{right:9px;bottom:10px;font-size:11px}
+  #key .end,#key .gate{margin-left:4px}#choices{padding-block:5px}#choices label{min-height:34px}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="#f4d790" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 6 22 17 26 12 34 23M4 28Q10 25 17 28T32 28"/><circle cx="26" cy="5" r="2" fill="#f4d790"/></svg>
+  <strong>Solmara</strong><h1>Address atlas</h1><small>Fictional geography &nbsp; / &nbsp; Offline</small>
+  <select id="example" aria-label="Explore an example">
+    <option value="">Explore an example</option>
+    <option value="market">Marindi · Market stalls</option>
+    <option value="orchard">Marindi · Missing number</option>
+    <option value="navaro">Navaro · Port Avenue</option>
+    <option value="orvan">Orvan · Highland paths</option>
+    <option value="pyr">Pyr Village · Landing Road</option>
+  </select>
+</header>
+<main>
+<section id="find" aria-label="Find an entrance">
+  <div class="row"><label for="place">Settlement</label><span id="stats"></span></div>
+  <select id="place" disabled></select>
+  <div id="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="query" type="search" placeholder="Street, landmark, unit or ID" aria-label="Search this settlement" autocomplete="off" disabled>
+    <div id="results" hidden></div>
+  </div>
+</section>
+<section id="map" aria-label="Settlement map">
+  <canvas id="sheet" tabindex="0" aria-label="Map facing north. Use arrows to pan, plus and minus to zoom, Home to return to the entrance."></canvas>
+  <div id="key"><i></i>Door<i class="gate"></i>Gate<i class="end"></i>Network</div>
+  <div id="scale"></div>
+  <div id="options">
+    <button id="layers" aria-controls="choices" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers
+    </button>
+    <div id="choices" hidden>
+      <label><input id="parcels" type="checkbox" checked>Parcels</label>
+      <label><input id="roofs" type="checkbox" checked>Roofs</label>
+      <label><input id="names" type="checkbox" checked>Street names</label>
+      <label><input id="numbers" type="checkbox" checked>House numbers</label>
+      <label><input id="paths" type="checkbox" checked>Access paths</label>
+      <label><input id="contours" type="checkbox" checked>Contours</label>
+    </div>
+  </div>
+  <div id="tools">
+    <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></button>
+    <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/></svg></button>
+    <button id="locate" title="Show selected entrance" aria-label="Show selected entrance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
+    <button id="overview" title="Show whole settlement" aria-label="Show whole settlement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+  </div>
+  <div id="exerciseBadge" hidden></div>
+  <div id="tip" hidden></div>
+  <div id="status" role="status">Opening the atlas…</div>
+</section>
+<aside id="panel" aria-label="Selected address">
+  <article id="exercise" hidden>
+    <div class="cap">Storm exercise · Fictional site</div>
+    <h2 id="siteName"></h2>
+    <label for="phase">Scenario date</label>
+    <select id="phase"></select>
+    <div id="siteCount" aria-live="polite"></div>
+    <p id="siteStatus"></p>
+    <div id="padPanel">
+      <label for="pad">Choose a shelter or shared facility</label>
+      <select id="pad"></select>
+      <canvas class="drawing" id="padView" width="680" height="260" aria-hidden="true"></canvas>
+      <p id="padNote" aria-live="polite"></p>
+    </div>
+    <p id="scope">These are exercise locations. No residents are assigned. Site safety, permission and capacity need field checks.</p>
+    <button id="leave">Return to addresses</button>
+  </article>
+  <article id="mail" hidden>
+    <h2 id="boxName"></h2>
+    <p>Use this box for letters only. It has no residential coordinates. Choose a door separately to plan a visit.</p>
+  </article>
+  <article id="record" hidden>
+    <div id="kind"></div>
+    <h2 id="address" aria-live="polite"></h2>
+    <p id="locality"></p>
+    <div id="units"><label for="unit">Unit at this entrance</label><select id="unit"></select></div>
+    <div id="related"><label for="entrance">Entrance to this building</label><select id="entrance"></select></div>
+    <div id="walk">
+      <svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 29h15a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h15"/><circle cx="7" cy="29" r="4" fill="currentColor"/><circle cx="31" cy="9" r="4" fill="white"/></svg>
+      <div><strong id="distance"></strong><small id="access"></small></div>
+      <button id="route">Show path</button>
+    </div>
+    <button id="landing" hidden>To the landing</button>
+    <section id="fabric" hidden>
+      <div class="row"><strong id="styleName"></strong><span id="profileZone"></span></div>
+      <canvas class="drawing" id="portrait" width="680" height="260" aria-hidden="true"></canvas>
+      <div id="form"></div><div id="fabricInfo"></div>
+      <div id="profileCaption">Modelled elevation · Illustrative scale</div>
+      <details id="history"><summary id="historyTitle">Building history</summary><dl id="past"></dl></details>
+      <button id="siteVisit" hidden>Explore the shelter exercise</button>
+    </section>
+    <div id="notes"></div>
+    <p id="caution">A mapped entrance helps people find a place. It cannot prove residence or ownership.</p>
+    <dl id="facts"></dl>
+    <details><summary>Written address</summary>
+      <p id="written" style="white-space:pre-line;user-select:all"></p>
+      <p id="incomplete" hidden>The number is unknown. Check the entrance before delivery.</p>
+    </details>
+    <details><summary>Map guide</summary>
+      <p>Choose a settlement, then search within it. You can also tap a roof or a door. The blue line follows the selected approach to the transport network where a link is available.</p>
+      <p>North is up. Dashed brown lines are walking routes. Parcel outlines show modelled lots. Planting, roof details, shadows and the market veranda are illustrative. Field checks are still needed for access and hazards.</p>
+      <p>This offline atlas shows fictional places and synthetic buildings. It has no connection to a live register.</p>
+    </details>
+    <details><summary>Technical details</summary><dl id="technical"></dl></details>
+  </article>
+</aside>
+</main>
+<script id="lookup">
+"use strict";
+function normal(value) {
+  return String(value).normalize("NFD").toLowerCase().replace(/\p{M}/gu,"").replace(/[^\p{L}\d]+/gu," ").trim();
+}
+
+// Match one unit at a time. Two tenants sharing a door must never produce
+// a spurious match by combining the name of one unit with another's number.
+function makeLookup(doors, buildings) {
+  const boxes=[...new Set(doors.map(d=>d.postal).filter(Boolean))];
+  const index = doors.map(door=>{
+    const building = buildings[door.b];
+    const fields = [door.label, door.site, door.id,
+      building[0], building[7], ...(door.refs||[]).filter(ref=>!door.unitRefs?.[ref]),
+      ...(door.aliases||[])].filter(Boolean);
+    const refs=Object.entries(door.unitRefs||{});
+    return {
+      door, fields:fields.map(value=>[value,normal(value)]), hood:normal(door.neighbourhood||""),
+      units:(door.units||[]).map(unit=>[unit,[unit,...refs.filter(([,u])=>u===unit).map(([ref])=>ref)].map(normal)])
+    };
+  });
+  return value=>{
+    const query = normal(value).replace(/\b(p o|post office) box\b/,"po box");
+    if (!query) return [];
+    const words = query.split(" ");
+    const found = [];
+    const contains = (label,word)=>/^\d+$/.test(word) ? (" "+label+" ").includes(" "+word+" ") : label.includes(word);
+    for (const postal of boxes) {
+      if (words.every(word=>contains(normal(postal),word))) found.push({postal,rank:0});
+    }
+    // Keep an identifier or a unit number intact. A former wording can
+    // match on its own, but cannot supply a missing part of another name.
+    const matches=(label,part)=>/^[a-z]{1,3} \d+( |$)/.test(label) ? part===label :
+      part.split(" ").every(word=>contains(label,word));
+    const without=(value,phrase)=>(" "+value+" ").replace(" "+phrase+" "," ").trim();
+    const unitQuery=query.match(/\b(flat|stall|locker|shop|counter) \d+\b/)?.[0];
+    for (const {door,fields,hood,units} of index) {
+      const part=hood?without(query,hood):query;
+      const find=q=>fields.find(([,label])=>label===q) || fields.find(([,label])=>matches(label,q));
+      const match=!unitQuery && (find(query) || (part && part!==query && find(part)));
+      if (match) {
+        found.push({door,match:match[0],rank:match[1]===query?0:1});
+      } else if (hood && matches(hood,query)) {
+        found.push({door,match:door.neighbourhood,rank:1});
+      } else if (unitQuery) {
+        const rest=without(part,unitQuery);
+        const unit=units.find(([,labels])=>labels[0]===unitQuery);
+        if (unit && (!rest || find(rest) || unit[1].includes(rest))) {
+          found.push({door,unit:unit[0],rank:rest?1:0});
+        }
+      } else if (!/^\d+$/.test(query)) {
+        for (const [unit,labels] of units) {
+          if (labels.some(label=>matches(label,query))) found.push({door,unit,rank:labels.includes(query)?0:1});
+        }
+      }
+    }
+    return found.sort((a,b)=>a.rank-b.rank);
+  };
+}
+function metres(path) {
+  let total=0;
+  for (let i=2;i<path.length;i+=2) total+=Math.hypot(path[i]-path[i-2],path[i+1]-path[i-1]);
+  return total;
+}
+function inside(x,y,ring) {
+  let hit=false;
+  for (let i=0,j=ring.length-2;i<ring.length;j=i,i+=2) {
+    if ((ring[i+1]>y)!==(ring[j+1]>y) &&
+        x<(ring[j]-ring[i])*(y-ring[i+1])/(ring[j+1]-ring[i+1])+ring[i]) hit=!hit;
+  }
+  return hit;
+}
+function firstDoor(placeId,doors) {
+  return placeId==="ST-0904" ? doors.find(d=>d.case)||doors[0] : doors[0];
+}
+// Distance in metres to a line or filled polygon, including the closing edge.
+function clearance(x,y,path,polygon=false) {
+  if (polygon && inside(x,y,path)) return 0;
+  let best=Infinity;
+  for (let i=polygon?0:2;i<path.length;i+=2) {
+    const j=i?i-2:path.length-2;
+    const dx=path[i]-path[j],dy=path[i+1]-path[j+1];
+    const u=x-path[j],v=y-path[j+1];
+    const t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy||1)));
+    best=Math.min(best,(u-t*dx)**2+(v-t*dy)**2);
+  }
+  return Math.sqrt(best);
+}
+// Anchor decorative variation to the map grid so it survives a change of view.
+function noise(x,y) {
+  let n=Math.imul(x,73856093)^Math.imul(y,19349663);
+  n=Math.imul(n^(n>>>16),0x7feb352d);
+  n=Math.imul(n^(n>>>15),0x846ca68b);
+  return ((n^(n>>>16))>>>0)/4294967296;
+}
+</script>
+<script src="market.js"></script>
+<script src="details.js"></script>
+<script src="elevation.js"></script>
+<script src="exercise.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("sheet"), ctx=canvas.getContext("2d",{alpha:false});
+const number=n=>n.toLocaleString("en-US");
+const pretty=s=>String(s).replace(/[-_]/g," ").replace(/^\w/,c=>c.toUpperCase());
+const distance=m=>m>=1000?(m/1000).toFixed(2)+" km":Math.max(1,Math.round(m))+" m";
+const examples={
+  market:["ST-0516","MK-001","Stall 12"],
+  orchard:["ST-0516","PR-007"],
+  navaro:["ST-0649","PR-009"],
+  orvan:["ST-0904"],
+  pyr:["ST-0739","PR-013"]
+};
+const places=new Map();
+let place, data, selected, lookup, landing, pending, hits=[], mode="door";
+let width=1,height=1,dpr=1,cx=0,cy=0,zoom=1,frame=0;
+
+function showStatus(message) {
+  $("status").hidden=!message;
+  $("status").textContent=message;
+}
+function option(label,value) {
+  return new Option(label,value);
+}
+function append(parent,tag,text) {
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function pairs(id,rows) {
+  $(id).replaceChildren();
+  for (const [label,value] of rows) {
+    if (value==null || value==="") continue;
+    append($(id),"dt",label);
+    append($(id),"dd",value);
+  }
+}
+
+function describe(door,unit) {
+  const building=data.buildings[door.b];
+  const [, , , use, floors, roof, year, parcel]=building;
+  $("mail").hidden=true;
+  showFabric(door,building);
+  $("kind").textContent=pretty(use)+" · "+pretty(door.access==="atm"?"ATM":door.access)+" entrance";
+  $("address").textContent=door.label;
+  $("locality").textContent=[door.neighbourhood,place.name,place.postcode].filter(Boolean).join(" · ");
+  $("unit").replaceChildren(option("Choose a unit",""),...(door.units||[]).map(u=>option(u,u)));
+  $("units").hidden=!door.units?.length;
+  if (door.units?.includes(unit)) $("unit").value=unit;
+  const neighbours=data.byBuilding[door.b];
+  $("entrance").replaceChildren(...neighbours.map(d=>
+    option((d.access==="atm"?"ATM":pretty(d.access))+(d.site?" · "+d.site:""),d.id)));
+  $("entrance").value=door.id;
+  $("related").hidden=neighbours.length<2;
+  const linked=door.path.length>=4;
+  $("distance").textContent=linked?distance(door.distance??metres(door.path))+" to the network":"Approach unknown";
+  $("access").textContent=linked?"Modelled walk via the gate":"No connection found in the model";
+  $("route").hidden=!linked;
+  $("landing").hidden=!landing;
+  $("notes").replaceChildren();
+  if (door.case) append($("notes"),"strong",door.case);
+  for (const note of door.notes||[]) append($("notes"),"p",note);
+  if (door.aliases?.length) append($("notes"),"p","Also indexed as "+door.aliases.join(" · "));
+  $("notes").hidden=!$("notes").childElementCount;
+  pairs("facts",[
+    ["Number",{assigned:"Assigned",unknown:"Unknown",inapplicable:"Not applicable"}[door.state]||pretty(door.state)],
+    ["Address source",{premises:"Authored premises",modelled:"Model assumption",generated:"Generated"}[door.basis]||pretty(door.basis)],
+    ["Building",[floors+" storey"+(floors===1?"":"s"),roof,year].filter(Boolean).join(" · ")],
+    ["At this door",door.households?number(door.households)+" household"+(door.households===1?"":"s")+" · "+number(door.residents)+" resident"+(door.residents===1?"":"s"):null],
+    ["Hazard flags",door.hazards?.map(pretty).join(", ")],
+    ["Commune",place.commune],
+    ["District",place.district],
+    ["Mobile signal",({"none":"None","unknown":"Unknown","patchy-4g":"Patchy 4G","reliable-4g":"Reliable 4G"})[place.mobile]||pretty(place.mobile)]
+  ]);
+  pairs("technical",[
+    ["Settlement",place.id],["Parcel",parcel],["Building",building[0]],["Entrance",door.id],
+    ["Site",door.site],["References",door.refs?.join(", ")],["Network edge",door.edge],["Max walk grade",door.grade==null?"Unknown":door.grade+"% · 100 m grid"],
+    ["UTM 44S",Math.round(door.x)+" E · "+Math.round(door.y)+" N"]
+  ]);
+  $("record").dataset.place=place.id;
+  $("record").hidden=false;
+  $("panel").scrollTop=0;
+}
+
+function postalView(postal) {
+  leaveSite();
+  closeSearch();
+  showStatus("");
+  selected=null;
+  $("key").hidden=true;
+  $("record").hidden=true;
+  $("mail").hidden=false;
+  $("boxName").textContent=postal;
+  $("panel").scrollTop=0;
+  history.replaceState(null,"","#"+place.id+"/mail/"+encodeURIComponent(postal));
+  overview();
+}
+function updateHash() {
+  $("written").textContent=[$("unit").value,selected.label,place.name,place.commune+" "+place.postcode,
+    place.district+" District","SOLMARA"].filter(Boolean).join("\n");
+  $("incomplete").hidden=selected.state!=="unknown";
+  const parts=[place.id,selected.id];
+  if ($("unit").value) parts.push($("unit").value);
+  history.replaceState(null,"","#"+parts.map(encodeURIComponent).join("/"));
+}
+function selectDoor(door,unit,center=true) {
+  leaveSite();
+  selected=door;
+  closeSearch();
+  showStatus("");
+  describe(door,unit);
+  updateHash();
+  if (center) locate();
+  else changeMode("free");
+}
+$("unit").onchange=()=>{updateHash(); redraw();};
+$("entrance").onchange=()=>selectDoor(data.doors.find(d=>d.id===$("entrance").value));
+
+function closeSearch() {
+  $("results").hidden=true;
+  $("query").value="";
+  hits=[];
+}
+function chooseHit(hit) {
+  if (hit.postal) postalView(hit.postal);
+  else selectDoor(hit.door,hit.unit);
+  $("query").blur();
+}
+$("query").oninput=()=>{
+  const results=$("results");
+  results.replaceChildren();
+  if (!normal($("query").value)) return closeSearch();
+  const matches=lookup($("query").value);
+  hits=matches.slice(0,40);
+  results.hidden=false;
+  append(results,"p",hits.length
+    ? (matches.length>hits.length?"First 40 of "+number(matches.length)+" matches. Refine your search.":number(matches.length)+" match"+(matches.length===1?"":"es")+" in "+place.name)
+    : "No match in "+place.name+". Check the spelling or choose another settlement.");
+  for (const hit of hits) {
+    if (hit.postal) {
+      const button=append(results,"button",hit.postal);
+      append(button,"small","Postal delivery · no map point");
+      button.onclick=()=>chooseHit(hit);
+      continue;
+    }
+    const {door,unit,match}=hit;
+    const button=append(results,"button",door.label+(unit?" · "+unit:""));
+    append(button,"small",[door.neighbourhood,door.access==="atm"?"ATM":door.site,
+      match!==door.label && match!==door.site && match!==door.neighbourhood?match:null].filter(Boolean).join(" · ")||door.id);
+    button.onclick=()=>chooseHit(hit);
+  }
+  results.scrollTop=0;
+};
+$("search").onkeydown=e=>{
+  const buttons=[...$("results").querySelectorAll("button")];
+  const current=buttons.indexOf(e.target);
+  if (e.key==="Escape") {closeSearch(); $("query").focus();}
+  if (e.key==="Enter" && e.target===$("query") && hits.length===1) chooseHit(hits[0]);
+  if (["ArrowUp","ArrowDown"].includes(e.key) && hits.length) {
+    e.preventDefault();
+    const next=current+(e.key==="ArrowUp"?-1:1);
+    (buttons[next]||$("query")).focus();
+  }
+};
+$("search").addEventListener("focusout",e=>{
+  if (!$("search").contains(e.relatedTarget)) closeSearch();
+});
+$("results").addEventListener("mousedown",e=>e.preventDefault());
+
+function startPlace(id,ref,unit) {
+  if (!places.has(id)) return showStatus("Unknown settlement. Choose one from the list.");
+  closeSearch();
+  leaveSite();
+  $("place").value=id;
+  $("mail").hidden=true;
+  pending={id,ref,unit};
+  if (data?.id===id) return activate(data);
+  selected=null;
+  mode="door";
+  $("record").hidden=true;
+  $("query").disabled=true;
+  $("stats").textContent="";
+  showStatus("Opening "+places.get(id).name+"…");
+  redraw();
+  // Local script tags also work under file://, where fetch is often blocked.
+  const embedded=$("map-"+id);
+  if (embedded) return window.inflatePlace(id,embedded.textContent);
+  const part=document.createElement("script");
+  part.src="places/"+encodeURIComponent(id)+".js";
+  part.onerror=()=>{
+    if (pending?.id===id) showStatus("Cannot open this settlement. Keep the places folder beside Addresses.html and try again.");
+    part.remove();
+  };
+  part.onload=()=>part.remove();
+  document.head.append(part);
+}
+function activate(payload) {
+  const {id,ref,unit}=pending;
+  pending=null;
+  place=places.get(id);
+  if (payload!==data) {
+    data=payload;
+    data.byBuilding=data.buildings.map(()=>[]);
+    for (const door of data.doors) data.byBuilding[door.b].push(door);
+    lookup=makeLookup(data.doors,data.buildings);
+    prepareMap();
+  }
+  landing=id==="ST-0739"?data.stops?.find(([name])=>name==="Pyr Landing"):null;
+  $("stats").textContent=number(place.residents)+" residents · "+number(place.households)+" households";
+  $("query").disabled=false;
+  if (ref==="shelter" && data.site) return startSite(unit);
+  if (ref==="mail" && unit && data.doors.some(d=>d.postal===unit)) return postalView(unit);
+  const door=ref?data.doors.find(d=>d.id===ref || d.site===ref || d.refs?.includes(ref)):firstDoor(id,data.doors);
+  if (!door || (unit && !door.units?.includes(unit))) {
+    selected=null;
+    $("record").hidden=true;
+    showStatus("No such entrance or unit here. Search this settlement to find another.");
+    return overview();
+  }
+  selectDoor(door,unit||door.unitRefs?.[ref]);
+}
+function navigate() {
+  if (!location.hash) return startPlace(...examples.market);
+  try {
+    startPlace(...location.hash.slice(1).split("/").map(decodeURIComponent));
+  } catch {
+    showStatus("Cannot open this address link. Choose a settlement.");
+  }
+}
+window.addressPlace=payload=>{if (payload.id===pending?.id) activate(payload);};
+window.addressLoadError=id=>{
+  if (pending?.id===id) showStatus("Cannot unpack the settlement map. Open the full offline folder in a browser with gzip decompression support.");
+};
+window.addressIndex=index=>{
+  const sorted=index.slice().sort((a,b)=>a.name.localeCompare(b.name,"en"));
+  const cases=document.createElement("optgroup");
+  cases.label="Field examples";
+  for (const row of sorted) {
+    places.set(row.id,row);
+    $("place").add(option(row.name+" · "+row.district+" · "+row.postcode,row.id));
+    for (const [title,door] of row.cases||[]) {
+      examples[door]=[row.id,door];
+      cases.append(option(row.name+" · "+title,door));
+    }
+  }
+  if (index.some(p=>p.housing)) {
+    const styles=document.createElement("optgroup"),sites=document.createElement("optgroup");
+    styles.label="Housing and construction";
+    sites.label="Temporary shelter · Storm exercise";
+    for (const [key,[town,door,title]] of Object.entries(housingExamples)) {
+      if(!places.has(town)) continue;
+      examples[key]=[town,door];styles.append(option(title,key));
+    }
+    for (const p of sorted) if (p.shelter) {
+      examples["site-"+p.id]=[p.id,"shelter","initial"];
+      sites.append(option(p.name+" · Shelter exercise","site-"+p.id));
+    }
+    $("example").append(styles,sites);
+  }
+  $("example").append(cases);
+  $("place").disabled=false;
+  navigate();
+  window.addEventListener("hashchange",navigate);
+};
+$("phase").onchange=setPhase;
+$("pad").onchange=showPad;
+$("siteVisit").onclick=()=>startPlace(place.id,"shelter","initial");
+$("leave").onclick=()=>{
+  if (returnAddress) return selectDoor(...returnAddress);
+  const [x,y]=data.site.path;
+  const closest=data.doors.reduce((a,b)=>Math.hypot(a.x-x,a.y-y)<Math.hypot(b.x-x,b.y-y)?a:b);
+  selectDoor(closest);
+};
+$("place").onchange=()=>startPlace($("place").value);
+$("example").onchange=()=>{
+  if ($("example").value) startPlace(...examples[$("example").value]);
+  $("example").value="";
+};
+
+// Work in metres up to the final paint. The view and hit tests use the same
+// transform. Rendering only intersecting lots keeps close views of cities light.
+function bounds(points) {
+  let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+  for (let i=0;i<points.length;i+=2) {
+    left=Math.min(left,points[i]); right=Math.max(right,points[i]);
+    bottom=Math.min(bottom,points[i+1]); top=Math.max(top,points[i+1]);
+  }
+  return {left,right,bottom,top};
+}
+function overlaps(a,b) {
+  return a.left<=b.right && a.right>=b.left && a.bottom<=b.top && a.top>=b.bottom;
+}
+const fills={land:"#d8e1c4",lake:"#9bcdd2",built:"#e5dfc9",yard:"#e6d9ba",park:"#b2cca2",field:"#cad69e"};
+const marketX=301916.60347,marketY=8857240.20146;
+const strokes={
+   link:[1.2,"#eee3c5"], contour:[.3,"#82634342"], river:[4,"#83bcc9"], terrace:[.85,"#a38c69"],
+  ferry:[.7,"#42849c"], road:[6.5,"#fffcf0"], lane:[4,"#fbf4df"],
+  trail:[2,"#f0d8ab"], path:[1.5,"#f1dfbf"], jetty:[3,"#bc9064"], steps:[1.8,"#ddc9aa"]
+};
+function prepareMap() {
+  const regions=Object.keys(fills), routes=Object.keys(strokes);
+  const feature=([kind,name,coords])=>({kind,name,coords,box:bounds(coords)});
+  data.shapes=data.areas.map(feature).sort((a,b)=>regions.indexOf(a.kind)-regions.indexOf(b.kind));
+  data.routes=data.lines.map(feature).sort((a,b)=>routes.indexOf(a.kind)-routes.indexOf(b.kind));
+  data.lots=data.buildings.map((building,i)=>({i,building,box:bounds(building[2]),
+    seed:noise(Math.round(building[1][0]),Math.round(building[1][1])),
+    entrances:data.byBuilding[i].map(d=>[d.x,d.y,d.gx,d.gy])}));
+  const compounds=new Map();
+  for (const lot of data.lots) {
+    const id=lot.building[7];
+    if (!compounds.has(id)) compounds.set(id,[]);
+    lot.structures=compounds.get(id);
+    lot.structures.push(lot.building[1]);
+  }
+  data.canopies=new Map();
+  data.extent=bounds(data.doors.flatMap(d=>[d.x,d.y]));
+}
+function X(x) {return (x-cx)*zoom+width/2;}
+function Y(y) {return (cy-y)*zoom+height/2;}
+function changeMode(value) {
+  mode=value;
+  $("landing").textContent=mode==="landing"?"Back to the door":"To the landing";
+  $("route").textContent=mode==="route"?"Show door":"Show path";
+  $("tip").hidden=true;
+  redraw();
+}
+function fit(box,value) {
+  cx=(box.left+box.right)/2;
+  cy=(box.top+box.bottom)/2;
+  zoom=Math.min((width-130)/Math.max(28,box.right-box.left),(height-145)/Math.max(25,box.top-box.bottom),12);
+  changeMode(value);
+}
+function locate() {
+  if(exercise) return focusSite();
+  if (!selected) return;
+  cx=selected.x;
+  cy=selected.y;
+  zoom=Math.min(5,width/122,height/126);
+  changeMode("door");
+}
+function overview() {
+  if (data) fit(data.extent,"overview");
+}
+function showPath() {
+  $("paths").checked=true;
+  fit(bounds([...selected.path,...data.buildings[selected.b][1]]),"route");
+}
+function showLanding() {
+  fit(bounds([selected.x,selected.y,landing[1],landing[2]]),"landing");
+}
+$("route").onclick=()=>mode==="route"?locate():showPath();
+$("landing").onclick=()=>mode==="landing"?locate():showLanding();
+$("overview").onclick=overview;
+$("locate").onclick=locate;
+$("layers").onclick=()=>{
+  $("choices").hidden=!$("choices").hidden;
+  $("layers").setAttribute("aria-expanded",String(!$("choices").hidden));
+};
+$("choices").onchange=redraw;
+document.addEventListener("keydown",event=>{
+  if (event.key==="Escape" && !$("choices").hidden) {$("layers").click(); $("layers").focus();}
+});
+function redraw() {
+  if (!frame) frame=requestAnimationFrame(draw);
+}
+function trace(coords,polygon=false) {
+  ctx.beginPath();
+  ctx.moveTo(X(coords[0]),Y(coords[1]));
+  for (let i=2;i<coords.length;i+=2) ctx.lineTo(X(coords[i]),Y(coords[i+1]));
+  if (polygon) ctx.closePath();
+}
+function paint(color) {ctx.fillStyle=color; ctx.fill();}
+function stroke(color,size,dash) {
+  ctx.strokeStyle=color;
+  ctx.lineWidth=size;
+  if (dash) ctx.setLineDash(dash);
+  ctx.stroke();
+  if (dash) ctx.setLineDash([]);
+}
+function circle(x,y,r,fill,border,line=1) {
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  paint(fill);
+  if (border) stroke(border,line);
+}
+function area({kind,coords,box}) {
+  if (kind==="land") {
+    trace(coords,true);
+    stroke("#78b5c3",Math.max(4,zoom*6));
+    stroke("#f7e6bd",Math.max(2,zoom*3));
+  } else trace(coords,true);
+  const highland=place.zone==="remote-highland";
+  const port=place.zone==="metropolitan" || place.zone==="industrial-port";
+  const ground=highland?"#dce1bf":port?"#e1ddcf":"#e6dfc9";
+  paint(kind==="built"?ground:fills[kind]||"#e6dcc0");
+  if (kind==="lake") stroke("#81b7bb",1.3);
+  if (kind==="field" || kind==="park") {
+    stroke("#74895673",Math.min(1.3,zoom));
+    if (zoom>.55 && kind==="field") {
+      ctx.save();
+      ctx.clip();
+      const top=Math.max(Y(box.top),0), bottom=Math.min(Y(box.bottom),height);
+      const left=Math.max(X(box.left),0), right=Math.min(X(box.right),width);
+      const step=Math.max(4,zoom*3);
+      ctx.beginPath();
+      for (let x=left+(X(box.left)-(top-Y(box.top))*.34-left)%step-step;x<right+(bottom-top)*.34+step;x+=step) {
+        ctx.moveTo(x,top);ctx.lineTo(x-(bottom-top)*.34,bottom);
+      }
+      stroke("#74894e40",Math.min(4,step*.3));
+      ctx.restore();
+    }
+  }
+}
+function line({kind,coords},outline) {
+  const [size,color]=strokes[kind]||[1,"#a19578"];
+  const path=kind==="path" || kind==="trail" || kind==="link";
+  const w=Math.max(kind==="road"?1.5:.85,size*zoom);
+  if ((kind==="contour" && !$("contours").checked) || (kind==="terrace" && zoom<.15)) return;
+  if (outline) {
+    if (!["road","lane","jetty","steps"].includes(kind)) return;
+    trace(coords);
+    stroke(kind==="jetty"?"#876944":"#b9aa8d",w+Math.min(3,zoom*.45+1));
+    return;
+  }
+  trace(coords);
+  if (kind==="ferry") stroke(color,Math.max(1.7,w),[10,6]);
+  else if (path) {
+    stroke(color,w+1);
+    stroke(kind==="link"?"#a78d65":"#906b47",Math.min(kind==="link"?1.2:1.9,w),kind==="link"?[2,4]:[4,4]);
+  } else {
+    stroke(color,w);
+    if (kind==="terrace" && zoom>1.3) {
+      ctx.lineCap="butt";
+      stroke("#74634b",w+1.6);
+      stroke("#c6ae86",w,[zoom*.85,.85]);
+      stroke("#eee0b579",w*.55,[zoom*.45,zoom*2.7]);
+      ctx.lineCap="round";
+    } else if (kind==="steps" || kind==="jetty" || kind==="terrace") {
+      ctx.lineCap="butt";
+      stroke("#705e4890",w,[1,Math.max(2,zoom*.55)]);
+      ctx.lineCap="round";
+    }
+    if (kind==="road" && zoom>1.8) stroke("#c8b787",1,[zoom*2.7,zoom*3]);
+  }
+}
+// Paint illustrative vegetation on a fixed grid. Each 20 m square consults
+// the same 8 m margin of nearby geometry, even at the edge of the viewport.
+function planting(tx,ty,shapes,routes,lots) {
+  const key=tx+","+ty;
+  if (data.canopies.has(key)) return data.canopies.get(key);
+  const cell={left:tx-8,right:tx+28,bottom:ty-8,top:ty+28};
+  const near=feature=>overlaps(feature.box,cell);
+  const lines=routes.filter(r=>r.kind!=="contour" && near(r));
+  const parcels=lots.filter(near);
+  const areas=shapes.filter(near);
+  const trees=[];
+  const hill=place.zone==="remote-highland",port=place.zone==="metropolitan" || place.zone==="industrial-port";
+  for (let i=0;i<9;i++) {
+    const x=tx+(i%3+.16+noise(tx+i,ty)*.68)*20/3;
+    const y=ty+(Math.floor(i/3)+.16+noise(ty+i,tx)*.68)*20/3;
+    const u=Math.round(x*10),v=Math.round(y*10);
+    if (place.id==="ST-0516" && Math.abs(x-marketX)<45 && Math.abs(y-marketY)<63) continue;
+    let land=false,park=false,town=false;
+    for (const {kind,coords} of areas) {
+      if (!inside(x,y,coords)) continue;
+      if (kind==="land") land=true;
+      if (kind==="park") park=true;
+      if (kind==="built") town=true;
+      if (kind==="lake" || kind==="field") {land=false;break;}
+    }
+    if (!land) continue;
+    const grove=noise(Math.floor(x/31),Math.floor(y/31));
+    const density=park ? .78 : !town ? .64 : hill ? .49 : port ? .24 : .35;
+    if (noise(u,v)>density*(.4+1.23*grove)) continue;
+    let r=(1.68+noise(v,u)*1.66)*(hill?1.12:port ? .85 : 1);
+    if (data.site) r=Math.min(r,clearance(x,y,data.site.outline,true)-.35);
+    for (const item of lines) {
+      r=Math.min(r,clearance(x,y,item.coords)-(strokes[item.kind]?.[0]||1)*.5-.55);
+      if (r<1) break;
+    }
+    for (const lot of parcels) {
+      if (r<1) break;
+      r=Math.min(r,clearance(x,y,lot.building[1],true)-.38);
+      for (const path of lot.entrances) r=Math.min(r,clearance(x,y,path)-1.05);
+    }
+    if (r>=1) trees.push([x,y,r,noise(u+7,v)]);
+  }
+  data.canopies.set(key,trees);
+  return trees;
+}
+const foliage=[
+  ["#426e4e","#638b58","#9aad65"],["#477559","#729e6f","#b0c57c"],
+  ["#637f49","#8fa557","#c9ca76"],["#456951","#57886c","#8bb879"]
+];
+function canopy(x,y,r,seed) {
+  const [base,leaf,sun]=foliage[Math.floor(seed*foliage.length)];
+  const n=6+Math.floor(seed*4);
+  circle(x+r*.36,y+r*.59,r*.89,"#3d4d3540");
+  circle(x,y,r*.81,base);
+  if (r<4) return circle(x-r*.16,y-r*.16,r*.66,leaf);
+  // Overlapping leaf clusters catch the light on their northwest edge.
+  for (let i=0;i<n;i++) {
+    const a=seed*13+i*2*Math.PI/n;
+    const dx=Math.cos(a),dy=Math.sin(a);
+    const radius=r*(.33+.14*noise(i,seed*1e5));
+    const px=x+r*dx*.56,py=y+r*dy*.56;
+    circle(px,py,radius,dx+dy>.55?base:leaf);
+    if (dx+dy<-.25) circle(px-radius*.17,py-radius*.2,radius*.61,sun);
+  }
+  circle(x-r*.07,y-r*.09,r*.57,leaf);
+  for (let i=0;i<5;i++) {
+    const a=i*2.4+seed*9;
+    circle(x+r*(Math.cos(a)*.31-.17),y+r*(Math.sin(a)*.28-.19),r*(.09+i*.017),sun);
+  }
+}
+function trees(view,shapes,routes,lots) {
+  for (let tx=Math.floor((view.left+35)/20)*20;tx<view.right-35;tx+=20) {
+    for (let ty=Math.floor((view.bottom+35)/20)*20;ty<view.top-35;ty+=20) {
+      for (const [x,y,r,seed] of planting(tx,ty,shapes,routes,lots)) {
+        if (selected && clearance(x,y,selected.path)<r+.8) continue;
+        canopy(X(x),Y(y),r*zoom,seed);
+      }
+    }
+  }
+}
+function borderGarden(lot) {
+  for (const {x,y,r,length,width,angle,n} of gardenPlan(lot)) {
+    const px=X(x),py=Y(y);
+    if (length) {
+      ctx.save();ctx.translate(px,py);ctx.rotate(angle);
+      ctx.scale(zoom,zoom);
+      ctx.fillStyle="#ae9263";
+      ctx.fillRect(-width/2,-length/2,width,length);
+      ctx.fillStyle=n<.5?"#769452":"#8ca354";
+      ctx.fillRect(-width*.36,.12-length/2,width*.72,length-.24);
+      if (zoom>=5) {
+        ctx.fillStyle="#bccc7c";
+        for (let t=.22;t<length-.18;t+=.36) ctx.fillRect(-width*.26,t-length/2,width*.42,.12);
+      }
+      ctx.restore();
+    } else {
+      const size=zoom*r;
+      circle(px+size*.12,py+size*.16,size*.8,"#49583066");
+      circle(px,py,size*.83,n<.5?"#698656":"#839d57");
+      circle(px-size*.29,py-size*.27,size*.51,"#a4b867");
+    }
+  }
+}
+// Leave space between short groups of shrubs and occasional kitchen gardens.
+// Test a circle enclosing each whole bed, even at a cut corner of a plot.
+function gardenPlan({building,seed,entrances,structures}) {
+  const plants=[];
+  if (!entrances.length || seed<.21) return plants;
+  const yard=building[2],boundary=yard.concat(yard.slice(0,2));
+  const home=building[3]==="housing" || building[3]==="mixed";
+  for (let i=0;i<yard.length;i+=2) {
+    const j=(i+2)%yard.length;
+    const dx=yard[j]-yard[i],dy=yard[j+1]-yard[i+1];
+    const span=Math.hypot(dx,dy);
+    const rand=k=>noise(seed*1e7,i*32+k);
+    if (span<4 || rand(0)>(home ? .48 : .22)) continue;
+    const mx=(yard[i]+yard[j])/2,my=(yard[i+1]+yard[j+1])/2;
+    const side=inside(mx-dy*.3/span,my+dx*.3/span,yard)?1:-1;
+    const crop=home && rand(1)<.34;
+    const length=crop?1.55+rand(2)*1.48:0,width=.74+rand(3)*.51;
+    const count=Math.floor(2+rand(4)*(crop?3:6));
+    let t=1.25+rand(5)*Math.max(0,span-2.5-count*(crop?width+.25:.85));
+    for (let k=0;k<count;k++) {
+      const n=rand(6+k);
+      const r=crop?Math.hypot(length,width)/2:.45+.69*n;
+      const inset=r+.16+(crop ? .18 : rand(14+k)*.82);
+      const x=yard[i]+(dx*t-side*dy*inset)/span;
+      const y=yard[i+1]+(dy*t+side*dx*inset)/span;
+      t+=crop?width+.25:.54+rand(22+k)*.76;
+      if (!inside(x,y,yard) || clearance(x,y,boundary)<r+.08 ||
+          entrances.some(path=>clearance(x,y,path)<r+.9) ||
+          structures.some(shape=>clearance(x,y,shape,true)<r+.15)) continue;
+      plants.push({x,y,r,width,length,n,angle:Math.atan2(-dy,dx)});
+    }
+  }
+  return plants;
+}
+const materials={
+  tile:["#be7052","#bd805b","#c68664","#ad6048"],
+  metal:["#91a7ad","#889b99","#b0bcb5","#8aa1ab","#a8abaa"],
+  concrete:["#c5b9a2","#b7b1a3","#cdbfaa"],
+  thatch:["#b49860","#ab8354","#c7a86a"]
+};
+function shadeRoof(coords,material,seed,form) {
+  // Start at the end of the longest wall opposite the cut-out. In this
+  // frame every L has its inside corner at (a,b), regardless of winding.
+  const n=coords.length,wing=n===12;
+  if (!wing && n!==8) return;
+  const length=(i,j)=>Math.hypot(coords[i]-coords[j],coords[i+1]-coords[j+1]);
+  let start=0,end=2;
+  for (let i=2;i<n;i+=2) {
+    const j=(i+2)%n;
+    if (length(i,j)>length(start,end)) {start=i;end=j;}
+  }
+  const prev=(start+n-2)%n,next=(end+2)%n;
+  let side=prev,short=next;
+  if (wing && length(start,prev)<length(end,next)) {
+    [start,end]=[end,start];side=next;short=prev;
+  }
+  const w=length(start,end)*zoom,h=length(start,side)*zoom;
+  if (!w || !h) return;
+  const ux=(coords[end]-coords[start])*zoom/w,uy=(coords[start+1]-coords[end+1])*zoom/w;
+  const vx=(coords[side]-coords[start])*zoom/h,vy=(coords[start+1]-coords[side+1])*zoom/h;
+  const a=wing?length(side,(side+(side===prev?n-2:2))%n)*zoom:0;
+  const b=wing?length(end,short)*zoom:h;
+  // Preserve the plain material fill for irregular surveyed footprints.
+  if (Math.abs(ux*vx+uy*vy)>.03 || (wing && (a>=w || b>=h))) return;
+  ctx.save();
+  ctx.clip();
+  ctx.transform(ux,uy,vx,vy,X(coords[start]),Y(coords[start+1]));
+  ctx.lineCap="butt";
+  if (material==="concrete") {
+    // The existing footprint path includes the return walls of the wing.
+    stroke("#5c554875",zoom*1.04);
+    stroke("#fff6e5bb",Math.max(1.4,zoom*.64));
+    if (zoom>=2 && b>zoom*6 && w>zoom*8) {
+      ctx.beginPath();
+      for (let x=zoom*5;x<w-zoom;x+=zoom*5) {
+        ctx.moveTo(x,zoom*.6);ctx.lineTo(x,(x<a?h:b)-zoom*.6);
+      }
+      stroke("#74695138",.8);
+      ctx.scale(zoom,zoom);
+      const x=seed<.52?1.2:w/zoom-4.1,y=seed<.3?b/zoom-3.1:1.2;
+      ctx.fillStyle="#584b3f66";ctx.fillRect(x+.42,y+.5,2.9,1.9);
+      ctx.fillStyle="#f1ecda";ctx.fillRect(x,y,2.9,1.9);
+      ctx.fillStyle="#99998e";ctx.fillRect(x+.14,y+.14,2.62,1.62);
+      if (!form && w>zoom*18 && seed>.22) {
+        const count=Math.floor(Math.min(7,w/zoom*.22));
+        const start=x<2?w/zoom-count*1.35-1.6:1.6;
+        for (let i=0;i<count;i++) {
+          ctx.fillStyle="#494e4c60";ctx.fillRect(start+i*1.35+.24,1.65,1.3,1.86);
+          ctx.fillStyle="#556d74";ctx.fillRect(start+i*1.35,1.4,1.23,1.8);
+          ctx.fillStyle="#aebcc1";ctx.fillRect(start+i*1.35,2.28,1.23,.09);
+        }
+      }
+    }
+  } else {
+    const gable=form?form==="gable":material!=="thatch" && seed<(material==="metal" ? .47 : .28);
+    const hip=gable?0:Math.min(w*.36,b*.44);
+    const joint=[wing?a/2:hip,b/2];
+    const endX=[w-hip,b/2];
+    const endY=[a/2,h-(gable?0:Math.min(a*.44,h*.36))];
+    const left=[0,0],right=[w,0],corner=[a,b],east=[w,b],south=[a,h],west=[0,h];
+    const light=ux+uy,across=vx+vy;
+    function path([x,y],...points) {
+      ctx.moveTo(x,y);
+      for (const [u,v] of points) ctx.lineTo(u,v);
+    }
+    function facet(sun,vertical,...points) {
+      ctx.beginPath();path(...points);ctx.closePath();
+      paint(sun>0?"#fff7dd40":"#302d3238");
+      if (zoom<3) return;
+      // Corrugations run down each slope, tile courses across it.
+      ctx.save();ctx.clip();ctx.beginPath();
+      const alongX=vertical===(material==="tile");
+      for (let j=0;j<(alongX?h:w);j+=Math.max(3,zoom*.57)) {
+        ctx.moveTo(alongX?0:j,alongX?j:0);ctx.lineTo(alongX?w:j,alongX?j:h);
+      }
+      stroke("#3b342c21",.8);
+      ctx.restore();
+    }
+    facet(across,true,left,joint,endX,right);
+    facet(-across,true,wing?corner:west,joint,endX,east);
+    if (!gable) facet(-light,false,right,endX,east);
+    if (wing) {
+      facet(light,false,left,joint,endY,west);
+      facet(-light,false,corner,joint,endY,south);
+      if (!gable) facet(-across,true,west,endY,south);
+    } else if (!gable) facet(light,false,left,joint,west);
+    ctx.beginPath();
+    path(joint,endX);
+    if (!gable) path(right,endX,east);
+    if (wing) {
+      path(left,joint,endY);
+      if (!gable) path(west,endY,south);
+    } else if (!gable) path(left,joint,west);
+    stroke("#fff4d882",Math.min(1.8,zoom*.4));
+    if (wing) {
+      ctx.beginPath();path(joint,corner);
+      stroke("#49352f80",Math.min(1.6,zoom*.36));
+    }
+  }
+  ctx.restore();
+}
+function parcel({i,building,entrances}) {
+  if (!entrances.length && building[3]==="store") return;
+  const yard=building[2];
+  trace(yard,true);
+  const gardens=["#d9debe","#ced8b8","#ced9bc","#e0e1c1"];
+  paint(["housing","home","dwelling"].includes(building[3])?gardens[i%gardens.length]:"#ddd2b9");
+  stroke(i===selected?.b?"#4369a7":"#877f6a88",i===selected?.b?1.7:.8);
+}
+function roof({i,building,seed}) {
+  const [,shape,,, ,material]=building;
+  trace(shape,true);
+  const palette=materials[material]||materials.metal;
+  const profile=building[8];
+  paint(profile?.[4]||palette[i%palette.length]);
+  if (zoom>1.1) shadeRoof(shape,material,seed,profile?.[1]);
+  if(profile) {
+    const d=data.byBuilding[i][0];
+    window.roofDetails(ctx,X,Y,zoom,shape,material,profile[5],seed,d?[d.x,d.y]:null,profile[1]);
+  }
+  if (zoom>.35) {
+    trace(shape,true);
+    stroke(i===selected?.b?"#1748a2":"#50493eab",i===selected?.b?2.3:Math.min(1.35,zoom*.55));
+  }
+}
+
+const blue="#1748a2", paper="#fffef6";
+function markAccess() {
+  const d=selected,x=X(d.x),y=Y(d.y);
+  const linked=d.path.length>=4;
+  $("key").hidden=!$("paths").checked || !linked;
+  if ($("paths").checked) {
+    if (linked) {
+      trace(d.path);stroke(paper,7);stroke(blue,3.8);
+      circle(X(d.path.at(-2)),Y(d.path.at(-1)),5.4,paper,blue,2.7);
+    }
+    ctx.save();ctx.translate(X(d.gx),Y(d.gy));ctx.rotate(Math.PI/4);
+    ctx.fillStyle=blue;ctx.fillRect(-5,-5,10,10);
+    ctx.strokeStyle=paper;ctx.lineWidth=1.5;ctx.strokeRect(-5,-5,10,10);
+    ctx.restore();
+  }
+  circle(x,y,13,"#1748a231");
+  circle(x,y,7,blue,paper,2.5);
+}
+function available(occupied,x,y,w,h,angle) {
+  const c=Math.abs(Math.cos(angle)),s=Math.abs(Math.sin(angle));
+  const dx=(w*c+h*s)/2+4,dy=(h*c+w*s)/2+3;
+  const box={left:x-dx,right:x+dx,bottom:y-dy,top:y+dy};
+  if (box.left<2 || box.bottom<2 || box.right>width-2 || box.top>height-2 || occupied.some(r=>overlaps(r,box))) return false;
+  occupied.push(box);
+  return true;
+}
+function label(occupied,name,x,y,color,font,angle=0) {
+  ctx.font=font;
+  if (!available(occupied,x,y,ctx.measureText(name).width,13,angle)) return false;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  ctx.lineWidth=3.5;
+  ctx.strokeStyle="#fffef1f5";
+  ctx.strokeText(name,0,0);
+  ctx.fillStyle=color;
+  ctx.fillText(name,0,0);
+  ctx.restore();
+  return true;
+}
+function callout(occupied,name,x,y) {
+  if (x<0 || y<0 || x>width || y>height) return;
+  ctx.font='600 13px "Avenir Next","Segoe UI",sans-serif';
+  let title=name;
+  while (ctx.measureText(title).width>Math.min(240,width*.61)) title=title.slice(0,-2)+"…";
+  const w=ctx.measureText(title).width+24;
+  let u,v;
+  let shifts=[-40,40];
+  if (selected && mode!=="landing") {
+    // Choose the nearer eave. Leave both the entrance and its roof visible.
+    const roof=bounds(data.buildings[selected.b][1]);
+    shifts=[Math.min(-40,Y(roof.top)-y-23),Math.max(40,Y(roof.bottom)-y+23)];
+    if (selected.site==="MK-001") shifts[1]=Math.max(58,shifts[1]);
+    if (Math.abs(shifts[0])>shifts[1] || selected.site==="MK-001") shifts.reverse();
+  }
+  for (const shift of shifts) {
+    const right=y+shift<212?width-70:width;
+    const left=y+shift<79?126:0;
+    const candidate=Math.max(left+w/2+6,Math.min(right-w/2-6,x));
+    if (available(occupied,candidate,y+shift,w,29,0)) {
+      u=candidate;v=y+shift;break;
+    }
+  }
+  if (u===undefined) return;
+  ctx.beginPath();ctx.moveTo(x,y+(v>y?9:-9));ctx.lineTo(u,v);
+  stroke(paper,4);stroke(blue,2);
+  ctx.beginPath();
+  ctx.roundRect(u-w/2,v-15,w,30,6);
+  paint("#113768");stroke(paper,1.4);
+  ctx.fillStyle=paper;
+  ctx.fillText(title,u,v);
+}
+function roadLabel(item,occupied) {
+  const p=item.coords;
+  // Clip candidate segments to the window first so a long road can keep
+  // its label when both ends are outside the current view.
+  let best=0,center;
+  for (let i=2;i<p.length;i+=2) {
+    const x=X(p[i-2]),y=Y(p[i-1]),dx=X(p[i])-x,dy=Y(p[i+1])-y;
+    const a=dx?(0-x)/dx:0,b=dx?(width-x)/dx:1;
+    const c=dy?(0-y)/dy:0,d=dy?(height-y)/dy:1;
+    const lo=Math.max(0,Math.min(a,b),Math.min(c,d)),hi=Math.min(1,Math.max(a,b),Math.max(c,d));
+    const length=(hi-lo)*Math.hypot(dx,dy);
+    if (length>best) {
+      best=length;
+      const t=(hi+lo)/2;
+      center=[x+dx*t,y+dy*t,Math.atan2(dy,dx)];
+    }
+  }
+  if (best<4) return false;
+  const [x,y,a]=center;
+  const angle=a>Math.PI/2?a-Math.PI:a<-Math.PI/2?a+Math.PI:a;
+  const water=["river","ferry"].includes(item.kind);
+  return label(occupied,item.name,x,y,water?"#225b79":"#5a4937",
+    water?'italic 14px Georgia,serif':'600 12px "Avenir Next","Segoe UI",sans-serif',angle);
+}
+function annotate(routes,lots) {
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  const occupied=[
+    {left:0,right:122,bottom:0,top:60},
+    {left:width-66,right:width,bottom:0,top:194},
+    {left:0,right:230,bottom:height-50,top:height},
+    {left:width-125,right:width,bottom:height-50,top:height}
+  ];
+  if (selected) {
+    const title=mode==="landing"?place.name:selected.label;
+    const unit=$("unit").value;
+    callout(occupied,title+(mode==="landing"?"":unit?" · "+unit:selected.access==="atm"?" · ATM":""),X(selected.x),Y(selected.y));
+  }
+  for (const [name,x,y] of data.stops||[]) {
+    const u=X(x),v=Y(y);
+    if (u<0 || v<0 || u>width || v>height) continue;
+    if (mode==="landing" && name==="Pyr Landing") {
+      circle(u,v,6,"#9f4b24",paper,2);
+      callout(occupied,name,u,v);
+    } else if (mode!=="landing" && $("names").checked && label(occupied,name,u,v-14,"#21555c",'600 13px "Avenir Next",sans-serif')) {
+      circle(u,v,4.5,"#27565d",paper,1.8);
+    }
+  }
+  if ($("names").checked && (zoom>.15 || mode==="landing")) {
+    const labelled=new Set();
+    for (const route of routes) {
+      if (!route.name || labelled.has(route.name) || route.kind==="contour") continue;
+      if (zoom<.65 && !["road","ferry","river"].includes(route.kind)) continue;
+      if (roadLabel(route,occupied)) labelled.add(route.name);
+    }
+  }
+  if (!exercise && $("numbers").checked && zoom>=2) {
+    for (const lot of lots) {
+      if (lot.i===selected?.b) continue;
+      const door=data.byBuilding[lot.i][0];
+      if (!door || door.state!=="assigned") continue;
+      const number=door.label.match(/^\d+[A-Za-z]?\b/)?.[0];
+      if (!number) continue;
+      const box=bounds(lot.building[1]);
+      label(occupied,number,X((box.left+box.right)/2),Y((box.top+box.bottom)/2),"#342e2b",'600 11px "Avenir Next",sans-serif');
+    }
+  }
+}
+function draw() {
+  frame=0;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.fillStyle="#a5d2d7";ctx.fillRect(0,0,width,height);
+  $("key").hidden=true;
+  $("scale").hidden=!data || !!pending;
+  if (!data || pending) return;
+  const span=(width<500?80:110)/zoom;
+  const base=10**Math.floor(Math.log10(span));
+  const scale=base*(span/base>=5?5:span/base>=2?2:1);
+  $("scale").textContent=scale>=1000?scale/1000+" km":scale+" m";
+  $("scale").style.width=Math.round(zoom*scale)+"px";
+  const dx=width/(2*zoom)+40,dy=height/(2*zoom)+40;
+  const view={left:cx-dx,right:cx+dx,bottom:cy-dy,top:cy+dy};
+  const visible=item=>overlaps(item.box,view);
+  const routes=data.routes.filter(visible),lots=data.lots.filter(visible);
+  const shown=routes.filter(r=>r.kind!=="link" || $("paths").checked);
+  const shapes=data.shapes.filter(visible);
+  for (const shape of shapes) area(shape);
+  if ($("parcels").checked && zoom>.28) {
+    for (const lot of lots) parcel(lot);
+    if (zoom>=2) for (const lot of lots) borderGarden(lot);
+  }
+  if (zoom>=1.55) trees(view,shapes,routes,lots);
+  for (const item of shown) line(item,true);
+  for (const item of shown) line(item,false);
+  // Only short yard approaches are shown for unselected doors. Shared
+  // portions of long walks would mask roads at settlement scale.
+  if ($("paths").checked && zoom>1) {
+    for (const lot of lots) {
+      for (const d of data.byBuilding[lot.i]) {
+        if (!d.path.length) continue;
+        trace([d.x,d.y,d.gx,d.gy]);
+        stroke("#f7edd6",Math.max(1.7,zoom*.85));
+      }
+    }
+  }
+  if ($("roofs").checked) {
+    if (zoom>.45) {
+      for (const {building} of lots) {
+        const shadow=zoom*Math.min(8,.8+building[4]*1.3);
+        ctx.save();ctx.translate(shadow*.55,shadow);
+        trace(building[1],true);paint("#4f403730");
+        ctx.restore();
+      }
+    }
+    for (const lot of lots) roof(lot);
+  }
+  if (place.id==="ST-0516" && zoom>=.7 && $("roofs").checked) {
+    ctx.save();
+    window.drawMarket(ctx,X,Y,zoom,marketX,marketY,selected?.site==="MK-001"?$("unit").value:"");
+    ctx.restore();
+  }
+  if ($("paths").checked && zoom>1.3) {
+    for (const lot of lots) {
+      for (const d of data.byBuilding[lot.i]) {
+        if (d!==selected) circle(X(d.x),Y(d.y),Math.min(3.2,zoom),"#385458",paper,1);
+      }
+    }
+  }
+  drawSite();
+  if (selected) markAccess();
+  annotate(shown,lots);
+}
+
+function zoomAt(factor,x=width/2,y=height/2) {
+  const scale=Math.max(.006,Math.min(26,zoom*factor));
+  cx+=(x-width/2)*(1/zoom-1/scale);
+  cy-=(y-height/2)*(1/zoom-1/scale);
+  zoom=scale;
+  changeMode("free");
+}
+$("plus").onclick=()=>zoomAt(1.6);
+$("minus").onclick=()=>zoomAt(1/1.6);
+canvas.onkeydown=e=>{
+  switch (e.key) {
+    case "ArrowUp":cy+=height*.2/zoom;break;
+    case "ArrowDown":cy-=height*.2/zoom;break;
+    case "ArrowLeft":cx-=width*.2/zoom;break;
+    case "ArrowRight":cx+=width*.2/zoom;break;
+    case "+":case "=":return zoomAt(1.6);
+    case "-":return zoomAt(1/1.6);
+    case "Home":e.preventDefault();return locate();
+    default:return;
+  }
+  e.preventDefault();
+  changeMode("free");
+};
+function relative(event) {
+  const box=canvas.getBoundingClientRect();
+  return {x:event.clientX-box.left,y:event.clientY-box.top};
+}
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const {x,y}=relative(e);
+  zoomAt(Math.exp(-Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode ? .16 : .002)))),x,y);
+},{passive:false});
+function pick(u,v) {
+  if (!data || pending) return;
+  const x=cx+(u-width/2)/zoom,y=cy-(v-height/2)/zoom;
+  let hit,best=Infinity;
+  for (const lot of data.lots) {
+    const {left,right,top,bottom}=lot.box;
+    const r=10/zoom;
+    if (x<left-r || x>right+r || y<bottom-r || y>top+r) continue;
+    const onRoof=inside(x,y,lot.building[1]);
+    for (const door of data.byBuilding[lot.i]) {
+      const dist=Math.hypot(x-door.x,y-door.y);
+      if (dist<best && (onRoof || dist<r)) {best=dist;hit=door;}
+    }
+  }
+  return hit;
+}
+const pointers=new Map();
+let pressed, moved;
+function gesture() {
+  const [a,b]=pointers.values();
+  if (!b) return a;
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(a.x-b.x,a.y-b.y)};
+}
+canvas.onpointerdown=e=>{
+  if (e.button!==0) return;
+  canvas.setPointerCapture(e.pointerId);
+  if (!$("choices").hidden) $("layers").click();
+  $("tip").hidden=true;
+  const point=relative(e);
+  if (!pointers.size) {pressed=point; moved=false;} else moved=true;
+  pointers.set(e.pointerId,point);
+};
+canvas.onpointermove=e=>{
+  const point=relative(e);
+  if (!pointers.has(e.pointerId)) {
+    if (pointers.size || e.pointerType!=="mouse") return;
+    if (exercise) {
+      canvas.style.cursor=sitePick(point.x,point.y)?"pointer":"grab";
+      return;
+    }
+    const door=pick(point.x,point.y);
+    canvas.style.cursor=door?"pointer":"grab";
+    $("tip").hidden=!door || selected===door;
+    if (!$("tip").hidden) {
+      $("tip").textContent=door.label;
+      $("tip").style.left=Math.min(width-$("tip").offsetWidth-6,point.x+14)+"px";
+      $("tip").style.top=Math.max(6,point.y-$("tip").offsetHeight-6)+"px";
+    }
+    return;
+  }
+  const prev=gesture();
+  pointers.set(e.pointerId,point);
+  const next=gesture();
+  if (!moved && Math.hypot(pressed.x-point.x,pressed.y-point.y)<4) return;
+  moved=true;
+  canvas.style.cursor="grabbing";
+  cx-=(next.x-prev.x)/zoom;
+  cy+=(next.y-prev.y)/zoom;
+  if (next.distance && prev.distance) zoomAt(next.distance/prev.distance,next.x,next.y);
+  else changeMode("free");
+};
+canvas.onpointerup=e=>{
+  if (!pointers.delete(e.pointerId)) return;
+  if (!moved) {
+    if(exercise){
+      const pad=sitePick(pressed.x,pressed.y);
+      if(pad) {$("pad").value=pad.id; showPad();}
+      canvas.style.cursor="grab";
+      return;
+    }
+    const door=pick(pressed.x,pressed.y);
+    if (door) selectDoor(door,null,zoom<.8);
+  }
+  canvas.style.cursor="grab";
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
+canvas.onpointerleave=()=>{$("tip").hidden=true;};
+
+function resize() {
+  width=canvas.clientWidth; height=canvas.clientHeight;
+  dpr=Math.min(3,window.devicePixelRatio || 1);
+  canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
+  if (mode==="exercise") focusSite();
+  else if (mode==="door") locate();
+  else if (mode==="route") showPath();
+  else if (mode==="landing") showLanding();
+  else if (mode==="overview") overview();
+  redraw();
+}
+resize();
+new ResizeObserver(resize).observe(canvas);
+</script>
+<script src="index.js" onerror="showStatus('Cannot open the address index. Keep index.js beside Addresses.html.')"></script>
+</body>
+</html>

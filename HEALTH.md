@@ -4,6 +4,8 @@ On 3 February 2026 Elvessa Corgan walks into Marindi Community Health Centre. Mi
 
 This page describes the health network and the figures behind such stories. **Everything here is invented.** The rates are planning assumptions for demonstrations. They need review by a health specialist before anyone uses them for training or for advice on care.
 
+For the 415-settlement model, start with [access in rain](data/reconciled/index.html#mode=access&area=XS) or [the full register and its routing stops](SITES-RECONCILED.md). The current map keeps the names, types, assignments and referrals from the published health tables. The [placement log](data/source/services/placements.csv) lists 19 illustrative points adjusted to fit revised settlement outlines.
+
 ## The network
 
 [Facilities](data/health/facilities.csv) lists all 261 permanent facilities in the [district totals](data/country/districts.csv): 14 hospitals, 102 health centres and 145 nursing stations. The 15 that the atlas already named keep their ids, names, points, services and referrals. The other 246 are `HF-014` to `HF-259`.
@@ -16,7 +18,7 @@ This page describes the health network and the figures behind such stories. **Ev
 
 [Catchments](data/health/catchments.csv) gives each of the 1,318,200 residents one first place to go. It is a planning figure, since people may choose another. Hospitals receive referrals, so their own catchment is zero. [Staffing](data/health/staffing.csv) gives midwives and nurses for each facility. A delivery room or hospital has at least one midwife for each 10,000 people it serves, or about 150 births a year. Hospitals have about one nurse for each bed. [Hospital access](data/health/hospital-access.csv) gives the quickest trip from each commune seat to any of the 14 hospitals, in both seasons.
 
-[Infrastructure](data/health/infrastructure.csv) gives beds, power, water and connection for each facility. The 14 hospitals have 890 beds and the ten delivery rooms have 48, about 0.7 for each 1,000 people. Hospitals and facilities in towns and connected zones have steady internet. Elsewhere the connection follows the [mobile coverage](data/context/mobile-coverage.geojson), where it is mapped. 37 facilities have no internet and report by radio or voice call, among them Fenyr and Pyr. 53 nursing stations have no running water, and 43 facilities depend on a rural grid that often fails. The 13 facilities in the travel examples keep their published power and connection. The rest are design choices.
+[Infrastructure](data/health/infrastructure.csv) gives beds, power, water and connection for each facility. The 14 hospitals have 890 beds and the ten delivery rooms have 48, about 0.7 for each 1,000 people. Hospitals and facilities in towns and connected zones have steady internet. Elsewhere the connection comes from the original coverage assumptions preserved in the health tables. It can differ from [local outdoor coverage](data/context/mobile-coverage.geojson). At HC-001 the health register specifies fixed internet, while the initial G2 service model assumed mobile data. 37 facilities have no internet and report by radio or voice call, among them Fenyr and Pyr. 53 nursing stations have no running water, and 43 facilities depend on a rural grid that often fails. The 13 facilities in the travel examples keep their published power and connection. The rest are design choices.
 
 Hospitals in Eastmere, Lydessa, Salvet Quay and Vestrel are new to the list. The older health centre in each of those towns still shows the referral used in the [travel examples](DATA.md#service-and-access-scenarios).
 
@@ -58,20 +60,10 @@ Each [story](data/health/stories.csv) starts with a person and a question. The [
 
 **SCN-37 · Too good to be true.** Odrena reports 130 first antenatal visits in September 2025. A place that size has about 14 a month. *The surprise:* the paper form says 13. One extra zero moved the whole district.
 
-**SCN-38 · Where to put the next midwife.** Three districts ask for the post. Among them, Brenholm has the most births for each midwife, and Carrowen has the most births. Orivale has the longest mapped trip to a hospital, from Murek in the hills. Corga in Carrowen has no mapped route at all. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
+**SCN-38 · Where to put the next midwife.** Three districts ask for the post. Among them, Brenholm has the most births for each midwife, and Carrowen has the most births. Orivale has the longest mapped trip to a hospital, from Murek in the hills. Corga in Carrowen has no route in the original commune-seat calculation. The G2 graph includes a path. Mixed travel in rain takes about 937 minutes to the hospital stop from Corga’s centre. *The surprise:* the data does not choose. It shows what each choice leaves unsolved.
 
 Keep health details out of the other stories. The registrar needs the facts of a birth, never a test result. The welfare office needs no health record at all.
 
 ## Change it
 
-Edit the CSV files for the assumptions and stories. Facilities, catchments, staffing, infrastructure and hospital access come from the first two scripts. The first uses a fixed seed, so it writes the same files every time. The next two refresh the nearest-hospital trips and the map:
-
-```sh
-python3 -B scripts/build_health_facilities.py
-python3 -B scripts/build_hospital_access.py
-python3 -B scripts/build_nearest_travel.py
-python3 -B scripts/build_health_map.py
-python3 -B -m unittest discover -s tests
-```
-
-Then run `build_qgis.py` and `package_maps.py` as described in [the data guide](DATA.md#facility-trips-and-land-use) to refresh the QGIS files and the offline downloads. The home and town trips in `facility-travel.csv` still go to the 70 service points only, because the other facilities have no mapped street or path to their door.
+Keep the original country and health controls together. In QGIS Python, `scripts/rebuild_geography.py --check` stages the original map, including the expanded health and civil layers, and runs its checks. The nearest-service calculation lives in `scripts/build_network.py`. The [P2 build](RECONCILED.md#rebuild-from-the-atlas-repository) creates a separate, verified service package with current G2 travel estimates. The older 70-site trip file has journeys to named examples only.

@@ -1,0 +1,67 @@
+place_id,place,district_code,zone,residents,sea_m,dry_vehicle,regular_place_id,regular_dry_min,tier
+ST-0012,Eastmere,XS-0401,industrial-port,79200,81.146,1,ST-0012,0,wholesale
+ST-0013,Mero Quay,XS-0102,market-town,32800,202.283,1,ST-0013,0,town
+ST-0014,Varen,XS-0202,industrial-port,24800,78.199,1,ST-0014,0,town
+ST-0060,Tesaro,XS-0403,coastal-fishing,4675,746.687,1,ST-0615,6.9795,
+ST-0102,Sarga,XS-0302,rural-smallholder,3480,1057.191,1,ST-0703,51.3918,weekly
+ST-0107,Orivale,XS-0302,rural-smallholder,9200,2087.438,1,ST-0703,41.1578,weekly
+ST-0115,Onvera,XS-0403,peri-urban,4812,11185.922,1,ST-0272,3.9071,
+ST-0149,Peira,XS-0303,coastal-fishing,1295,242.297,0,ST-0615,9.7738,
+ST-0187,Nor Village,XS-0201,outer-island,4680,709.905,0,ST-0208,49.8125,exchange
+ST-0208,Salvet Quay,XS-0201,market-town,27000,2.808,1,ST-0208,0,town
+ST-0210,Tamor,XS-0303,rural-smallholder,2016,3730.52,0,ST-0615,82.6584,exchange
+ST-0238,Lydessa,XS-0301,market-town,18400,1078.618,1,ST-0238,0,town
+ST-0271,Carrowen Harbour,XS-0303,market-town,25000,186.146,1,ST-0271,0,town
+ST-0272,Vestrel,XS-0403,market-town,36400,7963.718,1,ST-0272,0,town
+ST-0282,Telga,XS-0303,rural-smallholder,4039,1611.834,1,ST-0271,12.8392,
+ST-0292,Vandora,XS-0201,rural-smallholder,3849,1627.078,0,ST-0208,58.532,exchange
+ST-0325,Osnor,XS-0301,rural-smallholder,4545,1199.546,1,ST-0238,42.2496,weekly
+ST-0361,Ravessa,XS-0201,coastal-fishing,3904,1047.547,1,ST-0208,13.2526,
+ST-0370,Ketterin,XS-0101,coastal-fishing,9300,531.802,1,ST-0370,0,town
+ST-0384,Strenga,XS-0202,market-town,16800,4828.242,1,ST-0384,0,town
+ST-0392,Torreval,XS-0402,peri-urban,5008,774.076,1,ST-0649,17.0121,weekly
+ST-0408,Ovasse,XS-0102,rural-smallholder,8600,1339.653,1,ST-0511,73.236,weekly
+ST-0447,Belmaro,XS-0203,coastal-fishing,3297,6.337,1,ST-0566,43.3365,weekly
+ST-0455,Alvero,XS-0403,peri-urban,4798,711.161,1,ST-0272,11.8124,
+ST-0457,Ridgegate,XS-0103,rural-smallholder,8100,899.485,1,ST-0511,3.4102,weekly
+ST-0463,Lesmara,XS-0201,rural-smallholder,3917,1478.947,1,ST-0208,14.1868,
+ST-0478,Casteno,XS-0303,coastal-fishing,2570,697.789,1,ST-0615,6.1902,
+ST-0486,Talmera,XS-0202,irrigated-farming,1936,3418.918,1,ST-0516,4.3872,
+ST-0500,Solvena,XS-0202,irrigated-farming,2412,938.173,1,ST-0014,5.5294,
+ST-0511,Brenholm Quay,XS-0103,coastal-fishing,14000,7.468,1,ST-0511,0,town
+ST-0516,Marindi,XS-0202,market-town,62800,4928.421,1,ST-0516,0,wholesale
+ST-0524,Vescano,XS-0201,coastal-fishing,2683,190.825,1,ST-0208,20.768,
+ST-0526,Davesa,XS-0202,irrigated-farming,2895,7.462,1,ST-0384,11.4618,
+ST-0529,Kelyr,XS-0301,coastal-fishing,3240,632.101,0,ST-0238,97.8731,exchange
+ST-0542,Edor,XS-0201,coastal-fishing,1740,132.757,0,ST-0208,249.8935,exchange
+ST-0544,Calvera,XS-0102,coastal-fishing,5419,198.464,1,ST-0013,5.7876,weekly
+ST-0555,Serano,XS-0402,industrial-port,3395,57.754,1,ST-0649,19.851,
+ST-0562,Esmera,XS-0402,peri-urban,4884,351.187,1,ST-0649,18.2417,
+ST-0566,Velcor,XS-0203,market-town,27600,1183.064,1,ST-0566,0,town
+ST-0582,Meriso,XS-0203,coastal-fishing,5460,51.508,1,ST-0566,18.6594,weekly
+ST-0604,Selvano,XS-0303,rural-smallholder,3929,2599.299,1,ST-0271,17.4965,
+ST-0615,Cala Harbour,XS-0303,coastal-fishing,9200,198.253,1,ST-0615,0,town
+ST-0640,Sorva,XS-0103,rural-smallholder,4560,3388.275,1,ST-0511,34.7058,weekly
+ST-0649,Navaro,XS-0402,metropolitan,247200,158.529,1,ST-0649,0,wholesale
+ST-0657,Lindara,XS-0102,rural-smallholder,4083,2137.174,1,ST-0384,22.6555,
+ST-0692,Odrena,XS-0202,irrigated-farming,5400,180.119,1,ST-0516,15.1631,weekly
+ST-0701,Havyr,XS-0303,rural-smallholder,3874,856.33,1,ST-0271,5.4632,
+ST-0703,South Cape,XS-0302,market-town,23400,186.569,1,ST-0703,0,town
+ST-0711,Lunaro,XS-0203,coastal-fishing,3951,717.027,1,ST-0566,35.9247,weekly
+ST-0713,Pelara,XS-0402,peri-urban,3488,1943.688,1,ST-0649,18.979,
+ST-0721,Turga,XS-0301,rural-smallholder,4680,1362.381,1,ST-0238,34.4111,weekly
+ST-0722,Arindel,XS-0202,coastal-fishing,3675,7.295,1,ST-0384,73.2069,weekly
+ST-0730,Mirga,XS-0302,rural-smallholder,3938,1290.491,1,ST-0703,59.9781,weekly
+ST-0737,Corga,XS-0303,coastal-fishing,1620,1114.882,0,ST-0271,638.7183,exchange
+ST-0739,Pyr Village,XS-0303,outer-island,3780,824.074,0,ST-0271,238.6484,exchange
+ST-0901,Fenyr,XS-0103,remote-highland,1380,12583.345,0,ST-0511,281.1713,exchange
+ST-0902,Ulmek,XS-0301,remote-highland,660,6968.561,0,ST-0238,164.6622,exchange
+ST-0903,Murek,XS-0302,remote-highland,840,5395.71,0,ST-0703,642.5972,exchange
+ST-0904,Orvan,XS-0303,remote-highland,1020,7997.321,0,ST-0271,340.803,exchange
+ST-0905,Arnyr,XS-0403,remote-highland,2160,16730.015,0,ST-0272,296.549,exchange
+ST-0906,Albrena,XS-0401,peri-urban,2958,875.475,1,ST-0012,14.5057,
+ST-0907,Marovel,XS-0401,coastal-fishing,3942,1359.521,1,ST-0012,27.5911,
+ST-0908,Vellano,XS-0401,rural-smallholder,6250,1454.465,1,ST-0511,39.8133,weekly
+ST-0909,Olvessa,XS-0401,peri-urban,3476,861.847,1,ST-0012,10.0447,
+ST-0910,Dormela,XS-0401,rural-smallholder,6250,9358.107,1,ST-0012,31.1375,weekly
+ST-0911,Falyr,XS-0101,coastal-fishing,1742,1274.115,1,ST-0370,26.9029,

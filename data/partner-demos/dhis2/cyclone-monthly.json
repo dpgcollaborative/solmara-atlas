@@ -1,0 +1,113 @@
+{
+  "dataSet": "Sd48c384674",
+  "dataValues": [
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "202502",
+      "dataElement": "S0d9da1b83c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "202502",
+      "dataElement": "S47ae9aabd1",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "202502",
+      "dataElement": "S95be048452",
+      "value": "1"
+    }
+  ]
+}

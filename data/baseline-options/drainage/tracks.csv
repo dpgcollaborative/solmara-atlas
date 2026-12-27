@@ -1,0 +1,10 @@
+zone,extra_track_m,extra_min,residents,within60,places,occupied_doors,neighbour_over_50m
+irrigated-farming,0,0.0,28876,15629,19,6113,4
+remote-highland,0,0.0,14299,0,47,2532,1
+rural-smallholder,0,0.0,208064,82870,102,41391,30
+irrigated-farming,500,15.0,28876,12268,19,6113,4
+remote-highland,500,15.0,14299,0,47,2532,1
+rural-smallholder,500,15.0,208064,58897,102,41391,30
+irrigated-farming,1000,30.0,28876,5264,19,6113,4
+remote-highland,1000,30.0,14299,0,47,2532,1
+rural-smallholder,1000,30.0,208064,35103,102,41391,30

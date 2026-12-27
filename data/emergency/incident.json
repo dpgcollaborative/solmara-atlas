@@ -1,0 +1,375 @@
+{
+  "id": "eastmere-01",
+  "title": "The last truck to Olvessa",
+  "as_of": "2026-01-01",
+  "event": "Fictional severe cyclone • February 2026",
+  "timezone": "UTC+05:00",
+  "declared": [
+    "XS-040101",
+    "XS-040105"
+  ],
+  "already_committed": 0,
+  "communes": {
+    "ST-0012": "XS-040101",
+    "LC-040101-02": "XS-040101",
+    "LC-040101-03": "XS-040101",
+    "ST-0909": "XS-040105",
+    "LC-040105-02": "XS-040105",
+    "LC-040105-03": "XS-040105"
+  },
+  "rounds": [
+    {
+      "time": "36 hours before",
+      "label": "Supplies",
+      "source": "District stores · EM-001",
+      "title": "Where should the last load wait?",
+      "report": "Your district team has 60 family food packs. Crews can carry them from the depot to a truck before the rain. Eastmere expects families to arrive. Olvessa may lose its road links.",
+      "question": "Who could collect food if the phone network fails?",
+      "choices": [
+        [
+          "Hold in Eastmere",
+          "Keep all 60 packs at the town store for local and arriving families."
+        ],
+        [
+          "Stage in Olvessa",
+          "Leave 60 packs with a local team before the storm. No return load."
+        ]
+      ]
+    },
+    {
+      "time": "Day 1",
+      "label": "Contact",
+      "source": "Eastmere Health Centre · HF-005",
+      "title": "The phones have gone quiet",
+      "report": "The disaster office declares Eastmere commune affected. Galora and Fioreta cannot send files by phone. Five stops lose their mapped route to the district hospital. One generator can support the clinic or the district radio room.",
+      "question": "How will you distinguish an unreported need from a count of zero?",
+      "choices": [
+        [
+          "Power the clinic",
+          "Keep 36 routine appointment slots. Paper returns from both teams arrive on day 10."
+        ],
+        [
+          "Power the radio room",
+          "Keep 12 slots. Arrange a sealed handover by day 3 using radio for logistics only."
+        ]
+      ]
+    },
+    {
+      "time": "Day 3",
+      "label": "Appeals",
+      "source": "Ministry of Social Protection",
+      "title": "One desk, two queues",
+      "report": "Olvessa commune joins the declaration. Families staying with relatives seek corrections to their home address. An independent team can hear one queue before payment. Other appeals stay open.",
+      "question": "How can someone contest a decision without a phone or a local sponsor?",
+      "choices": [
+        [
+          "Hear cases in town",
+          "Hear 34 appeals in Eastmere, including families staying with hosts. Give each a private receipt."
+        ],
+        [
+          "Hear village cases",
+          "Hear available appeals from Galora and Fioreta in private. Without files, record requests for later review."
+        ]
+      ]
+    },
+    {
+      "time": "Day 7",
+      "label": "Payment",
+      "source": "Finance · One authorised batch",
+      "title": "Which channel can families use?",
+      "report": "Finance can release one Cyclone Recovery Cash batch of XSL 6,000 per approved household. Eastmere and Merel have stocked shops accepting cash and wallets. Elsewhere, some phones are back but shops are still empty.",
+      "question": "Which approvals will wait, and what proof would show that cash was usable?",
+      "choices": [
+        [
+          "Open the bank counter",
+          "Up to 70 confirmed collections at BK-003 for households now in Eastmere, including those without wallets."
+        ],
+        [
+          "Credit existing wallets",
+          "Up to 160 transfers. Some recipients cannot yet confirm receipt. Households without a wallet wait."
+        ]
+      ]
+    },
+    {
+      "time": "Day 21",
+      "label": "Recovery",
+      "source": "District logistics · Return convoy",
+      "title": "What rides on the next truck?",
+      "report": "Households have now confirmed all earlier payments. Valindi shops have reopened. A separate inspection reports 140 roofs needing kits. Crews have checked one return trip and the walks from the truck. No second payment is authorised.",
+      "question": "Who still needs help after the payment records balance?",
+      "choices": [
+        [
+          "Deliver roof kits",
+          "Give local teams 40 kits for Galora and Fioreta. Carriers must cover Fioreta’s 2.67 km trail."
+        ],
+        [
+          "Restock shops",
+          "Supply Olvessa and Galora. Fioreta still lacks a local shop with stock. Roof kits wait."
+        ]
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "A",
+      "home": "ST-0012",
+      "at": "ST-0012",
+      "count": 36,
+      "review": "approved",
+      "wallet": "ready",
+      "roof_need": 8
+    },
+    {
+      "id": "B",
+      "home": "ST-0012",
+      "at": "ST-0012",
+      "count": 24,
+      "review": "approved",
+      "wallet": "none",
+      "roof_need": 4
+    },
+    {
+      "id": "C",
+      "home": "LC-040105-02",
+      "at": "ST-0012",
+      "count": 16,
+      "review": "corrected",
+      "wallet": "ready",
+      "roof_need": 13
+    },
+    {
+      "id": "D",
+      "home": "LC-040105-03",
+      "at": "ST-0012",
+      "count": 10,
+      "review": "corrected",
+      "wallet": "none",
+      "roof_need": 9
+    },
+    {
+      "id": "E",
+      "home": "ST-0012",
+      "at": "ST-0012",
+      "count": 12,
+      "review": "absent",
+      "wallet": "none",
+      "roof_need": 4
+    },
+    {
+      "id": "F",
+      "home": "LC-040101-02",
+      "at": "LC-040101-02",
+      "count": 28,
+      "review": "approved",
+      "wallet": "ready",
+      "roof_need": 11
+    },
+    {
+      "id": "G",
+      "home": "LC-040101-03",
+      "at": "LC-040101-03",
+      "count": 18,
+      "review": "approved",
+      "wallet": "offline",
+      "roof_need": 9
+    },
+    {
+      "id": "H",
+      "home": "ST-0909",
+      "at": "ST-0909",
+      "count": 34,
+      "review": "approved",
+      "wallet": "offline",
+      "roof_need": 18
+    },
+    {
+      "id": "I",
+      "home": "ST-0909",
+      "at": "ST-0909",
+      "count": 26,
+      "review": "absent",
+      "wallet": "none",
+      "roof_need": 12
+    },
+    {
+      "id": "J",
+      "home": "LC-040105-02",
+      "at": "LC-040105-02",
+      "count": 22,
+      "review": "approved",
+      "wallet": "offline",
+      "roof_need": 16
+    },
+    {
+      "id": "K",
+      "home": "LC-040105-02",
+      "at": "LC-040105-02",
+      "count": 15,
+      "review": "corrected",
+      "wallet": "ready",
+      "roof_need": 12
+    },
+    {
+      "id": "L",
+      "home": "LC-040105-03",
+      "at": "LC-040105-03",
+      "count": 12,
+      "review": "pending",
+      "wallet": "none",
+      "roof_need": 8
+    },
+    {
+      "id": "M",
+      "home": "LC-040105-03",
+      "at": "LC-040105-03",
+      "count": 6,
+      "review": "corrected",
+      "wallet": "none",
+      "roof_need": 4
+    },
+    {
+      "id": "N",
+      "home": "ST-0012",
+      "at": "ST-0012",
+      "count": 8,
+      "review": "upheld",
+      "wallet": "ready",
+      "roof_need": 2
+    },
+    {
+      "id": "O",
+      "home": "LC-040105-02",
+      "at": "LC-040105-02",
+      "count": 9,
+      "review": "upheld",
+      "wallet": "offline",
+      "roof_need": 6
+    },
+    {
+      "id": "P",
+      "home": "LC-040101-02",
+      "at": "LC-040101-02",
+      "count": 9,
+      "review": "absent",
+      "wallet": "ready",
+      "roof_need": 4
+    }
+  ],
+  "region": "Eastmere district",
+  "unit": "households",
+  "intro": "Stage food before a cyclone, then compare access to care, cash and repairs.",
+  "places": [
+    "ST-0012",
+    "LC-040101-02",
+    "LC-040101-03",
+    "ST-0909",
+    "LC-040105-02",
+    "LC-040105-03"
+  ],
+  "services": [
+    "EM-001",
+    "HF-005",
+    "BK-003",
+    "PS-010",
+    "ID-005",
+    "SC-008",
+    "HF-003"
+  ],
+  "focus": [
+    "ST-0012",
+    "ST-0012",
+    "ST-0909",
+    "ST-0012",
+    "LC-040105-03"
+  ],
+  "metrics": {
+    "packs": "Food packs received",
+    "packs_unregistered": "Of these, unregistered",
+    "packs_at_route_gap": "Packs at stops with a route gap",
+    "clinic_slots": "Clinic slots kept",
+    "heard": "Files by day 3",
+    "corrected": "Appeals corrected",
+    "open_appeals": "Appeals still open",
+    "approved": "Cash approved",
+    "sent": "Payments sent",
+    "hosted_paid": "Of these, hosted",
+    "xsl": "Value sent (XSL)",
+    "confirmed": "Confirmed by day 7",
+    "usable_week": "Can buy locally, day 7",
+    "usable": "Can buy locally, day 21",
+    "neither": "Neither food nor usable cash",
+    "roof_kits": "Roof kits received",
+    "kits_without_carriers": "Kits if Fioreta transfer fails"
+  },
+  "columns": {
+    "filed_day": "File day",
+    "decision": "Decision",
+    "packs": "Packs",
+    "sent": "Sent",
+    "usable": "Usable",
+    "neither": "Neither",
+    "roof_kits": "Kits"
+  },
+  "highlights": [
+    "usable",
+    "roof_kits"
+  ],
+  "assumptions": [
+    "These 285 households are a fictional caseload. The National Disaster Management Office declares affected communes. Registration and residence in a declared commune are necessary. Social Protection decides each case. Finance authorises one batch within the severe-event envelope of 15,000 households at XSL 6,000 each. This exercise assumes no earlier commitments.",
+    "Each group has a scripted file, wallet and location. A corrected appeal confirms an existing registration and home. An upheld refusal stays declined. Missing registration calls for separate intake. The town desk includes hosted families. The village desk covers Galora and Fioreta. Radio speeds delivery of sealed files. A paper receipt never authorises payment.",
+    "Queues follow group order, A through P. The counter serves Eastmere only. Wallets marked offline can receive a credit before the household can confirm it. Follow-up reaches every recipient by day 21. Shops open in Eastmere and Merel by day 7, then Valindi by day 21. The truck can add two places. Local crews carry goods between vehicles and the depot, Galora and Fioreta. These timings and capacities are invented."
+  ],
+  "sources": [
+    {
+      "title": "Fiji cash evaluation",
+      "url": "https://documents1.worldbank.org/curated/en/143591490296944528/pdf/113710-NWP-PUBLIC-P159592-1701.pdf#page=43",
+      "lesson": "After Winston, surveyed recipients reported a fall and recovery in market access. Separate receipt from the opportunity to spend.",
+      "rounds": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Vanuatu response evaluation",
+      "url": "https://www.dfat.gov.au/sites/default/files/cyclone-pam-evaluation.pdf",
+      "lesson": "Interviewees after Pam reported problems with existing feedback channels. Offer a private way to contest a decision during disruption.",
+      "rounds": [
+        3
+      ]
+    },
+    {
+      "title": "Mauritius parliamentary record",
+      "url": "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2024/05/Debate-No-05-of-2024-UNREVISED-Tuesday-07-May-2024.pdf#page=50",
+      "lesson": "After Belal, the government described separate assistance for damage, power cuts and shelter stays alongside food packs. Keep eligibility evidence separate.",
+      "rounds": [
+        1,
+        4
+      ]
+    },
+    {
+      "title": "Vanuatu NDMO · Pam lessons workshop, assessment tools",
+      "url": "https://ndmo.gov.vu/resources/downloads/1-about-ndmo/40-lessons-learned-reports?download=122%3Atc-pam-lesson-learned-report-2016#page=42",
+      "lesson": "Radio and reporting delays shaped the exercise. Treat missing reports as unknown.",
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "title": "Vanuatu · Shelter Cluster and REACH, figure 4",
+      "url": "https://sheltercluster.s3.eu-central-1.amazonaws.com/public/docs/reach_vut_report_cyclone_pam_shelter_response_monitoring_september2015.pdf#page=15",
+      "lesson": "Families hosted displaced friends or relatives. Keep home and contact locations distinct.",
+      "rounds": [
+        3
+      ]
+    },
+    {
+      "title": "Réunion prefecture · Garance, 3 March 2025",
+      "url": "https://www.reunion.gouv.fr/Actualites/Cyclone-Garance/Phase-de-sauvegarde-point-de-situation-a-19h-3-mars",
+      "lesson": "A generator supported a water intake. This exercise asks about a different allocation between the clinic and radio.",
+      "rounds": [
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-01-01",
+  "authored": 11,
+  "edition": "2026.8-I1",
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "max_approach_m": 150,
+  "new_hosts": 1029,
+  "new_offerings": 1136,
+  "plan": "balanced",
+  "population": "2026.8-P1",
+  "population_manifest_sha256": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f",
+  "scope": "Hypothetical local offers. No assurance of public entry, power, link, staff, cash, account access or travel.",
+  "services": {
+    "atms": 398,
+    "bankBranches": 113,
+    "moneyAgents": 636
+  },
+  "shared_atms": 107
+}

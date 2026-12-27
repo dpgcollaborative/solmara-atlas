@@ -1,0 +1,4 @@
+file,source_ids,reference,subject,trackedEntity,child_at_birth,site,orgUnit,enrollment,programStage,event,occurredAt
+tracker-01-antenatal.json,E-008,E-008,P-001,S1db05f1fb0,,HC-001,S235bff630b,S0da1b84849,S3c540e8833,S23caf6f548,2026-02-03T12:00:00.000
+tracker-02-birth.json,E-012|E-159,BIRTH-01,P-001,S1db05f1fb0,S4bf4eeb444,HF-002,S80e815435e,S0da1b84849,S1740f3c9b8,S540ecc6347,2026-03-12T12:00:00.000
+tracker-03-visit.json,E-165,E-165,NELA-01,S4bf4eeb444,,HC-001,S235bff630b,Sd30e78b13d,Sf1bf625d73,Sd256722b16,2026-04-23T12:00:00.000

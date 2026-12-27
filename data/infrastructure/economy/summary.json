@@ -1,0 +1,28 @@
+{
+  "different_wet_market": 2,
+  "edition": "2026.8-I1",
+  "evidence": {
+    "candidate": 1588,
+    "example": 21
+  },
+  "fair_gain": 166772,
+  "flags": {
+    "inland_fishing": 33,
+    "inland_port": 5,
+    "irrigation_unmapped": 10,
+    "low_highland": 12,
+    "market_town_slow": 35,
+    "peri_urban_slow": 27,
+    "urban_fringe": 21,
+    "valley_overlap": 7
+  },
+  "flows": {
+    "casual": 297,
+    "enterprise": 831,
+    "food": 416,
+    "transfer": 15,
+    "wage": 50
+  },
+  "places": 415,
+  "profiles": 21
+}

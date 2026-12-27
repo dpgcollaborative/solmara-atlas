@@ -1,8 +1,8 @@
 """Draw illustrative neighbourhoods and cut them out of the valley cropland.
 
-Run after build_country.py with the Python bundled with QGIS. Distances are
-metres in the base map's UTM zone. The outlines describe groups of blocks,
-not surveyed buildings, ownership or administrative boundaries.
+Run after build_country.py and the geography export with the Python bundled
+with QGIS. Distances are metres in the base map's UTM zone. The outlines
+describe groups of blocks, not surveyed buildings, ownership or boundaries.
 """
 
 import argparse
@@ -15,6 +15,7 @@ from itertools import pairwise
 from pathlib import Path
 from random import Random
 
+import numpy as np
 import shapely as geo
 from osgeo import gdal, ogr
 from pyproj import Transformer
@@ -36,6 +37,43 @@ def layer(atlas, name):
     ]
 
 
+def projected(g):
+    return geo.transform(g, PROJECT.transform, interleaved=False)
+
+
+def terrain_exclusions(path):
+    """Illustrative grade limits for districts and irrigated field strips."""
+    dem = gdal.Open(str(path))
+    west, dx, rx, north, ry, dy = dem.GetGeoTransform()
+    if (
+        rx
+        or ry
+        or dx <= 0
+        or dy >= 0
+        or dem.GetSpatialRef().GetAuthorityCode(None) != "4326"
+    ):
+        raise ValueError("Expected the north-up Solmara elevation grid")
+    height = dem.ReadAsArray().astype(float)
+    height[height == dem.GetRasterBand(1).GetNoDataValue()] = np.nan
+    slope = np.hypot(*np.gradient(height, -dy * 110610, dx * 109450))
+
+    def cells(mask):
+        j, i = np.nonzero(mask)
+        shapes = geo.box(i, j, i + 1, j + 1)
+        # Dissolve in pixel space for exact shared edges. A narrow margin
+        # absorbs coordinate rounding in the subsequent WGS 84 export.
+        region = geo.coverage_union_all(shapes)
+        return geo.transform(
+            region,
+            lambda x, y: PROJECT.transform(west + x * dx, north + y * dy),
+            interleaved=False,
+        ).buffer(1, quad_segs=1)
+
+    # Keep inhabited headlands defined by the more precise vector shore
+    # where the DEM has no gradient. Farms require a sampled valley floor.
+    return cells(slope > 0.25), cells((slope > 0.12) | ~(height < 300))
+
+
 def point(row):
     return geo.Point(
         *PROJECT.transform(float(row["longitude"]), float(row["latitude"]))
@@ -45,6 +83,17 @@ def point(row):
 def block(origin, width, height, bearing):
     shape = geo.box(-width / 2, -height / 2, width / 2, height / 2)
     return translate(rotate(shape, bearing), origin.x, origin.y)
+
+
+def riverside_field():
+    """Illustrate the registered centre and area, without inferring title boundaries."""
+    origin = projected(geo.Point(79.19856889, -10.33577162))
+    # Follow the bend on the north bank. The two 250 m trapezoids each
+    # average 80 m across and keep the centroid on the published point.
+    strip = geo.Polygon(
+        [(-250, -16), (0, -64), (250, -16), (250, 16), (0, 64), (-250, 16)]
+    )
+    return translate(rotate(strip, -19.25), origin.x, origin.y)
 
 
 def marindi(market):
@@ -194,7 +243,7 @@ def validate(features, dry, rivers, routes=None):
     if not dry.covers(combined) or rivers.intersects(combined):
         raise ValueError("Land use extends into water")
     if routes is not None and routes.intersects(combined):
-        raise ValueError("A travel route crosses a roof")
+        raise ValueError("A travel route crosses a block or roof")
 
 
 def write(name, features):
@@ -234,6 +283,20 @@ def axis(polygon):
     edges = pairwise(polygon.minimum_rotated_rectangle.exterior.coords)
     start, end = max(edges, key=lambda edge: math.dist(*edge))
     return math.degrees(math.atan2(end[1] - start[1], end[0] - start[0]))
+
+
+def clear_roofs(shapes, access):
+    """Keep walks to doors clear in both the map and the 3D box model."""
+    for roof in shapes:
+        if access.intersects(roof):
+            continue
+        if access.intersects(roof.minimum_rotated_rectangle):
+            # A clipped corner lot can wrap around the end of a street.
+            # Fit one smaller rectangular building inside the remaining lot.
+            radius = geo.maximum_inscribed_circle(roof, tolerance=0.1)
+            centre = geo.Point(radius.coords[0])
+            roof = block(centre, 1.6 * radius.length, 1.1 * radius.length, axis(roof))
+        yield roof
 
 
 def town_detail(
@@ -306,8 +369,7 @@ def town_detail(
     for grouped, target in ((neighbourhoods, blocks), (buildings, roofs)):
         for kind, shapes in grouped.items():
             if target is roofs:
-                # Keep the final walk from the road to each door clear too.
-                shapes = [s for s in shapes if not access.intersects(s)]
+                shapes = list(clear_roofs(shapes, access))
                 if not shapes:
                     continue
             target.append(
@@ -315,9 +377,11 @@ def town_detail(
             )
 
 
-def build():
+def build(geography):
     ogr.UseExceptions()
-    atlas = ogr.Open(str(DATA / "qgis/solmara.gpkg"))
+    gdal.UseExceptions()
+    atlas = ogr.Open(str(DATA / "source/solmara-2026.4.gpkg"))
+    physical = ogr.Open(str(geography / "solmara.gpkg"))
     with (DATA / "administrative/solmara-gazetteer.csv").open(encoding="utf-8") as f:
         places = list(csv.DictReader(f))
     country = json.loads((COUNTRY / "map.json").read_text())
@@ -327,13 +391,24 @@ def build():
     for home in country["homes"]:
         homes[home["settlementId"]].append(home)
 
-    def merged(name):
-        return geo.union_all([g for _, g in layer(atlas, name)])
-
-    dry = merged("land").difference(merged("lakes"))
-    rivers = merged("rivers")
-    riverbanks = rivers.buffer(18, quad_segs=2)
-    available = dry.buffer(-0.5).difference(riverbanks)
+    lakes = geo.union_all([projected(g) for _, g in layer(physical, "lakes")])
+    dry = geo.union_all([g for _, g in layer(atlas, "land")]).difference(lakes)
+    reaches = [
+        (projected(g), r["area_km2"]) for r, g in layer(physical, "water_reaches")
+    ]
+    rivers = geo.union_all([line for line, _ in reaches])
+    # The miniature uses a channel symbol scaled by upstream area. Leave
+    # its full width clear of field strips and buildings. At neighbourhood
+    # scale the envelope includes quays and existing occupied riverbanks.
+    banks = geo.union_all(
+        [
+            line.buffer(min(135, 31 + 8 * math.sqrt(area)), quad_segs=4)
+            for line, area in reaches
+        ]
+    )
+    steep, upland = terrain_exclusions(geography / "elevation.tif")
+    waterfront = rivers.buffer(60, quad_segs=4).union(lakes.buffer(30))
+    available = dry.buffer(-0.5).difference(waterfront).difference(steep)
     communes = {
         r["admin_code"]: g.buffer(-0.5, join_style="mitre").intersection(available)
         for r, g in layer(atlas, "admin_communes")
@@ -341,32 +416,40 @@ def build():
     roads = geo.STRtree(
         [
             geo.LineString([a, b])
-            for line in geo.get_parts(merged("roads"))
+            for r, g in layer(physical, "transport_edges")
+            if r["kind"] != "ferry"
+            for line in geo.get_parts(projected(g))
             for a, b in pairwise(line.coords)
         ]
     )
     local = json.loads((COUNTRY / "streets.geojson").read_text())["features"]
     network = json.loads((COUNTRY / "network.json").read_text())
-    routes = geo.transform(
-        geo.MultiLineString([edge["points"] for edge in network["edges"]]),
-        PROJECT.transform,
-        interleaved=False,
+    routes = projected(
+        geo.MultiLineString([edge["points"] for edge in network["edges"]])
     )
-    access = routes.buffer(3, quad_segs=2)
-    geo.prepare(access)
+    market = point(next(s for s in country["sites"] if s["id"] == "MK-001"))
+    # Leave the market hall, square and south entrance clear of generic
+    # roof groups, including the boxes used in the close-up scene.
+    square = translate(geo.box(-45, -71, 45, 47), market.x, market.y)
     streets = geo.STRtree(
         [
             *roads.geometries,
-            *(
-                geo.transform(
-                    shape(f["geometry"]), PROJECT.transform, interleaved=False
-                )
-                for f in local
-            ),
+            *(projected(shape(f["geometry"])) for f in local),
         ]
     )
+    network_lines = geo.union_all(streets.geometries)
+    parcel = riverside_field()
+    if (
+        not dry.covers(parcel)
+        or parcel.distance(banks) < 25
+        or any(parcel.intersects(g) for g in (network_lines, routes, upland))
+    ):
+        raise ValueError("Marindi agricultural parcel conflicts with the physical map")
+    access = geo.union_all(
+        [routes.buffer(3, quad_segs=2), network_lines, square, banks]
+    )
+    geo.prepare(access)
     built, outlines, blocks, roofs = [], [], [], []
-    market = point(next(p for p in places if p["place_id"] == "ST-0516"))
     # Reserve smaller localities before expanding adjacent towns.
     for place in sorted(places, key=lambda p: int(p["residents"])):
         key, commune = place["place_id"], place["commune_code"]
@@ -385,6 +468,10 @@ def build():
             footprint.buffer(0.5, join_style="mitre")
         )
         outlines.append(footprint)
+        if key == "ST-0516":
+            # Keep the entire fringe reserved from generated valley strips,
+            # then leave the existing field and its verge out of the town.
+            footprint = footprint.difference(parcel.buffer(25))
         residential = footprint.difference(
             geo.union_all(civic).buffer(0.5, join_style="mitre")
         )
@@ -395,11 +482,12 @@ def build():
             built.append(feature(props, geometry))
         valley = origin.distance(market) < 5000
         if key.startswith("ST-") or valley:
+            detail = [(k, n, g.difference(banks)) for k, n, g in uses]
             town_detail(
                 key,
                 origin,
                 angle,
-                uses,
+                detail,
                 streets,
                 [point(h) for h in homes[key]],
                 blocks,
@@ -410,10 +498,25 @@ def build():
 
     # A metre of verge keeps field edges clear after coordinate rounding.
     developed = geo.union_all(outlines).buffer(1, join_style="mitre")
-    fields = [feature(p, g) for p, g in valley_fields(atlas, dry, rivers, developed)]
+    fields = [
+        feature(p, g)
+        for p, g in valley_fields(atlas, dry, banks, developed, network_lines, upland)
+    ]
+    fields.append(
+        feature(
+            dict(
+                area_id="NAGDI-PARCEL-000006",
+                name="Marindi riverside field",
+                district_code="XS-0202",
+                land_use="cropland",
+                tone=2,
+            ),
+            parcel,
+        )
+    )
     validate(built + fields, dry, rivers)
-    validate(blocks, dry, rivers)
-    validate(roofs, dry, rivers, routes)
+    validate(blocks, dry, rivers, network_lines)
+    validate(roofs, dry, rivers, network_lines.union(routes))
     write("built-up.geojson", built)
     write("farmland.geojson", fields)
     write("blocks.geojson", blocks)
@@ -423,12 +526,18 @@ def build():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--geography",
+        type=Path,
+        default=DATA / "geography",
+        help="Directory containing the physical solmara.gpkg and elevation.tif",
+    )
+    parser.add_argument(
         "--app-map", type=Path, help="Also copy the land data to the premises map"
     )
     args = parser.parse_args()
     # Keep GDAL from writing a metadata sidecar beside the source GeoPackage.
     with gdal.config_option("GDAL_PAM_ENABLED", "NO"):
-        build()
+        build(args.geography)
 
     layers = {
         key: json.loads((COUNTRY / f"{name}.geojson").read_text())

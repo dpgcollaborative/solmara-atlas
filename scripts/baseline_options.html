@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · What changes the decision?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183f43;--rust:#a43f24;--line:#cdd5cb;--teal:#086956;--paper:#f8f6ee;--soft:#ecefe5}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103e42;color:#fffbed}
+.band,main,footer{width:min(94%,1370px);margin:auto}
+.band{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.brand{font:26px Georgia,serif;letter-spacing:-.7px;display:flex;align-items:center;gap:12px}
+.brand svg{height:36px;width:40px}
+small,.small{font-size:.875rem;line-height:1.42}
+.stamp,.over{font-size:12px;letter-spacing:.11em;font-weight:700;text-transform:uppercase}
+.stamp{color:#d5e6db}.over{color:var(--rust)}
+nav{display:flex;gap:6px 21px;flex-wrap:wrap;width:min(94%,1370px);margin:0 auto;border-bottom:1px solid var(--line);padding-top:8px}
+a{color:var(--teal);text-underline-offset:3px}
+nav a{font-size:.94rem;font-weight:600;white-space:nowrap;display:block;padding:9px 0 11px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent}
+nav [aria-current],nav a:hover{color:var(--rust);border-color:var(--rust)}
+main{padding:30px 0 24px;min-height:70vh}
+article,.split{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.22fr);gap:clamp(22px,3.8vw,60px);align-items:start}
+h1,h2,.big{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(36px,3.5vw,56px);margin:12px 0}
+h2{font-size:clamp(24px,2.1vw,36px);margin:0 0 12px}
+h3{font-size:1.12rem;margin:14px 0 8px}p{margin:8px 0 14px;max-width:77ch}
+.big{font-size:clamp(44px,4vw,70px);display:block}
+strong{font-weight:680}
+#value{color:var(--rust)}
+.muted,figcaption,footer{color:#496261}
+form{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 22px}
+label{display:block;font-weight:630;font-size:.86rem;min-width:0;flex:1 1 36%}
+label.wide{flex-basis:100%}
+select,button,input{color:var(--ink);font-weight:500;line-height:1.2;font-family:inherit;font-size:1rem;background:#fffef9;border:1px solid #9aaca4;border-radius:4px;padding:10px 8px;cursor:pointer;min-height:42px;width:100%;margin-top:5px}
+input[type=range]{accent-color:var(--rust);padding:0}
+:focus-visible{outline:3px solid #cb5724;outline-offset:3px}
+figure{margin:0}figure,section,div{min-width:0}
+.mapframe{background:#dbeaec;border:1px solid #bdd0cd;position:relative}
+svg{display:block;width:100%;height:auto}
+#map text,#trace text{font:600 16px -apple-system,sans-serif;fill:var(--ink);stroke:var(--paper);paint-order:stroke;stroke-width:4;stroke-linejoin:round}
+#map [data-place]{cursor:pointer}
+#map [data-place]:hover{stroke:#13262e;stroke-width:3}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.86rem;align-items:center;padding:10px 12px;background:#ffffffa8}
+.rust{color:var(--rust)}.green{color:var(--teal)}
+#detail{padding:12px 0;display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:14px}
+#detail select{font-size:.93rem}
+.notice{background:#e5eee4;border-left:4px solid var(--teal);padding:12px 16px;margin:17px 0}
+.notice p:last-child{margin-bottom:0}
+.stats{border-top:1px solid #aebfb4;padding-top:16px;margin-top:8px}
+.row{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.bar{margin:14px 0;background:#dce4da;height:10px;display:flex}
+.bar i{display:block;height:100%}
+.pad{padding:clamp(16px,2.3vw,32px);background:#fffdf6;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{padding:9px 5px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.86rem}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.below{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.files a{display:block;margin:6px 0;overflow-wrap:anywhere}
+footer{padding:17px 0 28px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:850px){article,.split{grid-template-columns:1fr;gap:20px}main{padding:22px 0}.band{flex-wrap:wrap}.stamp{font-size:.68rem}nav{gap:0 14px}nav a{font-size:.87rem;padding:7px 0}.brand{font-size:23px}label{flex:1 1 43%}td,th{font-size:.85rem;padding:7px 3px}#detail{grid-template-columns:1fr}#map text{font-size:20px}}
+@media(max-width:480px){label{flex-basis:100%}.pad{padding:12px}body{font-size:.96rem}nav a{font-size:.82rem}h1{font-size:34px}.stamp{font-size:10px}table{overflow-wrap:anywhere}}
+</style></head>
+<body><header><div class="band"><div class="brand"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#f3ce88" d="M2 27 19 3 26 15 31 10 41 27Z"/><path stroke="#78cbb7" d="M0 32q8-6 15 0t14 0t13 0" fill="none" stroke-width="3"/></svg>Solmara <span style="color:#9bcfc1">/</span> Field studies</div><div class="stamp">Fictional · G2 + P2 · Jan 2026</div></div></header>
+<nav aria-label="Studies"></nav>
+<main></main>
+<footer>Solmara Atlas · 2026.8-Q1 &nbsp; / &nbsp; Each comparison changes its own assumptions. Numbers from separate studies cannot be added. &nbsp; <a href="#files">Methods and tables</a></footer>
+<script type="application/json" id="archive">__ARCHIVE__</script>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),D=JSON.parse($("#archive").textContent),main=$("main");
+const fmt=n=>Number(n).toLocaleString("en-US"), clock=t=>t==null?"No trip":new Date(Math.round(t)*1000).toISOString().slice(11,19);
+const opts=(id,title,list,val,wide=false)=>`<label class="${wide?"wide":""}">${title}<select id="${id}">${list.map(v=>{let [a,b]=Array.isArray(v)?v:[v,v];return `<option value="${a}" ${String(a)===String(val)?"selected":""}>${b}</option>`}).join("")}</select></label>`;
+const v=id=>$("#"+id).value;
+const name=id=>D.places.find(p=>p.id===id)?.name||id;
+const table=(heads,rows)=>`<table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(a=>`<tr>${a.map((t,i)=>i?`<td>${t}</td>`:`<th scope="row">${t}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+const note=t=>`<div class="notice">${t}</div>`;
+const row=(l,r)=>`<div class="row"><span>${l}</span><strong>${r}</strong></div>`;
+const stat=(n,label)=>`<div class="stats"><strong class="big" id="value">${fmt(n)}</strong>${label}</div>`;
+const title=(k,h,p)=>`<div class="over">${k}</div><h1>${h}</h1><p>${p}</p>`;
+const mount=(lead,form,detail="")=>{main.innerHTML=`<article><section>${lead}<form>${form}</form><div id="result" aria-live="polite"></div></section><section id="chart">${detail}</section></article><div id="extra"></div>`};
+const listen=fn=>{main.querySelector("form").oninput=fn;fn()};
+const roster=[["five","Five dedicated hospital stops"],["all","All 14 registered hospitals"],["no_eastmere","13 hospitals, Eastmere unavailable"]];
+
+const wet="ST-0012",cross="TC-TN-9080301_-42919699";
+let town=wet;
+function mapview(color,legend,detail,paused=[],pins=[],special=[],rivers=D.base.rivers){
+ const b=D.base, points=Object.entries(b.points), key=town;
+ const dots=D.places.map((p,i)=>{
+   const [x,y]=p.p,[fill,r]=color(p,i);
+   return `<circle data-place="${i}" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff9ee" stroke-width="1"><title>${p.name} · ${fmt(p.n)}</title></circle>`;
+ }).join("");
+ const barriers=paused.map(i=>`<path d="M-5-5L5 5M-5 5L5-5" transform="translate(${points[i][1]})" stroke="#883012" stroke-width="3.3"><title>${points[i][0]}</title></path>`).join("");
+ const sites=pins.map(id=>{const h=b.hospitals[id];return `<g transform="translate(${h.point})"><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#133b55" stroke="white"/><path d="M0-5V5M-5 0H5" stroke="white" stroke-width="3"/><title>${h.name} · ${h.location}</title></g>`}).join("");
+ const labels=special.map(([p,t,dx,dy])=>`<g pointer-events="none" transform="translate(${p})"><path d="M0 0L${dx} ${dy}" stroke="#293e43" fill="none" stroke-width="1.5"/><text x="${dx+(dx>0?5:-5)}" y="${dy+4}" text-anchor="${dx>0?"start":"end"}">${t}</text></g>`).join("");
+ $("#chart").innerHTML=`<figure><div class="mapframe"><svg id="map" role="img" aria-label="Settlement comparison on the G2 terrain. North is up. Choose a place below for its result." viewBox="0 0 748 668">
+ <defs><clipPath id="isles"><path d="${b.coast}"/></clipPath></defs>
+ <path d="${b.coast}" fill="#f3ead1" stroke="#557b77" stroke-width="2.6"/>
+ <image href="data:image/png;base64,${b.relief}" width="748" height="668" clip-path="url(#isles)"/>
+ <path d="${b.districts}" fill="none" stroke="#5b655b" stroke-width="1" stroke-dasharray="4 4"/>
+ <path d="${rivers}" fill="none" stroke="#468fa0" stroke-width="1.2"/><path d="${b.water}" fill="#9cc5da"/>
+ <path d="M39 57L47 28L55 57L47 52Z M37 622h100v5H37Z" fill="#153d48"/><text x="36" y="612">20 km</text>
+ <text x="40" y="24">N</text>
+ ${dots}<g pointer-events="none">${barriers}${sites}<circle id="halo" r="13" stroke="#112e39" stroke-width="3" fill="none"/>${labels}</g></svg>
+ <div class="legend">${legend}</div></div></figure>
+ <div id="detail">${opts("town","Find a settlement",D.places.map(p=>[p.id,p.name]).sort((a,b)=>a[1].localeCompare(b[1])),key)}<div id="info" class="small" aria-live="polite"></div></div>`;
+ function pick(id){
+   const i=D.places.findIndex(p=>p.id===id),p=D.places[i];
+   town=id;$("#town").value=id;$("#halo").setAttribute("transform","translate("+p.p+")");
+   $("#info").innerHTML=`<strong>${p.name}</strong> · ${fmt(p.n)} residents<br>${detail(p,i)}`;
+ }
+ $("#map").onclick=e=>{if(e.target.dataset.place!=null)pick(D.places[e.target.dataset.place].id)};
+ $("#town").onchange=e=>pick(e.target.value);
+ pick(key);
+}
+
+function storm(){
+ town=wet;
+ mount(title("01  /  Storm access","Can Eastmere still reach a hospital?","A bridge near Brenna sits close to an inspection threshold. Change the crossing rule and the list of hospitals taking patients. Both ferries are suspended."),
+ opts("roster","Receiving hospitals",roster,"five",true)+opts("rain","24-hour rainfall",[[0,"130 mm"],[7,"+7%"],[14,"+14%"],[28,"+28%"]],14)+
+ opts("rule","Inspection rule",[["combined","Both soils"],["expanded","Soil C alone"]],"combined")+
+ opts("floor","Minimum channel slope",["0.0009","0.000975","0.001","0.0011"],"0.000975",true));
+ listen(()=>{
+   const set=D.storms.filter(r=>r.increase_pct===+v("rain")&&r.policy===v("rule"));
+   const same=set.filter(r=>r.slope_floor===v("floor")),r=same.find(t=>t.roster===v("roster"));
+   const other=set.find(t=>t.slope_floor==="0.001"&&t.roster===r.roster);
+   const delta=r.isolated-other.isolated;
+   $("#result").innerHTML=stat(r.isolated,"residents without a route from their settlement stop")+row("Settlements cut off",r.isolated_places+" of 415")+row("Crossings paused",r.crossings+" of 171")+
+   note(`<strong>Brenna · ${r.brenna_paused?"inspection pause":"crossing open"}</strong><br>${delta?fmt(Math.abs(delta))+(delta>0?" more":" fewer"):"The same number of"} residents lose access compared with a slope floor of 0.001.`)+
+   `<p class="small muted">An inspection pause is a scenario choice. Hospital capacity, doorstep access and an arrival deadline are outside this comparison.</p>`;
+   const hospitals=Object.keys(D.base.hospitals).filter(id=>r.roster==="all"||(r.roster==="five"?D.base.hospitals[id].location==="entrance":id!=="HF-187"));
+   mapview((p,i)=>r.off.includes(i)?["#c7461f",5.2]:["#156f62",3.7],'<b class="rust">● No route</b><b class="green">● Connected</b><span>✚ Hospital stop</span><span class="rust">✕ Crossing paused</span>',
+   (p,i)=>r.off.includes(i)?"No hospital route":p.id===wet?("Hospital stop · "+(+r.eastmere_min===0?"local proxy":Math.round(r.eastmere_min)+" min")):"Regional route available",
+   r.x,hospitals,[[D.base.points[cross],"Brenna bridge",-48,-68],[D.places.find(p=>p.id===wet).p,"Eastmere",30,-41]]);
+   $("#extra").innerHTML=`<div class="split below"><section><h2>Which sites can receive patients?</h2><p>The same storm can have a different consequence when a district hospital can take referrals. Nine of the registered hospitals use settlement stops. Arrival at a stop leaves the walk to the entrance unresolved.</p></section><section>${table(["Receiving list","Isolated people"],same.map(t=>[roster.find(a=>a[0]===t.roster)[1],fmt(t.isolated)]))}</section></div>`;
+ });
+}
+
+function walk(hash){
+ const cases=[D.walk.example,...D.walk.rows.filter(t=>t.conflicts.length)];
+ const id=r=>[r.stage,r.profile,r.variant].join("/");
+ const label=r=>[r.departure,r.profile==="walk"?"Walk":"Wheelchair",r.stage==="response"?"Detour":"Before"].join(" · ");
+ mount(title("02  /  Fioreta to Eastmere","Will the clinic still have time?","Eastmere Health Centre closes at 16:00. A 30-minute visit must begin by 15:30. Compare the original R1 journey with walks that respect local barriers."),opts("case","Tuesday in storm weather",cases.map(r=>[id(r),label(r)]),cases.some(r=>id(r)===hash)?hash:id(cases[0]),true));
+ listen(()=>{
+   const r=cases.find(t=>id(t)===v("case")),chair=r.profile==="chair", trace=r.trace;
+   const visits=t=>t.arrival==null?"No itinerary":t.visitFits?"Fits":t.visitFits===false?"Too late":"Closed";
+   $("#result").innerHTML=table(["Route","Arrival","Visit"],[[ "Original R1",clock(r.original.arrival),"Conflict"],["Via stop",clock(r.stop.arrival),visits(r.stop)],["Best found",clock(r.best.arrival),visits(r.best)]])+
+   note(chair?"<strong>No through wheelchair route found.</strong> The trail in Fioreta is narrow. Further on, 46 links at Merel exceed the grade limit. The earlier journey and its price cannot be used for this profile.":
+   `<strong>Direct approach to the entrance</strong><br>${r.best.visitFits?"The full visit fits.":"There is too little time for a visit."} The transport-only return would reach Fioreta at ${clock(r.best.returnArrival)} if the traveller left 30 minutes after arrival.`)+
+   `<p class="small">HF-005 · D-0012-05254<br>Regional accessibility remains unverified. These synthetic times show the cutoff calculation. No revised fares have been estimated.</p>`;
+   const focus=id=>r.conflicts.filter(c=>c.place===id).flatMap(c=>c.xy);
+   const fioreta=focus("LC-040105-03"),merel=focus("LC-040101-02");
+   const a=chair?[...fioreta,...merel]:[...trace.direct.slice(-230),...trace.stop.slice(-235),trace.blocks.at(-1)[0]];
+   const bounds=i=>[Math.min(...a.map(p=>p[i])),Math.max(...a.map(p=>p[i]))];
+   const [x0,x1]=bounds(0),[y0,y1]=bounds(1),scale=Math.min(510/Math.max(1,x1-x0),325/Math.max(1,y1-y0));
+   const pt=([x,y])=>[310+(x-(x0+x1)/2)*scale,213-(y-(y0+y1)/2)*scale];
+   const path=(xy,color,width,dash="")=>xy.length?`<polyline fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round" points="${xy.map(pt).join(" ")}"/>`:"";
+   const mark=(p,label)=>{const [x,y]=pt(p);return `<circle cx="${x}" cy="${y}" r="6" fill="#16383e" stroke="white" stroke-width="2"/><text x="${x+(x>300?-10:10)}" y="${y-10}" text-anchor="${x>300?"end":"start"}">${label}</text>`};
+   $("#chart").innerHTML=`<div class="pad"><h2>${chair?"The trail through Merel":"The final approach"}</h2><p class="muted small">${chair?"The origin and a second settlement on the same trail both have local evidence.":"The old walk follows Island Road. Compare the detour to the stop with the path directly to the clinic."}</p>
+   <svg id="trace" role="img" aria-label="Local comparison of route geometry and blocked links" viewBox="0 0 620 426" style="background:#edf1e9">
+   ${path(trace.original,"#819193",5,"5 6")}${path(trace.stop,"#4159a1",5)}${path(trace.direct,"#087466",4)}
+   ${trace.blocks.map(xy=>path(xy,"#c64c27",10)).join("")}
+   ${chair?mark(fioreta[0],"Fioreta")+mark(merel.at(-1),"Merel"):mark(trace.direct.at(-1),"Clinic")+mark(D.places.find(p=>p.id===wet).p.map((x,i)=>i?8917000-x*200:272000+x*200),"Settlement centre")}
+   <text x="15" y="30">N ↑</text><path d="M22 402h${100*scale}" stroke="#385752" stroke-width="4"/><text x="21" y="392">100 m</text></svg>
+   <div class="legend"><span class="rust">● Excluded</span><span>┄ Original</span>${chair?"":'<b style="color:#4159a1">━ Via stop</b><b class="green">━ Direct</b>'}</div></div>`;
+   $("#extra").innerHTML=`<div class="below"><h2>Reading the comparison</h2><p>Of 64 emergency journeys, 24 had an outward time. Six used locally blocked links. The updated search finds alternatives for two and withdraws four times. The 11:45 test is an extra departure for exploring the cutoff. The map shows a section of the journey, with north up.</p></div>`;
+ });
+}
+
+function reach(){
+ town="ST-0107";
+ mount(title("03  /  Rainy-day access","Who gets there in an hour?","Start at each inhabited entrance. Keep ferry services running. Try a wait for a vehicle and allow time for the walk from a settlement stop to an unmapped hospital entrance."),
+ opts("roster","Receiving hospitals",roster,"all",true)+opts("pickup","Road pickup",[[0,"No wait"],[15,"15 minutes"]],15)+opts("proxy","Final approach",[[0,"No extra time"],[15,"15 minutes"]],15));
+ listen(()=>{
+   const r=D.access.find(t=>t.roster===v("roster")&&t.pickup_min===+v("pickup")&&t.proxy_min===+v("proxy"));
+   const diff=D.access.find(t=>t.roster===r.roster && !t.pickup_min && !t.proxy_min).within60-r.within60;
+   $("#result").innerHTML=stat(r.within60,"residents within 60 minutes")+row("Fewer within the hour than with no delays",fmt(diff))+row("Hospital beds",r.beds)+
+   row("Maximum annual resident equivalents",fmt(r.maximum_served))+
+   note("A bed represents 511 resident equivalents per year in this exercise. The workload limit counts reachable assignments within the allowance at each site. It does not predict patients treated.");
+   const fraction=i=>r.reached[i]/D.places[i].n;
+   mapview((p,i)=>fraction(i)===0?["#b44324",4.8]:fraction(i)===1?["#056951",4]:["#c5830f",4.5],
+    '<b class="rust">● None within 60 minutes</b><span>◐ Some</span><b class="green">● All</b><span>✚ Hospital stop</span>',
+    (p,i)=>fmt(r.reached[i])+" within 60 minutes",[],r.active_sites.split("|"));
+   $("#extra").innerHTML=`<div class="split below"><section><h2>Which entrance should we locate first?</h2>
+   <p>Separate comparison with all 14 sites and both delays. Remove only the final 15 minutes at one settlement. Eastmere gains the most people in range. Orivale is where the workload limit changes.</p>
+   <h3>A change of health centre</h3><p>For three shared services, exchange 2,390 assignments each way between centres at Salvet Quay. This keeps both totals fixed. In rain, 1,191 Sereta residents are now within the hour, up from 72. A 15-minute allowance at the other centre makes the dry trip 2.83 minutes slower for the selected group from Salvet Quay. The selection is hypothetical.</p></section>
+   <section>${table(["Approach","Reach gain","Workload gain"],D.proxy.map(t=>[name(t.stop_id),fmt(t.reach_gain),fmt(t.capacity_gain)]))}</section></div>`;
+ });
+}
+
+function register(){
+ mount(title("04  /  Birth registration","Did the visit change the outcome?","The ferry visits in February and November were cancelled. Teams contact a sample still without a record at three months. Some families would have completed registration anyway."),
+ opts("delay","Routine registrations delayed",[["early","All completed early if timely"],["six_5pct","5% delayed to 6½ months"],["eleven_5pct","5% delayed to 11½ months"],["eleven_15pct","15% delayed to 11½ months"]],"eleven_5pct",true)+
+ opts("plan","Visits",[["quarterly","Quarterly"],["rebook","Rebook"],["monthly_equal_slots","Monthly, fixed slots"],["island_monthly","Monthly, full slots"]],"rebook")+
+ opts("order","Order of tied cases",[["draw","Seeded draw"],["reverse","Reverse"]],"draw"));
+ listen(()=>{
+  const r=D.outreach.find(t=>t.timing===v("delay")&&t.plan===v("plan")&&t.order===v("order"));
+  $("#result").innerHTML=stat(r.additional,"additional registrations completed by age one")+row("Intakes",fmt(r.intakes))+row("Earlier completion only",fmt(r.accelerated))+row("Routine completion during review",fmt(r.routine_before_review))+row("Still without a record at one",fmt(r.remaining_gap))+note(`Of ${fmt(r.births)} annual births, ${fmt(r.registered_by_one)} would now have a record by age one. This annual experiment leaves the January count unchanged.`);
+  const x=D.registration.over_hour.under5_unregistered;
+  const rows=D.assignment.offices.filter(r=>r.case==="official"&&r.scenario==="rainy_mixed");
+  $("#chart").innerHTML=`<div class="pad"><h2>Which office can accept the filing?</h2><p>A separate comparison with 22 counters, starting at settlement stops in ordinary rain. The office rules are hypothetical.</p>${table(["Rule","Within 60 min","No office"],rows.map(t=>[({nearest:"Nearest",district:"District only",partner:"Ketterin exception"})[t.policy],fmt(t.within60),fmt(t.unmatched)]))}
+  <p>Allowing Ketterin to file at Mero Quay gives 415 births a destination. It adds no short trips.</p>
+  <h2 class="below">Where are the gaps?</h2><p>Keep all commune totals fixed. Change how missing records are distributed among children under five in each commune.</p>
+  ${table(["Weight beyond an hour","Without a record there"],[["Half",fmt(x.half)],["As supplied",fmt(x.baseline)],["Double",fmt(x.double)]])}
+  <p class="small muted">The same controls allow ${fmt(x.minimum)} to ${fmt(x.maximum)} of ${fmt(x.total)} children without records to live in harder-to-reach settlements. These extremes are bounds, with no assigned probability.</p></div>`;
+ });
+}
+
+function school(){
+ mount(title("05  /  Primary education","Where should the next places go?","Allocate 620 primary offerings in two ways. Both keep the same district quotas. Change the number of seats and the longest walk allowed."),
+ opts("season","Season",[["rainy","Rain"],["dry","Dry"]],"rainy")+opts("limit","Walk limit",[[30,"30 minutes"],[45,"45 minutes"],[60,"60 minutes"]],60)+opts("boundary","District crossings",[["open","Allowed"],["district","Home district only"]],"open",true)+
+ '<label class="wide">Seats per offering · <output id="capacity"></output><input type="range" min="179" max="269" value="224" id="seats"></label>');
+ listen(()=>{
+  const seats=+v("seats"),series=D.school.filter(r=>r.season===v("season")&&r.limit===+v("limit")&&r.boundary===v("boundary")),r=series.find(t=>t.seats===seats);
+  $("#capacity").textContent=seats;
+  const desc=w=>({tie:"Tie",planned:"District load",national_load:"National load"})[w];
+  $("#result").innerHTML=stat(r.outside_best,"pupils left outside the better arrangement")+row("Demand",fmt(r.demand))+row("Nominal seats",fmt(r.capacity))+
+  note(`<strong id="winner">${desc(r.winner)}</strong> · ${fmt(Math.abs(r.difference))} places separate the layouts. Each school can fill seats only from origins that meet the walking rule.`);
+  const x=s=>40+5.9*(s-179),y=d=>148-d/23;
+  const ranges=[];
+  for(const t of series){
+    if(ranges.at(-1)?.winner===t.winner) ranges.at(-1).end=t.seats;
+    else ranges.push({start:t.seats,end:t.seats,winner:t.winner});
+  }
+  $("#chart").innerHTML=`<div class="pad"><h2>Which layout admits more pupils?</h2>
+  ${table(["Layout","Pupils placed"],[["District load",fmt(r.planned)],["National load",fmt(r.national_load)]])}
+  <svg role="img" aria-label="Difference in pupils accommodated for every school size. See the table below." viewBox="0 0 612 308">
+    <text x="34" y="23" font-size="16" fill="#087466">National load gains</text>
+    <text x="34" y="298" font-size="16" fill="#a43f24">District load gains</text>
+    <path d="M37 148H575" stroke="#698582"/>
+    ${series.map(t=>`<path d="M${x(t.seats)} 148V${y(+t.difference)}" stroke="${t.difference>0?"#087466":"#b64e27"}" stroke-width="4"/>`).join("")}
+    <path d="M${x(seats)} 35V264" stroke="#162d3e" stroke-width="2"/>
+    <text x="${x(seats)}" text-anchor="middle" y="279">${seats}</text>
+  </svg>
+  ${table(["Seats per offering","More pupils placed"],ranges.map(t=>[t.start===t.end?t.start:t.start+" to "+t.end,desc(t.winner)]))}
+  <p class="small muted">Travel within a settlement takes zero minutes here. No ferries, school gates, staffing constraints or admission priorities are modelled.</p></div>`;
+ });
+}
+function people(){
+ mount(title("06  /  Population","Which numbers belong to a person?","The January population is a snapshot. Compare age groups with earlier estimated births. A positive residual needs an explanation before anyone can replay a closed history."),
+ opts("area","Area",D.cohorts.filter(r=>r.age==="0-4").map(r=>[r.code,r.name+" · "+r.level]),"XS",true));
+ listen(()=>{
+   const set=D.cohorts.filter(r=>r.code===v("area"));
+   $("#result").innerHTML=table(["Age","Residents","Births","Residual"],set.map(r=>[r.age,fmt(r.residents),fmt(r.estimated_births),(r.residual>0?"+":"")+fmt(r.residual)]))+
+   '<p class="small muted">The under-18 row overlaps the others. Differences could reflect estimation error, deaths or moves. None is assigned to individuals.</p>'+
+   note(`<strong>${fmt(D.population.adult_diff)} inconsistent age classifications</strong><br>Matching P1 and P2 household slots would switch that many adults and children on the same day. Use an edition and date in each source key. Only the 24 named story records have a checked crosswalk.`);
+   const times=D.history.snapshots;
+   $("#chart").innerHTML=`<div class="pad"><h2>What did the registry know?</h2><p>Eleven fictional residents share an entrance with two units. In this example a move was first recorded on 19 February. A correction dates the move to 12 February.</p>
+   ${table(["Effective","Recorded by","People","Vacant units"],times.map(t=>[t.valid.slice(5),t.recorded.slice(5),t.people.length,t.vacant.length]))}
+   <p class="small muted">Dates are month-day in 2026. One household moves in with the other, then a split reoccupies the empty unit. A birth is recorded late. One death follows.</p>
+   <h3>A separate household example</h3><p>Changing which people live in each unit can produce a household with one adult and four children at the same entrance while preserving the full set of ages. This structure is absent in P2. It carries no claim about kinship or prevalence.</p></div>`;
+ });
+}
+
+function water(){
+ town=D.supply.toSorted((a,b)=>b.zone_above-a.zone_above)[0].place_id;
+ const w=D.water,s=w.siting;
+ mount(title("07  /  Water supply","A working outlet, an uphill home","The 176 piped outlets all meet the model’s minimum pressure. Look beyond each outlet and compare building ground with a full tank. An uphill gap is a constraint on direct gravity supply."),
+ opts("tank","Water level used for comparison",[["zone","Assigned tank"],["source","Highest tank on the same source"]],"zone",true));
+ listen(()=>{
+   const k=v("tank"), field=k+"_above", index=Object.fromEntries(D.supply.map(r=>[r.place_id,r]));
+   $("#result").innerHTML=stat(w.residents[field],"residents above the selected full water level")+row("Piped population",fmt(w.residents.in_scope))+row("Places with an uphill gap",w.above_places[k])+row("Households above level",fmt(w.residents[field+"_homes"]))+
+   note("The higher tank is a theoretical bound. A pipe to that tank may not exist. Friction, pumps and household pressure are unresolved. The 239 settlements using local sources or stored rain lie outside this comparison.");
+   mapview(p=>!index[p.id]?["#899999",2.5]:index[p.id][field]?["#b44324",6]:["#156f62",4],
+    '<b class="rust">● Uphill gap</b><b class="green">● No uphill gap found</b><span>● Outside study</span>',
+    p=>index[p.id]?fmt(index[p.id][field])+" residents above level":"Outside piped study");
+   $("#extra").innerHTML=`<div class="split below"><section><h2>Before moving a tank</h2><p>${s.overlapping_sites} tank footprints overlap ${s.structures} buildings, including ${s.occupied} occupied by ${s.residents} people. The candidate locations avoid direct building overlaps. Their feeder connections still need checking.</p></section><section>
+   ${row("Retain location",s.actions.retain)+row("Alternative locations",s.actions.candidate)+row("Unresolved in Orivale",s.actions.unresolved)+row("Candidate feeder lines over channels",s.candidate_channel_routes)}
+   <p class="small">Static storage and levels stay fixed. No household pressure or revised network performance is claimed.</p></section></div>`;
+ });
+}
+function land(){
+ town="LC-030101-02";
+ const d=D.drainage,index=Object.fromEntries(D.catchments.map(r=>[r.place_id,r]));
+ mount(title("08  /  Settled valleys","If the river could take another path","Keep the villages and relief fixed at the start. In the alternative run, water can pass through a settled centre. Compare the resulting channels with existing bridges and buildings."),
+ opts("channel","Drainage", [["current","G2 · protect centres"],["terrain","Route without the centre constraint"]],"terrain",true)+
+ opts("scale","Catchment grid",[[100,"100 m nested grid"],[400,"400 m parent grid"]],100,true));
+ listen(()=>{
+    const k=v("channel"),n=v("scale"),r=d.cases[k],key=k+"_"+n+"_";
+    $("#result").innerHTML=stat(r["channel_centres_"+n+"m"],"named centres on a channel cell")+
+    row("Crossings over 100 m from a river",r.crossings_over_100m)+row("Other road or trail contacts",r.unmatched_contacts)+row("Building outlines intersected",r.roofs_intersected)+row("Occupied buildings intersected",r.occupied_roofs_intersected)+
+    note("The grid changes the centre and catchment test. Road and roof counts use river lines at both scales. A line through a building signals a map conflict. It cannot establish flooding or damage.");
+    mapview(p=>index[p.id][key+"channel"]?["#ac3a1c",6]:index[p.id][k+"_roofs"]?["#d78618",4.4]:["#346354",2.7],
+      '<b class="rust">● Centre on channel</b><span>● Other roof contact</span><span>━ River line</span>',
+      p=>fmt(index[p.id][key+"area_km2"])+" km² upstream · "+index[p.id][k+"_roofs"]+" buildings on river lines",[],[],[],D.riverLines[k]);
+    $("#extra").innerHTML=`<div class="split below"><section><h2>The walk from a farm</h2><p>Only 35 of 50,036 occupied entrances in the three farming and highland zones have no neighbour within 50 metres. Try adding a track at 2 km/h before reaching the road. These extra distances are hypothetical.</p></section>
+    <section><h3>Smallholder areas · rainy hospital reach</h3>${table(["Extra track","Within one hour"],d.tracks.filter(t=>t.zone==="rural-smallholder").map(t=>[t.extra_track_m+" m",fmt(t.within60)]))}</section></div>`;
+ });
+}
+
+function risk(){
+ const s=D.stress,c=s.climate;
+ mount(title("09  /  Shared risks","When does another till help?","Start with 15,661 credited households. Keep the 635 tills and their stock fixed. After the first attempt, reserve a slot with a second participating agent nearby."),
+ opts("network","Conditions",[["rainy","Rain"],["signal","Rain with signal disruption"]],"rainy",true)+
+ opts("referral","Referral arrangement",[["initial","First attempt only"],["short","Extra walk up to 5 minutes"],["redirect","Extra walk up to 10 minutes"],["delay","10-minute walk, 30-minute delay"],["opt_in","10-minute walk, half opt in"],["limited","Limited participation, 15-minute delay"]],"limited",true));
+ listen(()=>{
+   const r=s.payment.local.find(t=>t.weather===v("network")&&t.case===v("referral"));
+   $("#result").innerHTML=stat(r.final_paid,"households collecting that morning")+row("Additional collections after referral",fmt(r.extra))+row("Still without a collection",fmt(r.credits-r.final_paid))+row("Time alone could add at most, before referrals",fmt(r.staff_max))+
+    note("The longest queue may be at an agent with no cash left. An extra staff shift cannot by itself move money between tills. In a separate shared-radio failure, 2,325 collections are exposed under full participation.");
+   const roll=c.rotations;
+   $("#chart").innerHTML=`<div class="pad"><h2>Could a reserve cope?</h2><p>Each place triggers in its nine driest May to October seasons over 44 years. The 2026 population stays fixed. How often do those seasons coincide?</p>
+   <svg viewBox="0 0 550 165" role="img" aria-label="People in affected places from 1981 through 2024">
+   <path d="M12 80H538" stroke="#79918e" stroke-dasharray="4 4"/>
+   ${D.years.map((t,i)=>`<path d="M${17+i*12} 139v-${t.residents*118/1318200}" stroke="${t.residents===1318200?"#ae4423":"#157160"}" stroke-width="9"><title>${t.year} · ${fmt(t.residents)}</title></path>`).join("")}
+   <path d="M12 139H538" stroke="#466366"/><text x="12" y="158" font-size="15">1981</text><text x="537" y="158" text-anchor="end" font-size="15">2024</text></svg>
+   ${table(["Season alignment","Peak population"],[["Supplied years",fmt(c.peak)],["Shift provinces",fmt(roll.province.peak_median)],["Keep six districts aligned",fmt(roll.half_aligned.peak_median)],["Shift all districts separately",fmt(roll.district.peak_median)]])}
+   <p class="small muted">Shifts show median peaks in 1,000 trials each. Local frequencies and total resident-years stay fixed. These comparisons test timing assumptions only.</p></div>`;
+   $("#extra").innerHTML=`<div class="split below"><section><h2>Count every attempted visit</h2><p>In the separate clinic exercise with 600 XSL, the cash gap among completed journeys falls in rain. More trips fail to finish. Keep all 415 starting stops in the comparison.</p></section><section>
+   ${table(["Weather","Incomplete","Cash gap","Either"],s.clinic.filter(t=>t.cash===600&&t.support==="none").map(t=>[t.weather,t.incomplete,t.gap,t.failure]))}</section></div>`;
+ });
+}
+function files(){
+ const guides=["BASELINE-OPTIONS","HOSPITAL-SCENARIOS","ASSIGNMENT-SCENARIOS","OUTREACH-SCENARIOS","WATER-SCENARIOS","DRAINAGE-SCENARIOS","STRESS-SCENARIOS"];
+ main.innerHTML=title("10  /  Reuse","Methods and data","Open these files beside the offline page in the extracted package. The page carries every chart and comparison it displays. The tables supply the underlying records.")+
+ '<div class="files"><section><h3>Methods</h3>'+guides.map(g=>`<a href="${g}.md">${g.toLowerCase().replaceAll("-"," ")}</a>`).join("")+'<a href="options.json">Edition and inputs</a><a href="SHA256SUMS">Checksums</a></section>'+
+ [...new Set(D.files.map(f=>f.split("/")[0]))].map(k=>`<section><h3>${k[0].toUpperCase()+k.slice(1)}</h3>${D.files.filter(f=>f.startsWith(k+"/")).map(f=>`<a href="${f}">${f.split("/")[1]}</a>`).join("")}</section>`).join("")+"</div>";
+}
+function demo(){
+ const t=D.walk.example, s=D.stress.payment.local.filter(r=>r.weather==="rainy"), h=D.storms;
+ const shift=(floor,list)=>h.find(r=>r.increase_pct===14&&r.policy==="combined"&&r.roster===list&&r.slope_floor===floor);
+ const cash=key=>s.find(r=>r.case===key);
+ const schools=seats=>D.school.find(r=>r.seats===seats&&r.boundary==="open"&&r.limit===60&&r.season==="rainy");
+ const desks=D.assignment.offices.filter(r=>r.case==="official"&&r.scenario==="rainy_mixed");
+ const w=D.water.residents;
+ const cards={
+ walk:["Clinic walk","The last appointment","It is 11:45 in Fioreta. A 30-minute visit must finish by 16:00. Island Road is partly blocked. A colleague suggests keeping the usual stop.","Which journey can the clinic reasonably offer?","Arrival",[
+ ["Original route",clock(t.original.arrival),"Blocked section"],
+ ["Detour via stop",clock(t.stop.arrival),"75 seconds late"],
+ ["Direct approach",clock(t.best.arrival),"Visit fits"]],
+ "The direct walk works for this profile. A wheelchair traveller still has no modelled route through Merel. What would bring the service closer to them?","walk"],
+ cash:["Payments","The queue outside an agent","Households already have wallet credit. Some tills still have money while others have queues. You can extend hours or coordinate referrals.","Which response helps, and under what conditions?","Collections",[
+ ["One morning",fmt(cash("initial").paid),"Original stock"],
+ ["More staff time","≤ "+fmt(cash("initial").paid+cash("initial").staff_max),"Same tills"],
+ ["Second stop",fmt(cash("redirect").final_paid),"All participate"]],
+ "With limited participation and a 15-minute delay, the second stop adds only "+fmt(cash("limited").extra)+" collections. Who can decline a referral and still get help?","risk"],
+ school:["Schools","A school place on paper","There are 620 offerings and 138,815 projected pupils. Compare two layouts. Children can cross districts and have up to an hour to walk in rain.","Would you choose the same layout if class capacity changed?","Best fit",
+ [200,224,250].map(n=>{const r=schools(n);return [n+" seats",fmt(Math.max(r.planned,r.national_load)),r.winner==="planned"?"District load":"National load"]}),
+ "At 224 seats there are 65 more places than pupils nationally. Even the better layout leaves "+fmt(schools(224).outside_best)+" pupils outside the rule. Where could a shorter walk help?","school"],
+ counter:["Registration","Sent to another district","Ketterin has no permanent registration counter. A family needs to file a birth. The closest office may have no authority to handle it.","Does an agreement with the next district solve the problem?","No office",
+ desks.map(r=>[({nearest:"Nearest",district:"District only",partner:"Partner office"})[r.policy],fmt(r.unmatched),fmt(r.within60)+" within 1 h"]),
+ "The exception gives 415 annual births a destination, with no improvement in the number inside an hour. Who travels, the family or the registrar?","register"],
+ water:["Water supply","The uphill neighbourhood","The settlement outlet meets its pressure target. Residents higher up the hillside report intermittent service. The distribution pipes have not been mapped.","What evidence would you ask for before closing the case?","Result",[
+ ["Outlets checked",fmt(D.water.outlets_min_15m),"Meet target"],
+ ["Above own tank",fmt(w.zone_above),"Residents"],
+ ["Above highest",fmt(w.source_above),"Residents"]],
+ "The highest tank shares a source. The house may have no pipe to it. Inspect the distribution network, pressure zones, pumps and reliability before promising a fix.","water"],
+ storm:["Storm","The bridge decision","Rain is 14% above the exercise baseline. The bridge at Brenna is close to the inspection threshold. Both ferries are suspended.","How many people lose their hospital route?","Isolated",[
+ ["Bridge open",fmt(shift("0.001","five").isolated),"5 stops"],
+ ["Bridge paused",fmt(shift("0.000975","five").isolated),"5 stops"],
+ ["Bridge paused",fmt(shift("0.000975","all").isolated),"14 sites"]],
+ "The bridge is still closed in the last case. The new assumption is that other hospitals can receive patients. What evidence would establish that today?","storm"]
+ };
+ mount(title("Group exercise  /  Six decisions","What would you do?","Choose a situation, invite the group to predict what happens and then compare the results."),
+ opts("exercise","Situation",Object.entries(cards).map(([id,c])=>[id,c[0]]),"walk",true));
+ listen(()=>{
+   const [,title,scene,q,metric,rows,lesson,link]=cards[v("exercise")];
+   $("#result").innerHTML=`<h2>${title}</h2><p>${scene}</p>${note(q)}<button id="reveal" type="button" aria-controls="answer" aria-expanded="false">Show the comparison</button>`;
+   $("#chart").innerHTML=`<div class="pad" id="answer" hidden><div class="over">Discuss the difference</div><h2>${title}</h2>${table(["Condition",metric,"Context"],rows)}${note(lesson)}<a href="#${link}">Explore assumptions and alternatives →</a></div>
+   <div class="pad" id="prompt"><h2>Before you decide</h2><p>Who can use the service now?</p><p>Which problem would the intervention remove?</p><p>Who might still be left out, even if the total improves?</p></div>`;
+   $("#reveal").onclick=()=>{const show=$("#answer").hidden;$("#answer").hidden=!show;$("#prompt").hidden=show;$("#reveal").setAttribute("aria-expanded",String(show));$("#reveal").textContent=show?"Hide the comparison":"Show the comparison"};
+ });
+}
+const views={demo:["Run a demo",demo],storm:["Storm",storm],walk:["Clinic walk",walk],reach:["Hospitals",reach],register:["Registration",register],school:["Schools",school],people:["People",people],water:["Water",water],land:["Rivers",land],risk:["Shared risks",risk],files:["Data",files]};
+$("nav").innerHTML=Object.entries(views).map(([k,[name]])=>`<a href="#${k}">${name}</a>`).join("");
+function render(){
+ let [k,...rest]=location.hash.slice(1).split("/");
+ if(!Object.hasOwn(views,k)) k="storm";
+ document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ views[k][1](rest.join("/"));main.dataset.view=k;
+ document.title=views[k][0]+" · Solmara field studies";
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);render();
+</script></body></html>

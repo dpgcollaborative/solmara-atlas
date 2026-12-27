@@ -144,3 +144,19 @@ if(scenario)test("the bus passes in the opposite lane and both guided journeys s
     if(name==="valley")assert.ok(seen.has("bus"));
   }
 });
+
+test("a replacement delivery body shares road fades without changing another vehicle's paint",()=>{
+  const outer=worldCorridor(T,kit,plan,surface,nav,residents.group);
+  const paint=new T.MeshBasicMaterial({color:"#f00"}),bodies=[];
+  outer.installFreight(host=>{
+    assert.equal(host.name,"van");
+    const body=new T.Mesh(new T.BoxGeometry(1,1,1),paint);
+    host.add(body);
+    bodies.push(body);
+    return body;
+  });
+  assert.equal(bodies.length,3);
+  assert.notEqual(bodies[0].material,bodies[1].material);
+  assert.notEqual(bodies[0].material,paint);
+  assert.equal(paint.opacity,1);
+});

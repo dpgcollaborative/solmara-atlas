@@ -114,7 +114,7 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
     const along=([u,v])=>(u-x)*dx+(v-z)*dz;
     const depth=([u,v])=>(u-x)*dz-(v-z)*dx;
     const at=(s,y,d=0)=>[x+dx*s-dz*d,y,z+dz*s+dx*d];
-    return {w,at,along,depth};
+    return {w,at,along,depth,yaw:Math.atan2(-dz,dx)};
   }
 
   function plan(b){
@@ -290,8 +290,58 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
     }
   }
 
+  // Optional close fittings use the same inset and bay centres as the glass.
+  // Keep the coloured underlays at every distance, even during a tile swap.
+  const fittings=new Map();
+  const frontBays=length=>Math.floor(length/3.28);
+  function fitHomes(visit){
+    for(const block of blocks){
+      for(const [i,b] of block.buildings.entries()){
+        if(b.kind!=="housing")continue;
+        const p=block.plans?.[i]||plan(b),n=frontBays(p.end-p.start);
+        const detail=visit(p,n);
+        if(detail)fittings.set(b,detail);
+      }
+      // The small map already drew its permanent facades during startup.
+      if(block.facade&&block.buildings.some(b=>fittings.has(b))){
+        remove(block.facade);
+        block.facade=draw(block,false);
+      }
+    }
+  }
+
+  // Cut only the front plaster. Each opening has a shallow boxed reveal
+  // ending at its original distant door or glass, behind the inserted kit.
+  function recessedWall(p,detail,face){
+    const {front,base,start,end,inset,floor,wash,wall,b}=p,d=-inset;
+    const level=f=>f===1&&detail.balcony?detail.balcony.bottom:base+floor*f;
+    const tone=y=>.6+.27*(y-base)/(p.eave-base);
+    const plaster=(l,r,y,h)=>{
+      if(r-l>.001&&h>.001)strip(face,front,wash,l,y,d,r-l,h,wall,[tone(y),tone(y),tone(y+h),tone(y+h)]);
+    };
+    for(let f=0;f<b.floors;f++){
+      const y=level(f),ceiling=level(f+1);
+      let left=start;
+      for(const a of detail.rows[f]){
+        const {l,r,bottom,top,back}=a;
+        plaster(left,l,y,ceiling-y);
+        plaster(l,r,y,bottom-y);
+        plaster(l,r,top,ceiling-top);
+        const ring=[[l,bottom],[r,bottom],[r,top],[l,top]];
+        for(let i=0;i<4;i++){
+          const u=ring[i],v=ring[(i+1)%4];
+          face(wash,[front.at(...u,d),front.at(...v,d),front.at(...v,d-back),front.at(...u,d-back)]);
+        }
+        strip(face,front,iron,l,bottom,d-back,r-l,top-bottom);
+        left=r;
+      }
+      plaster(left,end,y,ceiling-y);
+    }
+  }
+
   function build(plan,face,near){
     const {b,edges,front,s,foot,base,eave,floor,piers,inset,start,end,wash,paint,wall,seed}=plan;
+    const fitted=fittings.get(b);
     const rand=kit.random(seed);
     if(!near)roof(plan,face);
     for(const e of edges){
@@ -305,23 +355,29 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
           for(let j=0;j<n;j++)beam("#574334",w*j/n,(base+foot)/2,-.12,.24,base-foot,.24);
           panel(stone,0,base-.17,0,w,.17);
         }else panel("#897965",0,foot,0,w,base-foot,0,[.42,.42,.98,.98]);
-        panel(wash,offset,base,d,length,eave-base,wall,[.6,.6,.87,.87]);
+        if(main&&fitted)recessedWall(plan,fitted,face);
+        else panel(wash,offset,base,d,length,eave-base,wall,[.6,.6,.87,.87]);
         if(main){
           for(const y of [base,eave])face(y===base?"#bba589":stone,[e.at(0,y),e.at(w,y),e.at(end,y,d),e.at(start,y,d)]);
           for(const [a,b] of [[0,start],[w,end]])face(wash,[e.at(a,base),e.at(b,base,d),e.at(b,eave,d),e.at(a,eave)]);
-          panel(ivory,s-.72,base,d+.018,1.44,2.44);
-          panel(paint,s-.61,base,d+.034,1.22,2.32,3);
-          panel(iron,s-.57,base+2.06,d+.046,1.14,.21);
+          const backing=d-(fitted?.door?.back||0);
+          panel(ivory,s-.72,base,backing+.018,1.44,2.44);
+          panel(paint,s-.61,base,backing+.034,1.22,2.32,3);
+          panel(iron,s-.57,base+2.06,backing+.046,1.14,.21);
         }
       }else{
-        panel(paint,offset,base,d+.016,length,.23);
+        if(main&&fitted?.door){
+          const {l,r}=fitted.door;
+          panel(paint,offset,base,d+.016,l-offset,.23);
+          panel(paint,r,base,d+.016,end-r,.23);
+        }else panel(paint,offset,base,d+.016,length,.23);
         // Sawn fascia, lintel and a downpipe tucked behind the eave.
         beam(ivory,w/2,eave-.126,.032,w,.135,.18);
-        if(w>5){
+        if(w>5&&(!main||!fitted?.door||end-fitted.door.r>.35)){
           beam("#9a9b91",offset+length-.25,(base+eave)/2,d+.09,.098,eave-base,.09);
           for(const y of [base+.63,eave-.44])beam(iron,offset+length-.25,y,d+.11,.126,.055,.12);
         }
-        if(main){
+        if(main&&!fitted?.door){
           for(const sign of sides){
             beam(ivory,s+.664*sign,base+1.23,d+.043,.105,2.46,.125);
             for(const y of [.57,1.57]){
@@ -331,6 +387,8 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
           }
           beam("#cea559",s+.425,base+1.01,d+.115,.062,.17,.117);
           beam(ivory,s,base+2.4,d+.076,1.64,.134,.161);
+        }
+        if(main){
           const [x,,z]=e.at(s,base),delta=base-surface.ground(x,z);
           const steps=Math.max(1,Math.ceil(delta/.184));
           for(let j=1;!entrances.thresholds?.has(b.id)&&j<steps;j++){
@@ -341,8 +399,14 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
       }
       for(let f=0;f<b.floors;f++){
         const y=base+f*floor;
-        if(near&&f)panel(ivory,offset,y-.134,d+.028,length,.134);
-        const bays=b.kind==="store"?0:Math.floor(length/(main?3.28:3.98));
+        if(near&&f){
+          if(main&&fitted?.balcony){
+            const {l,r}=fitted.balcony;
+            panel(ivory,offset,y-.134,d+.028,l-offset,.134);
+            panel(ivory,r,y-.134,d+.028,end-r,.134);
+          }else panel(ivory,offset,y-.134,d+.028,length,.134);
+        }
+        const bays=b.kind==="store"?0:main?frontBays(length):Math.floor(length/3.98);
         for(let i=0;i<bays;i++){
           const c=offset+length*(i+.5)/bays;
           if(main&&!f&&Math.abs(c-s)<1.9)continue;
@@ -353,10 +417,11 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
             // A single pane includes its antialiased plaster reveal. Normalized
             // texture coordinates stop the glow at the edge of the glass.
             const u=c-span/2-.095,v=c+span/2+.095,l=bottom-.09,t=bottom+h+.09;
+            const depth=d+.05-(main&&fitted?.windows.get(f*bays+i)?.back||0);
             face(light<.23?"#433830":"#24373b",
-              [e.at(u,l,d+.05),e.at(v,l,d+.05),e.at(v,t,d+.05),e.at(u,t,d+.05)],
+              [e.at(u,l,depth),e.at(v,l,depth),e.at(v,t,depth),e.at(u,t,depth)],
               light<.34?5+i%2:4,[[0,0],[2.56,0],[2.56,2.56],[0,2.56]],[.48,.54,1.55,1.35]);
-          }else{
+          }else if(!main||!fitted?.windows.has(f*bays+i)){
             panel(paint,c-.034,bottom,d+.076,.068,h);
             panel(ivory,c-span/2,bottom+h-.36,d+.083,span,.058);
             beam(ivory,c,bottom-.07,d+.112,span+.36,.104,.23);
@@ -460,7 +525,7 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
       cache.set(tile,block);
     }else{
       block.plans=buildings.map(plan);
-      draw(block,false);
+      block.facade=draw(block,false);
     }
     blocks.push(block);
     stats.tiles++;
@@ -503,10 +568,11 @@ globalThis.worldArchitecture=function(T,kit,data,surface,tiles){
   function dispose(){
     for(const mesh of group.children.slice())remove(mesh);
     blocks.length=0;
+    fittings.clear();
     cache.clear();
     entrances.clear();
     material.map.dispose();
     material.dispose();
   }
-  return {group,stats,update,dispose,setDusk:value=>{dusk.value=clamp(value,0,1);}};
+  return {group,stats,update,dispose,fitHomes,setDusk:value=>{dusk.value=clamp(value,0,1);}};
 };

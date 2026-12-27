@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who arrives first? | Solmara Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three/three.min.js"></script>
+  <script defer src="../assets/atlas-data.js"></script>
+  <script defer src="heights.js"></script>
+  <script defer src="relief.js"></script>
+  <script defer src="land.js"></script>
+  <script defer src="water.js"></script>
+  <script defer src="access.js"></script>
+  <script defer src="signal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="details.js"></script>
+  <script defer src="cover.js"></script>
+  <script defer src="coast.js"></script>
+  <script defer src="country.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="journeys.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.6 1.4A3.8 3.8 0 1 1 18 15M9 14l-2 4m7-4-3 7m7-3-1 2"/></symbol>
+    <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.7"/><path d="M4.5 13l2-4 5-2 4 5 4 .5M12 7l-2 7 4.5 3 2 5M10 14l-2 5-4 2"/></symbol>
+    <symbol id="boat" viewBox="0 0 24 24"><path d="M4.5 17 2 11l10-3 10 3-2.5 6M6 9.7V5h12v4.7M10 5V2h4v3M12 8v8M2 20q2.5 2 5 0t5 0 5 0 5 0"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M2 12h2.5m15 0H22M12 2v2.5m0 15V22"/></symbol>
+  </svg>
+  <main>
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <svg id="tracks" aria-hidden="true"></svg>
+    <canvas id="scene" tabindex="0" aria-label="Three-dimensional Solmara. Drag or use arrow keys to rotate and tilt. Hold Shift to pan."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <aside class="paper" id="story">
+      <header>
+        <svg id="logo" viewBox="0 0 36 31"><path d="M1 22 12 4l5 8 4-6 13 16M8 22l8-10 8 10M1 25q4-3 8 0t8 0 8 0 9 0M3 29q3-2 7 0t7 0 7 0 8 0"/><circle cx="28" cy="5" r="3"/></svg>
+        <strong>Solmara Atlas</strong>
+        <button id="info" aria-label="About this model" title="About this model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+      </header>
+      <h1>Who arrives first?</h1>
+      <div id="mountains" hidden>
+        <h2>The highlands</h2>
+        <select id="area" aria-label="Explore a landscape">
+          <option value="range">Volcanic chain</option>
+          <option value="top">All islands from above</option>
+          <option value="cirque">Eastern cirque</option>
+          <option value="orvan">Orvan to the coast</option>
+          <option value="valley">Marindi Valley</option>
+          <option value="west">West Coast Road</option>
+          <option value="navaro">Navaro corridor</option>
+        </select>
+        <div class="switch" id="layers" role="group" aria-label="Map layer">
+          <button id="physical" aria-pressed="true">Land</button>
+          <button id="drainage" aria-pressed="false">Water</button>
+          <button id="transport" aria-pressed="false">Roads</button>
+          <button id="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <div class="switch" id="map-season" role="group" aria-label="Map season" hidden>
+          <button id="map-dry" aria-pressed="true"><svg><use href="#sun"/></svg>Dry</button>
+          <button id="map-rainy" aria-pressed="false"><svg><use href="#cloud"/></svg>Rainy</button>
+        </div>
+        <div id="key" role="status"></div>
+      </div>
+      <p class="intro" id="question">Two travellers leave at 08:00 for <b>Carrowen District Hospital.</b></p>
+      <p class="intro" id="result" role="status" hidden></p>
+      <div class="switch" role="group" aria-label="Season">
+        <button id="dry" aria-pressed="true"><svg><use href="#sun"/></svg>Dry<span>&nbsp;season</span></button>
+        <button id="rainy" aria-pressed="false"><svg><use href="#cloud"/></svg>Rainy<span>&nbsp;season</span></button>
+      </div>
+      <div class="trips">
+        <section id="foot">
+          <div class="icon"><svg><use href="#walk"/></svg></div>
+          <div><h2>Orvan</h2><small></small></div>
+          <div class="stats"><b></b><small></small></div>
+        </section>
+        <section id="ferry">
+          <div class="icon"><svg><use href="#boat"/></svg></div>
+          <div><h2>Pyr Village</h2><small></small></div>
+          <div class="stats"><b></b><small></small></div>
+        </section>
+      </div>
+      <div id="terrain">
+        <b>Terrain</b>
+        <div class="switch" role="group" aria-label="Terrain">
+          <button id="original" aria-pressed="false">Earlier</button>
+          <button id="proposed" aria-pressed="true">Current</button>
+        </div>
+      </div>
+    </aside>
+    <div class="paper switch views" role="group" aria-label="View">
+      <button id="routes" aria-pressed="true"><svg><use href="#pin"/></svg>Journeys</button>
+      <button id="country" aria-pressed="false"><svg><use href="#map"/></svg>All islands</button>
+      <button id="highlands" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 20 11 4l5 8 2-3 5 11H2Zm6-10 3 2 3-2"/></svg>Highlands</button>
+    </div>
+    <div id="tools">
+      <button id="north" class="paper" title="Face north" aria-label="Face north">
+        <svg viewBox="-20 -20 40 40"><text y="-10">N</text><path d="M0-8 6 11 0 7-6 11Z" fill="#cc4b2d"/><path fill="#863522" d="M0-8 6 11 0 7Z"/></svg>
+      </button>
+      <div class="paper">
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="home" aria-label="Reset view" title="Reset view"><svg><use href="#target"/></svg></button>
+      </div>
+    </div>
+    <div class="paper" id="player">
+      <button id="play" aria-label="Play journeys" title="Play journeys"><svg viewBox="0 0 24 24"><path class="start" d="M6 3v18l15-9Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+      <div class="readout"><small>Local time</small><output id="clock" for="time">08:00</output></div>
+      <div class="rail">
+        <input id="time" aria-label="Time since departure" type="range" min="0" value="0">
+        <div class="times"></div>
+      </div>
+      <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+      <button id="reset" title="Return to departure" aria-label="Return to departure"><svg><use href="#restart"/></svg></button>
+    </div>
+    <div id="hint">Drag to rotate · Shift-drag to pan · Scroll to zoom</div>
+    <dialog class="paper" id="details">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2>About the miniature</h2>
+      <p>Solmara is fictional. This view uses the Atlas’s January 2026 geography, seasonal travel estimates and routes from settlement centres to Carrowen Harbour.</p>
+      <p>Orvan’s traveller walks the whole way. From Pyr Village the trip includes a walk to the landing, a 25-minute wait in the dry season or 65 minutes in the rains, the crossing and a short walk.</p>
+      <p>The Atlas times both trips to the Carrowen Harbour settlement marker. The hospital symbol marks the site about 1.1 km inland. The estimates exclude the last walk to the door. Heights and symbols are exaggerated.</p>
+      <p>Choose <b>Current</b> for the volcanic landscape or <b>Earlier</b> to compare the 2026.4 Atlas. Both use the same named places. Journey times reflect each network’s distances, seasonal speeds and ferry waits.</p>
+      <p>In <b>Highlands</b>, choose a landscape or one of 415 places, then a layer. Water follows the 400 m model. Bridges and masts are illustrative. Mobile reception is estimated within the Atlas scenario areas only. It does not predict service at individual buildings.</p>
+      <p>Drag to rotate and tilt, or use the arrow keys. Hold Shift to pan. Pinch or scroll to zoom. Press Space to play or pause.</p>
+      <a href="../index.html">Open the 2D Atlas ↗</a>
+    </dialog>
+    <p id="error" class="paper" role="alert" hidden>3D is unavailable. Try a browser with WebGL 2 enabled or <a href="../index.html">open the 2D Atlas</a>.</p>
+    <noscript>Enable JavaScript to explore Solmara.</noscript>
+  </main>
+</body>
+</html>

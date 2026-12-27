@@ -1,0 +1,32 @@
+{
+  "coverage": "Illustrative Marindi fields only. Overlapping buffers cannot be added.",
+  "cropland_ha": 3656.73729,
+  "different_urban": 66,
+  "edition": "2026.8-I1",
+  "farm_plots": 844,
+  "ferry_only": 12,
+  "households": 313233,
+  "hubs": 6,
+  "places": 415,
+  "plot_districts": [
+    "XS-0202"
+  ],
+  "population_manifest_sha256": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f",
+  "reference_manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "residents": 1318200,
+  "review": {
+    "inland_fishing": 33,
+    "inland_port": 5,
+    "irrigation_unmapped": 10,
+    "low_highland": 12,
+    "market_town_slow": 35,
+    "peri_urban_slow": 27,
+    "urban_fringe": 21,
+    "valley_overlap": 7
+  },
+  "unique_ha_1000": 1638.1807,
+  "unique_ha_2000": 3633.67491,
+  "unique_ha_3000": 3656.73729,
+  "unique_ha_500": 245.49563,
+  "urban_centres": 13
+}

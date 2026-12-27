@@ -1,0 +1,62 @@
+{
+  "alternatives": [
+    "counter_exercise.csv"
+  ],
+  "basis": {
+    "assumption": 80,
+    "snapshot": 10,
+    "source": 10
+  },
+  "edition": "2026.8 Infrastructure history 1",
+  "fictional": true,
+  "from": "2015-01-01",
+  "inputs": {
+    "G2": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+    "G2_files": {
+      "addresses/addresses.gpkg": "039f8f8dc985dce5698399bb57cd3cc50c7819ac5d8d22bb23a438dc0065eaa6"
+    },
+    "P2": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+    "P2_files": {
+      "Azgaar-MIT.txt": "c44f4951b37a818ee45fc8cbb0a195a64bf0aec2ac5b27f3849f5626d318dffc",
+      "LICENSE": "96de510ba0aeb05bff3a8d4391cd625d721325aa697f06d2ed846086d263b2a3",
+      "Services.gpkg": "3a8169e2ded2b147f01d508d6b25ae2b32f6075b14feebb94761fd18afcc0680",
+      "directory/combined.csv": "1cf6eb791197598bb937d9d13a38560aaa54da49a33ed7d5b466a772b9814715",
+      "directory/offerings.csv": "d849ea953714aea54918fad943b568d4dbef796e61e028dca6bd0691a4ff29c1",
+      "directory/sites.csv": "52dc690a905f696df38f51cdacda76606071966d12ba9c00b35cb02c220e119a",
+      "population/registration/queue.csv": "37ceec6764d155b9c9b6f2f4c9b818b40fed7f901d94dfd81ce4d5daf2d0057e",
+      "reconciled.json": "19b86166c4baedf8d9ea38343ea212574d66765c195a89d941a6b57acf66579e",
+      "registers/country/institutions.csv": "6db41babdf20528c8391ae7586146126a1fc06f2f028ba531dd08bc2d3021cf2",
+      "registers/country/timeline.csv": "3054ccb7dc1807f76c9f3e6f79153b615e3e0c6295c12aa3b14b14c83a52e4cf",
+      "registers/health/facilities.csv": "0718a40859ce2bf6e837ee0767590f008ab5d17a0d74710b7efdf28ce12fcdcd",
+      "registers/health/timeline.csv": "f45a8196b307b013580ce89fe937bffea8204985ab77ddd816b28fbd521411f6"
+    }
+  },
+  "local_time": "UTC+05:00",
+  "notes": [
+    "Opening years of facilities still listed on 1 January 2026 omit past closures.",
+    "Named cases are illustrative. Dates of recording are exercise choices.",
+    "Use site_id to join the P2 directory. Location and name are current labels.",
+    "The 2026 scenarios are optional. Missing observations do not imply closure.",
+    "The separate counter exercise cancels the visit held in the main example. Never pool these alternatives."
+  ],
+  "opening": "2026-01-01",
+  "rows": {
+    "buildings.csv": 69,
+    "case_offerings.csv": 22,
+    "changes.csv": 100,
+    "counter_exercise.csv": 20,
+    "cyclone_returns.csv": 18,
+    "facilities.csv": 261,
+    "intervals.csv": 65,
+    "marindi_capacity.csv": 48,
+    "months.csv": 399,
+    "opening_state.csv": 15,
+    "opening_years.csv": 61,
+    "premises.csv": 71,
+    "pyr_visits.csv": 5,
+    "school_capacity.csv": 24,
+    "sites.csv": 21,
+    "sources.csv": 10
+  },
+  "through": "2026-04-30"
+}

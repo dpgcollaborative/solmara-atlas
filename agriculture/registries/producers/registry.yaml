@@ -1,0 +1,58 @@
+apiVersion: id.registrystack.org/formats/breg/project/v1
+kind: BRegProject
+project:
+  id: solmara-producers
+  canonicalBaseIri: https://producers.agriculture.solmara.example
+  version: 0.1.0
+  defaultLanguage: en
+  label: Producer registration
+  description: A district registration for a person or partnership. Registration never grants title or programme eligibility.
+
+package:
+  sourceRevision: solmara-producers-ag1
+
+datasets:
+  producers:
+    label: Producer registration
+    description: A district registration for a person or partnership. Registration never grants title or programme eligibility.
+
+vocabularies:
+  party-authority:
+    values: [exercise, p2-business]
+  form:
+    values: [individual, partnership]
+
+recordTypes:
+  producer:
+    label: Producer
+    description: The party key belongs to a named source. An ID in this register can exist without a mapped field.
+    route: producers
+    primaryDataset: producers
+    classification: restricted
+    mutationMode: create-only
+    constraints:
+      - {id: producer-registration-key, type: unique, fields: [producer-id]}
+      - {id: producer-business-key, type: unique, fields: [party-authority, party-key]}
+    fields:
+      - {id: producer-id, apiName: producerId, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: restricted}
+      - {id: party-authority, apiName: partyAuthority, type: vocabulary-code, vocabulary: party-authority, required: true, classification: internal}
+      - {id: party-key, apiName: partyKey, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: restricted}
+      - {id: form, type: vocabulary-code, vocabulary: form, required: true, classification: internal}
+      - {id: district, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: valid-from, apiName: validFrom, type: date, required: true, classification: internal}
+      - {id: source-recorded, apiName: sourceRecorded, type: date, required: true, classification: internal}
+
+accessProfiles:
+  producers-registrar:
+    default: true
+    principalClaim: registry_principal
+    requiredScopes: [agriculture:producers:register]
+    requiredPurposes: [producers-registration]
+    permissions:
+      records:
+        - recordType: producer
+          operations: [create, get]
+          readableFields: [producer-id, party-authority, party-key, form, district, valid-from, source-recorded]
+          writableFields: [producer-id, party-authority, party-key, form, district, valid-from, source-recorded]
+          rowBoundaries:
+            - {field: district, claim: district, operator: equals}

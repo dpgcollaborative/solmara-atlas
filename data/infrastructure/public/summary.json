@@ -1,0 +1,797 @@
+{
+  "access": {
+    "authored": {
+      "dry_mixed": {
+        "civilOffices": {
+          "backup_within_60": 816891,
+          "beyond_hour": 237658,
+          "places": 11,
+          "sites": 11,
+          "unreachable": 0,
+          "within_60": 1080542,
+          "within_60_plus15": 1080542
+        },
+        "health": {
+          "backup_within_60": 822895,
+          "beyond_hour": 208043,
+          "places": 14,
+          "sites": 15,
+          "unreachable": 0,
+          "within_60": 1110157,
+          "within_60_plus15": 1110157
+        },
+        "healthCentres": {
+          "backup_within_60": 593565,
+          "beyond_hour": 387119,
+          "places": 7,
+          "sites": 7,
+          "unreachable": 0,
+          "within_60": 931081,
+          "within_60_plus15": 931081
+        },
+        "hospitals": {
+          "backup_within_60": 193167,
+          "beyond_hour": 408636,
+          "places": 5,
+          "sites": 5,
+          "unreachable": 0,
+          "within_60": 909564,
+          "within_60_plus15": 909564
+        },
+        "idCentres": {
+          "backup_within_60": 445978,
+          "beyond_hour": 482756,
+          "places": 4,
+          "sites": 4,
+          "unreachable": 0,
+          "within_60": 835444,
+          "within_60_plus15": 835444
+        },
+        "nursingStations": {
+          "backup_within_60": 0,
+          "beyond_hour": 1148490,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 0,
+          "within_60": 169710,
+          "within_60_plus15": 169710
+        },
+        "welfareOffices": {
+          "backup_within_60": 0,
+          "beyond_hour": 552378,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 0,
+          "within_60": 765822,
+          "within_60_plus15": 765822
+        }
+      },
+      "no_ferry": {
+        "civilOffices": {
+          "backup_within_60": 364380,
+          "beyond_hour": 358083,
+          "places": 11,
+          "sites": 11,
+          "unreachable": 18594,
+          "within_60": 941523,
+          "within_60_plus15": 941523
+        },
+        "health": {
+          "backup_within_60": 374732,
+          "beyond_hour": 349100,
+          "places": 14,
+          "sites": 15,
+          "unreachable": 0,
+          "within_60": 969100,
+          "within_60_plus15": 969100
+        },
+        "healthCentres": {
+          "backup_within_60": 168521,
+          "beyond_hour": 765211,
+          "places": 7,
+          "sites": 7,
+          "unreachable": 18594,
+          "within_60": 534395,
+          "within_60_plus15": 534395
+        },
+        "hospitals": {
+          "backup_within_60": 142002,
+          "beyond_hour": 572173,
+          "places": 5,
+          "sites": 5,
+          "unreachable": 18594,
+          "within_60": 727433,
+          "within_60_plus15": 727433
+        },
+        "idCentres": {
+          "backup_within_60": 36345,
+          "beyond_hour": 575557,
+          "places": 4,
+          "sites": 4,
+          "unreachable": 18594,
+          "within_60": 724049,
+          "within_60_plus15": 724049
+        },
+        "nursingStations": {
+          "backup_within_60": 0,
+          "beyond_hour": 1216191,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 0,
+          "within_60": 102009,
+          "within_60_plus15": 102009
+        },
+        "welfareOffices": {
+          "backup_within_60": 0,
+          "beyond_hour": 783485,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 18594,
+          "within_60": 516121,
+          "within_60_plus15": 516121
+        }
+      },
+      "rainy_mixed": {
+        "civilOffices": {
+          "backup_within_60": 364380,
+          "beyond_hour": 376677,
+          "places": 11,
+          "sites": 11,
+          "unreachable": 0,
+          "within_60": 941523,
+          "within_60_plus15": 941523
+        },
+        "health": {
+          "backup_within_60": 374732,
+          "beyond_hour": 349100,
+          "places": 14,
+          "sites": 15,
+          "unreachable": 0,
+          "within_60": 969100,
+          "within_60_plus15": 969100
+        },
+        "healthCentres": {
+          "backup_within_60": 168521,
+          "beyond_hour": 783805,
+          "places": 7,
+          "sites": 7,
+          "unreachable": 0,
+          "within_60": 534395,
+          "within_60_plus15": 534395
+        },
+        "hospitals": {
+          "backup_within_60": 142002,
+          "beyond_hour": 590767,
+          "places": 5,
+          "sites": 5,
+          "unreachable": 0,
+          "within_60": 727433,
+          "within_60_plus15": 727433
+        },
+        "idCentres": {
+          "backup_within_60": 36345,
+          "beyond_hour": 594151,
+          "places": 4,
+          "sites": 4,
+          "unreachable": 0,
+          "within_60": 724049,
+          "within_60_plus15": 724049
+        },
+        "nursingStations": {
+          "backup_within_60": 0,
+          "beyond_hour": 1216191,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 0,
+          "within_60": 102009,
+          "within_60_plus15": 102009
+        },
+        "welfareOffices": {
+          "backup_within_60": 0,
+          "beyond_hour": 802079,
+          "places": 3,
+          "sites": 3,
+          "unreachable": 0,
+          "within_60": 516121,
+          "within_60_plus15": 516121
+        }
+      }
+    },
+    "concentrated": {
+      "dry_mixed": {
+        "civilOffices": {
+          "backup_within_60": 829908,
+          "beyond_hour": 235959,
+          "places": 12,
+          "sites": 22,
+          "unreachable": 0,
+          "within_60": 1082241,
+          "within_60_plus15": 1080542
+        },
+        "health": {
+          "backup_within_60": 1214012,
+          "beyond_hour": 60542,
+          "places": 170,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1257658,
+          "within_60_plus15": 1245922
+        },
+        "healthCentres": {
+          "backup_within_60": 1066322,
+          "beyond_hour": 149982,
+          "places": 22,
+          "sites": 102,
+          "unreachable": 0,
+          "within_60": 1168218,
+          "within_60_plus15": 1124446
+        },
+        "hospitals": {
+          "backup_within_60": 840057,
+          "beyond_hour": 188687,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 0,
+          "within_60": 1129513,
+          "within_60_plus15": 1078703
+        },
+        "idCentres": {
+          "backup_within_60": 829908,
+          "beyond_hour": 205873,
+          "places": 13,
+          "sites": 30,
+          "unreachable": 0,
+          "within_60": 1112327,
+          "within_60_plus15": 1051993
+        },
+        "nursingStations": {
+          "backup_within_60": 1201579,
+          "beyond_hour": 64671,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 1253529,
+          "within_60_plus15": 1212030
+        },
+        "welfareOffices": {
+          "backup_within_60": 820336,
+          "beyond_hour": 213744,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 0,
+          "within_60": 1104456,
+          "within_60_plus15": 1051519
+        }
+      },
+      "no_ferry": {
+        "civilOffices": {
+          "backup_within_60": 392657,
+          "beyond_hour": 353513,
+          "places": 12,
+          "sites": 22,
+          "unreachable": 18594,
+          "within_60": 946093,
+          "within_60_plus15": 941523
+        },
+        "health": {
+          "backup_within_60": 1109439,
+          "beyond_hour": 87190,
+          "places": 170,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1231010,
+          "within_60_plus15": 1212140
+        },
+        "healthCentres": {
+          "backup_within_60": 800208,
+          "beyond_hour": 238307,
+          "places": 22,
+          "sites": 102,
+          "unreachable": 18594,
+          "within_60": 1061299,
+          "within_60_plus15": 1001962
+        },
+        "hospitals": {
+          "backup_within_60": 720942,
+          "beyond_hour": 320178,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 18594,
+          "within_60": 979428,
+          "within_60_plus15": 936538
+        },
+        "idCentres": {
+          "backup_within_60": 405940,
+          "beyond_hour": 326807,
+          "places": 13,
+          "sites": 30,
+          "unreachable": 18594,
+          "within_60": 972799,
+          "within_60_plus15": 929309
+        },
+        "nursingStations": {
+          "backup_within_60": 1081353,
+          "beyond_hour": 114343,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 1203857,
+          "within_60_plus15": 1162384
+        },
+        "welfareOffices": {
+          "backup_within_60": 368463,
+          "beyond_hour": 331023,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 18594,
+          "within_60": 968583,
+          "within_60_plus15": 880238
+        }
+      },
+      "rainy_mixed": {
+        "civilOffices": {
+          "backup_within_60": 392657,
+          "beyond_hour": 372107,
+          "places": 12,
+          "sites": 22,
+          "unreachable": 0,
+          "within_60": 946093,
+          "within_60_plus15": 941523
+        },
+        "health": {
+          "backup_within_60": 1109439,
+          "beyond_hour": 87190,
+          "places": 170,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1231010,
+          "within_60_plus15": 1212140
+        },
+        "healthCentres": {
+          "backup_within_60": 800208,
+          "beyond_hour": 256901,
+          "places": 22,
+          "sites": 102,
+          "unreachable": 0,
+          "within_60": 1061299,
+          "within_60_plus15": 1001962
+        },
+        "hospitals": {
+          "backup_within_60": 720942,
+          "beyond_hour": 338772,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 0,
+          "within_60": 979428,
+          "within_60_plus15": 936538
+        },
+        "idCentres": {
+          "backup_within_60": 405940,
+          "beyond_hour": 345401,
+          "places": 13,
+          "sites": 30,
+          "unreachable": 0,
+          "within_60": 972799,
+          "within_60_plus15": 929309
+        },
+        "nursingStations": {
+          "backup_within_60": 1081353,
+          "beyond_hour": 114343,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 1203857,
+          "within_60_plus15": 1162384
+        },
+        "welfareOffices": {
+          "backup_within_60": 368463,
+          "beyond_hour": 349617,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 0,
+          "within_60": 968583,
+          "within_60_plus15": 880238
+        }
+      }
+    },
+    "geography": {
+      "dry_mixed": {
+        "civilOffices": {
+          "backup_within_60": 903997,
+          "beyond_hour": 186757,
+          "places": 18,
+          "sites": 22,
+          "unreachable": 0,
+          "within_60": 1131443,
+          "within_60_plus15": 1115123
+        },
+        "health": {
+          "backup_within_60": 1206317,
+          "beyond_hour": 22785,
+          "places": 190,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1295415,
+          "within_60_plus15": 1292645
+        },
+        "healthCentres": {
+          "backup_within_60": 1136614,
+          "beyond_hour": 120075,
+          "places": 42,
+          "sites": 102,
+          "unreachable": 0,
+          "within_60": 1198125,
+          "within_60_plus15": 1153660
+        },
+        "hospitals": {
+          "backup_within_60": 870316,
+          "beyond_hour": 181081,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 0,
+          "within_60": 1137119,
+          "within_60_plus15": 1060286
+        },
+        "idCentres": {
+          "backup_within_60": 1091664,
+          "beyond_hour": 126488,
+          "places": 25,
+          "sites": 30,
+          "unreachable": 0,
+          "within_60": 1191712,
+          "within_60_plus15": 1138912
+        },
+        "nursingStations": {
+          "backup_within_60": 1042976,
+          "beyond_hour": 91653,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 1226547,
+          "within_60_plus15": 1064461
+        },
+        "welfareOffices": {
+          "backup_within_60": 820336,
+          "beyond_hour": 213744,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 0,
+          "within_60": 1104456,
+          "within_60_plus15": 1051519
+        }
+      },
+      "no_ferry": {
+        "civilOffices": {
+          "backup_within_60": 759123,
+          "beyond_hour": 305156,
+          "places": 18,
+          "sites": 22,
+          "unreachable": 18594,
+          "within_60": 994450,
+          "within_60_plus15": 975600
+        },
+        "health": {
+          "backup_within_60": 1063093,
+          "beyond_hour": 39680,
+          "places": 190,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1278520,
+          "within_60_plus15": 1265763
+        },
+        "healthCentres": {
+          "backup_within_60": 961531,
+          "beyond_hour": 185998,
+          "places": 42,
+          "sites": 102,
+          "unreachable": 18594,
+          "within_60": 1113608,
+          "within_60_plus15": 1055848
+        },
+        "hospitals": {
+          "backup_within_60": 703969,
+          "beyond_hour": 313970,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 18594,
+          "within_60": 985636,
+          "within_60_plus15": 940136
+        },
+        "idCentres": {
+          "backup_within_60": 861880,
+          "beyond_hour": 220062,
+          "places": 25,
+          "sites": 30,
+          "unreachable": 18594,
+          "within_60": 1079544,
+          "within_60_plus15": 1025940
+        },
+        "nursingStations": {
+          "backup_within_60": 713312,
+          "beyond_hour": 333632,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 984568,
+          "within_60_plus15": 670470
+        },
+        "welfareOffices": {
+          "backup_within_60": 368463,
+          "beyond_hour": 331023,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 18594,
+          "within_60": 968583,
+          "within_60_plus15": 880238
+        }
+      },
+      "rainy_mixed": {
+        "civilOffices": {
+          "backup_within_60": 759123,
+          "beyond_hour": 323750,
+          "places": 18,
+          "sites": 22,
+          "unreachable": 0,
+          "within_60": 994450,
+          "within_60_plus15": 975600
+        },
+        "health": {
+          "backup_within_60": 1063093,
+          "beyond_hour": 39680,
+          "places": 190,
+          "sites": 261,
+          "unreachable": 0,
+          "within_60": 1278520,
+          "within_60_plus15": 1265763
+        },
+        "healthCentres": {
+          "backup_within_60": 961531,
+          "beyond_hour": 204592,
+          "places": 42,
+          "sites": 102,
+          "unreachable": 0,
+          "within_60": 1113608,
+          "within_60_plus15": 1055848
+        },
+        "hospitals": {
+          "backup_within_60": 703969,
+          "beyond_hour": 332564,
+          "places": 14,
+          "sites": 14,
+          "unreachable": 0,
+          "within_60": 985636,
+          "within_60_plus15": 940136
+        },
+        "idCentres": {
+          "backup_within_60": 861880,
+          "beyond_hour": 238656,
+          "places": 25,
+          "sites": 30,
+          "unreachable": 0,
+          "within_60": 1079544,
+          "within_60_plus15": 1025940
+        },
+        "nursingStations": {
+          "backup_within_60": 713312,
+          "beyond_hour": 333632,
+          "places": 145,
+          "sites": 145,
+          "unreachable": 0,
+          "within_60": 984568,
+          "within_60_plus15": 670470
+        },
+        "welfareOffices": {
+          "backup_within_60": 368463,
+          "beyond_hour": 349617,
+          "places": 12,
+          "sites": 12,
+          "unreachable": 0,
+          "within_60": 968583,
+          "within_60_plus15": 880238
+        }
+      }
+    }
+  },
+  "appointments": {
+    "authored": {
+      "dry_mixed": {
+        "4": {
+          "beyond_hour": 4780,
+          "births": 23728,
+          "fallback": 344,
+          "first_choice": 11791,
+          "no_slot": 6813,
+          "slots": 12672,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 4780,
+          "births": 23728,
+          "fallback": 575,
+          "first_choice": 13246,
+          "no_slot": 5127,
+          "slots": 15840,
+          "unreachable": 0
+        }
+      },
+      "no_ferry": {
+        "4": {
+          "beyond_hour": 7070,
+          "births": 23728,
+          "fallback": 303,
+          "first_choice": 9914,
+          "no_slot": 6032,
+          "slots": 12672,
+          "unreachable": 409
+        },
+        "5": {
+          "beyond_hour": 7070,
+          "births": 23728,
+          "fallback": 472,
+          "first_choice": 11066,
+          "no_slot": 4711,
+          "slots": 15840,
+          "unreachable": 409
+        }
+      },
+      "rainy_mixed": {
+        "4": {
+          "beyond_hour": 7479,
+          "births": 23728,
+          "fallback": 303,
+          "first_choice": 9914,
+          "no_slot": 6032,
+          "slots": 12672,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 7479,
+          "births": 23728,
+          "fallback": 472,
+          "first_choice": 11066,
+          "no_slot": 4711,
+          "slots": 15840,
+          "unreachable": 0
+        }
+      }
+    },
+    "concentrated": {
+      "dry_mixed": {
+        "4": {
+          "beyond_hour": 4748,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 18645,
+          "no_slot": 335,
+          "slots": 25344,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 4748,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 18948,
+          "no_slot": 32,
+          "slots": 31680,
+          "unreachable": 0
+        }
+      },
+      "no_ferry": {
+        "4": {
+          "beyond_hour": 6993,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 16326,
+          "no_slot": 0,
+          "slots": 25344,
+          "unreachable": 409
+        },
+        "5": {
+          "beyond_hour": 6993,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 16326,
+          "no_slot": 0,
+          "slots": 31680,
+          "unreachable": 409
+        }
+      },
+      "rainy_mixed": {
+        "4": {
+          "beyond_hour": 7402,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 16326,
+          "no_slot": 0,
+          "slots": 25344,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 7402,
+          "births": 23728,
+          "fallback": 0,
+          "first_choice": 16326,
+          "no_slot": 0,
+          "slots": 31680,
+          "unreachable": 0
+        }
+      }
+    },
+    "geography": {
+      "dry_mixed": {
+        "4": {
+          "beyond_hour": 3775,
+          "births": 23728,
+          "fallback": 775,
+          "first_choice": 18903,
+          "no_slot": 275,
+          "slots": 25344,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 3775,
+          "births": 23728,
+          "fallback": 680,
+          "first_choice": 19206,
+          "no_slot": 67,
+          "slots": 31680,
+          "unreachable": 0
+        }
+      },
+      "no_ferry": {
+        "4": {
+          "beyond_hour": 6028,
+          "births": 23728,
+          "fallback": 602,
+          "first_choice": 16502,
+          "no_slot": 187,
+          "slots": 25344,
+          "unreachable": 409
+        },
+        "5": {
+          "beyond_hour": 6028,
+          "births": 23728,
+          "fallback": 332,
+          "first_choice": 16790,
+          "no_slot": 169,
+          "slots": 31680,
+          "unreachable": 409
+        }
+      },
+      "rainy_mixed": {
+        "4": {
+          "beyond_hour": 6437,
+          "births": 23728,
+          "fallback": 602,
+          "first_choice": 16502,
+          "no_slot": 187,
+          "slots": 25344,
+          "unreachable": 0
+        },
+        "5": {
+          "beyond_hour": 6437,
+          "births": 23728,
+          "fallback": 332,
+          "first_choice": 16790,
+          "no_slot": 169,
+          "slots": 31680,
+          "unreachable": 0
+        }
+      }
+    }
+  },
+  "authored": 33,
+  "edition": "2026.8-I1",
+  "fixed": 325,
+  "hospital_plans": {
+    "concentrated": "min_time",
+    "geography": "max_60"
+  },
+  "limit_min": 60,
+  "outreach": 6,
+  "population_manifest_sha256": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f",
+  "proposed": 292,
+  "reference_manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "staff_session_min": 240,
+  "weeks": 48
+}

@@ -1,0 +1,4 @@
+id,date,phase,story,personId,siteId,event
+E-015,2026-04-07,scenario,Market supplier,P-005,AG-001,Orra delivers beans to the cooperative for its next consignment to Marindi.
+E-048,2026-04-08,scenario,Market supplier,P-005,AG-001,The cooperative sends Orra’s beans to Elvessa for sale in Marindi.
+E-016,2026-04-10,scenario,Market supplier,P-012,MK-001,Marindi Santos buys beans from Elvessa to test a recipe for the lunch counter.

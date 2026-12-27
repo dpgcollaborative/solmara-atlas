@@ -1,0 +1,317 @@
+{
+  "id": "drought",
+  "title": "Before the planting window closes",
+  "event": "Fictional drought · November 2026",
+  "region": "Marindi district",
+  "unit": "households",
+  "intro": "The rains are late in Marindi. Three water points need support. Growers also need seed in hand before planting. You have three weeks, one reserve contract and a list that may leave people out.",
+  "focus": [
+    "LC-020207-01",
+    "ST-0692",
+    "ST-0516",
+    "ST-0692",
+    "LC-020207-02"
+  ],
+  "places": [
+    "ST-0516",
+    "ST-0692",
+    "LC-020207-01",
+    "LC-020207-02"
+  ],
+  "services": [
+    "MK-001",
+    "AG-002",
+    "SW-001"
+  ],
+  "baseline": {
+    "ST-0516": {
+      "name": "Marindi",
+      "dry_mm": 184.128,
+      "water": "piped"
+    },
+    "ST-0692": {
+      "name": "Odrena",
+      "dry_mm": 189.362,
+      "water": "piped"
+    },
+    "LC-020207-01": {
+      "name": "Casaro",
+      "dry_mm": 183.333,
+      "water": "local-source"
+    },
+    "LC-020207-02": {
+      "name": "Galel",
+      "dry_mm": 175.971,
+      "water": "piped"
+    }
+  },
+  "schedule": {
+    "LC-020207-01": {
+      "days": [
+        2,
+        5,
+        5
+      ],
+      "deadline": 18
+    },
+    "LC-020207-02": {
+      "days": [
+        5,
+        3,
+        4
+      ],
+      "deadline": 21
+    },
+    "ST-0692": {
+      "days": [
+        6,
+        1,
+        6
+      ],
+      "deadline": 22
+    }
+  },
+  "rounds": [
+    {
+      "time": "2 November",
+      "label": "Reserve",
+      "source": "Market briefing · MK-001",
+      "title": "Water today or seed for later?",
+      "report": "The May–October reference for Casaro is 183 mm. A fictional gauge reads 98 mm. Separately, the caretaker expects just two service days this week for 40 households. Odrena has 36 seed packs and the first list names 32 growers.",
+      "question": "What would you check before committing the reserve?",
+      "choices": [
+        [
+          "Refill Casaro",
+          "Add five days at its water point this week. Keep 36 seed packs."
+        ],
+        [
+          "Book extra seed",
+          "Reserve ten more packs before orders close. Casaro keeps two days."
+        ]
+      ]
+    },
+    {
+      "time": "9 November",
+      "label": "Repairs",
+      "source": "Odrena water crew",
+      "title": "Two branches, one technician",
+      "report": "New checks show separate faults. This week Galel expects three service days for 48 households and Odrena expects one for 32. One temporary repair lasts through Sunday.",
+      "question": "Should a crew serve the larger group or the point with less service?",
+      "choices": [
+        [
+          "Repair Galel",
+          "Add four service days to the three already scheduled."
+        ],
+        [
+          "Repair Odrena",
+          "Add five service days to the one already scheduled."
+        ]
+      ]
+    },
+    {
+      "time": "12 November",
+      "label": "Review",
+      "source": "Private referrals · SW-001",
+      "title": "Thirty growers missing from the list",
+      "report": "A second return adds 12 tenant households in Casaro and 18 in Galel. The first list used land records. A separate panel already approved its 32 growers. The panel can check cultivation in one village before vouchers go out.",
+      "question": "How can a tenant challenge an omission without asking the owner to speak for them?",
+      "choices": [
+        [
+          "Hear Casaro",
+          "Review 12 cases in private. Their collection deadline is 18 November."
+        ],
+        [
+          "Hear Galel",
+          "Review 18 cases in private. Their collection deadline is 21 November."
+        ]
+      ]
+    },
+    {
+      "time": "16 November",
+      "label": "Pickup",
+      "source": "Odrena Irrigation Store · AG-002",
+      "title": "One team can open one counter",
+      "report": "The panel issues one voucher per approved grower while packs last, in original list order then corrections. Casaro and Odrena can reach the store. Galel reports no affordable ride. The store team can instead take the stock to Galel.",
+      "question": "Who loses a planting opportunity if collection moves?",
+      "choices": [
+        [
+          "Open the store",
+          "Serve Casaro and Odrena on 17 November. Galel cannot collect there."
+        ],
+        [
+          "Take stock to Galel",
+          "Serve Galel on 19 November. Casaro’s window will have closed. Odrena must wait."
+        ]
+      ]
+    },
+    {
+      "time": "20 November",
+      "label": "Return",
+      "source": "Galel water committee",
+      "title": "Three days left in the exercise",
+      "report": "Galel’s point will close for the last three days without a refill. A shared driver can arrange that refill or take seed to households that missed collection. Casaro’s deadline has passed. Galel closes on 21 November and Odrena on 22 November.",
+      "question": "What would you say to a household holding a voucher it can no longer use?",
+      "choices": [
+        [
+          "Keep water flowing",
+          "Add three days for 48 Galel households. Close unused vouchers at each deadline."
+        ],
+        [
+          "Deliver missed packs",
+          "Serve up to 12 outstanding vouchers on 20 November in queue order where windows remain open."
+        ]
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "A",
+      "home": "LC-020207-01",
+      "at": "LC-020207-01",
+      "count": 10,
+      "case": "listed"
+    },
+    {
+      "id": "B",
+      "home": "LC-020207-02",
+      "at": "LC-020207-02",
+      "count": 10,
+      "case": "listed"
+    },
+    {
+      "id": "C",
+      "home": "ST-0692",
+      "at": "ST-0692",
+      "count": 12,
+      "case": "listed"
+    },
+    {
+      "id": "D",
+      "home": "LC-020207-01",
+      "at": "LC-020207-01",
+      "count": 8,
+      "case": "verified"
+    },
+    {
+      "id": "E",
+      "home": "LC-020207-01",
+      "at": "LC-020207-01",
+      "count": 4,
+      "case": "pending"
+    },
+    {
+      "id": "F",
+      "home": "LC-020207-02",
+      "at": "LC-020207-02",
+      "count": 14,
+      "case": "verified"
+    },
+    {
+      "id": "G",
+      "home": "LC-020207-02",
+      "at": "LC-020207-02",
+      "count": 4,
+      "case": "pending"
+    },
+    {
+      "id": "H",
+      "home": "LC-020207-01",
+      "at": "LC-020207-01",
+      "count": 18,
+      "case": "water"
+    },
+    {
+      "id": "I",
+      "home": "LC-020207-02",
+      "at": "LC-020207-02",
+      "count": 20,
+      "case": "water"
+    },
+    {
+      "id": "J",
+      "home": "ST-0692",
+      "at": "ST-0692",
+      "count": 20,
+      "case": "water"
+    }
+  ],
+  "metrics": {
+    "service_days": "Water service · household-days",
+    "timely": "Packs collected in time",
+    "households": "Households followed",
+    "gap_days": "Service gaps · household-days",
+    "stock": "Seed packs reserved",
+    "approved": "Growers approved",
+    "open_tenants": "Tenant cases unresolved",
+    "unfunded": "Approved without stock",
+    "issued": "Vouchers issued",
+    "unused": "Packs never assigned",
+    "expired": "Vouchers expired unused",
+    "tenant_timely": "Tenants collecting in time"
+  },
+  "columns": {
+    "status": "Panel decision",
+    "days": "Service days",
+    "issued": "Issued",
+    "first": "First pickup",
+    "retry": "Return",
+    "expired": "Expired"
+  },
+  "highlights": [
+    "service_days",
+    "timely"
+  ],
+  "assumptions": [
+    "G2 gives water systems and modelled May–October rain at place centres. The gauge, faults, repairs and daily availability are fictional. One household-day means the assigned point offered service for one household on one day. Volume, quality and actual use are unknown.",
+    "The 120 households form a teaching sample. Every group counts for water. The district panel decides on cultivation separately. Its vouchers confer no land rights. Unresolved tenants include those still awaiting evidence after review.",
+    "One pack per voucher. Collecting before or on a local deadline gives a chance to plant. Irrigation, sowing and yield remain unknown. No payment or cyclone benefit is involved."
+  ],
+  "sources": [
+    {
+      "title": "UNICEF · Madagascar, 2021 · p. 15",
+      "url": "https://www.unicef.org/madagascar/media/5661/file/Simplified%20Drought%20Monitoring.pdf#page=15",
+      "lesson": "Groundwater monitoring informed water trucking in southern Madagascar. Check point conditions separately here. The gauge gives no service threshold.",
+      "rounds": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "title": "FAO · Madagascar, 2017–18 · Project rationale",
+      "url": "https://www.fao.org/uploads/media/Livret_Japon-OK.pdf#page=3",
+      "lesson": "Repeated sowing depleted seed stocks in Androy. Track timely access separately from harvest. The project supplies no Solmara planting dates.",
+      "rounds": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Tuvalu Red Cross · 2012 review · p. 5",
+      "url": "https://www.preventionweb.net/files/27081_120703trcsdroughtresponsereviewrepo.pdf",
+      "lesson": "Water production and household allocation involved different actors. Ask who can collect. The 24 surveyed Nukulaelae households cannot represent Marindi.",
+      "rounds": [
+        2,
+        5
+      ]
+    },
+    {
+      "title": "Odisha · BALARAM, 2020 · point 9",
+      "url": "https://agri.odisha.gov.in/sites/default/files/2021-05/BALARAM_NOTIFICATION.pdf#page=2",
+      "lesson": "A credit scheme required field verification before issuing a cultivation certificate. The tenant hearing here is fictional.",
+      "rounds": [
+        3
+      ]
+    },
+    {
+      "title": "FAO · Early action in southern Madagascar",
+      "url": "https://www.fao.org/newsroom/story/Acting-early-to-ensure-food-security-for-farmers-in-southern-Madagascar/",
+      "lesson": "FAO describes distributing short-cycle seeds alongside irrigation equipment. Ask about access to water after collection. A pack alone does not establish a harvest.",
+      "rounds": [
+        1,
+        4
+      ]
+    }
+  ]
+}

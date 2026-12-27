@@ -1,0 +1,95 @@
+{
+  "dataSet": "S9bb8111662",
+  "dataValues": [
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20250214",
+      "dataElement": "S4ebfcefa56",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20250214",
+      "dataElement": "Se76905325a",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20250214",
+      "dataElement": "S4ebfcefa56",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20250214",
+      "dataElement": "Se76905325a",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20250214",
+      "dataElement": "S4ebfcefa56",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20250214",
+      "dataElement": "Se76905325a",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20250214",
+      "dataElement": "S4ebfcefa56",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20250214",
+      "dataElement": "Se76905325a",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "20250214",
+      "dataElement": "Se76905325a",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "20250214",
+      "dataElement": "S7ff659829f",
+      "value": "0"
+    }
+  ]
+}

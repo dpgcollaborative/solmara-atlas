@@ -1,0 +1,32 @@
+{
+  "candidates": 707,
+  "comparison": "2025-12-12",
+  "fields": 844,
+  "limits": "Synthetic field exercise. No population inference, title, production census, policy determination or transfer authority.",
+  "mapped_places": 14,
+  "open": "index.html",
+  "places": 415,
+  "projects": {
+    "cultivation": {
+      "statement": 6
+    },
+    "land": {
+      "interest": 9,
+      "parcel": 6
+    },
+    "producers": {
+      "producer": 6
+    }
+  },
+  "receipts": 9,
+  "review_rows": 3,
+  "snapshot": "2026-01-01",
+  "sources": {
+    "2026.8-G2": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+    "2026.8-I1": "dccf89ca77fbfb6b5cf6c101627fec0b6c50c1718ac4988b7ab954a82c6a9c0c",
+    "2026.8-P2": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+    "built-up.geojson": "51819be86f923b65f36580ccccfb7ee1ad410b06c6281d98d5f036429fe26a2f",
+    "farmland.geojson": "ea5b7756340df11524a6b10ac292a37dccd06c1b57d6a1c8091baf8b9f92d4a1"
+  },
+  "version": "2026.8-AG1"
+}

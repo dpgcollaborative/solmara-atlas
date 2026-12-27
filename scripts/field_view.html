@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Field atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172f33;--muted:#516565;--paper:#f5f4ed;--teal:#086956;--line:#cbd1c7;--rust:#a74427}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+header{background:#153939;color:#fbf9ed;border-top:4px solid #e6ac58}
+.wrap{width:min(1520px,94%);margin:auto}
+header .wrap,nav,.bar,.index,.links,.row,.legend{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:72px;justify-content:space-between}
+.brand{font:29px Georgia,serif;letter-spacing:-.7px;display:flex;gap:14px;align-items:center}
+.brand svg{height:36px;width:42px}
+.brand b{font:500 14px system-ui;letter-spacing:.04em;border-left:1px solid #759490;padding-left:17px}
+.release,small,.eyebrow,.leg,.number{font:600 11px/1.45 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}
+.release{color:#bcdbd0}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:5px;padding:8px 13px}
+button:hover,a:hover{color:#a44925}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #009b94;outline-offset:3px}
+nav{gap:26px;margin:9px 0 23px;border-bottom:1px solid var(--line)}
+nav button{font-weight:600;padding:14px 0 11px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--teal);border-color:#127c67}
+nav span{font:12px ui-monospace,Menlo,monospace;color:#71867d;margin-right:8px}
+nav a{margin-left:auto;font-size:13px;text-decoration:none}
+.bar{margin:0 0 17px;justify-content:space-between;align-items:end;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font:clamp(34px,3.8vw,56px)/1.07 Georgia,serif;letter-spacing:-1.55px}
+h2{font:30px/1.13 Georgia,serif;letter-spacing:-.65px}
+h3{font-size:14px}
+.eyebrow{color:var(--teal);margin:0 0 6px}
+.index{gap:5px;max-width:100%}
+.index button{font-size:19px;padding:4px 11px}
+.index select{background:#fffef8;min-width:0;max-width:min(360px,calc(92vw - 92px));text-overflow:ellipsis}
+main{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(332px,1fr);align-items:start;gap:26px}
+.panel,aside{min-width:0}
+#map{position:relative;background:#e6e9d8;overflow:hidden;border:1px solid #aeb8a9;border-radius:6px;isolation:isolate}
+#map svg{width:100%;display:block}
+#map text{font:600 14px system-ui;paint-order:stroke;stroke-width:4;stroke:#fcfaf0;stroke-linejoin:round;fill:#283e39}
+#map .small{font:600 12px ui-monospace,monospace;letter-spacing:.08em}
+#map .label{font:700 14px system-ui;stroke:none;fill:white}
+#map path,#map polyline{stroke-linejoin:round;stroke-linecap:round}
+#map .old{fill:none;stroke:#ba4328;stroke-dasharray:8 6;stroke-width:3.4}
+#map .ring{fill:none;stroke:#147d76;stroke-width:4.7}
+#map .pad{fill:#63bca8;fill-opacity:.6;stroke:#006c5a;stroke-width:2}
+.legend{flex-wrap:wrap;gap:8px 19px;margin-top:12px;color:#425853;font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:19px;height:4px}
+.legend i.dash{height:0;border-top:3px dashed}
+.legend i.dot{height:11px;width:11px;border-radius:50%}
+.caption{margin-top:11px;color:var(--muted);max-width:76ch;font-size:13px}
+aside{padding:1px 1px 0;display:grid;gap:16px}
+aside p{color:#415454;margin:8px 0}
+#details>p{margin-top:11px}
+.note{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);padding:14px 0;gap:12px;margin:14px 0}
+.stats strong{font:30px/1.1 Georgia,serif;letter-spacing:-.7px;display:block;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13px}
+.row{flex-wrap:wrap;gap:7px}
+.row button{font-size:13px;font-weight:600;border-color:#b3beb4;flex:1;padding:8px 9px;white-space:nowrap}
+.row button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#compare[aria-pressed=true]{background:#984627;border-color:#984627}
+#details .row{margin-bottom:13px}
+#details h3{margin-top:15px}
+#directions{margin-top:13px;font-size:13px}
+#directions summary{font-weight:600;cursor:pointer;color:var(--teal)}
+#directions ol{margin:8px 0 0;padding-left:22px}
+#directions li{padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#directions li span{float:right;padding-left:8px;color:var(--muted)}
+#details select{width:100%;padding:5px;margin:7px 0}
+#details del{color:var(--rust)}
+#profile{display:block;width:100%;margin-top:6px}
+#profile text{font:12px system-ui;fill:var(--muted)}
+.links{align-items:flex-start;flex-direction:column;gap:10px;font-size:14px}
+#door{background:#126959;color:white;padding:11px 16px;border-radius:5px;text-decoration:none;text-align:center;width:100%}
+#door:hover{background:#0d5346}
+#details .warning{border-left:3px solid #bb683e;padding-left:11px;font-size:13px}
+footer{padding:19px 0 26px;margin-top:27px;border-top:1px solid #b6c0b5}
+footer .links{flex-direction:row;gap:10px 24px;flex-wrap:wrap}
+footer p{font-size:12px;margin-top:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(min-width:1060px) and (max-width:1300px){main{gap:20px}}
+@media(max-width:980px){main{grid-template-columns:1fr;gap:18px}aside{grid-template-columns:1fr 30%;gap:20px}nav{gap:19px}nav a{display:none}.index{margin-top:4px}#map text{font-size:17px}#map .small{font-size:14px}}
+@media(max-width:660px){.wrap{width:92%}.release{font-size:10px;letter-spacing:0}.release span,.brand b,nav span{display:none}.brand{font-size:25px;gap:9px}.brand svg{height:28px;width:32px}header .wrap{min-height:55px}nav{gap:0;justify-content:space-between;margin:4px 0 14px}nav button{font-size:13px;letter-spacing:-.2px;padding:11px 0 8px}main{gap:17px}h1{font-size:32px}aside{grid-template-columns:1fr}#map text{font-size:23px;stroke-width:6}#map .label{font-size:26px}#map .small{font-size:22px}#map .street{font-size:23px}.index{width:100%}.index select{flex:1;font-size:13px}.bar{gap:7px;margin-bottom:12px}.eyebrow{font-size:10px}h2{font-size:26px}.caption{font-size:12px}.legend{gap:5px 13px;font-size:12px}footer{margin-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 48 42" aria-hidden="true" fill="none" stroke="#f5c27b" stroke-width="2.4"><path d="M2 28 15 9l8 9L34 3l12 23M4 33l11-6 10 5 10-6 10 5M5 40l10-6 10 5 10-6 10 5"/><path d="m22 28 12-17 8 13"/></svg>Solmara <b>Field atlas</b></div><div class="release"><span>Fictional geography &nbsp; / &nbsp; </span>Edition 2026.8</div></div></header>
+<div class="wrap">
+<nav aria-label="Map series"><button id="market"><span>01</span>Market Square</button><button id="terraces"><span>02</span>Hillside homes</button><button id="landmarks"><span>03</span>Landmarks</button><a href="#more">Maps &amp; data ↓</a></nav>
+<div class="bar"><div><div class="eyebrow" id="kicker"></div><h1 id="title"></h1></div>
+<div class="index"><button id="prev" aria-label="Previous site">‹</button><select id="choose" aria-label="Choose a site"></select><button id="next" aria-label="Next site">›</button></div></div>
+<main><div class="panel"><div id="map"></div><div id="legend" class="legend"></div><div id="caption" class="caption"></div></div>
+<aside><section id="details" aria-live="polite"></section><div class="links"><a id="door" href="addresses/Addresses.html">Open the address map →</a><a id="extra"></a></div></aside></main>
+<footer id="more"><div class="links"><a href="explorer/index.html">Marindi in 3D</a><a href="addresses/Addresses.html">Address register</a><a href="Access.html">Service routes</a><a href="Crossings.html">Crossing closures</a><a href="cartography/Simulations.html">Simulations</a><a href="climate/Climate.html">Climate</a><a href="cartography/Linework.html">Linework</a><a href="Field.qgz">QGIS field map</a><a href="solmara.gpkg">National GeoPackage</a></div>
+<p>Synthetic data for demonstrations and analysis. Locations use WGS 84 / UTM zone 44S. Distances are in metres. The population baseline is 1 January 2026.</p></footer>
+</div>
+<script id="data" type="application/json">%%VIEW%%</script>
+<script>
+"use strict";
+const db=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const ink="#213d39",sea="#147d76",blue="#175190",red="#b04627",paper="#fffcf2";
+const series=["market","terraces","landmarks"];
+let mode="market",idx=0,wet=false,compare=false,drive=false,full=false,entry=0;
+const state=()=>db[mode][idx];
+const safe=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const fix=(x,p=1)=>Number(x).toFixed(p);
+const metric=(value,label)=>"<div><strong>"+value+"</strong><span>"+label+"</span></div>";
+const stats=(a,b,c,d)=>'<div class="stats">'+metric(a,b)+metric(c,d)+"</div>";
+const button=(id,label,on)=>'<button id="'+id+'" aria-pressed="'+on+'">'+label+"</button>";
+const row=(a,b)=>'<div class="row">'+a+b+"</div>";
+const caption=(items,notes)=>{
+ $("legend").innerHTML=items.map(([t,c,style])=>'<span><i class="'+(style||"")+'" style="background:'+(style==="dash"?"none":c)+';color:'+c+'"></i>'+t+'</span>').join("");
+ $("caption").textContent=notes;
+};
+function map(d,overlays){
+ const S=960/d.width,X=x=>480+(x-d.centre[0])*S,Y=y=>310-(y-d.centre[1])*S, xy=([x,y])=>[X(x),Y(y)].map(x=>fix(x,2)).join(",");
+ const path=(p,c,w=1,f="none",more="")=>'<path d="M'+p.map(xy).join(" ")+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" '+more+'/>';
+ const lines=(arr,...style)=>arr.map(p=>path(p,...style)).join("");
+ const dot=(p,c,r=6)=>'<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+r+'" fill="'+c+'" stroke="'+paper+'" stroke-width="2.6"/>';
+ const text=(x,y,t,cls="",anc="middle")=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anc+'">'+safe(t)+'</text>';
+ function tag(p,t,dx,dy,color=ink){
+   const phone=matchMedia("(max-width:660px)").matches,h=phone?25:16;
+   const x=X(p[0]),y=Y(p[1]),w=t.length*(phone?16:8.6)+26,a=Math.max(9+w/2,Math.min(951-w/2,x+Math.sign(dx)*Math.max(Math.abs(dx),w/2+24))),b=Math.max(h+7,Math.min(610-h,y+dy));
+   return '<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+color+'" stroke-width="1.8"/>'+dot(p,color,6)+
+   '<rect x="'+(a-w/2)+'" y="'+(b-h)+'" width="'+w+'" height="'+2*h+'" fill="'+color+'" rx="5"/>'+text(a,b+(phone?9:5),t,"label");
+ }
+ let out='<svg role="img" aria-label="'+safe($("title").textContent)+'" viewBox="0 0 960 620"><defs><pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#afbeaa" stroke-opacity=".46"/></pattern></defs><rect width="960" height="620" fill="#e1e9d3"/>';
+ out+=lines(d.lots,"#ccd0b8",1,"#eae9d5")+ '<rect width="960" height="620" fill="url(#grid)"/>';
+ if(d.parcel)out+=lines(d.parcel,"#839477",1.4,"#f7f2dd");
+ if(d.contours)for(const [e,p] of d.contours){
+   out+=path(p,"#bfa36c",e%5===0?1.8:.95,"none",'opacity=".8"');
+   if(e%5===0){const a=p.find(([x,y])=>X(x)>35&&X(x)<910&&Y(y)>30&&Y(y)<560);if(a)out+=text(X(a[0]),Y(a[1]),e+" m","small")}
+ }
+ const size=Math.max(3,Math.min(20,3.7*S));
+ out+=lines(d.lanes,"#d1cdba",size*.55+1.6)+lines(d.lanes,"#fff9e9",size*.55);
+ out+=lines(d.trail,"#a8977f",2,"none",'stroke-dasharray="5 6"')+lines(d.road,"#b6b2a1",size+3)+lines(d.road,paper,size);
+ out+=lines(d.houses,"#918c77",.8,"#b7b29a");
+ out+=overlays({path,lines,dot,text,tag,X,Y,xy,S});
+ const bar=d.width<100?10:d.width<500?50:100;
+ out+='<g transform="translate(908,50)"><circle r="31" fill="#fcfcf0" fill-opacity=".92"/><path fill="#173530" d="M0 -18 -9 12 0 7 9 12 Z"/>'+text(0,-29,"N","small")+'</g>';
+ out+='<g transform="translate(22,583)"><rect x="-7" y="-19" width="'+(bar*S+80)+'" height="37" rx="4" fill="'+paper+'" fill-opacity=".9"/><path d="M4 -5V5H'+(bar*S+4)+'V-5" fill="none" stroke="'+ink+'" stroke-width="3"/>'+text(bar*S+15,6,bar+" m","small","start")+'</g>';
+ $("map").innerHTML=out+"</svg>";
+}
+function link(place,door,extra,label){
+ $("door").href="addresses/Addresses.html#"+place+(door?"/"+door:"");
+ $("door").textContent=door?"Open this door in the register →":"Open the settlement map →";
+ $("extra").href=extra;$("extra").textContent=label;
+}
+function directions(t){
+ const list=t.directions.map((r,i)=>{
+   const movement=r.mode==="drive"?"Drive":"Walk";
+   const goal=i===t.directions.length-1?" to ":" along ";
+   return '<li><span>'+Math.round(r.metres)+' m</span>'+movement+" "+safe(r.heading)+goal+safe(r.name)+'</li>';
+ });
+ return '<details id="directions"><summary>Directions from the household stop</summary><ol>'+list.join("")+'</ol></details>';
+}
+function market(){
+ const d=full?db.district:db.market,site=idx?"AT-002":"MK-001";
+ const t=db.trips.find(t=>t.mode===(drive?"mixed":"walk")&&t.season===(wet?"rainy":"dry")&&t.destination===site);
+ $("kicker").textContent="Marindi  /  River Road  /  "+site;
+ $("title").textContent="Market Square";
+ map(d,({lines,path,dot,tag,text,X,Y,S})=>{
+   const boundary=[...d.ring.flat(),d.ring[0][0]];
+   let s=path(boundary,"none",0,"#f1dfb8")+
+     lines(d.ring,"#fbf8e9",full?10:17)+lines(d.ring,sea,4,"none",'class="ring"');
+   s+=lines(d.hall,ink,2,"#b6754e");
+   for(const p of d.ring)s+=dot(p[0],sea,4.8);
+   if(compare)s+=lines(d.old,red,2,"none",'class="old"');
+   for(const [kind,p] of t.path)s+=path(p,"#fffcf4",9)+path(p,kind==="walk"?blue:"#9d5524",5);
+   const street=(x,y,r,name)=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+text(0,0,name,"street")+'</g>';
+   if(full)s+=tag(d.home,"Household stop",60,-67)+street(428,200,-4.5,"Market Street");
+   else {
+     s+=text(480,297,"MARKET","small")+text(480,321,"HALL","small");
+     s+=street(152,294,-5,"River Road")+street(758,477,40,"Island Road");
+     if(!matchMedia("(max-width:660px)").matches)s+=street(384,77,69,"Market Walk")+street(576,80,-68,"Island Road");
+   }
+   const e=d.stops;
+   if(!full)s+=tag(e["ST-0516"],"River Road stop",105,-42,sea);
+   if(!full||idx)s+=tag(e["AT-002"],"ATM",full?89:161,full?-40:0,idx?blue:ink);
+   if(!full||!idx)s+=tag(e["MK-001"],"Hall entrance",full?-104:-127,38,idx?ink:blue);
+   return s;
+ });
+ caption([["Perimeter",sea],["Walk",blue],...(drive?[["Drive","#9d5524"]]:[]),...(compare?[["Previous lines",red,"dash"]]:[]),["Junction",sea,"dot"]],
+   "Nine linked sections form a 392 m perimeter. The town stop is on River Road, 41 m from Marindi’s gazetteer point. Both entrances are reached on foot.");
+ $("details").innerHTML='<div class="eyebrow">From Elvessa Corgan’s home</div><h2>'+(idx?"The cash machine":"Stall 12, Market Hall")+'</h2>'+
+   '<p>'+(idx?"The ATM has its own exterior door on the east wall.":"The route reaches the south door. Stall 12 is inside the hall, beyond the measured walk.")+'</p>'+
+   stats(Math.round(t.metres)+" m","Stop to entrance",fix(t.minutes)+" min",wet?"Rainy season":"Dry season")+
+   row(button("dry","Dry",!wet),button("rainy","Rainy",wet))+
+   row(button("walk","Walk",!drive),button("drive","Drive & walk",drive))+
+   row(button("extent",full?"Show square":"Full route",full),button("compare",compare?"Hide old lines":"Show old lines",compare))+
+   '<p class="note">The route starts at the household stop, '+Math.round(db.start.offset)+' m from the door at <a id="start" href="addresses/Addresses.html#ST-0516/'+db.start.id+'">'+safe(db.start.label)+'</a>.</p>'+
+   directions(t)+
+   '<h3>'+(compare?"What ran through the hall?":"Why the last turn matters")+'</h3><p class="note">'+
+   (compare?"Eleven road and path segments used junctions inside the square. Six crossed the hall. The old lines are shown for comparison only.":
+   "The last "+Math.round(length(t.path.at(-1)[1]))+" m follow a pedestrian approach. Drivers leave the vehicle at the perimeter. The estimate excludes parking and queues.")+'</p>';
+ link("ST-0516",idx?"AT-002":"MK-001/Stall%2012","explorer/index.html","Walk through Marindi in 3D →");
+}
+function length(a){return a.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-a[i][0],q[1]-a[i][1]),0)}
+function section(t){
+ const raw=t.original,top=t.profile;
+ const a=raw[0][0],b=raw.at(-1)[0],ys=[...raw,...top].map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ const X=x=>17+(x-a)*335/(b-a),Y=y=>120-(y-lo)*81/Math.max(1,hi-lo);
+ const xy=p=>X(p[0])+","+Y(p[1]);
+ const x=X(-t.roof_back),z=Y(t.pad_m),e=X(0);
+ return '<svg id="profile" viewBox="0 0 374 148" role="img" aria-label="Section through the house, doorway and gate">'+
+ '<path d="M17 128 L'+raw.map(xy).join(" ")+' L352 128 Z" fill="#ddd7bf"/>'+
+ '<path d="M'+xy(top[0])+' L'+top.map(xy).join(" ")+' V128 H'+X(top[0][0])+' Z" fill="#b5dacf"/>'+
+ '<path d="M'+raw.map(xy).join(" ")+'" fill="none" stroke="#975837" stroke-width="1.8" stroke-dasharray="5 4"/>'+
+ '<path d="M'+x+" "+z+" v-17 l"+(e-x)*.5+" -10 l"+(e-x)*.5+' 10 v17Z" fill="#506a62"/>'+
+ '<path d="M'+top.map(xy).join(" ")+'" fill="none" stroke="#116b5a" stroke-width="2.8"/>'+
+ '<text x="12" y="13">House · '+fix(t.pad_m)+' m</text><text x="360" y="13" text-anchor="end">Gate · '+fix(t.gate_m)+' m</text>'+
+ '<text x="17" y="143">Ground before</text><path d="M108 139h24" stroke="#975837" stroke-width="2" stroke-dasharray="4 3"/>'+
+ '<text x="192" y="143">Finished surface</text><path d="M294 139h24" stroke="#116b5a" stroke-width="3"/></svg>';
+}
+function terraces(){
+ const t=state();
+ $("title").textContent=t.name+" hillside";
+ $("kicker").textContent="Home "+(idx+1)+" of 26  /  "+t.building_id;
+ map(t,({lines,path,dot,tag,text,X,Y})=>{
+   const p=t.approach[0],start=p[0],end=p.at(-1);
+   const cx=t.house[0].slice(0,-1).reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);
+   let s=lines(t.pad,sea,2,"#8acabb",'class="pad"')+lines(t.house,"#364e45",2,"#5b756e");
+   if(t.steps){
+     const u=end[0]-start[0],v=end[1]-start[1],l=Math.hypot(u,v);
+     for(const [x,y] of p.slice(1,-1))s+=path([[x-.48*v/l,y+.48*u/l],[x+.48*v/l,y-.48*u/l]],ink,1.3);
+   }
+   s+=lines(t.approach,blue,3)+tag(t.door,"Door",t.door[0]>cx[0]?92:-92,t.door[1]>cx[1]?-35:35,blue)+
+      tag(t.gate,"Gate",t.gate[0]>t.door[0]?93:-93,t.gate[1]>t.door[1]?-55:55);
+   return s;
+ });
+ caption([["Building","#5b756e"],["Level pad & access",sea],["Door to gate",blue],["Ground contours · 1 m","#b4925a"]],
+   "The ground is interpolated from the 100 m elevation grid. Fine contours illustrate that estimate. The level floor and access replace only the local surface shown here.");
+ const steps=t.steps?t.steps+" steps":"No steps";
+ $("details").innerHTML='<div class="eyebrow">'+t.residents+' residents  /  '+steps+'</div><h2>'+fix(t.footprint_pct)+'% slope under the roof</h2>'+
+  '<p>A level floor keeps the building on its plot. '+(t.steps?"The height difference to the gate requires "+steps+".":"The gate connects by a continuous incline in this design.")+'</p>'+
+  stats(fix(t.max_wall_m)+" m","Tallest retaining edge",fix(t.length_m)+" m","Door to gate, in 3D")+
+  section(t)+'<p class="note">Section via the door. Vertical scale varies. Cut '+fix(t.cut_m3,0)+' m³ · Fill '+fix(t.fill_m3,0)+' m³.</p>'+
+  '<p class="warning">Check drainage, ground stability and access on site. This is a geometric scenario.</p>'+
+  '<h3>Journey to hospital</h3><p class="note">'+fix(t.dry)+' min dry · '+fix(t.rainy)+' min in rain, including the walk to the road.</p>';
+ link(t.place_id,t.door_id,"terraces/terraces.csv","Get all 26 site profiles ↓");
+}
+function landmarks(){
+ const t=state(),rec=t.directions[entry],n=t.directions.length;
+ $("title").textContent=t.place+" · "+t.name.slice(4);
+ $("kicker").textContent="Landmark "+(idx+1)+" of 72  /  "+t.landmark_id;
+ map(t,({dot,tag,lines,path,X,Y})=>{
+   let s="";
+   for(const r of t.directions)s+=dot(r.xy,sea,4);
+   if(rec)s+=path([t.centre,rec.xy],blue,2.4,"none",'stroke-dasharray="7 7"')+tag(rec.xy,"Door",rec.xy[0]>=t.centre[0]?88:-88,rec.xy[1]>t.centre[1]?-34:34,blue);
+   return s+tag(t.centre,t.name,rec&&rec.xy[0]>t.centre[0]?-95:95,rec&&rec.xy[1]>t.centre[1]?58:-58,ink);
+ });
+ caption([["Landmark",ink,"dot"],["Linked entrances",sea,"dot"],["Straight-line reference",blue,"dash"]],
+  "The direction describes where a door lies relative to the landmark. The dashed line is for orientation. Follow the registered path to reach the road.");
+ $("details").innerHTML='<div class="eyebrow">Local directions</div><h2>'+safe(t.name)+'</h2><p>Previously <del>'+safe(t.previous)+'</del>. The old wording remains searchable wherever it appeared in an address.</p>'+
+  stats(fix(t.sea_m/1000)+" km","Place to coast",fix(t.lake_m/1000)+" km","Place to lake")+
+  (rec?'<h3>'+n+(n===1?' linked entrance':' linked entrances')+'</h3><select id="entry" aria-label="Choose an entrance">'+t.directions.map((r,i)=>'<option value="'+i+'" '+(entry===i?"selected":"")+'>'+safe(r.door_id)+'</option>').join("")+'</select><p><strong>'+safe(rec.label)+'</strong></p><p class="note">Earlier directions · '+safe(rec.previous)+'</p>':'<p>No current direction uses this landmark.</p>')+
+  '<p class="note">The register keeps fishing landmarks on the low coast and near lakes. Inland names describe a shed or drying racks without assuming a fishing landing.</p>';
+ link(t.place_id,rec?.door_id,"landmarks/direction_changes.csv","Get all 884 revised directions ↓");
+}
+const options=()=>mode==="market"?["Market Hall · Stall 12","Exterior ATM"]:db[mode].map((r,i)=>mode==="landmarks"?r.place+" · "+r.name:r.name+" · "+r.door_id);
+function show(){
+ series.forEach(id=>$(id).setAttribute("aria-pressed",id===mode));
+ $("choose").replaceChildren(...options().map((t,i)=>new Option(t,i,i===idx,i===idx)));
+ ({market,terraces,landmarks})[mode]();
+}
+function choose(next,number=0){
+ mode=next;
+ const count=options().length;
+ idx=((number%count)+count)%count;
+ entry=0;
+ history.replaceState(null,"","#"+mode+"/"+idx);
+ show();
+}
+matchMedia("(max-width:660px)").addEventListener("change",show);
+series.forEach(name=>$(name).onclick=()=>choose(name));
+$("choose").onchange=e=>choose(mode,+e.target.value);
+$("prev").onclick=()=>choose(mode,idx-1);
+$("next").onclick=()=>choose(mode,idx+1);
+$("details").onclick=e=>{
+ const id=e.target.id;
+ if(id==="compare")compare=!compare;
+ else if(id==="extent")full=!full;
+ else if(["dry","rainy"].includes(id))wet=id==="rainy";
+ else if(["drive","walk"].includes(id))drive=id==="drive";
+ else return;
+ show();
+ $(id).focus({preventScroll:true});
+};
+$("details").onchange=e=>{if(e.target.id==="entry"){entry=+e.target.value;show();$("entry").focus({preventScroll:true})}};
+const [name,n]=location.hash.slice(1).split("/");
+choose(series.includes(name)?name:"market",Number.isInteger(+n)?+n:0);
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+livelihood_id,household_id,place_id,door_id,person_id,person,collector_id,programme,business_id,site_id,site_role,site_door_id,source,description,receipts,work_costs,net_receipts
+L-001,HH-0000001,ST-0516,D-0516-10584,P-001,Elvessa Corgan,,,B-001,MK-001,stall,D-0516-10948,enterprise,Vegetable stall sales with costs for produce and the stall,11400,8600,2800
+L-002,HH-0000001,ST-0516,D-0516-10584,P-002,Torv Corgan,,,,,,,salary,Workshop mechanic,8200,0,8200
+L-003,HH-0000002,ST-0325,D-0325-08725,,,,,B-002,AG-001,collection,D-0325-09079,enterprise,Joint farm sales with costs for seed and collection,6400,1950,4450
+L-004,HH-0000002,ST-0325,D-0325-08725,P-006,Aurin Salvane,,,,,,,casual,Seven days of field work for a neighbouring farm,2100,0,2100
+L-005,HH-0000002,ST-0325,D-0325-08725,P-009,Nyra Salvane,P-005,CSG,,,,,grant,Child Support Grant for Nyra paid to Orra,600,0,600
+L-006,HH-0000003,ST-0739,D-0739-16230,P-010,Halvi Tellen,P-010,OAP,,BK-006,payout,D-0271-08137,pension,Old-Age Social Pension collected at Carrowen Harbour,1600,0,1600
+L-007,HH-0000004,ST-0516,D-0516-10802,P-012,Marindi Santos,,,,,,,casual,Eighteen kitchen shifts at a market café,6300,0,6300
+L-008,HH-0000005,ST-0271,D-0271-07796,P-013,Jorv Rask,,,,,,,enterprise,"Fish sales with costs for fuel, ice and landing fees",7100,4100,3000
+L-009,HH-0000005,ST-0271,D-0271-07796,P-014,Belvina Rask,,,,SC-006,work,D-0271-07654,salary,Primary school teacher,12500,0,12500
+L-010,HH-0000006,ST-0649,D-0649-14504,P-016,Delmira Tellen,,,,BK-002,work,D-0649-14862,salary,Bank teller,13800,0,13800
+L-011,HH-0000007,ST-0516,D-0516-10571,P-018,Favina Peravel,,,,,,,casual,Eleven days packing vegetables,3300,0,3300
+L-012,HH-0000008,ST-0516,D-0516-11541,P-020,Lisvena Aldaven,,,,SW-001,work,D-0516-11034,salary,District social worker,11900,0,11900
+L-013,HH-0000008,ST-0516,D-0516-11541,P-021,Orlan Aldaven,,,,PS-002,work,D-0516-11133,salary,Civil registrar,11200,0,11200
+L-014,HH-0000008,ST-0516,D-0516-11541,P-022,Aurela Aldaven,,,,HC-001,work,D-0516-10749,salary,Midwife including shift pay,14500,0,14500
+L-015,HH-0000009,ST-0238,D-0238-07070,P-023,Mirela Venn,,,B-004,,,,salary,Director’s salary from Venn Health Supplies Ltd,16000,0,16000
+L-016,HH-0000009,ST-0238,D-0238-07070,P-024,Ivo Venn,,,,,,,salary,Pharmacist’s salary from another employer,15000,0,15000

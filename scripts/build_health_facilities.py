@@ -133,9 +133,14 @@ def contains(geometry, here):
     )
 
 
+# Reproduce the published assignment before moving any illustrative symbols.
+# Demand, referrals and institutional connectivity must not drift with a redraw.
+PUBLIC = DATA / "source/services"
+
+
 def shapes(name):
     grouped = defaultdict(list)
-    source = json.loads((DATA / "country" / name).read_text(encoding="utf-8"))
+    source = json.loads((PUBLIC / name).read_text(encoding="utf-8"))
     for f in source["features"]:
         grouped[f["properties"]["settlementId"]].append(f)
     return grouped
@@ -536,7 +541,7 @@ class Network:
         """Beds, power, water and connection. Facilities on the map keep theirs."""
         known = {r["id"]: r for r in read("context/facilities.csv")}
         coverage = json.loads(
-            (DATA / "context/mobile-coverage.geojson").read_text(encoding="utf-8")
+            (PUBLIC / "mobile-coverage.geojson").read_text(encoding="utf-8")
         )["features"]
         served = self.served()
         for f in self.facilities:
@@ -623,6 +628,29 @@ def write(path, rows):
         writer.writerows(rows)
 
 
+def local_symbols(rows):
+    """Use one point per ID. Never reassign a service during a redraw."""
+    if [{k: str(v) for k, v in r.items()} for r in rows] != read(
+        "source/services/facilities.csv"
+    ):
+        raise ValueError(
+            "Published facility definitions changed. Reconcile the source before use."
+        )
+    edits = {r["id"]: r for r in read("source/services/placements.csv")}
+    for row in rows:
+        change = edits.pop(row["id"], None)
+        if not change:
+            continue
+        if row["settlementId"] != change["settlementId"] or any(
+            row[k] != change["original_" + k] for k in ("longitude", "latitude")
+        ):
+            raise ValueError("Placement does not match source " + row["id"])
+        row.update(longitude=change["longitude"], latitude=change["latitude"])
+    if edits:
+        raise ValueError(f"Unknown facility points {sorted(edits)}")
+    return rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DATA / "health")
@@ -636,7 +664,7 @@ if __name__ == "__main__":
     network.refer()
     network.date()
     links = network.catchments()
-    write(args.output / "facilities.csv", list(network.rows()))
+    write(args.output / "facilities.csv", local_symbols(list(network.rows())))
     write(args.output / "catchments.csv", links)
     write(args.output / "staffing.csv", list(network.staffing()))
     write(args.output / "infrastructure.csv", list(network.infrastructure()))

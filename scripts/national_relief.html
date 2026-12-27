@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Terrain and drainage</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b40;--teal:#026c65;--muted:#476865;--line:#cbd6cc;--paper:#fcfbf5}
+body{margin:0;color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",sans-serif;background:var(--paper)}
+header{height:64px;background:#113c40;color:#fff;display:flex;align-items:center;padding:0 28px;gap:15px}
+header strong{font:600 25px Georgia,serif;letter-spacing:-.3px}header span{font-size:13px;border-left:1px solid #678887;padding:2px 0 2px 15px;color:#c2dcd5}
+header small{margin-left:auto;color:#c2dcd5}header svg{height:34px;width:36px}
+main{display:grid;grid-template-columns:clamp(320px,28vw,390px) 1fr;height:calc(100dvh - 64px)}
+aside{padding:24px clamp(22px,2.1vw,34px);overflow:auto;border-right:1px solid var(--line);scrollbar-width:thin}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,2.3vw,34px)/1.13 Georgia,serif;letter-spacing:-1px;margin-bottom:20px}
+h2{font:normal 23px/1.24 Georgia,serif;letter-spacing:-.3px;margin:6px 0}
+label,.cap{font-weight:650;font-size:12px;letter-spacing:.035em;display:block;margin:11px 0 4px;color:#3b625f}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bbccc4;border-radius:7px;padding:8px 10px}
+select{max-width:100%;width:100%;font-weight:550;font-size:14px;min-height:40px}
+button:hover,select:hover{border-color:var(--teal);background:#eff7ef}
+:focus-visible{outline:3px solid #b86917;outline-offset:3px}
+#surface:focus-visible{outline-offset:-3px}
+p,details{font-size:13px;line-height:1.45;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row label{margin:0}input{accent-color:var(--teal);cursor:pointer}input[type=range]{width:100%;margin:8px 0}
+.toggles{display:flex;gap:20px;margin-top:3px}.toggles label{display:flex;align-items:center;gap:4px;cursor:pointer;letter-spacing:0;font-size:14px;margin:0}
+.toggles input{width:16px;height:16px;margin:0 3px 0 0}
+#measure{margin:18px 0;padding:16px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+#elevation{font-size:clamp(30px,2.6vw,41px);color:var(--teal);font-weight:650;letter-spacing:-1.6px;line-height:1.15}
+#area{font-size:18px;font-weight:650}#measure .cap{margin:0}#coordinates{margin:6px 0 14px}#upstreamNote{margin:4px 0 0;font-size:12px}
+#hint{margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin:8px 0}
+#geo{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 45% 45%,#e2efe9,#bad9dc 85%)}
+#surface{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#surface:active{cursor:grabbing}
+#geo .tools{position:absolute;top:17px;right:17px;display:grid;box-shadow:0 2px 10px #0f45471a;border-radius:8px;overflow:hidden}
+.tools button{min-width:45px;height:40px;border:none;border-radius:0;font:600 12px system-ui}
+.tools button:focus-visible{outline-offset:-3px}
+.tools button+button{border-top:1px solid #d5dfd9}
+#zoomIn,#zoomOut{font:22px system-ui}
+#compass{position:absolute;top:17px;left:17px;pointer-events:none;width:48px;height:48px}
+#key{position:absolute;left:18px;bottom:16px;width:238px;background:#fffcf0f0;border-radius:8px;box-shadow:0 2px 8px #0f454718;padding:11px 15px;font-size:12px;pointer-events:none}
+#ramp{height:9px;background:linear-gradient(to right,#ede4be,#a5c587 11%,#669f73 21%,#568a6e 33%,#b1aa73 52%,#b88964 70%,#c6a88f 83%,#f5f2db);border-radius:3px;margin:5px 0 2px}
+#scale{position:absolute;bottom:20px;right:24px;text-align:center;border:solid var(--ink);border-width:0 2px 2px;font:600 12px/1.6 system-ui;pointer-events:none;text-shadow:0 1px 3px white}
+#pins,#status{position:absolute;pointer-events:none;inset:0}
+#status{display:grid;place-items:center;text-align:center;padding:12%;font-weight:650}#status:empty{display:none}
+.pin{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);font:600 13px/1.2 "Avenir Next","Segoe UI",sans-serif;color:#102f35;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;padding:3px 6px;margin-top:-7px}
+.pin::after{content:"";position:absolute;top:calc(100% + 7px);left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:#173940;border:1.5px solid white;border-radius:50%;box-shadow:0 1px 3px #18352d66}
+.pin.peak::after{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg);background:#6b4638}
+.pin.hot{color:#fff9e6;background:#113c40;border-radius:5px;padding:5px 8px;text-shadow:none;box-shadow:0 2px 6px #14383d33;margin-top:-16px}
+.pin.hot::before{content:"";position:absolute;height:16px;top:100%;left:50%;border-left:2px solid #113c40}
+.pin.hot::after{top:calc(100% + 16px);background:#f8bf56;border:2px solid #113c40;width:8px;height:8px}
+@media(min-width:801px) and (max-height:785px){header{height:52px}main{height:calc(100dvh - 52px)}aside{padding-block:14px}h1{font-size:27px;margin-bottom:11px}label{margin-top:7px}select{min-height:36px;padding:6px 8px}#measure{padding:10px 0;margin:12px 0}}
+@media(max-width:800px){header{height:51px;gap:10px;padding:0 15px}header strong{font-size:22px}header small{font-size:11px}header span{display:none}header svg{width:29px}main{display:flex;flex-direction:column;height:auto}#geo{order:-1;height:min(105vw,60vh);min-height:330px}aside{overflow:visible;padding:18px 20px 30px;border:none}h1{font-size:27px;margin-bottom:12px}#geo .tools{top:7px;right:6px}.tools button{min-width:36px;height:34px;padding:4px}#compass{top:5px;left:4px;width:38px}#key{left:8px;bottom:8px;padding:5px 10px;width:170px;font-size:10px}#scale{right:12px;bottom:10px}.pin{font-size:11px}#measure{margin:13px 0}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="#f4d790" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 6 22 17 26 12 34 23M4 28Q10 25 17 28T32 28"/><circle cx="26" cy="5" r="2" fill="#f4d790"/></svg><strong>Solmara</strong><span>National atlas</span><small>Fictional geography &nbsp; / &nbsp; 2026.6</small></header>
+<main>
+<aside>
+<h1>Terrain and drainage</h1>
+<label for="scene">Study area</label>
+<select id="scene"><option value="national">Solmara · 100 m grid</option><option value="marindi">Marindi valley · 25 m grid</option><option value="orvan">Orvan highlands · 25 m grid</option></select>
+<label for="anchor">Inspect a place or tap the terrain</label>
+<select id="anchor"></select>
+<section id="measure" aria-live="polite">
+<span class="cap" id="sample"></span>
+<h2 id="location"></h2>
+<strong id="elevation"></strong>
+<p id="coordinates"></p>
+<div class="row"><span class="cap">Upstream area</span><strong id="area"></strong></div>
+<p id="upstreamNote">At the nearest 100 m cell, including the cell itself.</p>
+</section>
+<div class="row"><label for="exaggeration">Vertical exaggeration</label><strong id="factor"></strong></div>
+<input type="range" min="1" max="8" step=".5" value="4" id="exaggeration">
+<div class="toggles"><label><input id="water" type="checkbox" checked>Rivers &amp; lakes</label><label><input id="labels" type="checkbox" checked>Labels</label></div>
+<p id="hint">Drag to orbit. Shift-drag to pan. Scroll or pinch to zoom. Select a point to read its elevation.</p>
+<details><summary>How to read the terrain</summary>
+<p>Heights are metres above fictional mean sea level at the nearest grid centre, rounded to 0.1 m. Use 1× to view the true proportions. The scale bar measures horizontal distance across the screen. Lines on the cut faces mark 250 m intervals.</p>
+<p>The finer tiles add simulated detail. Upstream area comes from the national flow grid. Blue lines show channel paths at symbolic widths, including seasonal streams. They give no estimate of discharge or flood risk.</p>
+<p>On the focused map, arrow keys orbit and Shift with an arrow pans. Use + or − to zoom and Home to return to the initial view.</p>
+</details>
+</aside>
+<section id="geo" aria-label="Interactive relief">
+<canvas id="surface" tabindex="0" aria-label="3D relief. Arrow keys rotate, Shift and arrow keys pan." aria-describedby="hint"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<svg id="compass" viewBox="0 0 48 48" aria-label="North"><circle cx="24" cy="24" r="23" fill="#fcfbf5" opacity=".8"/><g id="north"><text x="24" y="13" text-anchor="middle" fill="#113c40" font-weight="700" font-size="11">N</text><path d="M24 15 18 36 24 31 30 36Z" fill="#123b40"/><path d="M24 15 24 31 30 36Z" fill="#ba824c"/></g></svg>
+<div class="tools">
+<button id="zoomIn" aria-label="Zoom in">+</button>
+<button id="zoomOut" aria-label="Zoom out">−</button>
+<button id="top" aria-label="View from above, north up">Top</button>
+<button id="home" aria-label="Reset view">Reset</button>
+</div>
+<div id="key"><b>Elevation · m</b><div id="ramp"></div><div class="row"><span>0</span><span>1,000</span><span>2,000</span><span>3,000</span></div></div>
+<div id="scale"></div>
+<div id="status" role="status">Preparing the terrain…</div>
+</section>
+</main>
+<script id="grids" type="application/json">%%GRIDS%%</script>
+<!-- %%LICENSE%% -->
+<script>%%THREE%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const grids=JSON.parse($("grids").textContent);
+const canvas=$("surface"), scene=new THREE.Scene(), camera=new THREE.OrthographicCamera(-1,1,1,-1,1,800000);
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const fmt=(n,d=0)=>n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pi=Math.PI;
+let tile,renderer,mesh,skirt,selected,width,height,yaw,pitch,zoom,span,frame,timer;
+const target=new THREE.Vector3();
+
+async function unpack(encoded,ArrayType) {
+  const binary=atob(encoded),raw=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)raw[i]=binary.charCodeAt(i);
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return new ArrayType(await new Response(stream).arrayBuffer());
+}
+
+function palette(){
+  const stops=[[0,237,228,190],[90,218,224,171],[340,165,197,135],[640,102,159,115],[1000,86,138,110],[1550,177,170,115],[2100,184,137,100],[2500,198,168,143],[3000,245,242,219]];
+  const lut=new Uint8Array(3001*3);
+  for(let m=0,k=1;m<=3000;m++){
+    if(m>stops[k][0]) k++;
+    const a=stops[k-1], b=stops[k], t=(m-a[0])/(b[0]-a[0]);
+    for(let i=0;i<3;i++) lut[3*m+i]=a[i+1]*(1-t)+b[i+1]*t;
+  }
+  return lut;
+}
+const lut=palette();
+
+// Retain one vertex at each native grid centre. During motion only the index
+// stride changes. The full hillshade and river texture stay in register.
+function terrain(t){
+  const {size:n,step,z}=t, half=(n-1)/2;
+  const pos=new Float32Array(n*n*3), uv=new Float32Array(n*n*2), tint=new Uint8ClampedArray(n*n*4);
+  for(let y=0,i=0;y<n;y++) for(let x=0;x<n;x++,i++){
+    pos[3*i]=(x-half)*step;pos[3*i+1]=z[i];pos[3*i+2]=(y-half)*step;
+    uv[2*i]=(x+.5)/n;uv[2*i+1]=(y+.5)/n;
+    if(!z[i]) continue;
+    const dx=((x<n-1?z[i+1]:z[i])-(x>0?z[i-1]:z[i]))/(step*2);
+    const dy=((z[i+n]??z[i])-(z[i-n]??z[i]))/(step*2);
+    const slope=dx*dx+dy*dy;
+    const illumination=(.58+1.6*dx+1.3*dy)/Math.sqrt(1+6.25*slope);
+    const shade=clamp(102*(illumination-.58),-98,45);
+    const c=3*Math.round(z[i]);
+    tint[4*i]=lut[c]+shade;tint[4*i+1]=lut[c+1]+shade;tint[4*i+2]=lut[c+2]+.83*shade;tint[4*i+3]=255;
+  }
+  t.tint=new Uint8Array(tint.buffer);
+  const texture=new THREE.DataTexture(t.tint.slice(),n,n);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  geometry.setAttribute("uv",new THREE.BufferAttribute(uv,2));
+  function indices(d){
+    const data=new Uint32Array(6*((n-1)/d)**2);
+    let at=0;
+    for(let y=0;y<n-d;y+=d) for(let x=0;x<n-d;x+=d){
+      const a=y*n+x,b=a+d,c=a+d*n,e=c+d;
+      if(!(z[a]||z[b]||z[c]||z[e])) continue;
+      data[at++]=a;data[at++]=c;data[at++]=b;
+      data[at++]=b;data[at++]=c;data[at++]=e;
+    }
+    return new THREE.BufferAttribute(data.slice(0,at),1);
+  }
+  const full=indices(1);
+  geometry.setIndex(full);
+  const surface=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:texture,alphaTest:.47}));
+  surface.userData={full,preview:indices(n>500?4:2)};
+  return surface;
+}
+
+function paintWater(){
+  const {size:n,tint,mask}=tile, texture=mesh.material.map, rgba=texture.image.data;
+  rgba.set(tint);
+  if($("water").checked){
+    // Widen the symbol without changing the sampled channel cells.
+    function blue(i,mix,lake){
+      if(!tint[i*4+3]) return;
+      rgba[4*i]=tint[4*i]*(1-mix)+(lake?56:27)*mix;
+      rgba[4*i+1]=tint[4*i+1]*(1-mix)+(lake?157:136)*mix;
+      rgba[4*i+2]=tint[4*i+2]*(1-mix)+(lake?183:177)*mix;
+    }
+    for(let i=0;i<mask.length;i++) if(mask[i]===1){
+      for(const d of [1,-1,n,-n]) if(!mask[i+d] && (Math.abs(d)>1 || Math.floor((i+d)/n)===Math.floor(i/n)))
+        blue(i+d,n>500 ? .44 : .18,false);
+    }
+    for(let i=0;i<mask.length;i++) if(mask[i]) blue(i,1,mask[i]===2);
+  }
+  texture.needsUpdate=true;
+  redraw();
+}
+
+// A cut face on the local tiles distinguishes their boundaries from coasts.
+function cutFaces(t) {
+  const {size:n,step,z}=t, p=[],uv=[], h=(n-1)/2;
+  for(let i=0;i<n-1;i++){
+    for(const [x,y,dx,dy] of [[i,0,1,0],[i,n-1,1,0],[0,i,0,1],[n-1,i,0,1]]){
+      const a=y*n+x,b=a+dy*n+dx;
+      const u=(x-h)*step,v=(y-h)*step,s=u+dx*step,r=v+dy*step;
+      p.push(u,0,v,u,z[a],v,s,0,r,s,0,r,u,z[a],v,s,z[b],r);
+      for(const metres of [0,z[a],0,0,z[a],z[b]])uv.push(dx,(metres+.5)/3001);
+    }
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3));
+  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  // Sample the face tint by true elevation, independent of exaggeration.
+  const rgba=new Uint8Array(3001*4);
+  for(let m=0;m<=3000;m++){
+    const line=m>15 && Math.abs(m-250*Math.round(m/250))<=5 ? 46 : 0;
+    const light=Math.min(60,m*.045)+line;
+    rgba.set([108+light,89+light,72+light,255],4*m);
+  }
+  const map=new THREE.DataTexture(rgba,1,3001);
+  map.colorSpace=THREE.SRGBColorSpace;
+  map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps=true;map.needsUpdate=true;
+  return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}));
+}
+function vertex([x,y]) {
+  const {size:n,step,z}=tile;
+  return new THREE.Vector3((x-(n-1)/2)*step,z[y*n+x]*mesh.scale.y,(y-(n-1)/2)*step);
+}
+function inspect(key,xy){
+  selected=key?{...tile.anchors[key],key}:{name:"Selected point",xy,key:""};
+  $("anchor").value=key;
+  const {size:n,gt,z,mask,offset}=tile, [x,y]=selected.xy, i=y*n+x;
+  const c=offset?offset[0]+Math.round(x/4):x, r=offset?offset[1]+Math.round(y/4):y;
+  const area=grids.national.upstream[r*grids.national.size+c]/100;
+  const lon=gt[0]+(x+.5)*gt[1],lat=gt[3]+(y+.5)*gt[5];
+  $("location").textContent=selected.name;
+  $("sample").textContent=["Land","Channel","Lake"][mask[i]]+" · "+tile.step+" m grid"+(key?" · "+key:"");
+  $("elevation").textContent=fmt(z[i],1)+" m";
+  $("area").textContent=area?fmt(area,2)+" km²":"Offshore cell";
+  $("coordinates").textContent=fmt(Math.abs(lat),5)+"° S  ·  "+fmt(lon,5)+"° E";
+  redraw();
+}
+function pick(x,y){
+  const rect=canvas.getBoundingClientRect();
+  const ray=new THREE.Raycaster();
+  ray.setFromCamera({x:2*(x-rect.left)/width-1,y:1-2*(y-rect.top)/height},camera);
+  const {size:n,step,z}=tile, half=(n-1)/2;
+  for(const hit of ray.intersectObject(mesh,false)){
+    const c=Math.round(hit.point.x/step+half),r=Math.round(hit.point.z/step+half);
+    if(z[r*n+c]){inspect("",[c,r]);break}
+  }
+}
+function labels(){
+  const pins=$("pins");
+  pins.replaceChildren();
+  if(!$("labels").checked) return;
+  const boxes=[[width-81,0,width,186],[0,0,70,72],[0,height-90,260,height],[width-150,height-48,width,height]];
+  const compact=width<530, limit=compact?5:12;
+  for(const p of [selected,...tile.ranked]){
+    if(p!==selected&&(p.key===selected.key || !p.rank || (p.key.startsWith("LK-")&&!$("water").checked))) continue;
+    const pos=vertex(p.xy).project(camera);
+    const x=(pos.x+1)*width/2,y=(1-pos.y)*height/2;
+    const hot=p===selected, peak=p.key.startsWith("SUM-");
+    const text=hot?p.name:peak?fmt(tile.z[p.xy[1]*tile.size+p.xy[0]])+" m":p.name;
+    const w=10+text.length*(compact?3.2:3.85);
+    if(x<w||x>width-w||y<(hot?46:32)||y>height-8) continue;
+    if(!hot&&boxes.some(([l,t,r,b])=>x+w>l&&x-w<r&&y+8>t&&y-32<b))continue;
+    const label=document.createElement("span");
+    label.className="pin"+(hot?" hot":peak?" peak":"");
+    label.style.left=x+"px";label.style.top=y+"px";
+    label.textContent=text;
+    pins.append(label);
+    boxes.push([x-w-10,y-(hot?52:35),x+w+10,y+11]);
+    if(pins.childElementCount>=limit)break;
+  }
+}
+
+// Fit the projected high ground as well as the cut faces. A flat rectangle
+// alone clips the far ridges when the vertical exaggeration increases.
+function fitTile(factor){
+  const {size:n,z,step}=tile, half=(n-1)/2;
+  const right=(Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw)))*half*step;
+  const low=-right*Math.sin(pitch);
+  let high=-low;
+  const dx=-step*Math.sin(yaw)*Math.sin(pitch), dy=-step*Math.cos(yaw)*Math.sin(pitch);
+  const vertical=factor*Math.cos(pitch);
+  for(let y=0;y<n;y+=4)for(let x=0;x<n;x+=4){
+    high=Math.max(high,(x-half)*dx+(y-half)*dy+z[y*n+x]*vertical);
+  }
+  const metresPerPixel=1.09*Math.max(2*right/width,(high-low)/height);
+  return {metresPerPixel,middle:(high+low)/2};
+}
+function draw(){
+  frame=0;
+  if(!mesh||!width||!height)return;
+  const factor=Number($("exaggeration").value);
+  mesh.scale.y=factor;
+  if(skirt) skirt.scale.y=factor;
+  $("factor").textContent=factor+"×";
+  const extent=(tile.size-1)*tile.step;
+  const fit=tile.offset?fitTile(factor):{
+    metresPerPixel:Math.max(extent*1.02/width,extent*(Math.sin(pitch)+.07)/height),middle:0
+  };
+  span=fit.metresPerPixel/zoom;
+  camera.left=-span*width/2;camera.right=-camera.left;
+  const offset=target.y===0 ? fit.middle : 0;
+  camera.top=offset+span*height/2;camera.bottom=offset-span*height/2;
+  camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+  camera.position.multiplyScalar(300000).add(target);
+  camera.up.set(-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),-Math.cos(yaw)*Math.sin(pitch));
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+  renderer.render(scene,camera);
+  labels();
+  const bearing=Math.atan2(Math.sin(yaw),Math.cos(yaw)*Math.sin(pitch));
+  $("north").setAttribute("transform","rotate("+(bearing*180/pi)+" 24 24)");
+  const distance=span*(width<500?95:125), unit=10**Math.floor(Math.log10(distance));
+  const size=unit*(distance/unit>=5?5:distance/unit>=2?2:1);
+  $("scale").style.width=(size/span)+"px";
+  $("scale").textContent=size>=1000?size/1000+" km":size+" m";
+  if(mesh.geometry.index===mesh.userData.full)canvas.dataset.scene=$("scene").value;
+}
+function redraw(moving=false){
+  if(moving&&mesh){
+    mesh.geometry.setIndex(mesh.userData.preview);
+    clearTimeout(timer);
+    timer=setTimeout(()=>{mesh.geometry.setIndex(mesh.userData.full);redraw()},130);
+  }
+  if(!frame)frame=requestAnimationFrame(draw);
+}
+function resize(){
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  renderer.setSize(width,height,false);
+  redraw();
+}
+function reset(top=false){
+  yaw=top?0:tile.offset?-.22:-.13;
+  pitch=top?pi/2:tile.offset ? .66 : .79;
+  target.set(0,tile.offset?0:1000,0);
+  zoom=1;
+  redraw();
+}
+function switchScene(){
+  delete canvas.dataset.scene;
+  clearTimeout(timer);
+  if(mesh){
+    scene.remove(mesh);
+    mesh.geometry.dispose();mesh.material.map.dispose();mesh.material.dispose();
+    if(skirt){scene.remove(skirt);skirt.geometry.dispose();skirt.material.map.dispose();skirt.material.dispose()}
+    delete tile.tint;
+  }
+  tile=grids[$("scene").value];
+  mesh=terrain(tile);scene.add(mesh);
+  skirt=tile.offset?cutFaces(tile):null;
+  if(skirt)scene.add(skirt);
+  $("exaggeration").value=tile.offset?2:4;
+  mesh.scale.y=Number($("exaggeration").value);
+  const anchor=$("anchor");
+  anchor.replaceChildren(new Option("Selected point",""));
+  anchor.options[0].disabled=true;
+  tile.ranked=Object.entries(tile.anchors).map(([key,v])=>({key,...v}));
+  for(const p of tile.ranked.sort((a,b)=>a.name.localeCompare(b.name,"en")))
+    anchor.add(new Option(p.name+" · "+p.key,p.key));
+  tile.ranked.sort((a,b)=>b.rank-a.rank);
+  inspect(tile.focus);
+  paintWater();
+  reset();
+}
+function orbit(dx,dy){
+  yaw-=dx*.008;
+  pitch=clamp(pitch+dy*.006,.16,pi/2);
+  redraw(true);
+}
+function pan(dx,dy){
+  const bound=(tile.size-1)*tile.step/2;
+  target.x=clamp(target.x-span*(dx*Math.cos(yaw)+dy*Math.sin(yaw)/Math.sin(pitch)),-bound,bound);
+  target.z=clamp(target.z-span*(-dx*Math.sin(yaw)+dy*Math.cos(yaw)/Math.sin(pitch)),-bound,bound);
+  redraw(true);
+}
+function magnify(k){
+  zoom=clamp(zoom*k,.55,tile.offset?10:32);
+  redraw(true);
+}
+function events(){
+  $("scene").onchange=switchScene;
+  $("anchor").onchange=e=>{
+    inspect(e.target.value);
+    const pt=vertex(selected.xy);
+    if(zoom>1.3)target.copy(pt);else reset();
+  };
+  $("home").onclick=()=>reset();
+  $("top").onclick=()=>reset(true);
+  $("exaggeration").oninput=()=>redraw(true);
+  $("labels").onchange=labels;
+  $("water").onchange=paintWater;
+  $("zoomIn").onclick=()=>magnify(1.35);
+  $("zoomOut").onclick=()=>magnify(1/1.35);
+  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-150,150)*.0025))};
+  canvas.onkeydown=e=>{
+    const action=e.shiftKey?pan:orbit;
+    const keys={ArrowUp:()=>action(0,30),ArrowDown:()=>action(0,-30),ArrowLeft:()=>action(30,0),
+      ArrowRight:()=>action(-30,0),Home:()=>reset(),"+":()=>magnify(1.35),"=":()=>magnify(1.35),"-":()=>magnify(1/1.35)};
+    if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
+  };
+  const drag=new Map();
+  let moved;
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    drag.set(e.pointerId,[e.clientX,e.clientY]);
+    moved=drag.size>1?10:0;
+  };
+  canvas.onpointermove=e=>{
+    if(!drag.has(e.pointerId))return;
+    const [x,y]=drag.get(e.pointerId),dx=e.clientX-x,dy=e.clientY-y;
+    moved+=Math.hypot(dx,dy);
+    if(drag.size===2){
+      const [u,v]=Array.from(drag.entries()).find(([id])=>id!==e.pointerId)[1];
+      magnify(Math.hypot(u-e.clientX,v-e.clientY)/Math.max(1,Math.hypot(u-x,v-y)));
+      pan(dx/2,dy/2);
+    }else if(moved>4)(e.shiftKey||e.buttons===2?pan:orbit)(dx,dy);
+    drag.set(e.pointerId,[e.clientX,e.clientY]);
+  };
+  canvas.onpointerup=e=>{
+    drag.delete(e.pointerId);
+    if(moved<=4&&e.button===0)pick(e.clientX,e.clientY);
+  };
+  canvas.oncontextmenu=e=>e.preventDefault();
+  canvas.onpointercancel=e=>drag.delete(e.pointerId);
+  new ResizeObserver(resize).observe(canvas);
+}
+async function start(){
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  for(const t of Object.values(grids)){
+    t.z=await unpack(t.height,Float32Array);
+    t.mask=await unpack(t.water,Uint8Array);
+    if(t.area)t.upstream=await unpack(t.area,Uint32Array);
+  }
+  events();
+  switchScene();
+  resize();
+  $("status").textContent="";
+}
+start().catch(e=>{
+  $("status").textContent="The terrain could not be displayed. Open this file in a current browser with WebGL 2 and built-in decompression.";
+  console.error(e);
+});
+</script>
+</body>
+</html>

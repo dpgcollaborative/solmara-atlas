@@ -1,0 +1,119 @@
+{
+  "trackedEntityTypes": [
+    {
+      "id": "Sf1f899945e",
+      "code": "XS_PARTICIPANT",
+      "name": "Solmara demo participant",
+      "shortName": "Solmara demo participant"
+    }
+  ],
+  "dataElements": [
+    {
+      "id": "S4df61fc289",
+      "code": "XS_ENCOUNTER",
+      "name": "Solmara exercise reference",
+      "shortName": "Solmara exercise reference",
+      "domainType": "TRACKER",
+      "valueType": "TEXT",
+      "aggregationType": "NONE"
+    }
+  ],
+  "programs": [
+    {
+      "id": "S746d4a5137",
+      "code": "XS_CARE",
+      "name": "Solmara maternal and child care",
+      "shortName": "Solmara maternal and child care",
+      "programType": "WITH_REGISTRATION",
+      "trackedEntityType": {
+        "id": "Sf1f899945e"
+      },
+      "accessLevel": "CLOSED",
+      "onlyEnrollOnce": true,
+      "organisationUnits": [
+        {
+          "id": "S235bff630b"
+        },
+        {
+          "id": "S80e815435e"
+        }
+      ],
+      "programStages": [
+        {
+          "id": "S3c540e8833"
+        },
+        {
+          "id": "S1740f3c9b8"
+        },
+        {
+          "id": "Sf1bf625d73"
+        }
+      ]
+    }
+  ],
+  "programStages": [
+    {
+      "id": "S3c540e8833",
+      "code": "XS_ANTENATAL",
+      "name": "Solmara Antenatal visit",
+      "shortName": "Solmara Antenatal visit",
+      "program": {
+        "id": "S746d4a5137"
+      },
+      "sortOrder": 1,
+      "repeatable": false,
+      "autoGenerateEvent": false,
+      "minDaysFromStart": 0,
+      "programStageDataElements": [
+        {
+          "dataElement": {
+            "id": "S4df61fc289"
+          },
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "id": "S1740f3c9b8",
+      "code": "XS_BIRTH",
+      "name": "Solmara Delivery",
+      "shortName": "Solmara Delivery",
+      "program": {
+        "id": "S746d4a5137"
+      },
+      "sortOrder": 2,
+      "repeatable": false,
+      "autoGenerateEvent": false,
+      "minDaysFromStart": 0,
+      "programStageDataElements": [
+        {
+          "dataElement": {
+            "id": "S4df61fc289"
+          },
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "id": "Sf1bf625d73",
+      "code": "XS_VISIT",
+      "name": "Solmara Six-week vaccination visit",
+      "shortName": "Solmara Six-week vaccination visit",
+      "program": {
+        "id": "S746d4a5137"
+      },
+      "sortOrder": 3,
+      "repeatable": false,
+      "autoGenerateEvent": false,
+      "minDaysFromStart": 0,
+      "programStageDataElements": [
+        {
+          "dataElement": {
+            "id": "S4df61fc289"
+          },
+          "sortOrder": 1
+        }
+      ]
+    }
+  ]
+}

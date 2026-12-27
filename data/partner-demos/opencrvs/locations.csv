@@ -1,0 +1,284 @@
+id,name,partOf,locationType
+CR-002,Brenholm Quay Civil Registration Office,Location/XS-010302,CRVS_OFFICE
+CR-003,Velcor Civil Registration Office,Location/XS-020302,CRVS_OFFICE
+CR-004,South Cape Civil Registration Office,Location/XS-030203,CRVS_OFFICE
+CR-005,Vestrel Civil Registration Office,Location/XS-040303,CRVS_OFFICE
+CR-006,Ovasse Civil Registration Office,Location/XS-010202,CRVS_OFFICE
+CR-007,Strenga Civil Registration Office,Location/XS-020202,CRVS_OFFICE
+CR-008,Varen Civil Registration Office,Location/XS-020201,CRVS_OFFICE
+CR-009,Cala Harbour Civil Registration Office,Location/XS-030307,CRVS_OFFICE
+CR-010,Vellano Civil Registration Office,Location/XS-040104,CRVS_OFFICE
+CR-011,Dormela Civil Registration Office,Location/XS-040106,CRVS_OFFICE
+CR-012,Rivesa Civil Registration Office,Location/XS-040204,CRVS_OFFICE
+CR-013,Rava Civil Registration Office,Location/XS-040204,CRVS_OFFICE
+CR-014,Torreval Civil Registration Office,Location/XS-040201,CRVS_OFFICE
+CR-015,Esmera Civil Registration Office,Location/XS-040203,CRVS_OFFICE
+CR-016,Onvera Civil Registration Office,Location/XS-040302,CRVS_OFFICE
+HC-001,Marindi Community Health Centre,Location/XS-020205,HEALTH_FACILITY
+HC-002,Ketterin Health Centre,Location/XS-010101,HEALTH_FACILITY
+HF-001,Navaro National Referral Hospital,Location/XS-040204,HEALTH_FACILITY
+HF-002,Marindi District Hospital,Location/XS-020205,HEALTH_FACILITY
+HF-003,Mero Quay District Hospital,Location/XS-010201,HEALTH_FACILITY
+HF-004,Carrowen District Hospital,Location/XS-030303,HEALTH_FACILITY
+HF-005,Eastmere Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-006,Lydessa Health Centre,Location/XS-030101,HEALTH_FACILITY
+HF-007,South Cape Health Centre,Location/XS-030203,HEALTH_FACILITY
+HF-008,Velcor District Hospital,Location/XS-020302,HEALTH_FACILITY
+HF-009,Salvet Quay Health Centre,Location/XS-020102,HEALTH_FACILITY
+HF-010,Ridgegate Nursing Station,Location/XS-010301,HEALTH_FACILITY
+HF-011,Nor Nursing Station,Location/XS-020101,HEALTH_FACILITY
+HF-012,Pyr Nursing Station,Location/XS-030310,HEALTH_FACILITY
+HF-013,Vestrel Health Centre,Location/XS-040303,HEALTH_FACILITY
+HF-014,Falyr Health Centre,Location/XS-010102,HEALTH_FACILITY
+HF-015,Balna Nursing Station,Location/XS-010101,HEALTH_FACILITY
+HF-016,Ulmor Nursing Station,Location/XS-010101,HEALTH_FACILITY
+HF-017,Grenem Nursing Station,Location/XS-010102,HEALTH_FACILITY
+HF-018,Havga Nursing Station,Location/XS-010102,HEALTH_FACILITY
+HF-019,Nesna Nursing Station,Location/XS-010102,HEALTH_FACILITY
+HF-020,Mero Quay Cistern Square Health Centre,Location/XS-010201,HEALTH_FACILITY
+HF-021,Mero Quay Health Centre,Location/XS-010201,HEALTH_FACILITY
+HF-022,Mero Quay Schoolhouse Health Centre,Location/XS-010201,HEALTH_FACILITY
+HF-023,Ovasse Coopers Health Centre,Location/XS-010202,HEALTH_FACILITY
+HF-024,Ovasse Health Centre,Location/XS-010202,HEALTH_FACILITY
+HF-025,Calvera Health Centre,Location/XS-010203,HEALTH_FACILITY
+HF-026,Lindara Health Centre,Location/XS-010204,HEALTH_FACILITY
+HF-027,Sivano Nursing Station,Location/XS-010201,HEALTH_FACILITY
+HF-028,Felo Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-029,Hesan Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-030,Lodor Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-031,Montora Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-032,Nerindi Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-033,Sivina Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-034,Tamek Nursing Station,Location/XS-010202,HEALTH_FACILITY
+HF-035,Balga Nursing Station,Location/XS-010203,HEALTH_FACILITY
+HF-036,Leveta Nursing Station,Location/XS-010203,HEALTH_FACILITY
+HF-037,Edga Nursing Station,Location/XS-010204,HEALTH_FACILITY
+HF-038,Grenan Nursing Station,Location/XS-010204,HEALTH_FACILITY
+HF-039,Brenholm Quay Fountain Health Centre,Location/XS-010302,HEALTH_FACILITY
+HF-040,Brenholm Quay Health Centre,Location/XS-010302,HEALTH_FACILITY
+HF-041,Brenholm Quay Lantern Street Health Centre,Location/XS-010302,HEALTH_FACILITY
+HF-042,Ormem Health Centre,Location/XS-010303,HEALTH_FACILITY
+HF-043,Sorva Health Centre,Location/XS-010303,HEALTH_FACILITY
+HF-044,Belina Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-045,Corur Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-046,Edva Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-047,Lunera Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-048,Ormor Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-049,Seresa Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-050,Serora Nursing Station,Location/XS-010302,HEALTH_FACILITY
+HF-051,Corek Nursing Station,Location/XS-010303,HEALTH_FACILITY
+HF-052,Muryr Nursing Station,Location/XS-010303,HEALTH_FACILITY
+HF-053,Selora Nursing Station,Location/XS-010303,HEALTH_FACILITY
+HF-054,Serindi Nursing Station,Location/XS-010303,HEALTH_FACILITY
+HF-055,Fenyr Nursing Station,Location/XS-010304,HEALTH_FACILITY
+HF-056,Salvet District Hospital,Location/XS-020102,HEALTH_FACILITY
+HF-057,Salvet Quay Cinnamon Health Centre,Location/XS-020102,HEALTH_FACILITY
+HF-058,Salvet Quay Lantern Street Health Centre,Location/XS-020102,HEALTH_FACILITY
+HF-059,Salvet Quay Tamarind Health Centre,Location/XS-020102,HEALTH_FACILITY
+HF-060,Vandora Health Centre,Location/XS-020103,HEALTH_FACILITY
+HF-061,Ravessa Health Centre,Location/XS-020104,HEALTH_FACILITY
+HF-062,Belano Nursing Station,Location/XS-020101,HEALTH_FACILITY
+HF-063,Balan Nursing Station,Location/XS-020102,HEALTH_FACILITY
+HF-064,Vanel Nursing Station,Location/XS-020102,HEALTH_FACILITY
+HF-065,Linano Nursing Station,Location/XS-020103,HEALTH_FACILITY
+HF-066,Savale Nursing Station,Location/XS-020104,HEALTH_FACILITY
+HF-067,Talano Nursing Station,Location/XS-020104,HEALTH_FACILITY
+HF-068,Lesmara Nursing Station,Location/XS-020105,HEALTH_FACILITY
+HF-069,Vescano Nursing Station,Location/XS-020106,HEALTH_FACILITY
+HF-070,Edor Nursing Station,Location/XS-020107,HEALTH_FACILITY
+HF-071,Solina Nursing Station,Location/XS-020107,HEALTH_FACILITY
+HF-072,Verora Nursing Station,Location/XS-020107,HEALTH_FACILITY
+HF-073,Varen Hospital,Location/XS-020201,HEALTH_FACILITY
+HF-074,Varen Cistern Square Health Centre,Location/XS-020201,HEALTH_FACILITY
+HF-075,Varen Health Centre,Location/XS-020201,HEALTH_FACILITY
+HF-076,Varen Orchard Health Centre,Location/XS-020201,HEALTH_FACILITY
+HF-077,Strenga Bellfield Health Centre,Location/XS-020202,HEALTH_FACILITY
+HF-078,Strenga Health Centre,Location/XS-020202,HEALTH_FACILITY
+HF-079,Strenga Long Wall Health Centre,Location/XS-020202,HEALTH_FACILITY
+HF-080,Marindi Copper Gate Health Centre,Location/XS-020205,HEALTH_FACILITY
+HF-081,Marindi Mill Lane Health Centre,Location/XS-020205,HEALTH_FACILITY
+HF-082,Marindi Pepper Lane Health Centre,Location/XS-020205,HEALTH_FACILITY
+HF-083,Marindi Schoolhouse Health Centre,Location/XS-020205,HEALTH_FACILITY
+HF-084,Davesa Health Centre,Location/XS-020206,HEALTH_FACILITY
+HF-085,Odrena Health Centre,Location/XS-020207,HEALTH_FACILITY
+HF-086,Arindel Health Centre,Location/XS-020208,HEALTH_FACILITY
+HF-087,Riveta Nursing Station,Location/XS-020201,HEALTH_FACILITY
+HF-088,Selale Nursing Station,Location/XS-020201,HEALTH_FACILITY
+HF-089,Valera Nursing Station,Location/XS-020201,HEALTH_FACILITY
+HF-090,Alvara Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-091,Estora Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-092,Fiorindi Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-093,Hesem Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-094,Nerale Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-095,Vescale Nursing Station,Location/XS-020202,HEALTH_FACILITY
+HF-096,Talmera Nursing Station,Location/XS-020203,HEALTH_FACILITY
+HF-097,Solvena Nursing Station,Location/XS-020204,HEALTH_FACILITY
+HF-098,Davano Nursing Station,Location/XS-020205,HEALTH_FACILITY
+HF-099,Falga Nursing Station,Location/XS-020205,HEALTH_FACILITY
+HF-100,Fioresa Nursing Station,Location/XS-020206,HEALTH_FACILITY
+HF-101,Levina Nursing Station,Location/XS-020206,HEALTH_FACILITY
+HF-102,Grenga Nursing Station,Location/XS-020208,HEALTH_FACILITY
+HF-103,Nerina Nursing Station,Location/XS-020208,HEALTH_FACILITY
+HF-104,Solindi Nursing Station,Location/XS-020208,HEALTH_FACILITY
+HF-105,Belmaro Health Centre,Location/XS-020301,HEALTH_FACILITY
+HF-106,Velcor Almond Walk Health Centre,Location/XS-020302,HEALTH_FACILITY
+HF-107,Velcor Fountain Health Centre,Location/XS-020302,HEALTH_FACILITY
+HF-108,Velcor Health Centre,Location/XS-020302,HEALTH_FACILITY
+HF-109,Velcor Ropewalk Health Centre,Location/XS-020302,HEALTH_FACILITY
+HF-110,Velcor Weavers Row Health Centre,Location/XS-020302,HEALTH_FACILITY
+HF-111,Meriso Health Centre,Location/XS-020303,HEALTH_FACILITY
+HF-112,Balek Nursing Station,Location/XS-020301,HEALTH_FACILITY
+HF-113,Kelan Nursing Station,Location/XS-020301,HEALTH_FACILITY
+HF-114,Kerek Nursing Station,Location/XS-020301,HEALTH_FACILITY
+HF-115,Yorna Nursing Station,Location/XS-020301,HEALTH_FACILITY
+HF-116,Holur Nursing Station,Location/XS-020302,HEALTH_FACILITY
+HF-117,Renva Nursing Station,Location/XS-020302,HEALTH_FACILITY
+HF-118,Tesale Nursing Station,Location/XS-020302,HEALTH_FACILITY
+HF-119,Torna Nursing Station,Location/XS-020302,HEALTH_FACILITY
+HF-120,Lodem Nursing Station,Location/XS-020303,HEALTH_FACILITY
+HF-121,Mogva Nursing Station,Location/XS-020303,HEALTH_FACILITY
+HF-122,Telor Nursing Station,Location/XS-020303,HEALTH_FACILITY
+HF-123,Lunaro Nursing Station,Location/XS-020304,HEALTH_FACILITY
+HF-124,Lydessa District Hospital,Location/XS-030101,HEALTH_FACILITY
+HF-125,Lydessa Long Wall Health Centre,Location/XS-030101,HEALTH_FACILITY
+HF-126,Lydessa Orchard Health Centre,Location/XS-030101,HEALTH_FACILITY
+HF-127,Lydessa Schoolhouse Health Centre,Location/XS-030101,HEALTH_FACILITY
+HF-128,Osnor Health Centre,Location/XS-030102,HEALTH_FACILITY
+HF-129,Turga Health Centre,Location/XS-030104,HEALTH_FACILITY
+HF-130,Dunan Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-131,Dunyr Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-132,Hesga Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-133,Lurva Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-134,Rudva Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-135,Sivera Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-136,Yorek Nursing Station,Location/XS-030101,HEALTH_FACILITY
+HF-137,Mirem Nursing Station,Location/XS-030102,HEALTH_FACILITY
+HF-138,Kelyr Nursing Station,Location/XS-030103,HEALTH_FACILITY
+HF-139,Toryr Nursing Station,Location/XS-030103,HEALTH_FACILITY
+HF-140,Dolva Nursing Station,Location/XS-030104,HEALTH_FACILITY
+HF-141,Talora Nursing Station,Location/XS-030104,HEALTH_FACILITY
+HF-142,Ulmek Nursing Station,Location/XS-030105,HEALTH_FACILITY
+HF-143,Orivale District Hospital,Location/XS-030202,HEALTH_FACILITY
+HF-144,Orivale Cistern Square Health Centre,Location/XS-030202,HEALTH_FACILITY
+HF-145,Orivale Health Centre,Location/XS-030202,HEALTH_FACILITY
+HF-146,South Cape Pepper Lane Health Centre,Location/XS-030203,HEALTH_FACILITY
+HF-147,South Cape Ropewalk Health Centre,Location/XS-030203,HEALTH_FACILITY
+HF-148,South Cape Schoolhouse Health Centre,Location/XS-030203,HEALTH_FACILITY
+HF-149,Mirga Health Centre,Location/XS-030204,HEALTH_FACILITY
+HF-150,Sarga Nursing Station,Location/XS-030201,HEALTH_FACILITY
+HF-151,Savindi Nursing Station,Location/XS-030201,HEALTH_FACILITY
+HF-152,Edan Nursing Station,Location/XS-030202,HEALTH_FACILITY
+HF-153,Felen Nursing Station,Location/XS-030202,HEALTH_FACILITY
+HF-154,Kerur Nursing Station,Location/XS-030202,HEALTH_FACILITY
+HF-155,Ulmyr Nursing Station,Location/XS-030202,HEALTH_FACILITY
+HF-156,Osem Nursing Station,Location/XS-030203,HEALTH_FACILITY
+HF-157,Taryr Nursing Station,Location/XS-030203,HEALTH_FACILITY
+HF-158,Belora Nursing Station,Location/XS-030204,HEALTH_FACILITY
+HF-159,Esteta Nursing Station,Location/XS-030204,HEALTH_FACILITY
+HF-160,Falna Nursing Station,Location/XS-030204,HEALTH_FACILITY
+HF-161,Sutan Nursing Station,Location/XS-030204,HEALTH_FACILITY
+HF-162,Murek Nursing Station,Location/XS-030205,HEALTH_FACILITY
+HF-163,Turor Nursing Station,Location/XS-030205,HEALTH_FACILITY
+HF-164,Carrowen Harbour Bellfield Health Centre,Location/XS-030303,HEALTH_FACILITY
+HF-165,Carrowen Harbour Health Centre,Location/XS-030303,HEALTH_FACILITY
+HF-166,Carrowen Harbour Lantern Street Health Centre,Location/XS-030303,HEALTH_FACILITY
+HF-167,Carrowen Harbour Pepper Lane Health Centre,Location/XS-030303,HEALTH_FACILITY
+HF-168,Carrowen Harbour Ropewalk Health Centre,Location/XS-030303,HEALTH_FACILITY
+HF-169,Telga Health Centre,Location/XS-030304,HEALTH_FACILITY
+HF-170,Cala Harbour Health Centre,Location/XS-030307,HEALTH_FACILITY
+HF-171,Corga Health Centre,Location/XS-030309,HEALTH_FACILITY
+HF-172,Peira Nursing Station,Location/XS-030301,HEALTH_FACILITY
+HF-173,Tamor Nursing Station,Location/XS-030302,HEALTH_FACILITY
+HF-174,Casteno Nursing Station,Location/XS-030305,HEALTH_FACILITY
+HF-175,Selvano Nursing Station,Location/XS-030306,HEALTH_FACILITY
+HF-176,Havyr Nursing Station,Location/XS-030308,HEALTH_FACILITY
+HF-177,Boran Nursing Station,Location/XS-030309,HEALTH_FACILITY
+HF-178,Dagna Nursing Station,Location/XS-030309,HEALTH_FACILITY
+HF-179,Edek Nursing Station,Location/XS-030309,HEALTH_FACILITY
+HF-180,Vanindi Nursing Station,Location/XS-030309,HEALTH_FACILITY
+HF-181,Calen Nursing Station,Location/XS-030310,HEALTH_FACILITY
+HF-182,Dolur Nursing Station,Location/XS-030310,HEALTH_FACILITY
+HF-183,Drenyr Nursing Station,Location/XS-030310,HEALTH_FACILITY
+HF-184,Siven Nursing Station,Location/XS-030310,HEALTH_FACILITY
+HF-185,Orvan Nursing Station,Location/XS-030311,HEALTH_FACILITY
+HF-186,Vesca Nursing Station,Location/XS-030311,HEALTH_FACILITY
+HF-187,Eastmere District Hospital,Location/XS-040101,HEALTH_FACILITY
+HF-188,Vellano Hospital,Location/XS-040104,HEALTH_FACILITY
+HF-189,Eastmere Banyan Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-190,Eastmere Bellfield Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-191,Eastmere Fountain Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-192,Eastmere Orchard Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-193,Eastmere Pepper Lane Health Centre,Location/XS-040101,HEALTH_FACILITY
+HF-194,Albrena Health Centre,Location/XS-040102,HEALTH_FACILITY
+HF-195,Marovel Health Centre,Location/XS-040103,HEALTH_FACILITY
+HF-196,Solaro Health Centre,Location/XS-040104,HEALTH_FACILITY
+HF-197,Vellano Health Centre,Location/XS-040104,HEALTH_FACILITY
+HF-198,Olvessa Health Centre,Location/XS-040105,HEALTH_FACILITY
+HF-199,Dormela Health Centre,Location/XS-040106,HEALTH_FACILITY
+HF-200,Feleta Nursing Station,Location/XS-040101,HEALTH_FACILITY
+HF-201,Merel Nursing Station,Location/XS-040101,HEALTH_FACILITY
+HF-202,Leva Nursing Station,Location/XS-040102,HEALTH_FACILITY
+HF-203,Holva Nursing Station,Location/XS-040103,HEALTH_FACILITY
+HF-204,Solesa Nursing Station,Location/XS-040103,HEALTH_FACILITY
+HF-205,Verara Nursing Station,Location/XS-040103,HEALTH_FACILITY
+HF-206,Alvina Nursing Station,Location/XS-040104,HEALTH_FACILITY
+HF-207,Dolyr Nursing Station,Location/XS-040104,HEALTH_FACILITY
+HF-208,Drenan Nursing Station,Location/XS-040104,HEALTH_FACILITY
+HF-209,Talina Nursing Station,Location/XS-040104,HEALTH_FACILITY
+HF-210,Galora Nursing Station,Location/XS-040105,HEALTH_FACILITY
+HF-211,Garna Nursing Station,Location/XS-040106,HEALTH_FACILITY
+HF-212,Osna Nursing Station,Location/XS-040106,HEALTH_FACILITY
+HF-213,Navaro Harbour Hospital,Location/XS-040204,HEALTH_FACILITY
+HF-214,Navaro Mother and Child Hospital,Location/XS-040204,HEALTH_FACILITY
+HF-215,Torreval Health Centre,Location/XS-040201,HEALTH_FACILITY
+HF-216,Serano Health Centre,Location/XS-040202,HEALTH_FACILITY
+HF-217,Esmera Health Centre,Location/XS-040203,HEALTH_FACILITY
+HF-218,Navaro Almond Walk Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-219,Navaro Banyan Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-220,Navaro Bellfield Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-221,Navaro Cinnamon Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-222,Navaro Cistern Square Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-223,Navaro Copper Gate Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-224,Navaro Fountain Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-225,Navaro Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-226,Navaro Long Wall Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-227,Navaro Mill Lane Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-228,Navaro Orchard Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-229,Navaro Pepper Lane Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-230,Navaro Potters Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-231,Navaro Quarry Road Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-232,Navaro Ropewalk Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-233,Navaro Tamarind Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-234,Navaro Weavers Row Health Centre,Location/XS-040204,HEALTH_FACILITY
+HF-235,Pelano Nursing Station,Location/XS-040201,HEALTH_FACILITY
+HF-236,Lorel Nursing Station,Location/XS-040204,HEALTH_FACILITY
+HF-237,Rava Nursing Station,Location/XS-040204,HEALTH_FACILITY
+HF-238,Rivesa Nursing Station,Location/XS-040204,HEALTH_FACILITY
+HF-239,Pelara Nursing Station,Location/XS-040205,HEALTH_FACILITY
+HF-240,Vestrel District Hospital,Location/XS-040303,HEALTH_FACILITY
+HF-241,Tesaro Health Centre,Location/XS-040301,HEALTH_FACILITY
+HF-242,Onvera Health Centre,Location/XS-040302,HEALTH_FACILITY
+HF-243,Vestrel Lantern Street Health Centre,Location/XS-040303,HEALTH_FACILITY
+HF-244,Vestrel Mill Lane Health Centre,Location/XS-040303,HEALTH_FACILITY
+HF-245,Vestrel Orchard Health Centre,Location/XS-040303,HEALTH_FACILITY
+HF-246,Vestrel Weavers Row Health Centre,Location/XS-040303,HEALTH_FACILITY
+HF-247,Alvero Health Centre,Location/XS-040304,HEALTH_FACILITY
+HF-248,Arnek Nursing Station,Location/XS-040301,HEALTH_FACILITY
+HF-249,Vanaro Nursing Station,Location/XS-040301,HEALTH_FACILITY
+HF-250,Daven Nursing Station,Location/XS-040302,HEALTH_FACILITY
+HF-251,Miran Nursing Station,Location/XS-040302,HEALTH_FACILITY
+HF-252,Monteta Nursing Station,Location/XS-040302,HEALTH_FACILITY
+HF-253,Verale Nursing Station,Location/XS-040302,HEALTH_FACILITY
+HF-254,Lorera Nursing Station,Location/XS-040303,HEALTH_FACILITY
+HF-255,Solera Nursing Station,Location/XS-040303,HEALTH_FACILITY
+HF-256,Linel Nursing Station,Location/XS-040304,HEALTH_FACILITY
+HF-257,Rivel Nursing Station,Location/XS-040304,HEALTH_FACILITY
+HF-258,Teseta Nursing Station,Location/XS-040304,HEALTH_FACILITY
+HF-259,Yoryr Nursing Station,Location/XS-040304,HEALTH_FACILITY
+PS-001,Navaro Civil Registration Office,Location/XS-040204,CRVS_OFFICE
+PS-002,Marindi Civil Registration Office,Location/XS-020205,CRVS_OFFICE
+PS-003,Mero Quay Civil Registration Office,Location/XS-010201,CRVS_OFFICE
+PS-004,Carrowen Civil Registration Office,Location/XS-030303,CRVS_OFFICE
+PS-005,Lydessa Civil Registration Office,Location/XS-030101,CRVS_OFFICE
+PS-006,Salvet Quay Civil Registration Office,Location/XS-020102,CRVS_OFFICE
+PS-010,Eastmere Civil Registration Office,Location/XS-040101,CRVS_OFFICE

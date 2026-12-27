@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solmara · Shores and ridges</title>
+<style>
+:root{color-scheme:light;--ink:#123b40;--green:#00695e;--line:#c8d6cf;--sheet:#fdfbf4;--shadow:0 2px 6px #143f4620,0 6px 21px #143f4610}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;color:var(--ink);background:var(--sheet);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+header,.brand,nav,#buttons,footer,#mode,#legend,.key,.heading{display:flex;align-items:center}
+header{height:78px;padding:0 2.4vw;justify-content:space-between;gap:12px;border-bottom:1px solid #16383b25;z-index:5}
+.brand{gap:10px;font:600 26px/1 Georgia,serif;letter-spacing:-.8px}
+.brand small{display:block;font:600 9px/1.6 -apple-system,sans-serif;letter-spacing:1.55px;margin-top:3px;text-transform:uppercase}
+nav{height:100%;gap:clamp(8px,2.4vw,36px);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+button,select{font:inherit;cursor:pointer;color:inherit;outline-offset:3px}
+button{border:none;background:none;padding:0}
+button:hover{color:var(--green)}
+button:focus-visible,select:focus-visible,#divider:focus-visible{outline:2px solid #00816e}
+nav button{font-weight:550;height:100%;position:relative;padding:0 3px;color:#496365}
+nav button[aria-pressed=true]{color:var(--green)}
+nav button[aria-pressed=true]:after{background:var(--green);height:3px;content:"";position:absolute;bottom:0;left:1px;right:1px}
+#buttons{gap:12px}
+#buttons button,.solid{display:flex;gap:7px;align-items:center;justify-content:center;padding:9px 16px;font-weight:600;border:1px solid #9dbbb4;border-radius:22px;font-size:13px}
+#buttons button:hover{background:#e5f2e9}
+#buttons #layers[aria-expanded=true],.solid{background:#075851;color:#fff}
+#buttons #notes{border:0;padding:9px 5px}
+main{position:relative;isolation:isolate;overflow:hidden;flex:1;background:#a4d2d3}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.card{background:#fffdf6f5;box-shadow:var(--shadow);border:1px solid #13393c33;border-radius:11px}
+#panel,#compass,#zoom,#stamp,#divider,#mode,.before,.after,#tip{position:absolute}
+#stamp{top:23px;left:24px;pointer-events:none;padding:14px 21px 14px 18px;min-width:190px}
+#plate,#distance,.tag{font-size:10px;font-weight:650;letter-spacing:1.65px;text-transform:uppercase}
+#sceneTitle{font:normal 27px/1.1 Georgia,serif;letter-spacing:-.8px;margin:6px 0 2px}
+#subtitle{color:#597275;font-size:12px}
+#panel{z-index:9;right:20px;top:17px;width:272px;padding:21px 22px 18px;background:var(--sheet);max-height:calc(100% - 32px);overflow:auto}
+.heading{justify-content:space-between;font:23px Georgia;margin-bottom:12px}
+#close{width:26px;height:26px;font:20px/1 sans-serif}
+#panel label{display:flex;align-items:center;font-size:14px;cursor:pointer;padding:7px 0;gap:10px}
+#panel input{accent-color:var(--green);width:17px;height:17px;margin:0}
+#panel hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+#find{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:white;margin:4px 0 10px}
+#compass{text-align:center;right:32px;top:22px;font:600 11px Georgia;filter:drop-shadow(0 1px 2px #ffffffe8);pointer-events:none}
+#compass svg{display:block;margin:4px auto}
+#zoom{right:25px;top:92px;display:grid;overflow:hidden}
+#zoom button{font-size:23px;display:grid;place-items:center;line-height:1;width:40px;height:40px}
+#zoom button+button{border-top:1px solid var(--line)}
+#zoom button:hover{background:#e7f2eb}
+#mode{position:absolute;z-index:4;bottom:23px;left:50%;transform:translateX(-50%);padding:4px;border-radius:28px;gap:3px}
+#mode button{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:11px 18px;border-radius:22px}
+#mode button[aria-pressed=true]{background:var(--green);color:white}
+#divider{z-index:2;top:0;bottom:0;width:36px;margin-left:-18px;cursor:ew-resize;touch-action:none}
+#divider::before{content:"";position:absolute;top:0;bottom:0;width:3px;left:16.5px;background:var(--sheet);box-shadow:0 0 6px #133c4999}
+#knob{position:absolute;display:grid;place-items:center;width:42px;height:42px;left:-3px;top:calc(50% - 21px);border-radius:50%;background:var(--sheet);box-shadow:0 1px 8px #18342f55}
+.before,.after{font-size:12px;font-weight:600;top:15px;background:#fffdf6ee;padding:6px 13px;border-radius:6px;box-shadow:0 1px 7px #143f4618;pointer-events:none}
+.before{left:18px}.after{right:18px}
+#tip{pointer-events:none;z-index:2;background:#123b40f5;color:#fffef4;padding:8px 13px;border-radius:8px;font-size:13px;white-space:nowrap}
+footer{height:48px;justify-content:space-between;padding:0 2.3vw;gap:18px}
+#legend{gap:22px;font-size:12px;white-space:nowrap;flex:1}
+.key{gap:7px}
+.key i{display:inline-block;width:25px;height:0;border-top:solid 2px #1f8aa2}
+.key .r{border-color:#b6603e}.key .t{border-top:2px dashed #876534}.key .h{border-top:1px solid #9b8959}
+.key .b{border-top:2px dashed #7e5874}
+#scale{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+#distance{font-variant-numeric:tabular-nums;letter-spacing:.5px;text-transform:none;font-size:12px}
+#bar{height:6px;border:1px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+#location{font-size:11px;font-variant-numeric:tabular-nums;color:#4f6e70}
+dialog{background:var(--sheet);width:min(92vw,525px);max-height:86dvh;border:0;border-radius:14px;color:var(--ink);padding:28px 32px 32px;line-height:1.55}
+dialog h2{font:30px Georgia,serif;margin:8px 0 14px}
+dialog::backdrop{background:#061f29a3}
+[hidden]{display:none!important}
+@media(max-width:940px){.brand small,#location{display:none}header{height:65px}.brand{font-size:23px}.brand svg{width:32px}#legend{gap:13px}#buttons{gap:7px}nav{gap:12px}nav button{font-size:13px}}
+@media(max-width:760px){header{display:grid;grid-template-columns:1fr auto;grid-template-rows:55px 42px;gap:0;height:97px;padding:0 14px}nav{grid-row:2;grid-column:span 2;justify-content:space-between;gap:10px}nav button{font-size:12px}#mode{bottom:14px}#mode button{padding:9px 14px;font-size:12px}#zoom{right:12px;top:74px}#zoom button{height:35px;width:35px}#compass{right:20px;top:13px}#stamp{top:13px;left:12px;padding:10px 12px;min-width:150px}#plate{font-size:9px}#sceneTitle{font-size:22px;margin-top:4px}#subtitle{display:none}footer{height:37px;font-size:11px;padding:0 14px}#legend{font-size:11px}.key{gap:5px}.key i{width:15px}#panel{right:12px;top:10px}.before,.after{top:10px;font-size:11px;padding:5px 10px}.before{left:8px}.after{right:8px}}
+@media(max-width:540px){#legend{gap:12px}#legend .optional{display:none}#bar{max-width:95px}#distance{font-size:11px}#scale{gap:6px}#buttons button{padding:7px 14px}.brand small{display:block;font-size:8px}.brand{gap:7px}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><circle cx="22" cy="22" r="21.5" fill="#075145"/><g stroke="#fffbea" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none"><path d="M7 27 16 15 20 20 26 10 37 26M11 27 16 21 20 26 26 16 33 26M16 28l5 2 6-7 3 4M9 32q5-2 12 0t14 0"/></g><circle cx="12" cy="11" r="2" fill="#f3cf86"/></svg><span>Solmara<small>National Atlas</small></span></div>
+<nav aria-label="Map views"><button data-place="country">Islands</button><button data-place="nor">Nor</button><button data-place="pyr">Pyr</button><button data-place="marindi">Marindi</button><button data-place="valley">Valley</button><button data-place="orvan">Highlands</button></nav>
+<div id="buttons"><button id="notes">Map notes</button><button id="layers" aria-expanded="false" aria-controls="panel"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 5 8-4 8 4-8 4ZM1 9l8 4 8-4M1 13l8 4 8-4"/></svg>Layers</button></div>
+</header>
+<main>
+<canvas id="map" aria-label="Map of Solmara. Drag to move, use arrow keys to pan and plus or minus to zoom." tabindex="0"></canvas>
+<section id="stamp" class="card"><div id="plate"></div><h1 id="sceneTitle"></h1><div id="subtitle"></div></section>
+<div class="before" hidden>Reference</div><div class="after" hidden>Refined</div>
+<div id="compass" aria-hidden="true">N<svg width="19" height="34" viewBox="0 0 20 36"><path d="M10 1 1 34 10 27 19 34Z" fill="#fdfaf0" stroke="#173d42"/><path d="M10 1V27L1 34Z" fill="#173d42"/></svg></div>
+<div id="zoom" class="card"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Reset view"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 7V1H7M11 1H17V7M17 11V17H11M7 17H1V11"/></svg></button></div>
+<div id="divider" hidden role="slider" aria-label="Compare coastlines" aria-valuenow="50" aria-valuemin="5" aria-valuemax="95" tabindex="0"><div id="knob"><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="m7 4-5 5 5 5m10-10 5 5-5 5"/></svg></div></div>
+<div id="mode" class="card" role="group" aria-label="Drawing style"><button id="reference">Reference</button><button id="compare"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M8 0V16M5 3H1V13H5M11 3H15V13H11" stroke-width="1.6"/></svg>Swipe</button><button id="refined">Refined</button></div>
+<div id="tip" hidden></div>
+<aside id="panel" class="card" hidden><div class="heading">Layers<button id="close" aria-label="Close layers">×</button></div>
+<label for="find">Go to a place</label><select id="find"><option value="" selected disabled>Choose from 415 places</option></select>
+<label><input id="terrain" type="checkbox" checked>Shaded relief</label>
+<label><input id="contours" type="checkbox" checked>Elevation contours</label>
+<label><input id="rivers" type="checkbox" checked>Rivers and streams</label>
+<label><input id="roads" type="checkbox" checked>Roads, trails and ferries</label>
+<label><input id="borders" type="checkbox">Administrative boundaries</label>
+<label><input id="buildings" type="checkbox" checked>Sample buildings</label>
+<label><input id="labels" type="checkbox" checked>Place names</label><hr>
+<label><input id="tracing" type="checkbox">Trace the original shore</label></aside>
+</main>
+<footer><div id="legend"><span class="key" id="kr"><i></i>River</span><span class="key" id="kh"><i class="r"></i>Road</span><span class="key" id="kt"><i class="t"></i>Trail</span><span class="key optional" id="kc"><i class="h"></i>Contour</span><span class="key optional" id="kb"><i class="b"></i>Boundary</span></div><div id="location"></div><div id="scale"><div id="bar"></div><span id="distance"></span></div></footer>
+<dialog id="method"><div class="tag">Solmara · 2026.7</div><h2>Shores and ridges</h2>
+<p>Choose a place, then use <strong>Swipe</strong> to compare the same view. Drag the divider or use its arrow keys. Use the Layers menu to trace the reference shore or jump to any of 415 places.</p>
+<p>The new drawing rounds exposed points and sheltered coves differently. Inlets and small rock edges are illustrative. Tinted bands along the shore help distinguish land from water. They give no indication of depth.</p>
+<p>Contours follow the 100 m terrain at 100 m intervals. Darker lines mark 500 m steps. At smaller scales the map omits minor lines and sample buildings. The map clips river lines at the water's edge.</p>
+<p>Dashed brown lines are walking trails. Road symbols include some approaches that people can only use on foot. Consult the seasonal network for vehicle access.</p>
+<p>Both views show a fictional country. Use the reference database for actual model areas, journeys and flows. The drawing keeps the original entrances, crossings and river mouths. Administrative strokes are optional. The legal geometry remains in the reference.</p>
+<form method="dialog"><button class="solid">Return to map</button></form></dialog>
+<script id="data" type="application/json">__DRAWING__</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent);
+const canvas=$("map"),ctx=canvas.getContext("2d",{alpha:false});
+const tag=(id,s)=>$(id).textContent=s;
+const scenes={
+  country:[346400,8845500,143000,145000,"The archipelago","Three islands · 415 named places"],
+  nor:[286850,8843730,13200,9100,"Nor & Salvet Quay","The ferry crossing"],
+  pyr:[399230,8804770,19600,13300,"Pyr Island","Landing, coves and coastal trails"],
+  marindi:[301100,8857070,8800,5700,"Lake Indara","Marindi and the valley floor"],
+  valley:[391830,8899330,13100,8350,"The Ildga valley","Eastmere and the river crossings"],
+  orvan:[384200,8834500,24500,16200,"Orvan highlands","Footpaths across the divide"]
+};
+const maps=db.maps.map(m=>{
+  for(const name in m){
+    if(typeof m[name]==="string")m[name]=new Path2D(m[name]);
+    else for(const i in m[name])m[name][i]=new Path2D(m[name][i]);
+  }
+  return m;
+});
+const land=new Image();land.src=db.relief;
+const ranges=["reference","compare","refined"];
+const places=db.places.sort((a,b)=>b[4]-a[4]);
+const layerNames=["terrain","contours","rivers","roads","borders","buildings","labels","tracing"];
+const on=k=>$(k).checked;
+const order=[...places].sort((a,b)=>a[2].localeCompare(b[2],"en"));
+$("find").append(...order.map(p=>new Option(p[2],p[3])));
+for(const r of db.roofs)r[2]=new Path2D(r[2]);
+const sq=x=>x*x;
+let W,H,dpr,zoom,X,Y,ox,oy,current="pyr",focused,mode="refined",split=.42,scheduled=false,loaded=false;
+const cache=[document.createElement("canvas"),document.createElement("canvas")];
+let clean=[false,false],visible=[];
+const toXY=(x,y)=>[Math.round(ox+x*zoom),Math.round(oy+y*zoom)];
+const inside=(x,y,margin=0)=>x>=margin&&y>=margin&&x<W-margin&&y<H-margin;
+function makePaper(){
+  const grain=document.createElement("canvas");
+  grain.width=grain.height=192;
+  const c=grain.getContext("2d"),im=c.createImageData(192,192);
+  let seed=59431;
+  for(let i=0;i<im.data.length;i+=4){
+    seed=Math.imul(seed,1664525)+1013904223|0;
+    const k=seed>0?255:24;im.data.set([k,k,k,(seed>>>26)*.21],i);
+  }
+  c.putImageData(im,0,0);
+  return c.createPattern(grain,"repeat");
+}
+const paper=makePaper();
+function paint(isNew){
+  const card=cache[isNew],m=maps[isNew];
+  card.width=canvas.width;card.height=canvas.height;
+  const c=card.getContext("2d",{alpha:false});
+  c.scale(dpr,dpr);
+  const ocean=c.createLinearGradient(0,0,W,H);
+  ocean.addColorStop(0,"#cae6e2");ocean.addColorStop(.52,"#9ccfd3");ocean.addColorStop(1,"#86bbc9");
+  c.fillStyle=ocean;c.fillRect(0,0,W,H);
+  c.save();
+  c.translate(ox,oy);c.scale(zoom,zoom);
+  c.lineCap=c.lineJoin="round";
+  function line(path,color,width,dash=[]){
+    if(!path)return;
+    c.lineWidth=width/zoom;c.strokeStyle=color;
+    c.setLineDash(dash.map(d=>d/zoom));c.stroke(path);
+  }
+  const sea=m.coast;
+  const range=Math.min(48,Math.max(7,zoom*540));
+  // These graded strokes mark the shore without suggesting measured soundings.
+  line(sea,"#e7f6e82a",range*2.7);
+  line(sea,"#d1f6e842",range*1.72);
+  line(sea,"#e0f9ee79",range*.84);
+  line(sea,"#f5fff3be",Math.max(3,range*.24));
+  c.save();c.clip(sea,"evenodd");
+  c.fillStyle="#f1e7c7";c.fillRect(0,0,db.span,db.span);
+  if(on("terrain")){
+    c.imageSmoothingQuality="high";c.drawImage(land,0,0,db.span,db.span);
+  }
+  if(on("contours")){
+    if(zoom>.011)line(m.contours[0],"#6d512b46",.62);
+    line(m.contours[1],zoom>.013?"#70451f72":"#633a232b",zoom>.013?.89:.55);
+  }
+  if(on("rivers")){
+    const width=Math.min(2.3,.73+zoom*17);
+    if(zoom>.012)line(m.rivers[0],"#277996c4",.65*width);
+    line(m.rivers[1],"#15799bd9",width*.93);
+    line(m.rivers[2],"#126f8c",width*1.39);
+  }
+  if(on("buildings")&&zoom>.055){
+    for(const [x,y,path] of db.roofs){
+      const [u,v]=toXY(x,y);
+      if(u>W||v>H||u+2000*zoom<0||v+2000*zoom<0)continue;
+      c.fillStyle="#77574799";c.fill(path);
+    }
+  }
+  c.restore();
+  c.fillStyle="#b3dadc";c.fill(m.lakes);
+  line(sea,"#376e728c",2.4);line(sea,"#244d51",.82);
+  if(on("borders")){
+    for(const k of [3,2,1]){
+      const weight=4-k;
+      line(m.boundaries[k],"#fff9e289",weight+1.4);
+      line(m.boundaries[k],"#754460de",weight*.73+.48,k===3?[2,4]:k===2?[5,4]:[10,4,2,4]);
+    }
+  }
+  if(on("roads")){
+    const r=m.roads,width=Math.max(.56,Math.min(1.62,zoom*12+.54));
+    line(r.ferry,"#175b71df",1.5,[7,5]);
+    if(zoom>.009){
+      line(r.trail,"#fff9def0",2.2*width,[4,3]);
+      line(r.trail,"#78502a",1.06*width,[4,3]);
+    }
+    function road(name,t,color){
+      line(r[name],"#fffcecf5",t*width+1.75);
+      line(r[name],color,t*width);
+    }
+    if(zoom>.069)road("street",.94,"#977b50");
+    road("local road",1.34,"#c18a56");
+    road("main road",1.95,"#b95e3a");
+    road("causeway",1.85,"#a45636");
+  }
+  if(on("tracing"))line(maps[0].coast,"#92304e",1.6,[5,3]);
+  c.restore();
+  c.setTransform(dpr,0,0,dpr,0,0);
+  c.fillStyle=paper;c.fillRect(0,0,W,H);
+  if(on("roads")&&zoom>.048){
+    for(const crossing of db.bridges){
+      const [x,y]=toXY(...crossing);if(!inside(x,y))continue;
+      c.beginPath();c.arc(x,y,3.2,0,2*Math.PI);
+      c.fillStyle="#fff6e2";c.fill();c.strokeStyle="#734627";c.lineWidth=1.6;c.stroke();
+    }
+  }
+  clean[isNew]=true;
+}
+
+function lettering(){
+  visible=[];
+  if(!on("labels"))return;
+  const c=ctx;
+  c.lineCap=c.lineJoin="round";c.textBaseline="middle";
+  const tiny=W<730;
+  const used=[[W-80,0,W,232],[W/2-160,H-83,W/2+160,H]];
+  if(mode!=="compare")used.push([0,0,tiny?184:304,tiny?76:123]);
+  const okay=(x,y,w,h)=>inside(x,y,7)&&inside(x+w,y+h,7)&&!used.some(a=>a[0]<x+w&&a[2]>x&&a[1]<y+h&&a[3]>y);
+  function note(label,x,y,color="#1c4242",bg="#fff9e6",weight=3){
+    c.fillStyle=color;c.strokeStyle=bg;c.lineWidth=weight;
+    c.strokeText(label,x,y);c.fillText(label,x,y);
+  }
+  for(const [x0,y0,height] of db.peaks){
+    const [x,y]=toXY(x0,y0);
+    if(!inside(x,y,7)||!okay(x-29,y-27,58,32))continue;
+    c.beginPath();c.moveTo(x,y-6);c.lineTo(x-5,y+4);c.lineTo(x+5,y+4);c.closePath();
+    c.fillStyle="#593c2c";c.fill();c.lineWidth=1.2;c.strokeStyle="#fff3d4";c.stroke();
+    c.textAlign="center";c.font="600 11px system-ui";note(height.toLocaleString("en-US")+" m",x,y-15,"#5a3f2a");
+    used.push([x-29,y-27,x+29,y+7]);
+  }
+  for(const p of focused?[focused,...places.filter(q=>q!==focused)]:places){
+    let [x,y]=toXY(...p);
+    if(!inside(x,y,4))continue;
+    const pick=p===focused,big=p[4]>=25000,seat=p[5]!=="hamlet"&&p[5]!=="village";
+    const priority=pick||big||p[2]==="Orvan"||p[2]==="Pyr Village"||p[2]==="Nor Village";
+    const major=priority||p[4]>=5800;
+    if(!pick&&!priority&&((zoom<.01&&p[4]<6400)||(zoom<.024&&p[4]<1900&&!seat)||(zoom<.048&&p[4]<680&&!seat)))continue;
+    const fs=pick?18:priority?tiny?15:19:major?15:13;
+    c.font=major?"600 "+fs+"px Georgia,serif":"550 "+fs+"px -apple-system,system-ui,sans-serif";
+    const tw=Math.ceil(c.measureText(p[2]).width),margin=major?10:7,h=fs+6;
+    let label=null;
+    for(const [left,cy] of [[x+margin,y],[x-margin-tw,y],[x-tw/2,y-h+1],[x-tw/2,y+h-1]]){
+      if(okay(left-4,cy-h/2,tw+8,h)){
+        label=[left,cy];used.push([left-4,cy-h/2,left+tw+4,cy+h/2]);break;
+      }
+    }
+    if(!label&&!priority&&zoom<.071)continue;
+    const r=pick?5:major?4:2.55;
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=priority?"#a14b32":"#1c4242";c.fill();
+    c.strokeStyle="#fff8e1";c.lineWidth=1.45;c.stroke();
+    used.push([x-4,y-4,x+4,y+4]);visible.push([p,x,y]);
+    c.textAlign="left";
+    if(label)note(p[2],...label,priority?"#19393b":"#203f3d","#fff9e4ed",major?3.5:3);
+  }
+  if(zoom>.023){
+    for(const [x0,y0,name] of db.lakes){
+      const [x,y]=toXY(x0,y0);
+      if(!okay(x-48,y-12,96,24))continue;
+      c.font="italic 17px Georgia";c.textAlign="center";
+      note(name,x,y,"#185568","#cef0e8");used.push([x-48,y-12,x+48,y+12]);
+    }
+  }
+  if(on("rivers")&&zoom>.029){
+    c.font="italic 14px Georgia";c.textAlign="center";
+    for(const [x0,y0,name,angle,len] of db.labels){
+      const [x,y]=toXY(x0,y0);
+      const w=c.measureText(name).width+14;
+      if(len*zoom<w*1.45||!okay(x-w/2,y-20,w,35))continue;
+      c.save();c.translate(x,y);c.rotate(angle);
+      note(name,0,-10,"#105d78","#f0f3dbda",2.6);
+      c.restore();used.push([x-w/2,y-20,x+w/2,y+15]);
+    }
+  }
+}
+
+function draw(){
+  scheduled=false;
+  if(!loaded||!W||!H)return;
+  X=Math.max(0,Math.min(db.span,X));Y=Math.max(0,Math.min(db.span,Y));
+  ox=W/2-X*zoom;oy=H/2-Y*zoom;
+  ctx.setTransform(1,0,0,1,0,0);
+  function show(which,start,end){
+    if(!clean[which])paint(which);
+    ctx.drawImage(cache[which],start,0,end-start,canvas.height,start,0,end-start,canvas.height);
+  }
+  if(mode==="compare"){
+    const mid=Math.round(split*canvas.width);
+    show(0,0,mid);show(1,mid,canvas.width);
+    $("divider").style.left=split*100+"%";
+    $("divider").setAttribute("aria-valuenow",Math.round(split*100));
+  }else show(mode==="refined"?1:0,0,canvas.width);
+  ctx.setTransform(dpr,0,0,dpr,0,0);lettering();
+  const want=(W<600?91:123)/zoom;
+  const unit=Math.pow(10,Math.floor(Math.log10(want)));
+  const len=unit*[5,2,1].find(i=>unit*i<=want);
+  tag("distance",len>=1000?len/1000+" km":len+" m");
+  $("bar").style.width=len*zoom+"px";
+  tag("location",Math.round(X+db.west).toLocaleString("en-US")+" E   ·   "+Math.round(db.north-Y).toLocaleString("en-US")+" N   ·   UTM 44S");
+  for(const [k,v] of Object.entries({kr:"rivers",kt:"roads",kh:"roads",kc:"contours",kb:"borders"}))$(k).hidden=!on(v)||(k==="kt"&&zoom<=.009);
+  canvas.dataset.ready="yes";
+}
+function redraw(base=true){
+  if(base)clean=[false,false];
+  canvas.dataset.ready="no";
+  if(!scheduled){requestAnimationFrame(draw);scheduled=true}
+}
+function setMode(which){
+  mode=which;
+  for(const k of ranges)$(k).setAttribute("aria-pressed",k===which);
+  document.querySelectorAll(".before,.after,#divider").forEach(e=>e.hidden=mode!=="compare");
+  $("stamp").hidden=$("compass").hidden=mode==="compare";
+  redraw(false);
+}
+function fit(key){
+  current=key;focused=null;$("find").selectedIndex=0;
+  const [x,y,w,h,title,sub]=scenes[key];
+  X=x-db.west;Y=db.north-y;
+  const mobile=W<600;
+  zoom=Math.min(W/w,H/h);
+  if(mobile&&key!=="country")zoom=Math.max(zoom,Math.min(W/(w*.84),H/(h*1.1)));
+  for(const b of document.querySelectorAll("[data-place]"))b.setAttribute("aria-pressed",b.dataset.place===key);
+  tag("plate","Map "+String(Object.keys(scenes).indexOf(key)+1).padStart(2,"0")+" / "+(key==="country"?"Overview":key==="pyr"||key==="nor"?"Coast":"Relief"));
+  tag("sceneTitle",title);tag("subtitle",sub);panel(false);redraw();
+}
+function navigate(){
+  const key=location.hash.slice(1);
+  fit(Object.hasOwn(scenes,key)?key:"pyr");
+}
+function resize(){
+  dpr=devicePixelRatio;
+  W=canvas.clientWidth;H=canvas.clientHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  if(!W||!H)return;
+  if(!zoom)navigate();
+  else if(!focused)fit(current);
+  else redraw();
+}
+function panel(show){
+  $("panel").hidden=!show;
+  $("layers").setAttribute("aria-expanded",show);
+}
+function selectPlace(place){
+  focused=place;
+  [X,Y]=place;zoom=Math.min(.52,Math.max(.15,W/5700));
+  $("find").value=place[3];
+  for(const b of document.querySelectorAll("[data-place]"))b.setAttribute("aria-pressed",false);
+  tag("plate","Gazetteer / "+place[3]);tag("sceneTitle",place[2]);tag("subtitle",place[4].toLocaleString("en-US")+" residents");
+  panel(false);$("tip").hidden=true;redraw();
+}
+function magnify(factor,x=W/2,y=H/2){
+  const next=Math.max(Math.min(W,H)/168000,Math.min(.9,zoom*factor));
+  X+=(x-W/2)*(1/zoom-1/next);Y+=(y-H/2)*(1/zoom-1/next);
+  zoom=next;redraw();
+}
+for(const btn of document.querySelectorAll("[data-place]")){
+  btn.onclick=()=>{const key=btn.dataset.place;history.replaceState(null,"","#"+key);fit(key)};
+}
+for(const k of ranges)$(k).onclick=()=>setMode(k);
+for(const k of layerNames)$(k).onchange=()=>redraw();
+$("layers").onclick=()=>panel($("panel").hidden);
+$("close").onclick=()=>panel(false);
+$("notes").onclick=()=>{panel(false);$("method").showModal()};
+$("find").onchange=()=>selectPlace(places.find(p=>p[3]===$("find").value));
+$("plus").onclick=()=>magnify(1.6);$("minus").onclick=()=>magnify(1/1.6);
+$("fit").onclick=()=>fit(current);
+window.addEventListener("hashchange",navigate);
+window.addEventListener("keydown",e=>{if(e.key==="Escape")panel(false)});
+function slide(n){
+  split=Math.max(.05,Math.min(.95,n));
+  redraw(false);
+}
+const handle=$("divider");
+handle.onpointerdown=e=>{handle.setPointerCapture(e.pointerId);e.preventDefault()};
+handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))slide((e.clientX-canvas.getBoundingClientRect().left)/W)};
+handle.onkeydown=e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    slide(split+(e.key==="ArrowLeft"?-.05:.05));e.preventDefault();
+  }
+};
+canvas.onkeydown=e=>{
+  if(e.key==="+"||e.key==="=")magnify(1.5);
+  else if(e.key==="-")magnify(1/1.5);
+  else if(e.key==="ArrowLeft")X-=100/zoom;
+  else if(e.key==="ArrowRight")X+=100/zoom;
+  else if(e.key==="ArrowUp")Y-=100/zoom;
+  else if(e.key==="ArrowDown")Y+=100/zoom;
+  else return;
+  e.preventDefault();redraw();
+};
+canvas.onwheel=e=>{
+  e.preventDefault();magnify(Math.exp(Math.max(-.55,Math.min(.55,-e.deltaY*.0025))),e.offsetX,e.offsetY);
+};
+let touch=new Map(),moving=false;
+function hit(x,y){
+  let best=17*17,found;
+  for(const [p,u,v] of visible){const d=sq(x-u)+sq(y-v);if(d<best){best=d;found=p}}
+  return found;
+}
+canvas.onpointerdown=e=>{
+  panel(false);$("tip").hidden=true;
+  canvas.setPointerCapture(e.pointerId);
+  touch.set(e.pointerId,[e.offsetX,e.offsetY]);
+  moving=touch.size>1;
+};
+canvas.onpointermove=e=>{
+  const x=e.offsetX,y=e.offsetY,prev=touch.get(e.pointerId);
+  if(!prev){
+    const p=hit(x,y),tip=$("tip");tip.hidden=!p;
+    if(p){tip.textContent=p[2]+" · "+p[4].toLocaleString("en-US")+" residents";tip.style.left=Math.max(4,Math.min(x+15,W-tip.offsetWidth-6))+"px";tip.style.top=Math.max(0,y-41)+"px"}
+    return;
+  }
+  if(touch.size>1){
+    const [a,b]=[...touch.values()].find(p=>p!==prev);
+    const d=Math.hypot(a-prev[0],b-prev[1]);
+    if(d>2)magnify(Math.hypot(a-x,b-y)/d,(x+a)/2,(y+b)/2);
+  }else{
+    if(!moving&&Math.hypot(x-prev[0],y-prev[1])<3)return;
+    X-=(x-prev[0])/zoom;Y-=(y-prev[1])/zoom;
+  }
+  moving=true;touch.set(e.pointerId,[x,y]);redraw();
+};
+canvas.onpointerup=e=>{
+  const p=hit(e.offsetX,e.offsetY);
+  if(touch.has(e.pointerId)&&!moving&&p)selectPlace(p);
+  touch.delete(e.pointerId);
+};
+canvas.onpointerleave=()=>{$("tip").hidden=true};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>touch.delete(e.pointerId);
+new ResizeObserver(resize).observe(canvas);
+setMode("refined");resize();
+land.decode().then(()=>{loaded=true;redraw()});
+</script></body></html>

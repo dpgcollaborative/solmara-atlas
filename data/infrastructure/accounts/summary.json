@@ -1,0 +1,20 @@
+{
+  "alternatives": 11,
+  "businesses": 4,
+  "country_inputs": {
+    "budgets.csv": "a39cdea47771e7f1bba35309ae2a72fb83a72d924ff75e449a7cf61de07967df",
+    "businesses.csv": "ae3e5a26364065f8eaa325139c0803a9c4cecf924921d9a7c66cf5820d6cb617",
+    "livelihoods.csv": "439ea898473d8f77dc403e3bca3f5082a628394f477b9e13381c10fac67b884d",
+    "resources.csv": "2677f9287319d5fd91f15512a0a5805602263d91d54cb5af51f2c6257ec44118"
+  },
+  "currency": "XSL",
+  "edition": "2026.8-I1",
+  "households": 9,
+  "livelihoods": 16,
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "note": "Nine selected stories. Each alternative changes one household independently. Negative closing funds measure an unmet amount.",
+  "people": 24,
+  "period": "2026-01",
+  "population": "2026.8-P1",
+  "population_manifest_sha256": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f"
+}

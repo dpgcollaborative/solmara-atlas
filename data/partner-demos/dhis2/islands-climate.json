@@ -1,0 +1,581 @@
+{
+  "dataSet": "S6d6fd493b1",
+  "dataValues": [
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202401",
+      "dataElement": "S08415b80d8",
+      "value": "278.337"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202401",
+      "dataElement": "S68fb79136c",
+      "value": "27.762"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202402",
+      "dataElement": "S08415b80d8",
+      "value": "199.165"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202402",
+      "dataElement": "S68fb79136c",
+      "value": "27.761"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202403",
+      "dataElement": "S08415b80d8",
+      "value": "187.278"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202403",
+      "dataElement": "S68fb79136c",
+      "value": "27.84"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202404",
+      "dataElement": "S08415b80d8",
+      "value": "153.835"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202404",
+      "dataElement": "S68fb79136c",
+      "value": "27.462"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202405",
+      "dataElement": "S08415b80d8",
+      "value": "34.824"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202405",
+      "dataElement": "S68fb79136c",
+      "value": "26.648"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202406",
+      "dataElement": "S08415b80d8",
+      "value": "24.54"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202406",
+      "dataElement": "S68fb79136c",
+      "value": "25.475"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202407",
+      "dataElement": "S08415b80d8",
+      "value": "16.379"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202407",
+      "dataElement": "S68fb79136c",
+      "value": "24.609"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202408",
+      "dataElement": "S08415b80d8",
+      "value": "22.881"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202408",
+      "dataElement": "S68fb79136c",
+      "value": "24.561"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202409",
+      "dataElement": "S08415b80d8",
+      "value": "34.663"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202409",
+      "dataElement": "S68fb79136c",
+      "value": "24.986"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202410",
+      "dataElement": "S08415b80d8",
+      "value": "50.841"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202410",
+      "dataElement": "S68fb79136c",
+      "value": "26.124"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202411",
+      "dataElement": "S08415b80d8",
+      "value": "86.487"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202411",
+      "dataElement": "S68fb79136c",
+      "value": "27.342"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202412",
+      "dataElement": "S08415b80d8",
+      "value": "172.857"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "202412",
+      "dataElement": "S68fb79136c",
+      "value": "27.837"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202401",
+      "dataElement": "S08415b80d8",
+      "value": "370.488"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202401",
+      "dataElement": "S68fb79136c",
+      "value": "27.819"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202402",
+      "dataElement": "S08415b80d8",
+      "value": "265.105"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202402",
+      "dataElement": "S68fb79136c",
+      "value": "27.818"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202403",
+      "dataElement": "S08415b80d8",
+      "value": "249.282"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202403",
+      "dataElement": "S68fb79136c",
+      "value": "27.897"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202404",
+      "dataElement": "S08415b80d8",
+      "value": "204.767"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202404",
+      "dataElement": "S68fb79136c",
+      "value": "27.519"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202405",
+      "dataElement": "S08415b80d8",
+      "value": "57.163"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202405",
+      "dataElement": "S68fb79136c",
+      "value": "26.705"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202406",
+      "dataElement": "S08415b80d8",
+      "value": "40.282"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202406",
+      "dataElement": "S68fb79136c",
+      "value": "25.532"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202407",
+      "dataElement": "S08415b80d8",
+      "value": "26.886"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202407",
+      "dataElement": "S68fb79136c",
+      "value": "24.666"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202408",
+      "dataElement": "S08415b80d8",
+      "value": "37.558"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202408",
+      "dataElement": "S68fb79136c",
+      "value": "24.618"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202409",
+      "dataElement": "S08415b80d8",
+      "value": "56.899"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202409",
+      "dataElement": "S68fb79136c",
+      "value": "25.043"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202410",
+      "dataElement": "S08415b80d8",
+      "value": "83.455"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202410",
+      "dataElement": "S68fb79136c",
+      "value": "26.181"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202411",
+      "dataElement": "S08415b80d8",
+      "value": "115.122"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202411",
+      "dataElement": "S68fb79136c",
+      "value": "27.399"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202412",
+      "dataElement": "S08415b80d8",
+      "value": "230.086"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "202412",
+      "dataElement": "S68fb79136c",
+      "value": "27.894"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202401",
+      "dataElement": "S08415b80d8",
+      "value": "287.037"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202401",
+      "dataElement": "S68fb79136c",
+      "value": "27.842"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202402",
+      "dataElement": "S08415b80d8",
+      "value": "205.391"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202402",
+      "dataElement": "S68fb79136c",
+      "value": "27.841"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202403",
+      "dataElement": "S08415b80d8",
+      "value": "193.132"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202403",
+      "dataElement": "S68fb79136c",
+      "value": "27.92"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202404",
+      "dataElement": "S08415b80d8",
+      "value": "158.644"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202404",
+      "dataElement": "S68fb79136c",
+      "value": "27.542"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202405",
+      "dataElement": "S08415b80d8",
+      "value": "39.371"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202405",
+      "dataElement": "S68fb79136c",
+      "value": "26.728"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202406",
+      "dataElement": "S08415b80d8",
+      "value": "27.744"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202406",
+      "dataElement": "S68fb79136c",
+      "value": "25.555"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202407",
+      "dataElement": "S08415b80d8",
+      "value": "18.518"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202407",
+      "dataElement": "S68fb79136c",
+      "value": "24.689"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202408",
+      "dataElement": "S08415b80d8",
+      "value": "25.868"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202408",
+      "dataElement": "S68fb79136c",
+      "value": "24.641"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202409",
+      "dataElement": "S08415b80d8",
+      "value": "39.189"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202409",
+      "dataElement": "S68fb79136c",
+      "value": "25.066"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202410",
+      "dataElement": "S08415b80d8",
+      "value": "57.48"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202410",
+      "dataElement": "S68fb79136c",
+      "value": "26.204"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202411",
+      "dataElement": "S08415b80d8",
+      "value": "89.191"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202411",
+      "dataElement": "S68fb79136c",
+      "value": "27.422"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202412",
+      "dataElement": "S08415b80d8",
+      "value": "178.26"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "202412",
+      "dataElement": "S68fb79136c",
+      "value": "27.917"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202401",
+      "dataElement": "S08415b80d8",
+      "value": "379.292"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202401",
+      "dataElement": "S68fb79136c",
+      "value": "27.783"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202402",
+      "dataElement": "S08415b80d8",
+      "value": "271.404"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202402",
+      "dataElement": "S68fb79136c",
+      "value": "27.783"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202403",
+      "dataElement": "S08415b80d8",
+      "value": "255.205"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202403",
+      "dataElement": "S68fb79136c",
+      "value": "27.862"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202404",
+      "dataElement": "S08415b80d8",
+      "value": "209.632"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202404",
+      "dataElement": "S68fb79136c",
+      "value": "27.483"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202405",
+      "dataElement": "S08415b80d8",
+      "value": "58.834"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202405",
+      "dataElement": "S68fb79136c",
+      "value": "26.67"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202406",
+      "dataElement": "S08415b80d8",
+      "value": "41.46"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202406",
+      "dataElement": "S68fb79136c",
+      "value": "25.496"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202407",
+      "dataElement": "S08415b80d8",
+      "value": "27.672"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202407",
+      "dataElement": "S68fb79136c",
+      "value": "24.63"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202408",
+      "dataElement": "S08415b80d8",
+      "value": "38.656"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202408",
+      "dataElement": "S68fb79136c",
+      "value": "24.582"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202409",
+      "dataElement": "S08415b80d8",
+      "value": "58.562"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202409",
+      "dataElement": "S68fb79136c",
+      "value": "25.007"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202410",
+      "dataElement": "S08415b80d8",
+      "value": "85.894"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202410",
+      "dataElement": "S68fb79136c",
+      "value": "26.146"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202411",
+      "dataElement": "S08415b80d8",
+      "value": "117.857"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202411",
+      "dataElement": "S68fb79136c",
+      "value": "27.363"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202412",
+      "dataElement": "S08415b80d8",
+      "value": "235.553"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "202412",
+      "dataElement": "S68fb79136c",
+      "value": "27.859"
+    }
+  ]
+}

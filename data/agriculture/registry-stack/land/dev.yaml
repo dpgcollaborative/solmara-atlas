@@ -1,0 +1,32 @@
+apiVersion: id.registrystack.org/formats/rstack/dev/v1alpha1
+kind: RStackDev
+issuer: https://identity.solmara.example
+products:
+  breg:
+    projects:
+      breg:
+        path: .
+audiences:
+  breg: urn:solmara:agriculture:land
+people:
+  marindi:
+    subject: synthetic-marindi
+    client: land-office
+    roles:
+    - land-registrar
+    claims:
+      breg:
+        district: XS-0202
+    purposes:
+      breg: land-registration
+  lydessa:
+    subject: synthetic-lydessa
+    client: land-office
+    roles:
+    - land-registrar
+    claims:
+      breg:
+        district: XS-0301
+    purposes:
+      breg: land-registration
+journeyFile: dev-journeys.yaml

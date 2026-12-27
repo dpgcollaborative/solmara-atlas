@@ -1,0 +1,161 @@
+run,round,time,choice,action,reveal,update
+00000,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00000,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00000,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00000,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 96 approved households still await payment."
+00000,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 96 still await payment."
+00001,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00001,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00001,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00001,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 96 approved households still await payment."
+00001,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 96 still await payment."
+00010,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00010,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00010,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00010,4,Day 7,B,Credit existing wallets,Day 21,"XSL 792,000 sent to 132 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+00010,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 34 still await payment."
+00011,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00011,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00011,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00011,4,Day 7,B,Credit existing wallets,Day 21,"XSL 792,000 sent to 132 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+00011,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 34 still await payment."
+00100,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00100,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00100,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00100,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 80 approved households still await payment."
+00100,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 80 still await payment."
+00101,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00101,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00101,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00101,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 80 approved households still await payment."
+00101,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 80 still await payment."
+00110,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00110,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00110,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00110,4,Day 7,B,Credit existing wallets,Day 21,"XSL 696,000 sent to 116 households. 64 confirmed receipt by day 7. 64 had a stocked shop as well. 24 approved households still await payment."
+00110,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 24 still await payment."
+00111,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+00111,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+00111,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+00111,4,Day 7,B,Credit existing wallets,Day 21,"XSL 696,000 sent to 116 households. 64 confirmed receipt by day 7. 64 had a stocked shop as well. 24 approved households still await payment."
+00111,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 24 still await payment."
+01000,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01000,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01000,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01000,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 118 approved households still await payment."
+01000,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 118 still await payment."
+01001,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01001,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01001,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01001,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 118 approved households still await payment."
+01001,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 118 still await payment."
+01010,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01010,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01010,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01010,4,Day 7,B,Credit existing wallets,Day 21,"XSL 924,000 sent to 154 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+01010,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 34 still await payment."
+01011,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01011,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01011,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01011,4,Day 7,B,Credit existing wallets,Day 21,"XSL 924,000 sent to 154 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+01011,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 34 still await payment."
+01100,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01100,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01100,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01100,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 123 approved households still await payment."
+01100,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 123 still await payment."
+01101,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01101,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01101,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01101,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 123 approved households still await payment."
+01101,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 123 still await payment."
+01110,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01110,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01110,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01110,4,Day 7,B,Credit existing wallets,Day 21,"XSL 918,000 sent to 153 households. 79 confirmed receipt by day 7. 64 had a stocked shop as well. 30 approved households still await payment."
+01110,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 30 still await payment."
+01111,1,36 hours before,A,Hold in Eastmere,Day 1,Your team distributed 60 packs in Eastmere. Distribution was open to households without a registry file.
+01111,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+01111,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+01111,4,Day 7,B,Credit existing wallets,Day 21,"XSL 918,000 sent to 153 households. 79 confirmed receipt by day 7. 64 had a stocked shop as well. 30 approved households still await payment."
+01111,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 30 still await payment."
+10000,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10000,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10000,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10000,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 96 approved households still await payment."
+10000,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 96 still await payment."
+10001,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10001,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10001,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10001,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 96 approved households still await payment."
+10001,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 96 still await payment."
+10010,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10010,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10010,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10010,4,Day 7,B,Credit existing wallets,Day 21,"XSL 792,000 sent to 132 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+10010,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 34 still await payment."
+10011,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10011,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10011,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 166 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10011,4,Day 7,B,Credit existing wallets,Day 21,"XSL 792,000 sent to 132 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+10011,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 166 were approved, 47 lacked registration, 8 had refusals upheld and 64 still await a decision. Of those approved, 34 still await payment."
+10100,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10100,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10100,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10100,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 80 approved households still await payment."
+10100,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 80 still await payment."
+10101,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10101,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10101,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10101,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 80 approved households still await payment."
+10101,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 80 still await payment."
+10110,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10110,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10110,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10110,4,Day 7,B,Credit existing wallets,Day 21,"XSL 696,000 sent to 116 households. 64 confirmed receipt by day 7. 64 had a stocked shop as well. 24 approved households still await payment."
+10110,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 24 still await payment."
+10111,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+10111,2,Day 1,A,Power the clinic,Day 3,36 clinic slots remain. Files for 221 households arrived by day 3. Two teams still owe returns. Their totals are unknown.
+10111,3,Day 3,B,Hear village cases,Day 7,0 corrections accepted. 0 refusals upheld. 140 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+10111,4,Day 7,B,Credit existing wallets,Day 21,"XSL 696,000 sent to 116 households. 64 confirmed receipt by day 7. 64 had a stocked shop as well. 24 approved households still await payment."
+10111,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 140 were approved, 47 lacked registration, 0 had refusals upheld and 98 still await a decision. Of those approved, 24 still await payment."
+11000,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11000,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11000,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11000,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 118 approved households still await payment."
+11000,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 118 still await payment."
+11001,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11001,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11001,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11001,4,Day 7,A,Open the bank counter,Day 21,"XSL 420,000 sent to 70 households. 70 confirmed receipt by day 7. 70 had a stocked shop as well. 118 approved households still await payment."
+11001,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 118 still await payment."
+11010,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11010,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11010,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11010,4,Day 7,B,Credit existing wallets,Day 21,"XSL 924,000 sent to 154 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+11010,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 34 still await payment."
+11011,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11011,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11011,3,Day 3,A,Hear cases in town,Day 7,26 corrections accepted. 8 refusals upheld. 188 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11011,4,Day 7,B,Credit existing wallets,Day 21,"XSL 924,000 sent to 154 households. 80 confirmed receipt by day 7. 80 had a stocked shop as well. 34 approved households still await payment."
+11011,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 188 were approved, 47 lacked registration, 8 had refusals upheld and 42 still await a decision. Of those approved, 34 still await payment."
+11100,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11100,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11100,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11100,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 123 approved households still await payment."
+11100,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 123 still await payment."
+11101,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11101,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11101,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11101,4,Day 7,A,Open the bank counter,Day 21,"XSL 360,000 sent to 60 households. 60 confirmed receipt by day 7. 60 had a stocked shop as well. 123 approved households still await payment."
+11101,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 123 still await payment."
+11110,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11110,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11110,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11110,4,Day 7,B,Credit existing wallets,Day 21,"XSL 918,000 sent to 153 households. 79 confirmed receipt by day 7. 64 had a stocked shop as well. 30 approved households still await payment."
+11110,5,Day 21,A,Deliver roof kits,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 30 still await payment."
+11111,1,36 hours before,B,Stage in Olvessa,Day 1,Your team distributed 60 packs in Olvessa. Distribution was open to households without a registry file.
+11111,2,Day 1,B,Power the radio room,Day 3,"12 clinic slots remain. Files for 285 households arrived by day 3. The two field returns cover 64 households, including 30 appeals."
+11111,3,Day 3,B,Hear village cases,Day 7,21 corrections accepted. 9 refusals upheld. 183 households approved for this batch. The XSL 90 million envelope does not confer eligibility.
+11111,4,Day 7,B,Credit existing wallets,Day 21,"XSL 918,000 sent to 153 households. 79 confirmed receipt by day 7. 64 had a stocked shop as well. 30 approved households still await payment."
+11111,5,Day 21,B,Restock shops,Debrief,"Of 285 households, 183 were approved, 47 lacked registration, 9 had refusals upheld and 46 still await a decision. Of those approved, 30 still await payment."

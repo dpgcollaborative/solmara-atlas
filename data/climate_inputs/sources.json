@@ -1,0 +1,71 @@
+{
+  "retrieved_utc": "2026-12-26",
+  "license": "CC BY 4.0 for the World Bank CCKP series. NASA POWER meteorology from NASA GMAO MERRA-2. See CLIMATE.md for attribution, periods, units and transformations.",
+  "sources": {
+    "power.json": {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=43.25&latitude=-11.70&start=1981&end=2024&format=JSON",
+      "sha256": "c2f1cac54574c10eba48edaa95edd92f694311c365e35ecdaed7c13b11bd70d6"
+    },
+    "past.json": {
+      "url": "https://datacatalogapi.worldbank.org/ddhxext/v3/cckp/cmip6-x0.25_climatology_tas,pr_climatology_monthly_1995-2014_mean_historical_access-cm2,access-esm1-5,awi-cm-1-1,bcc-csm2-mr,cams-csm1-0,cmcc-esm2,cnrm-cm6-1,cnrm-esm2-1,ec-earth3,ec-earth3-veg,ec-earth3-veg-lr,fgoals-g3,gfdl-cm4,gfdl-esm4,inm-cm4-8,inm-cm5-0,ipsl-cm6a-lr,kiost-esm,miroc6,miroc-es2l,mpi-esm1-2-hr,mpi-esm1-2-lr,mri-esm2-0,nesm3,noresm2-lm,noresm2-mm_r1i1p1f1_mean/COM?format=json",
+      "sha256": "4900eb656bd2361bc3f4d59104b0e4e3e3f9f62eee581ea082c29f7474f3ac85"
+    },
+    "future.json": {
+      "url": "https://datacatalogapi.worldbank.org/ddhxext/v3/cckp/cmip6-x0.25_climatology_tas,pr_climatology_monthly_2040-2059,2080-2099_mean_ssp126,ssp245,ssp370,ssp585_access-cm2,access-esm1-5,awi-cm-1-1,bcc-csm2-mr,cams-csm1-0,cmcc-esm2,cnrm-cm6-1,cnrm-esm2-1,ec-earth3,ec-earth3-veg,ec-earth3-veg-lr,fgoals-g3,gfdl-cm4,gfdl-esm4,inm-cm4-8,inm-cm5-0,ipsl-cm6a-lr,kiost-esm,miroc6,miroc-es2l,mpi-esm1-2-hr,mpi-esm1-2-lr,mri-esm2-0,nesm3,noresm2-lm,noresm2-mm_r1i1p1f1_mean/COM?format=json",
+      "sha256": "3372fb19a18210b04c479d2e0cf2fa796f0cd9a5d3956f253b0ec2e7552bf21f"
+    },
+    "annual.json": {
+      "url": "https://datacatalogapi.worldbank.org/ddhxext/v3/cckp/cmip6-x0.25_climatology_tas,pr,prpercnt,tasmax,tasmin,cdd,rx1day,rx5day,txx,tr26,r50mm_anomaly_annual_2040-2059,2080-2099_p10,median,p90_ssp126,ssp245,ssp370,ssp585_ensemble_all_mean/COM?format=json",
+      "sha256": "e4b2d5e306c3f0e75a336c2e423cc07b695ebdcc2184072e3cdb2aedc52e28ca"
+    },
+    "yearbase.json": {
+      "url": "https://datacatalogapi.worldbank.org/ddhxext/v3/cckp/cmip6-x0.25_climatology_tas,pr,tasmax,tasmin,cdd,rx1day,rx5day,txx,tr26,r50mm_climatology_annual_1995-2014_median_historical_ensemble_all_mean/COM?format=json",
+      "sha256": "2f253de8ab76a98deb919930135738430d208c831a35ed31cb53c81614415cff"
+    },
+    "ouani.json": {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=44.43&latitude=-12.13&start=1981&end=2024&format=JSON",
+      "sha256": "88e5151ffb2dcdad71ea736417ed843192d1af666bd74c5ecc0e4be7cfa79b54"
+    },
+    "fomboni.json": {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=43.74&latitude=-12.28&start=1981&end=2024&format=JSON",
+      "sha256": "90c20ae5cbfb8a9ac25d53726d1cf61e04e239021b2823f8d9a03eabbd1ba0d6"
+    },
+    "dzaoudzi.json": {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=45.28&latitude=-12.8&start=1981&end=2024&format=JSON",
+      "sha256": "6d10e081542a869de32118fe56f96782723159ca3d07be5fc578c074b7814990"
+    }
+  },
+  "normals": {
+    "source": "https://unfccc.int/sites/default/files/resource/troisi%C3%A8me%20communication%20nationale%20des%20Comores.pdf",
+    "figures": "21 and 26, PDF pages 67 and 73. January through December.",
+    "period": "1981-2010",
+    "rain_mm": [
+      316,
+      237,
+      219,
+      165,
+      59,
+      40,
+      25,
+      35,
+      43,
+      73,
+      110,
+      234
+    ],
+    "temp_c": [
+      27.7,
+      27.8,
+      27.9,
+      27.5,
+      26.7,
+      25.4,
+      24.6,
+      24.5,
+      24.9,
+      26.1,
+      27.3,
+      27.8
+    ]
+  }
+}

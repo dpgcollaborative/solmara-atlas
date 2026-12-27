@@ -156,7 +156,7 @@ def refresh_travel(directory):
         for row in json.loads(path.read_text(encoding="utf-8"))["features"]:
             feature = ogr.Feature(layer.GetLayerDefn())
             for field, value in row["properties"].items():
-                if value is not None:
+                if value is not None and field not in {"segmentMinutes", "sailing"}:
                     feature.SetField(field, value)
             geometry = ogr.CreateGeometryFromJson(json.dumps(row["geometry"]))
             geometry.Transform(project)
@@ -301,6 +301,10 @@ def create_package(directory, data):
                 geometry = ogr.Geometry(ogr.wkbLineString)
                 for x, y, _ in project.TransformPoints(coordinates):
                     geometry.AddPoint_2D(x, y)
+                # Repeated itineraries duplicate millions of points on straight
+                # sections. Remove vertices within 1 cm on the projected copy
+                # only. Endpoints, network geometry and route costs stay exact.
+                geometry = geometry.Simplify(0.01)
             yield record, geometry
 
     table(
@@ -991,6 +995,9 @@ if __name__ == "__main__":
     with TemporaryDirectory() as work:
         scratch = Path(work)
         app = QgsApplication([], False)
+        from qgis.PyQt.QtGui import QFont
+
+        app.setFont(QFont("Arial"))
         app.initQgis()
         try:
             build(directory, scratch)

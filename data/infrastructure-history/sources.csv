@@ -1,0 +1,11 @@
+source,p2_file,date,phase,site_id
+E-002,registers/country/timeline.csv,2022-08-19,history,ID-003
+E-004,registers/country/timeline.csv,2024-09-09,history,BK-001
+E-005,registers/country/timeline.csv,2025-02-11,history,SC-006
+E-009,registers/country/timeline.csv,2026-02-09,scenario,ID-004
+E-010,registers/country/timeline.csv,2026-02-16,scenario,ID-004
+E-011,registers/country/timeline.csv,2026-02-17,scenario,ID-003
+E-151,registers/health/timeline.csv,2025-02-14,history,
+E-152,registers/health/timeline.csv,2025-03-10,history,
+E-157,registers/health/timeline.csv,2026-02-09,scenario,HF-012
+E-164,registers/health/timeline.csv,2026-04-21,scenario,HF-012

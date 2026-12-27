@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solmara on foot · National mobility study</title>
+    <link rel="stylesheet" href="view.css" />
+  </head>
+  <body>
+    <header>
+      <svg width="48" height="42" viewBox="0 0 48 42" aria-hidden="true">
+        <g
+          fill="none"
+          stroke="#ffd681"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 29L18 7L28 21L34 14L45 29M6 35Q14 31 23 35T42 35" />
+        </g>
+        <circle cx="34" cy="5" r="3.6" fill="#ffd681" />
+      </svg>
+      <strong>Solmara</strong><span>On foot</span
+      ><small>M2 &nbsp; / &nbsp; Fictional mobility study</small>
+      <button id="guide">Field notes</button>
+    </header>
+    <main>
+      <aside>
+        <div class="block">
+          <div class="settlement">
+            <div class="field">
+              <label for="place">Settlement</label>
+              <button id="browse" aria-haspopup="dialog">Find a place</button>
+            </div>
+            <select id="place"></select>
+            <div id="locality" class="muted"></div>
+          </div>
+          <div class="field">
+            <label for="search">Door</label><button id="sample">Use example</button>
+          </div>
+          <div class="lookup">
+            <input
+              id="search"
+              autocomplete="off"
+              placeholder="Find an address or door ID"
+              aria-controls="results"
+            />
+            <div id="results" hidden></div>
+          </div>
+          <div class="field approach">
+            <div id="doorid"></div>
+            <button id="gate" aria-haspopup="dialog">From gate</button>
+          </div>
+          <div class="field">
+            <label for="target" id="to">Destination</label
+            ><button id="reverse" aria-pressed="false">⇅ Reverse trip</button>
+          </div>
+          <select id="target"></select>
+        </div>
+        <div class="block">
+          <label for="profile">Travel profile</label
+          ><select id="profile"></select>
+          <div class="options" aria-label="Conditions">
+            <button data-weather="dry">Dry</button><button data-weather="rain">Rain</button
+            ><button data-weather="storm">Storm</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="field">
+            <label>Resident comparison</label><button id="about">How to read</button>
+          </div>
+          <table aria-label="Modelled trips by resident and layout">
+            <thead>
+              <tr>
+                <th id="total"></th>
+                <th>Today</th>
+                <th>Proposal</th>
+              </tr>
+            </thead>
+            <tbody id="counts"></tbody>
+          </table>
+          <p id="benefit"></p>
+          <p class="muted">
+            Each column applies the same travel profile to every resident’s door in this place.
+            These are hypothetical trips.
+          </p>
+        </div>
+      </aside>
+      <section class="study">
+        <div class="overview">
+          <div class="intro">
+            <small id="case"></small>
+            <h1 id="work"></h1>
+            <p id="description"></p>
+          </div>
+          <div class="choices" aria-live="polite">
+            <button id="option0"><span>Today</span><b></b><small></small></button>
+            <button id="option1"><span>Proposal</span><b></b><small></small></button>
+          </div>
+        </div>
+        <div id="map">
+          <canvas
+            id="scene"
+            tabindex="0"
+            aria-label="Route map. Arrow keys pan, plus and minus zoom. Choose a door by clicking its roof or using the door search."
+          ></canvas>
+          <div class="tools">
+            <button id="plus" aria-label="Zoom in">+</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="fit" title="Fit route" aria-label="Fit route">⤢</button>
+          </div>
+          <div class="mapactions">
+            <button id="stairs">See steps</button><button id="focus">Find barrier</button
+            ><button id="works">Locate work</button>
+          </div>
+          <div id="scale"></div>
+          <div id="legend"><i></i> Route <i></i> Other layout</div>
+        </div>
+        <div class="analysis">
+          <div class="summary"><b id="issue"></b><span id="metrics"></span></div>
+          <canvas
+            id="elevation"
+            aria-label="Vertical profile along the selected alignment"
+          ></canvas>
+          <div class="field"><span id="note"></span><button id="links">Inspect links</button></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="finder" aria-labelledby="finder-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="finder-title">Find a settlement</h2>
+      <input
+        id="find"
+        type="search"
+        aria-label="Place, commune, district or ID"
+        aria-controls="matches"
+        autocomplete="off"
+        placeholder="Place, commune, district or ID"
+        autofocus
+      />
+      <div class="options" aria-label="Examples">
+        <button data-filter="all">All places</button>
+        <button data-filter="pilots">Six pilots</button>
+        <button data-filter="terraces">S1 terraces</button>
+      </div>
+      <div class="finder-grid">
+        <div>
+          <p id="found" role="status"></p>
+          <div id="matches"></div>
+        </div>
+        <div id="locator">
+          <p class="muted">Settlement stops · North up</p>
+          <svg
+            id="dots"
+            viewBox="0 0 310 300"
+            role="img"
+            aria-label="Settlement locations in Solmara. Gold marks the highlighted place."
+          ></svg>
+          <strong id="place-name"></strong>
+          <p class="muted" id="place-summary"></p>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="copy"></div>
+    </dialog>
+    <div id="loading" role="status">Opening the local map…</div>
+    <script src="catalogue.js"></script>
+    <script src="rules.js"></script>
+    <script src="cost.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>

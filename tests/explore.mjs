@@ -14,6 +14,12 @@ try {
   assert.equal(await page.locator(".ce-grid input:checked").count(),8);
   assert.equal(await page.locator("#ce-homes").isChecked(),false);
   assert.ok(await page.locator('.ce-marker[aria-label^="Nearby places · "]').count());
+  const streams = page.locator(".leaflet-water-pane .stream");
+  assert.equal(await streams.count(), await page.evaluate(()=>solmara.atlas.rivers.features.length));
+  const main = page.locator(".leaflet-water-pane .stream.principal").first();
+  const minor = page.locator(".leaflet-water-pane .stream.minor").first();
+  assert.ok(Number(await main.getAttribute("stroke-width"))>Number(await minor.getAttribute("stroke-width")));
+  assert.ok(await page.locator(".stream[stroke-dasharray]").count()>50);
   const collisions=await page.evaluate(()=>{
     const pins=[...document.querySelectorAll(".ce-marker")].map(pin=>pin.getBoundingClientRect());
     return [...document.querySelectorAll(".settlement-label")].filter(label=>{

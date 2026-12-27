@@ -1,0 +1,209 @@
+{
+  "title": "Solmara physical geography",
+  "status": "Canonical fictional geography",
+  "baseline": "2026-01-01",
+  "version": "2026.5",
+  "vector_crs": "EPSG:4326",
+  "raster_crs": "EPSG:4326",
+  "vertical_reference": "Fictional mean sea level, metres",
+  "grid": {
+    "origin": "northwest cell centre",
+    "centre": [
+      79.6,
+      -10.4
+    ],
+    "nominal_spacing_m": 400,
+    "size": 361
+  },
+  "layers": {
+    "adm0": {
+      "count": 1,
+      "description": "Unmodified Atlas administrative level 0"
+    },
+    "adm1": {
+      "count": 4,
+      "description": "Unmodified Atlas administrative level 1"
+    },
+    "adm2": {
+      "count": 12,
+      "description": "Unmodified Atlas administrative level 2"
+    },
+    "adm3": {
+      "count": 66,
+      "description": "Unmodified Atlas administrative level 3"
+    },
+    "islands": {
+      "count": 3,
+      "description": "Atlas coastlines with inland water holes"
+    },
+    "places": {
+      "count": 415,
+      "description": "Atlas gazetteer, interpolated heights and nearest-cell catchments and service"
+    },
+    "communities": {
+      "count": 33,
+      "description": "Authoritative scenario anchors for access and mobile service"
+    },
+    "farm_plots": {
+      "count": 844,
+      "description": "Valley fields. Display=1 indicates a visible field symbol at miniature scale"
+    },
+    "services": {
+      "count": 70,
+      "description": "Illustrative facility addresses, distinct from regional settlement anchors"
+    },
+    "masts": {
+      "count": 29,
+      "description": "Illustrative radio sites, not an installed network"
+    },
+    "summits": {
+      "count": 3,
+      "description": "Model summit cells with original Atlas anchor coordinates"
+    },
+    "water_nodes": {
+      "count": 477,
+      "description": "Drainage network, downstream by vertex order"
+    },
+    "water_reaches": {
+      "count": 341,
+      "description": "Drainage network, downstream by vertex order"
+    },
+    "lakes": {
+      "count": 2,
+      "description": "Drainage network, downstream by vertex order"
+    },
+    "rivers": {
+      "count": 99,
+      "description": "Named paths in downstream order. Lake links are connections through open water."
+    },
+    "street_crossings": {
+      "count": 3,
+      "description": "Year-round street crossings. Join to streets using source_fid."
+    },
+    "contours": {
+      "count": 216,
+      "description": "100 m contours from the elevation grid"
+    },
+    "basin_outlets": {
+      "count": 1668,
+      "description": "All receiving sea cells, including direct coastal runoff below channel threshold"
+    },
+    "transport_nodes": {
+      "count": 232,
+      "description": "Regional transport network, permissions are scenario attributes"
+    },
+    "transport_edges": {
+      "count": 237,
+      "description": "Regional transport network, permissions are scenario attributes"
+    },
+    "crossings": {
+      "count": 132,
+      "description": "Regional transport network, permissions are scenario attributes"
+    }
+  },
+  "grids": {
+    "elevation": {
+      "type": "Float32",
+      "nodata": -9999,
+      "description": "Modelled ground and lake levels in metres"
+    },
+    "outlet": {
+      "type": "Int32",
+      "nodata": -9999,
+      "description": "Receiving sea cell for each catchment, prefix BAS- for joins"
+    },
+    "flow_direction": {
+      "type": "Int16",
+      "nodata": -9999,
+      "description": "Receiver direction clockwise from east, codes 1 to 8"
+    },
+    "contributing_area": {
+      "type": "Float32",
+      "nodata": -9999,
+      "description": "Upstream area in nominal square kilometres, including this cell"
+    },
+    "mobile_atlas": {
+      "type": "Int16",
+      "nodata": -9999,
+      "description": "0 unknown, 1 no service, 2 voice and SMS, 3 patchy 4G, 4 reliable 4G"
+    },
+    "mobile": {
+      "type": "Int16",
+      "nodata": -9999,
+      "description": "0 unknown, 1 no service, 2 voice and SMS, 3 patchy 4G, 4 reliable 4G"
+    },
+    "landcover": {
+      "type": "Int16",
+      "nodata": -9999,
+      "description": "1 lake, 2 settlement, 3 cropland, 4 open vegetation, 5 woodland, 6 bare rock"
+    }
+  },
+  "travel": {
+    "schemaVersion": 1,
+    "junctionSnapMetres": 20,
+    "anchorSnapMetres": 100,
+    "walkingConnections": [
+      {
+        "id": "WA-001",
+        "name": "Carrowen Harbour terminal approach",
+        "fromPortId": "PT-0271",
+        "toSettlementId": "ST-0271"
+      }
+    ],
+    "seasons": {
+      "dry": {
+        "roadKmh": {
+          "main road": 50,
+          "local road": 30,
+          "causeway": 25
+        },
+        "footKmh": {
+          "main road": 4.5,
+          "local road": 4,
+          "causeway": 4,
+          "trail": 3
+        },
+        "closedRoads": [],
+        "ferries": {
+          "FR-01": {
+            "speedKmh": 16,
+            "waitMinutes": 10
+          },
+          "FR-02": {
+            "speedKmh": 27,
+            "waitMinutes": 25
+          }
+        }
+      },
+      "rainy": {
+        "roadKmh": {
+          "main road": 38,
+          "local road": 18,
+          "causeway": 15
+        },
+        "footKmh": {
+          "main road": 3.6,
+          "local road": 3,
+          "causeway": 3.2,
+          "trail": 2
+        },
+        "closedRoads": [
+          {
+            "sourceId": 18,
+            "roadClass": "local road"
+          }
+        ],
+        "ferries": {
+          "FR-01": {
+            "speedKmh": 12,
+            "waitMinutes": 25
+          },
+          "FR-02": {
+            "speedKmh": 20,
+            "waitMinutes": 65
+          }
+        }
+      }
+    }
+  }
+}

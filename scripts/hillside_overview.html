@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Country overview</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172f33;--muted:#516565;--paper:#f5f4ed;--teal:#086956;--line:#cbd1c7}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 system-ui,sans-serif}
+header{background:#153939;color:#fbf9ed;border-top:4px solid #e6ac58}
+.wrap{width:min(1210px,94%);margin:auto}
+header .wrap,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding:15px 0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(30px,3vw,42px)/1.13 Georgia,serif;letter-spacing:-.7px}
+h1{font-size:29px}
+h1 span{display:inline-block;font:500 14px system-ui;letter-spacing:.04em;border-left:1px solid #759490;padding-left:14px;margin-left:8px}
+small,.eyebrow{font:600 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}
+header small{color:#bcdbd0}
+a,button{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover,button:hover{color:#a44925}
+:focus-visible{outline:3px solid #009b94;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(375px,1fr);grid-template-rows:auto 1fr;gap:18px 34px;margin:26px 0;align-items:start}
+figure{grid-row:1/3;min-width:0}
+#map{display:block;width:100%;background:#dfedf0;border:1px solid #acbfb7;border-radius:6px;cursor:crosshair}
+#map text{fill:#204348;font:italic 23px Georgia,serif;text-anchor:middle;paint-order:stroke;stroke:#dfedf0;stroke-width:5;stroke-linejoin:round}
+#map .technical{font:600 17px system-ui}
+#map .province{font:600 23px Georgia,serif;letter-spacing:1px}
+#map [data-id]{cursor:pointer;fill:#173d3c;stroke:#fffdf0;stroke-width:1.1}
+#map [data-id]:hover{fill:#b44319}
+#map #tag{stroke:#fffdf0;stroke-width:7;fill:#8c2c14;font:bold 24px system-ui}
+.legend{justify-content:flex-start;gap:7px 21px;color:var(--muted);font-size:13px;margin:9px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+i{display:inline-block;width:17px}
+.dot{width:9px;height:9px;border-radius:50%;background:#173d3c}
+.province-line{border-top:2px solid #636553}
+.district-line{border-top:2px dashed #767e6a}
+.relief{width:36px;height:10px;background:linear-gradient(to right,#cddcaa,#ddc68d,#af795d)}
+label,h3{font-size:16px;font-weight:650}
+button{border:none;background:none;cursor:pointer;font:600 14px system-ui;padding:9px 0;text-decoration:underline}
+input,select{display:block;width:100%;max-width:100%;border:1px solid #aeb8a9;border-radius:5px;padding:10px;color:inherit;background:#fffef8;font:16px system-ui;margin-top:8px}
+select{cursor:pointer;text-overflow:ellipsis}
+section{min-width:0}
+.eyebrow{color:var(--teal);margin-bottom:4px}
+#area,#setting,.note,footer{color:var(--muted);font-size:14px}
+#area,#setting{margin-top:5px}
+#summary{border-top:1px solid var(--line);padding-top:17px}
+.totals{display:flex;gap:8px 26px;flex-wrap:wrap;margin:15px 0}
+.totals span{font-size:13px;color:var(--muted)}
+.totals b{display:block;color:var(--ink);font:26px Georgia,serif}
+#addresses{display:inline-block;margin-bottom:17px}
+#care{border-top:1px solid var(--line);padding-top:17px}
+.measure{display:grid;grid-template-columns:50px 1fr 72px 51px;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.measure span,.measure b{text-align:right}
+.track{height:11px;background:#dce1d7;border-radius:2px}
+.track div{height:100%;background:#ad522d;border-radius:2px}
+#rainyBar{background:#246080}
+.note{margin-top:12px}
+#files{border-top:1px solid #97a79d;padding:22px 0}
+#files h2{font-size:30px}
+.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px}
+.directory a{display:block;margin:10px 0;width:fit-content}
+footer{padding:10px 0 30px}
+@media(max-width:850px){
+ main{grid-template-columns:1fr;grid-template-rows:auto;gap:14px;margin:14px auto;max-width:610px}
+ figure{grid-row:2}
+ .directory{grid-template-columns:1fr;gap:13px}
+ #files{padding:16px 0}
+ header .wrap{gap:6px}
+ .legend{font-size:12px;margin:6px 0;gap:5px 13px}
+ .measure{gap:6px;grid-template-columns:44px 1fr 66px 47px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Solmara <span>Country overview</span></h1>
+  <small>Fictional field atlas · @VERSION@</small>
+</div></header>
+<div class="wrap">
+<main>
+  <section aria-label="Place finder">
+    <div class="row"><label for="search">Find a place</label><button id="reset">Whole country</button></div>
+    <input type="search" id="search" placeholder="Name, ID, commune, district or province" autocomplete="off">
+    <select id="place" aria-label="Choose a place"></select>
+  </section>
+  <figure>
+    <svg id="map" viewBox="0 0 748 668" role="img" aria-labelledby="mapTitle mapDescription">
+      <title id="mapTitle">Solmara, Nor and Pyr</title>
+      <desc id="mapDescription">North is up. Select a dot or use the place finder to compare hospital access in both seasons.</desc>
+      <path id="coast" fill="#efe9cd" stroke="#698c84" stroke-width="2"/>
+      <g id="bands" fill-rule="evenodd"></g>
+      <path id="districts" fill="none" stroke="#75775d" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path id="provinces" fill="none" stroke="#636553" stroke-width="1.8"/>
+      <path id="rivers" fill="none" stroke="#528da6" stroke-width="1.5"/>
+      <path id="water" fill="#9dc7d7" stroke="#528da6"/>
+      <g fill="none" stroke="#636553" stroke-width="1.5">
+        <path d="M170 58L187 93M638 65L608 92M173 413L177 368M333 525L412 500"/>
+      </g>
+      <text class="province" x="143" y="52">Anvela</text>
+      <text class="province" x="657" y="60">Corvala</text>
+      <text class="province" x="172" y="436">Tolara</text>
+      <text class="province" x="281" y="535">Mendira</text>
+      <text x="54" y="410">Nor</text>
+      <text x="646" y="610">Pyr</text>
+      <g fill="#204348">
+        <path d="M43 69L53 33 63 69 53 60Z"/>
+        <text class="technical" x="53" y="27">N</text>
+        <path d="M40 625h100v6H40Z"/>
+        <text class="technical" x="90" y="616">20 km</text>
+      </g>
+      <g id="dots"></g>
+      <g id="marker" pointer-events="none" visibility="hidden">
+        <circle r="13" fill="none" stroke="#fffdf0" stroke-width="8"/>
+        <circle r="13" fill="none" stroke="#a23b1e" stroke-width="4"/>
+        <circle r="5" fill="#a23b1e" stroke="#fffdf0" stroke-width="2"/>
+        <text id="tag"></text>
+      </g>
+    </svg>
+    <figcaption class="legend">
+      <span><i class="dot"></i>Select a place</span><span><i class="province-line"></i>Province</span>
+      <span><i class="district-line"></i>District</span><span><i class="relief"></i>Higher ground</span>
+    </figcaption>
+  </figure>
+  <section id="summary" aria-live="polite" aria-atomic="true">
+    <p class="eyebrow" id="code"></p>
+    <h2 id="name"></h2>
+    <p id="area"></p><p id="setting"></p>
+    <div class="totals">
+      <span><b id="residents"></b>Residents</span>
+      <span><b id="households"></b>Households</span>
+      <span><b id="doors"></b>Doors</span>
+    </div>
+    <a id="addresses" href="addresses/Addresses.html">Open the address register</a>
+    <h3 id="care">Residents within an hour of a hospital</h3>
+    <div class="measure">Dry<div class="track"><div id="dryBar"></div></div><b id="dry"></b><span id="dryPct"></span></div>
+    <div class="measure">Rainy<div class="track"><div id="rainyBar"></div></div><b id="rainy"></b><span id="rainyPct"></span></div>
+    <p class="note">From each registered home, the model adds the walk to the network and the fastest onward trip, including any ferry wait. It excludes queues and hospital capacity.</p>
+    <p class="note"><a id="browse" href="#files">Maps and data files ↓</a></p>
+  </section>
+</main>
+<nav id="files" aria-labelledby="resources" tabindex="-1">
+  <h2 id="resources">Maps and data files</h2>
+  <div class="directory">
+    <section>
+      <h3>Explore the atlas</h3>
+      <a href="index.html#terraces/0">Hillside homes and approaches</a>
+      <a href="index.html">Market Square and landmarks</a>
+      <a href="explorer/index.html">Walk through Marindi in 3D</a>
+      <a href="cartography/Linework.html">Shores, rivers and trails</a>
+      <a href="climate/Climate.html">Climate and coastal exposure</a>
+    </section>
+    <section>
+      <h3>Compare scenarios</h3>
+      <a href="Simulations.html">Storms, utilities and hospital capacity</a>
+      <a href="Crossings.html">Crossing closures</a>
+      <a href="Access.html">Hospital access from a weighted sample</a>
+      <a href="walks/places.csv">Complete register totals by place · CSV</a>
+      <a href="climate/places.csv">Local climate inputs · CSV</a>
+      <a href="addresses/settlements.csv">Address totals by place · CSV</a>
+    </section>
+    <section>
+      <h3>Work with the data</h3>
+      <a href="Field.qgz">Field project · QGIS</a>
+      <a href="Studies.qgz">National studies · QGIS</a>
+      <a href="solmara.gpkg">Geography and network · GeoPackage</a>
+      <a href="country.json">Country checks · JSON</a>
+      <a href="catalog.json">National layer catalogue · JSON</a>
+      <a href="FIELD.md">Field guide and methods · Markdown</a>
+    </section>
+  </div>
+</nav>
+<footer>Population on 1 January 2026 · National base 2026.8 · Addresses A3 · Housing H2 · Climate C2<br>
+Synthetic geography and journeys for demonstrations. Keep the extracted folder together. Join places using their IDs.</footer>
+</div>
+<script id="data" type="application/json">@DATA@</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {places, chart} = JSON.parse(el("data").textContent);
+const map = el("map"), search = el("search"), select = el("place");
+const number = n => n.toLocaleString("en-US");
+const country = {name:"Solmara", id:""};
+for (const k of ["residents","households","doors","dry","rainy"]) {
+  country[k] = places.reduce((n,p) => n + p[k], 0);
+}
+function draw(group, type, attributes) {
+  const shape = document.createElementNS(map.namespaceURI,type);
+  for (const [k,v] of Object.entries(attributes)) shape.setAttribute(k,v);
+  el(group).append(shape);
+  return shape;
+}
+for (const key of ["coast","provinces","districts","rivers","water"]) el(key).setAttribute("d",chart[key]);
+const palette = ["#cddcaa","#b3c89d","#ddc68d","#c89970","#af795d"];
+chart.bands.forEach((d,i) => draw("bands","path",{d,fill:palette[i]}));
+for (const p of places) {
+  const dot = draw("dots","circle",{cx:p.x,cy:p.y,r:3.8,"data-id":p.id});
+  const title = document.createElementNS(map.namespaceURI,"title");
+  title.textContent = p.name + " · " + p.id;
+  dot.append(title);
+}
+
+function filter() {
+  const q = search.value.toLowerCase().trim();
+  const matches = places.filter(p => [p.name,p.id,p.commune,p.district,p.province]
+    .some(field => field.toLowerCase().includes(q)));
+  const label = q ? (matches.length ? "Choose a place (" + matches.length + ")" : "No matching places") :
+    "Solmara · " + places.length + " places";
+  select.replaceChildren(new Option(label,""), ...matches.map(p => new Option(p.name + " · " + p.id,p.id)));
+  return matches;
+}
+function show() {
+  const p = places.find(p => p.id === location.hash.slice(1)) || country;
+  search.value = "";
+  filter();
+  select.value = p.id;
+  el("code").textContent = p.id || "National picture · 1 January 2026";
+  el("name").textContent = p.name;
+  el("area").textContent = p.id ? p.commune + " commune · " + p.district + " district · " + p.province + " province" :
+    "4 provinces · 12 districts · 66 communes · " + places.length + " places";
+  el("setting").textContent = p.id ? number(p.elevation) + " m elevation · " + number(p.rain) + " mm annual rainfall" : "";
+  for (const k of ["residents","households","doors","dry","rainy"]) el(k).textContent = number(p[k]);
+  for (const k of ["dry","rainy"]) {
+    const pct = 100 * p[k] / p.residents;
+    el(k+"Bar").style.width = pct + "%";
+    el(k+"Pct").textContent = number(+pct.toFixed(1)) + "%";
+  }
+  el("addresses").href = "addresses/Addresses.html" + (p.id ? "#" + p.id : "");
+  el("addresses").textContent = p.id ? "View addresses in " + p.name : "Open the address register";
+  el("marker").setAttribute("visibility",p.id ? "visible" : "hidden");
+  if (p.id) {
+    el("marker").setAttribute("transform","translate(" + p.x + " " + p.y + ")");
+    const tag = el("tag");
+    tag.textContent = p.name;
+    tag.setAttribute("y",p.y < 60 ? 44 : -26);
+    const half = tag.getComputedTextLength()/2 + 12;
+    tag.setAttribute("x",Math.max(half,Math.min(748-half,p.x)) - p.x);
+  }
+}
+function choose(id) {
+  if (location.hash.slice(1) === id) show();
+  else location.hash = id;
+}
+map.addEventListener("click", event => {
+  const hit = event.target.dataset.id;
+  if (hit) return choose(hit);
+  // Allow a finger-sized target even alongside small or crowded markers.
+  const matrix = map.getScreenCTM();
+  const at = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+  let nearest, distance = 15/matrix.a;
+  for (const p of places) {
+    const d = Math.hypot(p.x-at.x,p.y-at.y);
+    if (d < distance) { nearest=p; distance=d; }
+  }
+  if (nearest) choose(nearest.id);
+});
+search.addEventListener("input",filter);
+search.addEventListener("keydown",event => {
+  if (event.key !== "Enter") return;
+  const matches = filter();
+  const exact = matches.find(p => p.name.toLowerCase() === search.value.toLowerCase().trim());
+  if (matches.length) choose((exact || matches[0]).id);
+});
+select.addEventListener("change",() => choose(select.value));
+el("reset").addEventListener("click",() => choose(""));
+el("browse").addEventListener("click",event => {
+  // Keep the place ID in the URL while navigating within this page.
+  event.preventDefault();
+  el("files").focus({preventScroll:true});
+  el("files").scrollIntoView();
+});
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body>
+</html>

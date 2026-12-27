@@ -1,0 +1,25 @@
+{
+  "fifth_birthday": {
+    "as_of": "2026-03-24",
+    "provider": "CRPD",
+    "registered": true,
+    "status": "matched",
+    "under_five": false
+  },
+  "matched": {
+    "as_of": "2026-03-24",
+    "provider": "CRPD",
+    "registered": true,
+    "status": "matched",
+    "under_five": true
+  },
+  "refused": {
+    "status": "refused"
+  },
+  "unavailable": {
+    "status": "unavailable"
+  },
+  "unmatched": {
+    "status": "unmatched"
+  }
+}

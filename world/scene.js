@@ -63,10 +63,15 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
   const green=worldLandscape(T,kit,data,surface,tiles,mounts);
   if(data.region)worldSurfaceBatches(T,surface.group);
   nav.obstacles.push(...green.trunks);
-  const verge=worldVerges(T,kit,plan,surface,nav);
+  const scenery=globalThis.worldSceneryPack&&worldScenery(T,scene,globalThis.worldSceneryPack);
+  const lights=scenery&&worldStreetLighting(scenery.models,green.planting.ground);
+  const verge=worldVerges(T,kit,plan,surface,nav,lights);
   nav.obstacles.push(...verge.obstacles);
   scene.add(verge.group);
   const life=explorerLife(T,kit,data,surface,{doors:plan.doors,bridge:data.bridges[0],can:nav.free,obstacles:nav.obstacles});
+  const trail=worldDiscovery(plan,nav,travel);
+  const marker=worldDiscoveryMarker(T,surface);
+  scene.add(marker.group);
   const skyMotion=explorerAtmosphere(T,kit,data,scene);
   const dusk={value:0};
   // Keep the horizon at the national DEM. Only change the light in the air.
@@ -100,6 +105,11 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
   const grade=worldFilm(T,renderer,scene,camera,grain,street,small,dusk);
   const car=worldCar(T,kit,!!data.region);
   scene.add(car);
+  const carView=globalThis.marindiCarView?.(T,kit,car,nav,surface);
+  const planeView=globalThis.marindiPlane?.(T,kit,scene);
+  // Optional local model previews share the normal simulation and camera.
+  const corridor=data.region&&worldCorridor(T,kit,plan,surface,nav,residents.group);
+  const visitors=globalThis.worldVisitors?.({T,car,scene,life,plan,surface,nav,travel,corridor});
   const bars=worldBars(T,kit);
   camera.add(bars);
 
@@ -126,7 +136,24 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
     travel.stops.bay={x,z,mode:"walk",height:1.55,speed:0,fov:49,yaw:Math.atan2(m.x-x,z-m.z),pitch:.045};
     break;
   }
-  const corridor=data.region&&worldCorridor(T,kit,plan,surface,nav,residents.group);
+  const reduced=scenery&&matchMedia("(prefers-reduced-motion: reduce)");
+  let neighbours,pitches,conversations,vehicles;
+  if(scenery){
+    const ctx={T,kit,scene,plan,surface,nav,buildings,green,verge,travel,life,models:scenery.models,place:scenery.place};
+    scenery.stats.roadDetail=worldRoadDetail(ctx).stats;
+    scenery.stats.streets=worldStreets(ctx).stats;
+    scenery.stats.groves=worldGroves(ctx).stats;
+    scenery.stats.homes=worldHomes(ctx).stats;
+    neighbours=worldNeighbours(ctx);
+    pitches=worldPitches(ctx);
+    scenery.stats.neighbours=neighbours.stats;
+    scenery.stats.pitches=pitches.stats;
+    scenery.stats.yards=worldYards(ctx).stats;
+    conversations=neighbours.routes.filter(r=>r.chat).map(({x,z})=>({x,z}));
+    if(pitches.stats.stands)conversations.push(pitches.source);
+    vehicles=[...life.group.getObjectByName("Road traffic").children,...corridor?.group.children||[]]
+      .filter(o=>o.name==="van");
+  }
   const steps=data.region&&worldThresholds(T,kit,plan,surface,nav,buildings.group.userData.entrances);
   if(corridor)scene.add(corridor.group,steps.group);
   function resize(quality=1){
@@ -163,7 +190,9 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
     buildings.setDusk(dusk.value);
     skyMotion(t,camera,wet);
   }
-  function draw(p,t,weather){
+  function draw(p,t,weather,goal,manual=true){
+    p=visitors?.frame(p,t,manual)??p;
+    marker.update(goal,p,t);
     const {x,z,mode,height,yaw}=p,fly=mode==="fly",drive=mode==="drive",bike=mode==="bike",wet=weather==="rain";
     const dx=sin(yaw),dz=-cos(yaw),d=hypot(x+450,z+164);
     const y=surface.ground(x,z);
@@ -184,6 +213,7 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
     camera.fov=min(97,p.fov+max(0,1-camera.aspect)*37);
     if(p.minAspect)camera.fov=max(camera.fov,min(97,360/Math.PI*Math.atan(Math.tan(p.fov*Math.PI/360)*p.minAspect/camera.aspect)));
     camera.near=fly?max(.065,height*.006):.065;
+    planeView?.(p,camera,t);
     camera.updateProjectionMatrix();
     car.visible=drive;
     bars.visible=bike;
@@ -198,6 +228,7 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
       const slope=surface.ground(x+dx,z+dz)-surface.ground(x-dx,z-dz);
       const fall=data.region?surface.ground(x+dz,z-dx)-surface.ground(x-dz,z+dx):0;
       car.rotation.set(-Math.atan(slope*.5),Math.PI-yaw,Math.atan(fall*.5),"YXZ");
+      carView?.(p,camera,t);
     }
     // The moving vehicle shares the near shadow pass. Refresh once when
     // changing modes to avoid leaving a parked silhouette on the road.
@@ -218,6 +249,10 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
       if(bay.visible)levels.forEach((v,i)=>{v.visible=i===(dist<26?0:dist<110?1:2)});
     }
     life.update(t,p);
+    visitors?.update(p,t);
+    neighbours?.update(p,t,wet);
+    pitches?.update(p,t,wet);
+    scenery?.update(p,t,camera,wet,reduced.matches);
     illuminate(p,t,weather);
     renderer.info.reset();
     grade.draw(t,wet,lane.visible&&wet,local.ground(x,z));
@@ -225,6 +260,7 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
   function sources(p,seconds,wet){
     if(seconds!==undefined)residents.update(seconds,wet);
     const src=residents.sources();
+    if(scenery)Object.assign(src,{conversations,vehicles});
     if(hypot(p.x,p.z)<55){
       src.family={x:1.3,z:-9.2};
       src.neighbours={x:4,z:23.1};
@@ -241,11 +277,11 @@ globalThis.worldScene=function(canvas,plan,assets=[]){
     ray.far=1550;
     return select(ray);
   }
-  return {draw,resize,nav,travel,sources,local,renderer,pick,stats:buildings.stats,bays:sockets.length};
+  return {draw,resize,nav,travel,trail,sources,local,renderer,pick,scenery:scenery?.stats,stats:buildings.stats,bays:sockets.length};
 };
 
 function worldCar(T,kit,movingShadow=false){
-  const paint="#cf4825",model=MarindiVehicle(kit,{kind:"car",paint});
+  const paint="#cf4825",model=globalThis.marindiCarBody?marindiCarBody(T,kit,paint):MarindiVehicle(kit,{kind:"car",paint});
   const trim=new T.Group(),lens=new T.Group(),dark="#302f2b",chrome="#b9bdba";
   const box=(...args)=>kit.box(trim,...args);
   const lamp=new T.MeshBasicMaterial({color:"#ff5132"});

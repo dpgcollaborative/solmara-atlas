@@ -1,0 +1,321 @@
+run,id,status,days,issued,first,retry,expired
+00000,A,Approved,17,10,10,0,0
+00000,B,Approved,19,10,0,0,10
+00000,C,Approved,13,12,12,0,0
+00000,D,Approved,17,4,4,0,0
+00000,E,Evidence due,17,0,0,0,0
+00000,F,Awaiting review,19,0,0,0,0
+00000,G,Awaiting review,19,0,0,0,0
+00000,H,Water only,17,0,0,0,0
+00000,I,Water only,19,0,0,0,0
+00000,J,Water only,13,0,0,0,0
+00001,A,Approved,17,10,10,0,0
+00001,B,Approved,16,10,0,10,0
+00001,C,Approved,13,12,12,0,0
+00001,D,Approved,17,4,4,0,0
+00001,E,Evidence due,17,0,0,0,0
+00001,F,Awaiting review,16,0,0,0,0
+00001,G,Awaiting review,16,0,0,0,0
+00001,H,Water only,17,0,0,0,0
+00001,I,Water only,16,0,0,0,0
+00001,J,Water only,13,0,0,0,0
+00010,A,Approved,17,10,0,0,10
+00010,B,Approved,19,10,10,0,0
+00010,C,Approved,13,12,0,0,12
+00010,D,Approved,17,4,0,0,4
+00010,E,Evidence due,17,0,0,0,0
+00010,F,Awaiting review,19,0,0,0,0
+00010,G,Awaiting review,19,0,0,0,0
+00010,H,Water only,17,0,0,0,0
+00010,I,Water only,19,0,0,0,0
+00010,J,Water only,13,0,0,0,0
+00011,A,Approved,17,10,0,0,10
+00011,B,Approved,16,10,10,0,0
+00011,C,Approved,13,12,0,12,0
+00011,D,Approved,17,4,0,0,4
+00011,E,Evidence due,17,0,0,0,0
+00011,F,Awaiting review,16,0,0,0,0
+00011,G,Awaiting review,16,0,0,0,0
+00011,H,Water only,17,0,0,0,0
+00011,I,Water only,16,0,0,0,0
+00011,J,Water only,13,0,0,0,0
+00100,A,Approved,17,10,10,0,0
+00100,B,Approved,19,10,0,0,10
+00100,C,Approved,13,12,12,0,0
+00100,D,Awaiting review,17,0,0,0,0
+00100,E,Awaiting review,17,0,0,0,0
+00100,F,Approved,19,4,0,0,4
+00100,G,Evidence due,19,0,0,0,0
+00100,H,Water only,17,0,0,0,0
+00100,I,Water only,19,0,0,0,0
+00100,J,Water only,13,0,0,0,0
+00101,A,Approved,17,10,10,0,0
+00101,B,Approved,16,10,0,10,0
+00101,C,Approved,13,12,12,0,0
+00101,D,Awaiting review,17,0,0,0,0
+00101,E,Awaiting review,17,0,0,0,0
+00101,F,Approved,16,4,0,2,2
+00101,G,Evidence due,16,0,0,0,0
+00101,H,Water only,17,0,0,0,0
+00101,I,Water only,16,0,0,0,0
+00101,J,Water only,13,0,0,0,0
+00110,A,Approved,17,10,0,0,10
+00110,B,Approved,19,10,10,0,0
+00110,C,Approved,13,12,0,0,12
+00110,D,Awaiting review,17,0,0,0,0
+00110,E,Awaiting review,17,0,0,0,0
+00110,F,Approved,19,4,4,0,0
+00110,G,Evidence due,19,0,0,0,0
+00110,H,Water only,17,0,0,0,0
+00110,I,Water only,19,0,0,0,0
+00110,J,Water only,13,0,0,0,0
+00111,A,Approved,17,10,0,0,10
+00111,B,Approved,16,10,10,0,0
+00111,C,Approved,13,12,0,12,0
+00111,D,Awaiting review,17,0,0,0,0
+00111,E,Awaiting review,17,0,0,0,0
+00111,F,Approved,16,4,4,0,0
+00111,G,Evidence due,16,0,0,0,0
+00111,H,Water only,17,0,0,0,0
+00111,I,Water only,16,0,0,0,0
+00111,J,Water only,13,0,0,0,0
+01000,A,Approved,17,10,10,0,0
+01000,B,Approved,15,10,0,0,10
+01000,C,Approved,18,12,12,0,0
+01000,D,Approved,17,4,4,0,0
+01000,E,Evidence due,17,0,0,0,0
+01000,F,Awaiting review,15,0,0,0,0
+01000,G,Awaiting review,15,0,0,0,0
+01000,H,Water only,17,0,0,0,0
+01000,I,Water only,15,0,0,0,0
+01000,J,Water only,18,0,0,0,0
+01001,A,Approved,17,10,10,0,0
+01001,B,Approved,12,10,0,10,0
+01001,C,Approved,18,12,12,0,0
+01001,D,Approved,17,4,4,0,0
+01001,E,Evidence due,17,0,0,0,0
+01001,F,Awaiting review,12,0,0,0,0
+01001,G,Awaiting review,12,0,0,0,0
+01001,H,Water only,17,0,0,0,0
+01001,I,Water only,12,0,0,0,0
+01001,J,Water only,18,0,0,0,0
+01010,A,Approved,17,10,0,0,10
+01010,B,Approved,15,10,10,0,0
+01010,C,Approved,18,12,0,0,12
+01010,D,Approved,17,4,0,0,4
+01010,E,Evidence due,17,0,0,0,0
+01010,F,Awaiting review,15,0,0,0,0
+01010,G,Awaiting review,15,0,0,0,0
+01010,H,Water only,17,0,0,0,0
+01010,I,Water only,15,0,0,0,0
+01010,J,Water only,18,0,0,0,0
+01011,A,Approved,17,10,0,0,10
+01011,B,Approved,12,10,10,0,0
+01011,C,Approved,18,12,0,12,0
+01011,D,Approved,17,4,0,0,4
+01011,E,Evidence due,17,0,0,0,0
+01011,F,Awaiting review,12,0,0,0,0
+01011,G,Awaiting review,12,0,0,0,0
+01011,H,Water only,17,0,0,0,0
+01011,I,Water only,12,0,0,0,0
+01011,J,Water only,18,0,0,0,0
+01100,A,Approved,17,10,10,0,0
+01100,B,Approved,15,10,0,0,10
+01100,C,Approved,18,12,12,0,0
+01100,D,Awaiting review,17,0,0,0,0
+01100,E,Awaiting review,17,0,0,0,0
+01100,F,Approved,15,4,0,0,4
+01100,G,Evidence due,15,0,0,0,0
+01100,H,Water only,17,0,0,0,0
+01100,I,Water only,15,0,0,0,0
+01100,J,Water only,18,0,0,0,0
+01101,A,Approved,17,10,10,0,0
+01101,B,Approved,12,10,0,10,0
+01101,C,Approved,18,12,12,0,0
+01101,D,Awaiting review,17,0,0,0,0
+01101,E,Awaiting review,17,0,0,0,0
+01101,F,Approved,12,4,0,2,2
+01101,G,Evidence due,12,0,0,0,0
+01101,H,Water only,17,0,0,0,0
+01101,I,Water only,12,0,0,0,0
+01101,J,Water only,18,0,0,0,0
+01110,A,Approved,17,10,0,0,10
+01110,B,Approved,15,10,10,0,0
+01110,C,Approved,18,12,0,0,12
+01110,D,Awaiting review,17,0,0,0,0
+01110,E,Awaiting review,17,0,0,0,0
+01110,F,Approved,15,4,4,0,0
+01110,G,Evidence due,15,0,0,0,0
+01110,H,Water only,17,0,0,0,0
+01110,I,Water only,15,0,0,0,0
+01110,J,Water only,18,0,0,0,0
+01111,A,Approved,17,10,0,0,10
+01111,B,Approved,12,10,10,0,0
+01111,C,Approved,18,12,0,12,0
+01111,D,Awaiting review,17,0,0,0,0
+01111,E,Awaiting review,17,0,0,0,0
+01111,F,Approved,12,4,4,0,0
+01111,G,Evidence due,12,0,0,0,0
+01111,H,Water only,17,0,0,0,0
+01111,I,Water only,12,0,0,0,0
+01111,J,Water only,18,0,0,0,0
+10000,A,Approved,12,10,10,0,0
+10000,B,Approved,19,10,0,0,10
+10000,C,Approved,13,12,12,0,0
+10000,D,Approved,12,8,8,0,0
+10000,E,Evidence due,12,0,0,0,0
+10000,F,Awaiting review,19,0,0,0,0
+10000,G,Awaiting review,19,0,0,0,0
+10000,H,Water only,12,0,0,0,0
+10000,I,Water only,19,0,0,0,0
+10000,J,Water only,13,0,0,0,0
+10001,A,Approved,12,10,10,0,0
+10001,B,Approved,16,10,0,10,0
+10001,C,Approved,13,12,12,0,0
+10001,D,Approved,12,8,8,0,0
+10001,E,Evidence due,12,0,0,0,0
+10001,F,Awaiting review,16,0,0,0,0
+10001,G,Awaiting review,16,0,0,0,0
+10001,H,Water only,12,0,0,0,0
+10001,I,Water only,16,0,0,0,0
+10001,J,Water only,13,0,0,0,0
+10010,A,Approved,12,10,0,0,10
+10010,B,Approved,19,10,10,0,0
+10010,C,Approved,13,12,0,0,12
+10010,D,Approved,12,8,0,0,8
+10010,E,Evidence due,12,0,0,0,0
+10010,F,Awaiting review,19,0,0,0,0
+10010,G,Awaiting review,19,0,0,0,0
+10010,H,Water only,12,0,0,0,0
+10010,I,Water only,19,0,0,0,0
+10010,J,Water only,13,0,0,0,0
+10011,A,Approved,12,10,0,0,10
+10011,B,Approved,16,10,10,0,0
+10011,C,Approved,13,12,0,12,0
+10011,D,Approved,12,8,0,0,8
+10011,E,Evidence due,12,0,0,0,0
+10011,F,Awaiting review,16,0,0,0,0
+10011,G,Awaiting review,16,0,0,0,0
+10011,H,Water only,12,0,0,0,0
+10011,I,Water only,16,0,0,0,0
+10011,J,Water only,13,0,0,0,0
+10100,A,Approved,12,10,10,0,0
+10100,B,Approved,19,10,0,0,10
+10100,C,Approved,13,12,12,0,0
+10100,D,Awaiting review,12,0,0,0,0
+10100,E,Awaiting review,12,0,0,0,0
+10100,F,Approved,19,14,0,0,14
+10100,G,Evidence due,19,0,0,0,0
+10100,H,Water only,12,0,0,0,0
+10100,I,Water only,19,0,0,0,0
+10100,J,Water only,13,0,0,0,0
+10101,A,Approved,12,10,10,0,0
+10101,B,Approved,16,10,0,10,0
+10101,C,Approved,13,12,12,0,0
+10101,D,Awaiting review,12,0,0,0,0
+10101,E,Awaiting review,12,0,0,0,0
+10101,F,Approved,16,14,0,2,12
+10101,G,Evidence due,16,0,0,0,0
+10101,H,Water only,12,0,0,0,0
+10101,I,Water only,16,0,0,0,0
+10101,J,Water only,13,0,0,0,0
+10110,A,Approved,12,10,0,0,10
+10110,B,Approved,19,10,10,0,0
+10110,C,Approved,13,12,0,0,12
+10110,D,Awaiting review,12,0,0,0,0
+10110,E,Awaiting review,12,0,0,0,0
+10110,F,Approved,19,14,14,0,0
+10110,G,Evidence due,19,0,0,0,0
+10110,H,Water only,12,0,0,0,0
+10110,I,Water only,19,0,0,0,0
+10110,J,Water only,13,0,0,0,0
+10111,A,Approved,12,10,0,0,10
+10111,B,Approved,16,10,10,0,0
+10111,C,Approved,13,12,0,12,0
+10111,D,Awaiting review,12,0,0,0,0
+10111,E,Awaiting review,12,0,0,0,0
+10111,F,Approved,16,14,14,0,0
+10111,G,Evidence due,16,0,0,0,0
+10111,H,Water only,12,0,0,0,0
+10111,I,Water only,16,0,0,0,0
+10111,J,Water only,13,0,0,0,0
+11000,A,Approved,12,10,10,0,0
+11000,B,Approved,15,10,0,0,10
+11000,C,Approved,18,12,12,0,0
+11000,D,Approved,12,8,8,0,0
+11000,E,Evidence due,12,0,0,0,0
+11000,F,Awaiting review,15,0,0,0,0
+11000,G,Awaiting review,15,0,0,0,0
+11000,H,Water only,12,0,0,0,0
+11000,I,Water only,15,0,0,0,0
+11000,J,Water only,18,0,0,0,0
+11001,A,Approved,12,10,10,0,0
+11001,B,Approved,12,10,0,10,0
+11001,C,Approved,18,12,12,0,0
+11001,D,Approved,12,8,8,0,0
+11001,E,Evidence due,12,0,0,0,0
+11001,F,Awaiting review,12,0,0,0,0
+11001,G,Awaiting review,12,0,0,0,0
+11001,H,Water only,12,0,0,0,0
+11001,I,Water only,12,0,0,0,0
+11001,J,Water only,18,0,0,0,0
+11010,A,Approved,12,10,0,0,10
+11010,B,Approved,15,10,10,0,0
+11010,C,Approved,18,12,0,0,12
+11010,D,Approved,12,8,0,0,8
+11010,E,Evidence due,12,0,0,0,0
+11010,F,Awaiting review,15,0,0,0,0
+11010,G,Awaiting review,15,0,0,0,0
+11010,H,Water only,12,0,0,0,0
+11010,I,Water only,15,0,0,0,0
+11010,J,Water only,18,0,0,0,0
+11011,A,Approved,12,10,0,0,10
+11011,B,Approved,12,10,10,0,0
+11011,C,Approved,18,12,0,12,0
+11011,D,Approved,12,8,0,0,8
+11011,E,Evidence due,12,0,0,0,0
+11011,F,Awaiting review,12,0,0,0,0
+11011,G,Awaiting review,12,0,0,0,0
+11011,H,Water only,12,0,0,0,0
+11011,I,Water only,12,0,0,0,0
+11011,J,Water only,18,0,0,0,0
+11100,A,Approved,12,10,10,0,0
+11100,B,Approved,15,10,0,0,10
+11100,C,Approved,18,12,12,0,0
+11100,D,Awaiting review,12,0,0,0,0
+11100,E,Awaiting review,12,0,0,0,0
+11100,F,Approved,15,14,0,0,14
+11100,G,Evidence due,15,0,0,0,0
+11100,H,Water only,12,0,0,0,0
+11100,I,Water only,15,0,0,0,0
+11100,J,Water only,18,0,0,0,0
+11101,A,Approved,12,10,10,0,0
+11101,B,Approved,12,10,0,10,0
+11101,C,Approved,18,12,12,0,0
+11101,D,Awaiting review,12,0,0,0,0
+11101,E,Awaiting review,12,0,0,0,0
+11101,F,Approved,12,14,0,2,12
+11101,G,Evidence due,12,0,0,0,0
+11101,H,Water only,12,0,0,0,0
+11101,I,Water only,12,0,0,0,0
+11101,J,Water only,18,0,0,0,0
+11110,A,Approved,12,10,0,0,10
+11110,B,Approved,15,10,10,0,0
+11110,C,Approved,18,12,0,0,12
+11110,D,Awaiting review,12,0,0,0,0
+11110,E,Awaiting review,12,0,0,0,0
+11110,F,Approved,15,14,14,0,0
+11110,G,Evidence due,15,0,0,0,0
+11110,H,Water only,12,0,0,0,0
+11110,I,Water only,15,0,0,0,0
+11110,J,Water only,18,0,0,0,0
+11111,A,Approved,12,10,0,0,10
+11111,B,Approved,12,10,10,0,0
+11111,C,Approved,18,12,0,12,0
+11111,D,Awaiting review,12,0,0,0,0
+11111,E,Awaiting review,12,0,0,0,0
+11111,F,Approved,12,14,14,0,0
+11111,G,Evidence due,12,0,0,0,0
+11111,H,Water only,12,0,0,0,0
+11111,I,Water only,12,0,0,0,0
+11111,J,Water only,18,0,0,0,0

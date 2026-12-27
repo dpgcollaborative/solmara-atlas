@@ -1,0 +1,5 @@
+business_id,name,form,activity,starting_status,premises_id,place_id,unit_id,door_id,address_id,site_id,unit,owner_ids,director_ids,livelihood_ids,later_role_events,later_event_ids,rule_ids
+B-001,Corgan Produce,sole trader,Vegetables at Marindi Market Hall,trading,PR-001,ST-0516,U-PR-001,D-0516-10948,AD-ST-0516-301917-8857240,MK-001,Stall 12,P-001,,L-001,,E-021|E-022|E-023|E-024|E-025,R-01|R-02
+B-002,Salvane Family Farm,partnership,Beans and seasonal vegetables for the cooperative,trading,PR-002,ST-0325,U-PR-002,D-0325-08728,AD-ST-0325-351099-8822515,,,P-005|P-006,,L-003,,E-015|E-048,R-09
+B-003,Santos Lunch Counter Ltd,limited company,Prepared lunches for market customers,proposed,PR-003,ST-0516,U-PR-003,D-0516-10943,AD-ST-0516-301913-8857312,,,,,,E-032|E-033,E-029|E-030|E-031|E-032|E-033|E-034|E-035|E-036|E-037|E-038|E-039|E-040,R-04|R-05|R-06
+B-004,Venn Health Supplies Ltd,limited company,Retail health supplies in Lydessa,registered,PR-004,ST-0238,U-PR-004,D-0238-07103,AD-ST-0238-345244-8836452,,,P-023,P-023,L-015,E-047,E-041|E-042|E-043|E-044|E-045|E-046|E-047,R-07|R-08

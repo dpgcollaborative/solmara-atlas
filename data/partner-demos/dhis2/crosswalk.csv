@@ -1,0 +1,347 @@
+code,uid,name,parent,kind,position,opening_year
+XS,S728a041d8a,Solmara,,country,,
+XS-01,Se6abc40aba,Anvela,XS,province,,
+XS-0101,S681f8682af,Ketterin,XS-01,district,,
+XS-010101,Sbb21335add,Ketterin,XS-0101,commune,,
+XS-010102,Sdb5be27033,Falyr,XS-0101,commune,,
+XS-0102,S6a26f04d49,Ovasse,XS-01,district,,
+XS-010201,S475f6fd85e,Mero Quay,XS-0102,commune,,
+XS-010202,S28db9560c8,Ovasse,XS-0102,commune,,
+XS-010203,S5c6acfb3ba,Calvera,XS-0102,commune,,
+XS-010204,S5acf8f7a85,Lindara,XS-0102,commune,,
+XS-0103,Sc5609e6c4e,Brenholm,XS-01,district,,
+XS-010301,S3bd11d3752,Ridgegate,XS-0103,commune,,
+XS-010302,Sb39ff1564d,Brenholm Quay,XS-0103,commune,,
+XS-010303,S34478d2ecb,Sorva,XS-0103,commune,,
+XS-010304,S2d94bfdf72,Fenyr,XS-0103,commune,,
+XS-02,Sc7eeca10db,Tolara,XS,province,,
+XS-0201,S7c24ae153f,Salvet,XS-02,district,,
+XS-020101,Se84b45c936,Nor Village,XS-0201,commune,,
+XS-020102,Sdde84fa93b,Salvet Quay,XS-0201,commune,,
+XS-020103,S715f2fa06c,Vandora,XS-0201,commune,,
+XS-020104,Safc2732bf7,Ravessa,XS-0201,commune,,
+XS-020105,S93872f67f3,Lesmara,XS-0201,commune,,
+XS-020106,S73278ef9fc,Vescano,XS-0201,commune,,
+XS-020107,S583fe281c9,Edor,XS-0201,commune,,
+XS-0202,S801df60824,Marindi,XS-02,district,,
+XS-020201,Sf453491f6f,Varen,XS-0202,commune,,
+XS-020202,S824109a241,Strenga,XS-0202,commune,,
+XS-020203,S280983d945,Talmera,XS-0202,commune,,
+XS-020204,S8834b1e672,Solvena,XS-0202,commune,,
+XS-020205,S1964d85c97,Marindi,XS-0202,commune,,
+XS-020206,S1673f9a56e,Davesa,XS-0202,commune,,
+XS-020207,Sf72912a01d,Odrena,XS-0202,commune,,
+XS-020208,Se85e65a6d5,Arindel,XS-0202,commune,,
+XS-0203,Sf703db4a31,Velcor,XS-02,district,,
+XS-020301,Se6d6820074,Belmaro,XS-0203,commune,,
+XS-020302,S14309c7f74,Velcor,XS-0203,commune,,
+XS-020303,Sbfef91ed2c,Meriso,XS-0203,commune,,
+XS-020304,S0287ff92d5,Lunaro,XS-0203,commune,,
+XS-03,S59c20bf504,Mendira,XS,province,,
+XS-0301,S8a0958a3d0,Lydessa,XS-03,district,,
+XS-030101,Sefd14dc15c,Lydessa,XS-0301,commune,,
+XS-030102,S15de196219,Osnor,XS-0301,commune,,
+XS-030103,S7ef74b972b,Kelyr,XS-0301,commune,,
+XS-030104,Sbcb8d24172,Turga,XS-0301,commune,,
+XS-030105,Sf66857abc3,Ulmek,XS-0301,commune,,
+XS-0302,S134bb03aeb,Orivale,XS-03,district,,
+XS-030201,S09fc6cae66,Sarga,XS-0302,commune,,
+XS-030202,S08fc7f6a30,Orivale,XS-0302,commune,,
+XS-030203,Sa80b83f0dd,South Cape,XS-0302,commune,,
+XS-030204,Sa60647ba7a,Mirga,XS-0302,commune,,
+XS-030205,S485d6b151c,Murek,XS-0302,commune,,
+XS-0303,S6be588ae59,Carrowen,XS-03,district,,
+XS-030301,S8820047b33,Peira,XS-0303,commune,,
+XS-030302,S6f49b2c2a0,Tamor,XS-0303,commune,,
+XS-030303,Sac20bc714a,Carrowen Harbour,XS-0303,commune,,
+XS-030304,S342119cbaa,Telga,XS-0303,commune,,
+XS-030305,S4c24f71e43,Casteno,XS-0303,commune,,
+XS-030306,Sa161ee9afa,Selvano,XS-0303,commune,,
+XS-030307,S596f7fd067,Cala Harbour,XS-0303,commune,,
+XS-030308,S425f8de5d4,Havyr,XS-0303,commune,,
+XS-030309,S6dcf55c554,Corga,XS-0303,commune,,
+XS-030310,S504e256aec,Pyr Village,XS-0303,commune,,
+XS-030311,S0f900f6957,Orvan,XS-0303,commune,,
+XS-04,S289d8fe98d,Corvala,XS,province,,
+XS-0401,S3990cd2b3d,Eastmere,XS-04,district,,
+XS-040101,S5b62b829db,Eastmere,XS-0401,commune,,
+XS-040102,S81990749d9,Albrena,XS-0401,commune,,
+XS-040103,S6424fcb4e7,Marovel,XS-0401,commune,,
+XS-040104,Sd29372ed78,Vellano,XS-0401,commune,,
+XS-040105,S500390656f,Olvessa,XS-0401,commune,,
+XS-040106,Saff85d389f,Dormela,XS-0401,commune,,
+XS-0402,Scbd88d5953,Navaro,XS-04,district,,
+XS-040201,S5f06b1a78c,Torreval,XS-0402,commune,,
+XS-040202,Sa705d9b76b,Serano,XS-0402,commune,,
+XS-040203,S7c72fd69e2,Esmera,XS-0402,commune,,
+XS-040204,S9c10c57025,Navaro,XS-0402,commune,,
+XS-040205,S006af97c62,Pelara,XS-0402,commune,,
+XS-0403,S2a7b2f0467,Vestrel,XS-04,district,,
+XS-040301,S3094468f57,Tesaro,XS-0403,commune,,
+XS-040302,S2822e233ab,Onvera,XS-0403,commune,,
+XS-040303,Sce7780673a,Vestrel,XS-0403,commune,,
+XS-040304,S7a01d55905,Alvero,XS-0403,commune,,
+XS-040305,S089b84f365,Arnyr,XS-0403,commune,,
+HC-001,S235bff630b,Marindi Community Health Centre,XS-020205,health-centre,entrance,2000
+HC-002,S11fc90466b,Ketterin Health Centre,XS-010101,health-centre,entrance,2000
+HF-001,S86bfe2c3d8,Navaro National Referral Hospital,XS-040204,referral-hospital,entrance,1966
+HF-002,S80e815435e,Marindi District Hospital,XS-020205,district-hospital,entrance,1967
+HF-003,S16dc021bdd,Mero Quay District Hospital,XS-010201,district-hospital,entrance,1998
+HF-004,S0881deaac8,Carrowen District Hospital,XS-030303,district-hospital,entrance,1990
+HF-005,Se21d229327,Eastmere Health Centre,XS-040101,health-centre,entrance,1971
+HF-006,S5698491e16,Lydessa Health Centre,XS-030101,health-centre,entrance,1968
+HF-007,Secf7e16d51,South Cape Health Centre,XS-030203,health-centre,entrance,2016
+HF-008,S9e62f7244c,Velcor District Hospital,XS-020302,district-hospital,entrance,1982
+HF-009,S04a7278d95,Salvet Quay Health Centre,XS-020102,health-centre,entrance,1981
+HF-010,S4987bf689c,Ridgegate Nursing Station,XS-010301,nursing-station,entrance,2007
+HF-011,Sea515424cb,Nor Nursing Station,XS-020101,nursing-station,entrance,1983
+HF-012,Sc3c44b4bd0,Pyr Nursing Station,XS-030310,nursing-station,entrance,2019
+HF-013,S0178bfa42d,Vestrel Health Centre,XS-040303,health-centre,entrance,1993
+HF-014,Sa244951c2e,Falyr Health Centre,XS-010102,health-centre,centre,1975
+HF-015,S6eb8cc3cab,Balna Nursing Station,XS-010101,nursing-station,centre,1976
+HF-016,Sb5fd2b5413,Ulmor Nursing Station,XS-010101,nursing-station,centre,1977
+HF-017,S7a60794103,Grenem Nursing Station,XS-010102,nursing-station,centre,1974
+HF-018,S9b611af4e5,Havga Nursing Station,XS-010102,nursing-station,centre,1985
+HF-019,S73e8ce0a16,Nesna Nursing Station,XS-010102,nursing-station,centre,2014
+HF-020,S2d0efe13ce,Mero Quay Cistern Square Health Centre,XS-010201,health-centre,centre,1999
+HF-021,S473bbf1619,Mero Quay Health Centre,XS-010201,health-centre,centre,2000
+HF-022,S86bd557673,Mero Quay Schoolhouse Health Centre,XS-010201,health-centre,centre,2004
+HF-023,Sf5405bd9bc,Ovasse Coopers Health Centre,XS-010202,health-centre,centre,1999
+HF-024,S66eb08ec69,Ovasse Health Centre,XS-010202,health-centre,centre,2015
+HF-025,S2456c2d8ff,Calvera Health Centre,XS-010203,health-centre,centre,1989
+HF-026,S3cc74f4c24,Lindara Health Centre,XS-010204,health-centre,centre,2009
+HF-027,S09cefc5466,Sivano Nursing Station,XS-010201,nursing-station,centre,1987
+HF-028,S9e931a3e85,Felo Nursing Station,XS-010202,nursing-station,centre,2015
+HF-029,S566e52b98e,Hesan Nursing Station,XS-010202,nursing-station,centre,1984
+HF-030,S97f5c38f2c,Lodor Nursing Station,XS-010202,nursing-station,centre,2000
+HF-031,S257ecc3243,Montora Nursing Station,XS-010202,nursing-station,centre,1978
+HF-032,S5c4d65d701,Nerindi Nursing Station,XS-010202,nursing-station,centre,2001
+HF-033,Se7ab757abb,Sivina Nursing Station,XS-010202,nursing-station,centre,2001
+HF-034,S0296ea02f7,Tamek Nursing Station,XS-010202,nursing-station,centre,1977
+HF-035,Saeb24d7608,Balga Nursing Station,XS-010203,nursing-station,centre,1999
+HF-036,Sfe9f1565ad,Leveta Nursing Station,XS-010203,nursing-station,centre,1981
+HF-037,S7ca80c62b8,Edga Nursing Station,XS-010204,nursing-station,centre,2016
+HF-038,Sd7e47a078f,Grenan Nursing Station,XS-010204,nursing-station,centre,1985
+HF-039,S706a7dc9c3,Brenholm Quay Fountain Health Centre,XS-010302,health-centre,centre,1999
+HF-040,Sf7fd0a567e,Brenholm Quay Health Centre,XS-010302,health-centre,centre,1996
+HF-041,S1728da0c74,Brenholm Quay Lantern Street Health Centre,XS-010302,health-centre,centre,1984
+HF-042,S4be0fe2ec2,Ormem Health Centre,XS-010303,health-centre,centre,1976
+HF-043,Sa347e39e85,Sorva Health Centre,XS-010303,health-centre,centre,2014
+HF-044,S5220bf0573,Belina Nursing Station,XS-010302,nursing-station,centre,1975
+HF-045,Saf37afc0d9,Corur Nursing Station,XS-010302,nursing-station,centre,1994
+HF-046,Sce88491791,Edva Nursing Station,XS-010302,nursing-station,centre,1981
+HF-047,S7e532ad882,Lunera Nursing Station,XS-010302,nursing-station,centre,1980
+HF-048,Saa3ab04b10,Ormor Nursing Station,XS-010302,nursing-station,centre,1975
+HF-049,S34b4dd21b3,Seresa Nursing Station,XS-010302,nursing-station,centre,1996
+HF-050,S0bdfc765e4,Serora Nursing Station,XS-010302,nursing-station,centre,2007
+HF-051,S4d8b8c5c1b,Corek Nursing Station,XS-010303,nursing-station,centre,1978
+HF-052,S246291ead9,Muryr Nursing Station,XS-010303,nursing-station,centre,1995
+HF-053,Sd4908fb4ad,Selora Nursing Station,XS-010303,nursing-station,centre,2022
+HF-054,S354e468262,Serindi Nursing Station,XS-010303,nursing-station,centre,1984
+HF-055,Sed4b247756,Fenyr Nursing Station,XS-010304,nursing-station,centre,2007
+HF-056,S85d1489765,Salvet District Hospital,XS-020102,district-hospital,centre,1965
+HF-057,S384b6dc9a9,Salvet Quay Cinnamon Health Centre,XS-020102,health-centre,centre,1976
+HF-058,S9f72ffc9f8,Salvet Quay Lantern Street Health Centre,XS-020102,health-centre,centre,1968
+HF-059,S0c017241fe,Salvet Quay Tamarind Health Centre,XS-020102,health-centre,centre,1983
+HF-060,S4943d6df4c,Vandora Health Centre,XS-020103,health-centre,centre,1989
+HF-061,S3ebc62c8a1,Ravessa Health Centre,XS-020104,health-centre,centre,1981
+HF-062,S238abccdc6,Belano Nursing Station,XS-020101,nursing-station,centre,1975
+HF-063,S5a3f05566c,Balan Nursing Station,XS-020102,nursing-station,centre,2022
+HF-064,Sf08538da13,Vanel Nursing Station,XS-020102,nursing-station,centre,1980
+HF-065,Sf39c9c0af2,Linano Nursing Station,XS-020103,nursing-station,centre,1985
+HF-066,S2ecc0c1446,Savale Nursing Station,XS-020104,nursing-station,centre,1976
+HF-067,S65d1b84632,Talano Nursing Station,XS-020104,nursing-station,centre,1986
+HF-068,S075db400d9,Lesmara Nursing Station,XS-020105,nursing-station,centre,1975
+HF-069,S999a452e8d,Vescano Nursing Station,XS-020106,nursing-station,centre,1977
+HF-070,S69cd220668,Edor Nursing Station,XS-020107,nursing-station,centre,1979
+HF-071,S4d27e06745,Solina Nursing Station,XS-020107,nursing-station,centre,1975
+HF-072,S0eaf73b917,Verora Nursing Station,XS-020107,nursing-station,centre,2019
+HF-073,Sa2b83ae515,Varen Hospital,XS-020201,district-hospital,centre,1974
+HF-074,Sf7285c8df4,Varen Cistern Square Health Centre,XS-020201,health-centre,centre,2003
+HF-075,S15fa0d6852,Varen Health Centre,XS-020201,health-centre,centre,1974
+HF-076,S3dd3ff4c8a,Varen Orchard Health Centre,XS-020201,health-centre,centre,1981
+HF-077,Sa8d526b34b,Strenga Bellfield Health Centre,XS-020202,health-centre,centre,2005
+HF-078,S02276b157d,Strenga Health Centre,XS-020202,health-centre,centre,1969
+HF-079,Sffe7b9f554,Strenga Long Wall Health Centre,XS-020202,health-centre,centre,1978
+HF-080,Scb767056b5,Marindi Copper Gate Health Centre,XS-020205,health-centre,centre,1996
+HF-081,S144c5b3137,Marindi Mill Lane Health Centre,XS-020205,health-centre,centre,2010
+HF-082,S101325eeb8,Marindi Pepper Lane Health Centre,XS-020205,health-centre,centre,2013
+HF-083,S316a393935,Marindi Schoolhouse Health Centre,XS-020205,health-centre,centre,1997
+HF-084,Sce4befd60a,Davesa Health Centre,XS-020206,health-centre,centre,2006
+HF-085,S867a7fedc4,Odrena Health Centre,XS-020207,health-centre,centre,1981
+HF-086,S28f2acb768,Arindel Health Centre,XS-020208,health-centre,centre,2000
+HF-087,S9fc3f63ea5,Riveta Nursing Station,XS-020201,nursing-station,centre,1985
+HF-088,Sc8c229f212,Selale Nursing Station,XS-020201,nursing-station,centre,2008
+HF-089,S0f382603ad,Valera Nursing Station,XS-020201,nursing-station,centre,1975
+HF-090,S77d0487370,Alvara Nursing Station,XS-020202,nursing-station,centre,2018
+HF-091,Sbb4a2088f7,Estora Nursing Station,XS-020202,nursing-station,centre,2000
+HF-092,Sed63815854,Fiorindi Nursing Station,XS-020202,nursing-station,centre,2014
+HF-093,S829c9089ea,Hesem Nursing Station,XS-020202,nursing-station,centre,1993
+HF-094,Sdaf657909d,Nerale Nursing Station,XS-020202,nursing-station,centre,1980
+HF-095,S0477f850ef,Vescale Nursing Station,XS-020202,nursing-station,centre,1974
+HF-096,Sadb81b7c34,Talmera Nursing Station,XS-020203,nursing-station,centre,2001
+HF-097,Sbabe8fe320,Solvena Nursing Station,XS-020204,nursing-station,centre,1984
+HF-098,Saf8d98ec23,Davano Nursing Station,XS-020205,nursing-station,centre,1994
+HF-099,S229370fd3c,Falga Nursing Station,XS-020205,nursing-station,centre,1993
+HF-100,S435dc41679,Fioresa Nursing Station,XS-020206,nursing-station,centre,1993
+HF-101,S58062fb9fc,Levina Nursing Station,XS-020206,nursing-station,centre,2008
+HF-102,Sfcbe51563b,Grenga Nursing Station,XS-020208,nursing-station,centre,1995
+HF-103,Se9a4ef17d7,Nerina Nursing Station,XS-020208,nursing-station,centre,2001
+HF-104,S656a2e84c9,Solindi Nursing Station,XS-020208,nursing-station,centre,2013
+HF-105,S2ab7d77f4c,Belmaro Health Centre,XS-020301,health-centre,centre,1985
+HF-106,Sd0512c7d21,Velcor Almond Walk Health Centre,XS-020302,health-centre,centre,2016
+HF-107,S0ab49e7fe6,Velcor Fountain Health Centre,XS-020302,health-centre,centre,1997
+HF-108,S0f468e143d,Velcor Health Centre,XS-020302,health-centre,centre,1972
+HF-109,S74f02a122e,Velcor Ropewalk Health Centre,XS-020302,health-centre,centre,1985
+HF-110,S2b89eb4d02,Velcor Weavers Row Health Centre,XS-020302,health-centre,centre,2012
+HF-111,S7605158fb7,Meriso Health Centre,XS-020303,health-centre,centre,2011
+HF-112,Sa0de0ee851,Balek Nursing Station,XS-020301,nursing-station,centre,1981
+HF-113,Sba656ef64c,Kelan Nursing Station,XS-020301,nursing-station,centre,1997
+HF-114,Sd3d21408f1,Kerek Nursing Station,XS-020301,nursing-station,centre,2001
+HF-115,S519d5886ab,Yorna Nursing Station,XS-020301,nursing-station,centre,1987
+HF-116,S2e9e476ad0,Holur Nursing Station,XS-020302,nursing-station,centre,1993
+HF-117,S7daf1c74a6,Renva Nursing Station,XS-020302,nursing-station,centre,1994
+HF-118,Sfef772dc27,Tesale Nursing Station,XS-020302,nursing-station,centre,2014
+HF-119,Sd5fae36743,Torna Nursing Station,XS-020302,nursing-station,centre,2010
+HF-120,S7507708894,Lodem Nursing Station,XS-020303,nursing-station,centre,1985
+HF-121,S60915da968,Mogva Nursing Station,XS-020303,nursing-station,centre,1990
+HF-122,Sbb081b3941,Telor Nursing Station,XS-020303,nursing-station,centre,2022
+HF-123,S3f557f3659,Lunaro Nursing Station,XS-020304,nursing-station,centre,1978
+HF-124,S870089b75a,Lydessa District Hospital,XS-030101,district-hospital,centre,1975
+HF-125,S377bbad1e0,Lydessa Long Wall Health Centre,XS-030101,health-centre,centre,1974
+HF-126,Sf9e68e5267,Lydessa Orchard Health Centre,XS-030101,health-centre,centre,2010
+HF-127,Sff1da46200,Lydessa Schoolhouse Health Centre,XS-030101,health-centre,centre,1979
+HF-128,S7cbb1b95d2,Osnor Health Centre,XS-030102,health-centre,centre,2001
+HF-129,Sd6479f305f,Turga Health Centre,XS-030104,health-centre,centre,1972
+HF-130,S82cbb360d1,Dunan Nursing Station,XS-030101,nursing-station,centre,1996
+HF-131,S4ac1041698,Dunyr Nursing Station,XS-030101,nursing-station,centre,1994
+HF-132,S5ced397891,Hesga Nursing Station,XS-030101,nursing-station,centre,1992
+HF-133,Sb3674b8fc1,Lurva Nursing Station,XS-030101,nursing-station,centre,1996
+HF-134,S9fc4a4ccb3,Rudva Nursing Station,XS-030101,nursing-station,centre,2004
+HF-135,Sbf9e57a090,Sivera Nursing Station,XS-030101,nursing-station,centre,1982
+HF-136,Sd5d8e926d7,Yorek Nursing Station,XS-030101,nursing-station,centre,1978
+HF-137,S1d3abcb23d,Mirem Nursing Station,XS-030102,nursing-station,centre,2015
+HF-138,S4f7b503955,Kelyr Nursing Station,XS-030103,nursing-station,centre,1976
+HF-139,Sf62751c5dd,Toryr Nursing Station,XS-030103,nursing-station,centre,1993
+HF-140,Se17a487ba5,Dolva Nursing Station,XS-030104,nursing-station,centre,1994
+HF-141,Sbc1f2196f5,Talora Nursing Station,XS-030104,nursing-station,centre,1983
+HF-142,S78b97bd8c5,Ulmek Nursing Station,XS-030105,nursing-station,centre,1989
+HF-143,S4356239773,Orivale District Hospital,XS-030202,district-hospital,centre,1994
+HF-144,Sf306213979,Orivale Cistern Square Health Centre,XS-030202,health-centre,centre,1975
+HF-145,S14aaed8067,Orivale Health Centre,XS-030202,health-centre,centre,1977
+HF-146,Sd8e4ee60da,South Cape Pepper Lane Health Centre,XS-030203,health-centre,centre,1983
+HF-147,Scb9415d0d1,South Cape Ropewalk Health Centre,XS-030203,health-centre,centre,2014
+HF-148,S53f8793a4d,South Cape Schoolhouse Health Centre,XS-030203,health-centre,centre,1991
+HF-149,S98afdf410d,Mirga Health Centre,XS-030204,health-centre,centre,2000
+HF-150,Sc0bbf23a70,Sarga Nursing Station,XS-030201,nursing-station,centre,2018
+HF-151,S9fddd98837,Savindi Nursing Station,XS-030201,nursing-station,centre,2005
+HF-152,S57aac52a70,Edan Nursing Station,XS-030202,nursing-station,centre,1995
+HF-153,S7ee72da579,Felen Nursing Station,XS-030202,nursing-station,centre,2014
+HF-154,Sb16ca9fde7,Kerur Nursing Station,XS-030202,nursing-station,centre,2007
+HF-155,S6ff007cd9c,Ulmyr Nursing Station,XS-030202,nursing-station,centre,2011
+HF-156,S190a8e5278,Osem Nursing Station,XS-030203,nursing-station,centre,1991
+HF-157,S183ed78f4b,Taryr Nursing Station,XS-030203,nursing-station,centre,1979
+HF-158,S8008fcd646,Belora Nursing Station,XS-030204,nursing-station,centre,2005
+HF-159,Sea3e767d2b,Esteta Nursing Station,XS-030204,nursing-station,centre,1981
+HF-160,S55048c8236,Falna Nursing Station,XS-030204,nursing-station,centre,2009
+HF-161,Sec0b9d6e57,Sutan Nursing Station,XS-030204,nursing-station,centre,1998
+HF-162,S8ca433f347,Murek Nursing Station,XS-030205,nursing-station,centre,1991
+HF-163,Sc0b886aa38,Turor Nursing Station,XS-030205,nursing-station,centre,1980
+HF-164,Sd6a90aefb8,Carrowen Harbour Bellfield Health Centre,XS-030303,health-centre,centre,1991
+HF-165,S8b39a9c0fd,Carrowen Harbour Health Centre,XS-030303,health-centre,centre,2016
+HF-166,S2f5bb5dd11,Carrowen Harbour Lantern Street Health Centre,XS-030303,health-centre,centre,2010
+HF-167,Secbf849d21,Carrowen Harbour Pepper Lane Health Centre,XS-030303,health-centre,centre,2016
+HF-168,Sbc4cf51a50,Carrowen Harbour Ropewalk Health Centre,XS-030303,health-centre,centre,2007
+HF-169,Sf7ed356b66,Telga Health Centre,XS-030304,health-centre,centre,1988
+HF-170,Sb139a4fb6a,Cala Harbour Health Centre,XS-030307,health-centre,centre,1989
+HF-171,S0f407843e5,Corga Health Centre,XS-030309,health-centre,centre,1973
+HF-172,S13f750dfa8,Peira Nursing Station,XS-030301,nursing-station,centre,2004
+HF-173,S4d2d3b692b,Tamor Nursing Station,XS-030302,nursing-station,centre,2007
+HF-174,S5a068341db,Casteno Nursing Station,XS-030305,nursing-station,centre,1993
+HF-175,S2df08e664c,Selvano Nursing Station,XS-030306,nursing-station,centre,2000
+HF-176,S9d0b94de88,Havyr Nursing Station,XS-030308,nursing-station,centre,1983
+HF-177,S3a4603bb7e,Boran Nursing Station,XS-030309,nursing-station,centre,1991
+HF-178,S51c8fab413,Dagna Nursing Station,XS-030309,nursing-station,centre,1997
+HF-179,S3811e385e9,Edek Nursing Station,XS-030309,nursing-station,centre,2006
+HF-180,S494882abee,Vanindi Nursing Station,XS-030309,nursing-station,centre,2021
+HF-181,S2c05d6cd8d,Calen Nursing Station,XS-030310,nursing-station,centre,1982
+HF-182,Sa6648ea3e8,Dolur Nursing Station,XS-030310,nursing-station,centre,2004
+HF-183,Sb6ab03c983,Drenyr Nursing Station,XS-030310,nursing-station,centre,1989
+HF-184,S282489fa48,Siven Nursing Station,XS-030310,nursing-station,centre,2001
+HF-185,S284316ea3f,Orvan Nursing Station,XS-030311,nursing-station,centre,1991
+HF-186,Sd72f56b658,Vesca Nursing Station,XS-030311,nursing-station,centre,1993
+HF-187,S876aea9435,Eastmere District Hospital,XS-040101,district-hospital,centre,1973
+HF-188,S3c174d1565,Vellano Hospital,XS-040104,district-hospital,centre,1967
+HF-189,Sea44485d39,Eastmere Banyan Health Centre,XS-040101,health-centre,centre,1969
+HF-190,Sa8c0467a73,Eastmere Bellfield Health Centre,XS-040101,health-centre,centre,1990
+HF-191,S08661bc15d,Eastmere Fountain Health Centre,XS-040101,health-centre,centre,2000
+HF-192,S2a676c24db,Eastmere Orchard Health Centre,XS-040101,health-centre,centre,1981
+HF-193,Sa9b1d48554,Eastmere Pepper Lane Health Centre,XS-040101,health-centre,centre,1993
+HF-194,S5d22292076,Albrena Health Centre,XS-040102,health-centre,centre,1969
+HF-195,S2784429b53,Marovel Health Centre,XS-040103,health-centre,centre,1970
+HF-196,S0548dfa31a,Solaro Health Centre,XS-040104,health-centre,centre,1991
+HF-197,S5ecdc3f8bd,Vellano Health Centre,XS-040104,health-centre,centre,1995
+HF-198,S877c8f6af1,Olvessa Health Centre,XS-040105,health-centre,centre,1995
+HF-199,S0a4f13fc95,Dormela Health Centre,XS-040106,health-centre,centre,2010
+HF-200,S024057d2a2,Feleta Nursing Station,XS-040101,nursing-station,centre,2005
+HF-201,Sc870806934,Merel Nursing Station,XS-040101,nursing-station,centre,2013
+HF-202,Sd75013a5a0,Leva Nursing Station,XS-040102,nursing-station,centre,2012
+HF-203,S60e215a84c,Holva Nursing Station,XS-040103,nursing-station,centre,1980
+HF-204,Sd02dec49a8,Solesa Nursing Station,XS-040103,nursing-station,centre,2001
+HF-205,S6d1a411c6a,Verara Nursing Station,XS-040103,nursing-station,centre,1985
+HF-206,Sa739269407,Alvina Nursing Station,XS-040104,nursing-station,centre,1975
+HF-207,S175e1f8af5,Dolyr Nursing Station,XS-040104,nursing-station,centre,2006
+HF-208,Sb9872f2ca9,Drenan Nursing Station,XS-040104,nursing-station,centre,1984
+HF-209,S71949d7947,Talina Nursing Station,XS-040104,nursing-station,centre,1974
+HF-210,S3f069ef096,Galora Nursing Station,XS-040105,nursing-station,centre,1990
+HF-211,S353020d238,Garna Nursing Station,XS-040106,nursing-station,centre,2015
+HF-212,Sba5a9413f1,Osna Nursing Station,XS-040106,nursing-station,centre,2007
+HF-213,S4b3f09e61b,Navaro Harbour Hospital,XS-040204,district-hospital,centre,1968
+HF-214,S0b6b91450d,Navaro Mother and Child Hospital,XS-040204,district-hospital,centre,1983
+HF-215,Sb770730d19,Torreval Health Centre,XS-040201,health-centre,centre,2014
+HF-216,Sdf9f6544af,Serano Health Centre,XS-040202,health-centre,centre,2001
+HF-217,S45f2abdfdc,Esmera Health Centre,XS-040203,health-centre,centre,1996
+HF-218,S310a7230ef,Navaro Almond Walk Health Centre,XS-040204,health-centre,centre,1980
+HF-219,S413ed7f92e,Navaro Banyan Health Centre,XS-040204,health-centre,centre,1989
+HF-220,S3803bfdb4b,Navaro Bellfield Health Centre,XS-040204,health-centre,centre,1983
+HF-221,S1bf80ce015,Navaro Cinnamon Health Centre,XS-040204,health-centre,centre,2012
+HF-222,S32e315b489,Navaro Cistern Square Health Centre,XS-040204,health-centre,centre,2016
+HF-223,S3cbde9c379,Navaro Copper Gate Health Centre,XS-040204,health-centre,centre,1979
+HF-224,S801111be26,Navaro Fountain Health Centre,XS-040204,health-centre,centre,1972
+HF-225,S0b2b47930f,Navaro Health Centre,XS-040204,health-centre,centre,2006
+HF-226,S142c989f30,Navaro Long Wall Health Centre,XS-040204,health-centre,centre,2007
+HF-227,S41a1ea8225,Navaro Mill Lane Health Centre,XS-040204,health-centre,centre,2005
+HF-228,Sa931726bab,Navaro Orchard Health Centre,XS-040204,health-centre,centre,2000
+HF-229,Scb73356e46,Navaro Pepper Lane Health Centre,XS-040204,health-centre,centre,1982
+HF-230,Scbdab33720,Navaro Potters Health Centre,XS-040204,health-centre,centre,2002
+HF-231,Se35aa2c394,Navaro Quarry Road Health Centre,XS-040204,health-centre,centre,2013
+HF-232,S0b72e7c3e8,Navaro Ropewalk Health Centre,XS-040204,health-centre,centre,2009
+HF-233,S41a9e0880e,Navaro Tamarind Health Centre,XS-040204,health-centre,centre,1994
+HF-234,Saddfb2fe05,Navaro Weavers Row Health Centre,XS-040204,health-centre,centre,2007
+HF-235,S160af44986,Pelano Nursing Station,XS-040201,nursing-station,centre,2003
+HF-236,S047c93e2c0,Lorel Nursing Station,XS-040204,nursing-station,centre,2015
+HF-237,Sb2dded0402,Rava Nursing Station,XS-040204,nursing-station,centre,2004
+HF-238,S75df84d336,Rivesa Nursing Station,XS-040204,nursing-station,centre,2007
+HF-239,Sbc2367339e,Pelara Nursing Station,XS-040205,nursing-station,centre,2003
+HF-240,Sf82c0b3bed,Vestrel District Hospital,XS-040303,district-hospital,centre,1994
+HF-241,S906cabeede,Tesaro Health Centre,XS-040301,health-centre,centre,1981
+HF-242,Sa8dfac160f,Onvera Health Centre,XS-040302,health-centre,centre,1990
+HF-243,S9634f7d076,Vestrel Lantern Street Health Centre,XS-040303,health-centre,centre,2003
+HF-244,S683531a4de,Vestrel Mill Lane Health Centre,XS-040303,health-centre,centre,1970
+HF-245,Sd1d71688cc,Vestrel Orchard Health Centre,XS-040303,health-centre,centre,2000
+HF-246,Sffe49e0238,Vestrel Weavers Row Health Centre,XS-040303,health-centre,centre,1979
+HF-247,S4e9759d452,Alvero Health Centre,XS-040304,health-centre,centre,1982
+HF-248,S81e9d1e402,Arnek Nursing Station,XS-040301,nursing-station,centre,2010
+HF-249,S4975a9215b,Vanaro Nursing Station,XS-040301,nursing-station,centre,2008
+HF-250,Sf750330b6a,Daven Nursing Station,XS-040302,nursing-station,centre,2013
+HF-251,S8c8d4a070f,Miran Nursing Station,XS-040302,nursing-station,centre,2000
+HF-252,S770176fba7,Monteta Nursing Station,XS-040302,nursing-station,centre,2013
+HF-253,Sf60e511b01,Verale Nursing Station,XS-040302,nursing-station,centre,2016
+HF-254,S1306d7894f,Lorera Nursing Station,XS-040303,nursing-station,centre,1985
+HF-255,S2cdd72fdd3,Solera Nursing Station,XS-040303,nursing-station,centre,1994
+HF-256,S54fcaf9818,Linel Nursing Station,XS-040304,nursing-station,centre,1985
+HF-257,Sd2b02ac9b0,Rivel Nursing Station,XS-040304,nursing-station,centre,2010
+HF-258,Sdadb59dc32,Teseta Nursing Station,XS-040304,nursing-station,centre,2009
+HF-259,S6576dda67f,Yoryr Nursing Station,XS-040304,nursing-station,centre,2003
+SC-001,S4c707fb065,Marindi Primary,XS-020205,primary-school,entrance,
+SC-005,S6074ea0be0,Pyr Island School,XS-030310,combined-school,entrance,

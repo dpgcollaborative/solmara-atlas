@@ -1,7 +1,8 @@
 // Illustrative street furniture. Keep the route graph and the obstacle list
 // independent so the host can register these posts alongside its other props.
-globalThis.worldVerges=function(T,kit,plan,surface,nav){
+globalThis.worldVerges=function(T,kit,plan,surface,nav,lighting){
   const {data}=plan,{sin,cos,hypot,abs,min,max}=Math;
+  const ground=lighting?.ground??surface.ground,reach=lighting?.reach??2.14;
   const group=new T.Group(),posts=[],spans=[],obstacles=[];
   const stats={poles:0,signs:0,spans:0,draws:0,triangles:0};
   const roads=nav.roads.filter(r=>r.name && r.width>=4 && (r.kind==="street"||r.kind==="alignment"));
@@ -86,7 +87,7 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
           const p=path.at(t),r=s*(width/2+2.32);
           const x=p.x+cos(p.yaw)*r,z=p.z+sin(p.yaw)*r;
           if(!allowed(x,z,road))continue;
-          post={x,z,y:surface.ground(x,z),yaw:(s>0?Math.PI:0)-p.yaw,side:s,name};
+          post={x,z,y:ground(x,z),yaw:(s>0?Math.PI:0)-p.yaw,side:s,name};
           break;
         }
         if(post)break;
@@ -108,23 +109,28 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
   // Local +X reaches back over the footway. Only paired posts get an upper
   // crossarm and ceramic insulators. Standalone lamps end at their bracket.
   function postGeometry(live,near){
-    const g=new T.Group(),h=live?8.23:5.98;
-    kit.cylinder(g,0x94846c,0,h*.5-.09,0,.098,.175,h+.18,near?8:5);
+    const g=new T.Group(),h=live?8.23:lighting?6.22:5.98;
+    kit.cylinder(g,0x94846c,0,h*.5-.09,0,lighting?(live?.086:.108):.098,.175,h+.18,near?8:5);
     if(!near){
-      kit.beam(g,metal,[0,5.83,0],[1.97,6.53,0],.1);
-      kit.box(g,iron,2.14,6.52,0,.86,.14,.35);
+      if(!lighting){
+        kit.beam(g,metal,[0,5.83,0],[1.97,6.53,0],.1);
+        kit.box(g,iron,2.14,6.52,0,.86,.14,.35);
+      }
       if(live)kit.box(g,iron,0,8.14,0,1.59,.13,.117);
       return kit.finish(g).children[0];
     }
     kit.cylinder(g,0x635e51,0,.26,0,.19,.23,.69,8);
     for(const [y,color] of [[.66,iron],[.83,0xebca6d],[.96,iron],[5.3,iron],[5.88,iron]]){
+      if(lighting && y>5)continue;
       const r=y>5?.135:.179;
       kit.cylinder(g,color,0,y,0,r,r,y>5?.064:.126,7);
     }
-    kit.beam(g,metal,[0,5.83,0],[1.64,6.53,0],.082);
-    kit.beam(g,iron,[0,5.32,0],[1.24,6.36,0],.052);
-    kit.box(g,iron,1.81,6.53,0,.46,.085,.09);
-    kit.sphere(g,iron,2.14,6.52,0,.455,.12,.199,7);
+    if(!lighting){
+      kit.beam(g,metal,[0,5.83,0],[1.64,6.53,0],.082);
+      kit.beam(g,iron,[0,5.32,0],[1.24,6.36,0],.052);
+      kit.box(g,iron,1.81,6.53,0,.46,.085,.09);
+      kit.sphere(g,iron,2.14,6.52,0,.455,.12,.199,7);
+    }
     kit.box(g,metal,.17,1.73,0,.157,.407,.22);
     kit.box(g,0xddd8bc,.253,1.79,0,.016,.119,.149);
     for(let j=0;j<3;j++)kit.box(g,iron,.254,1.59+.035*j,0,.012,.017,.127);
@@ -155,6 +161,7 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
   }
   const poleBatches=[];
   for(const live of [true,false]){
+    if(live && lighting?.wireEye)continue;
     const list=posts.filter(p=>!!p.live===live);
     if(!list.length)continue;
     const name=live?"Utility poles":"Street lamps";
@@ -164,12 +171,17 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
     poleBatches.push({list,near,far});
   }
   const lens=new T.MeshStandardMaterial({color:0xe9e3ce,emissive:0xffc476,emissiveIntensity:0});
-  const lenses=batch("Lamp lenses",new T.SphereGeometry(1,7,4).scale(.418,.083,.176).translate(2.14,6.455,0),lens,posts,false);
+  const bulb=new T.SphereGeometry(1,7,4);
+  if(lighting)bulb.scale(.177,.012,.113).translate(reach,6.445,0);
+  else bulb.scale(.418,.083,.176).translate(reach,6.455,0);
+  const lenses=batch("Lamp lenses",bulb,lens,posts,false);
 
   // The sag is measured from the line joining the actual insulator heights.
   // Continuous four-sided jackets avoid seams between successive segments.
   const cable=new T.MeshBasicMaterial({color:0x282b28,side:T.DoubleSide});
   let wire;
+  const wireEye=lighting?.wireEye??((p,s)=>[p.x+s*.65*cos(p.yaw),p.z-s*.65*sin(p.yaw)]);
+  const jacket=lighting?.wireEye ? .006 : .021;
   function cables(links){
     if(wire){
       group.remove(wire);wire.geometry.dispose();wire=null;
@@ -179,13 +191,13 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
     for(const {a,b,d,sag} of links){
       const n=Math.ceil(d/2);
       for(const s of [-1,1]){
-        const x=a.x+s*.65*cos(a.yaw),z=a.z-s*.65*sin(a.yaw);
-        const dx=b.x+s*.65*cos(b.yaw)-x,dz=b.z-s*.65*sin(b.yaw)-z;
+        const [x,z]=wireEye(a,s),[endX,endZ]=wireEye(b,s);
+        const dx=endX-x,dz=endZ-z;
         for(let j=0;j<=n;j++){
           const t=j/n,u=x+t*dx,v=z+t*dz,h=a.y+t*(b.y-a.y)+8.23-4*t*(1-t)*sag;
           for(let k=0;k<4;k++){
-            const r=.021*cos(k*Math.PI/2),i=xyz.length/3,m=k===3?i-3:i+1;
-            xyz.push(u+dz/d*r,h+.021*sin(k*Math.PI/2),v-dx/d*r);
+            const r=jacket*cos(k*Math.PI/2),i=xyz.length/3,m=k===3?i-3:i+1;
+            xyz.push(u+dz/d*r,h+jacket*sin(k*Math.PI/2),v-dx/d*r);
             if(j)index.push(i-4,m-4,m,i-4,m,i);
           }
         }
@@ -249,7 +261,7 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
   glow.magFilter=T.LinearFilter;glow.needsUpdate=true;
   const g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(posts.flatMap(p=>[
-    p.x+2.14*cos(p.yaw),p.y+6.45,p.z-2.14*sin(p.yaw)]),3));
+    p.x+reach*cos(p.yaw),p.y+6.45,p.z-reach*sin(p.yaw)]),3));
   const halos=add("Evening lights",new T.Points(g,new T.PointsMaterial({map:glow,color:0xffc273,
     depthWrite:false,transparent:true,blending:T.AdditiveBlending,size:3.74})));
   // Keep the soft reflected pool on the street grade. It shares the halo
@@ -273,7 +285,7 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
       if(!active)continue;
       matrix.makeRotationY(p.yaw).setPosition(p.x,p.y,p.z);
       lenses.setMatrixAt(count,matrix);
-      g.attributes.position.setXYZ(count++,p.x+2.14*cos(p.yaw),p.y+6.45,p.z-2.14*sin(p.yaw));
+      g.attributes.position.setXYZ(count++,p.x+reach*cos(p.yaw),p.y+6.45,p.z-reach*sin(p.yaw));
       if(distance<197){
         const u=cos(p.yaw),v=-sin(p.yaw),a=p.x+u*3.82,b=p.z+v*3.82;
         const {ground}=surface;
@@ -300,7 +312,10 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
     if(changed)cables(spans.filter(s=>s.a.active && s.b.active));
   }
   function update(x,z,height,t,dusk){
-    group.visible=height<175;
+    // Keep the simple shafts beyond the last visible custom lamp. Leave
+    // the local signs, wires and light pools on their original budget.
+    const local=height<175;
+    group.visible=local || !!lighting && height<lighting.far+15;
     stats.draws=stats.triangles=0;
     if(!group.visible)return;
     // Both batches reserve enough room for every pole. Only repartition
@@ -311,8 +326,9 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
       for(const {list,near,far} of poleBatches){
         near.count=far.count=0;
         for(const p of list){
-          if(region && !p.active)continue;
-          const mesh=hypot(p.x-x,p.z-z,height)<139?near:far;
+          const d=hypot(p.x-x,p.z-z,height);
+          if(region && (lighting?d>lighting.far+15:!p.active))continue;
+          const mesh=d<139?near:far;
           matrix.makeRotationY(p.yaw).setPosition(p.x,p.y,p.z);
           mesh.setMatrixAt(mesh.count++,matrix);
         }
@@ -320,7 +336,10 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
       }
     }
     if(plates)plates.visible=height<47;
+    if(wire)wire.visible=local;
+    if(lighting && !local)dusk=0;
     lens.emissiveIntensity=3.7*dusk;
+    if(lighting && lenses)lenses.visible=dusk>0;
     halos.visible=dusk>0;
     halos.material.opacity=.86*dusk;
     if(pools){
@@ -335,5 +354,5 @@ globalThis.worldVerges=function(T,kit,plan,surface,nav){
     }
   }
   update(0,0,0,0,0);
-  return {group,update,obstacles,stats};
+  return {group,update,obstacles,stats,posts,spans,lighting};
 };

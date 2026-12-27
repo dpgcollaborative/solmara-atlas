@@ -1,0 +1,25 @@
+{
+  "area_crs": "EPSG:32744",
+  "area_ha": 3656.73728982,
+  "candidate_ha": 2995.22022022,
+  "candidates": 707,
+  "climate_period": "1995-2014",
+  "edition": "2026.8-G2",
+  "fields": 844,
+  "flags": {
+    "authored": 1,
+    "building": 0,
+    "built_up": 0,
+    "cross_commune": 68,
+    "lane": 0,
+    "lot": 0,
+    "road": 0,
+    "shelter": 0,
+    "terrain": 2,
+    "trail": 78,
+    "walk": 0,
+    "water": 0
+  },
+  "interpretation": "Illustrative mapped land only. The nearest place is a proxy. No operation, title, recorded grower, water supply or crop suitability follows from this screen.",
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b"
+}

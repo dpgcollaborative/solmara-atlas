@@ -1,0 +1,449 @@
+run,id,host_nights,room_nights,return_night,home_nights,gap_nights,lease,reserve,claim,follow_up
+00000,A1,30,30,0,0,30,0,1,signed,Plan night 91
+00000,A2,0,30,0,0,60,0,1,confirmed,Plan night 91
+00000,B1,30,30,0,0,30,0,1,signed,Plan night 91
+00000,B2,0,7,0,0,83,0,0,confirmed,Find a place
+00000,C1,30,60,0,0,0,1,0,signed,Review lease
+00000,C2,0,60,0,0,30,1,0,confirmed,Review lease
+00000,D1,30,60,0,0,0,1,0,signed,Review lease
+00000,D2,0,67,0,0,23,1,0,open,Review lease
+00000,E,0,7,8,83,0,0,0,signed,Check return
+00000,F,0,0,0,0,90,0,0,signed,Find a place
+00000,G,30,60,0,0,0,1,0,signed,Review lease
+00000,H,30,60,0,0,0,1,0,signed,Review lease
+00000,J,0,0,0,0,0,0,0,waiting,Hear grower
+00000,K,0,0,0,0,0,0,0,waiting,Hear grower
+00001,A1,30,0,0,0,60,0,0,signed,Find a place
+00001,A2,0,0,0,0,90,0,0,confirmed,Find a place
+00001,B1,30,0,0,0,60,0,0,signed,Find a place
+00001,B2,0,7,0,0,83,0,0,confirmed,Find a place
+00001,C1,30,60,0,0,0,1,0,signed,Review lease
+00001,C2,0,60,0,0,30,1,0,confirmed,Review lease
+00001,D1,30,60,0,0,0,1,0,signed,Review lease
+00001,D2,0,67,0,0,23,1,0,open,Review lease
+00001,E,0,7,8,83,0,0,0,signed,Check return
+00001,F,0,0,61,30,60,0,0,signed,Check return
+00001,G,30,60,0,0,0,1,0,signed,Review lease
+00001,H,30,60,0,0,0,1,0,signed,Review lease
+00001,J,0,0,0,0,0,0,0,waiting,Hear grower
+00001,K,0,0,0,0,0,0,0,waiting,Hear grower
+00010,A1,30,0,46,45,15,0,0,signed,Check return
+00010,A2,0,0,46,45,45,0,0,confirmed,Check return
+00010,B1,30,0,46,45,15,0,0,signed,Check return
+00010,B2,0,7,46,45,38,0,0,confirmed,Check return
+00010,C1,30,30,0,0,30,0,1,signed,Plan night 91
+00010,C2,0,30,0,0,60,0,1,confirmed,Plan night 91
+00010,D1,30,30,0,0,30,0,1,signed,Plan night 91
+00010,D2,0,7,0,0,83,0,0,open,Find a place
+00010,E,0,7,8,83,0,0,0,signed,Check return
+00010,F,0,0,0,0,90,0,0,signed,Find a place
+00010,G,30,0,0,0,60,0,0,signed,Find a place
+00010,H,30,0,0,0,60,0,0,signed,Find a place
+00010,J,0,0,0,0,0,0,0,waiting,Hear grower
+00010,K,0,0,0,0,0,0,0,waiting,Hear grower
+00011,A1,30,0,46,45,15,0,0,signed,Check return
+00011,A2,0,0,46,45,45,0,0,confirmed,Check return
+00011,B1,30,0,46,45,15,0,0,signed,Check return
+00011,B2,0,7,46,45,38,0,0,confirmed,Check return
+00011,C1,30,0,61,30,30,0,0,signed,Check return
+00011,C2,0,0,61,30,60,0,0,confirmed,Check return
+00011,D1,30,0,0,0,60,0,0,signed,Find a place
+00011,D2,0,7,0,0,83,0,0,open,Find a place
+00011,E,0,7,8,83,0,0,0,signed,Check return
+00011,F,0,0,61,30,60,0,0,signed,Check return
+00011,G,30,0,0,0,60,0,0,signed,Find a place
+00011,H,30,0,0,0,60,0,0,signed,Find a place
+00011,J,0,0,0,0,0,0,0,waiting,Hear grower
+00011,K,0,0,0,0,0,0,0,waiting,Hear grower
+00100,A1,7,30,0,0,53,0,1,signed,Plan night 91
+00100,A2,0,53,0,0,37,0,1,confirmed,Plan night 91
+00100,B1,7,30,0,0,53,0,1,signed,Plan night 91
+00100,B2,0,30,0,0,60,0,0,confirmed,Find a place
+00100,C1,7,60,0,0,23,1,0,signed,Review lease
+00100,C2,0,83,0,0,7,1,0,confirmed,Review lease
+00100,D1,7,60,0,0,23,1,0,signed,Review lease
+00100,D2,0,90,0,0,0,1,0,open,Review lease
+00100,E,0,7,8,83,0,0,0,signed,Check return
+00100,F,0,23,0,0,67,0,0,signed,Find a place
+00100,G,7,60,0,0,23,1,0,signed,Review lease
+00100,H,7,60,0,0,23,1,0,signed,Review lease
+00100,J,0,0,0,0,0,0,0,waiting,Hear grower
+00100,K,0,0,0,0,0,0,0,waiting,Hear grower
+00101,A1,7,0,0,0,83,0,0,signed,Find a place
+00101,A2,0,23,0,0,67,0,0,confirmed,Find a place
+00101,B1,7,0,0,0,83,0,0,signed,Find a place
+00101,B2,0,30,0,0,60,0,0,confirmed,Find a place
+00101,C1,7,60,0,0,23,1,0,signed,Review lease
+00101,C2,0,83,0,0,7,1,0,confirmed,Review lease
+00101,D1,7,60,0,0,23,1,0,signed,Review lease
+00101,D2,0,90,0,0,0,1,0,open,Review lease
+00101,E,0,7,8,83,0,0,0,signed,Check return
+00101,F,0,23,61,30,37,0,0,signed,Check return
+00101,G,7,60,0,0,23,1,0,signed,Review lease
+00101,H,7,60,0,0,23,1,0,signed,Review lease
+00101,J,0,0,0,0,0,0,0,waiting,Hear grower
+00101,K,0,0,0,0,0,0,0,waiting,Hear grower
+00110,A1,7,0,46,45,38,0,0,signed,Check return
+00110,A2,0,23,46,45,22,0,0,confirmed,Check return
+00110,B1,7,0,46,45,38,0,0,signed,Check return
+00110,B2,0,30,46,45,15,0,0,confirmed,Check return
+00110,C1,7,30,0,0,53,0,1,signed,Plan night 91
+00110,C2,0,53,0,0,37,0,1,confirmed,Plan night 91
+00110,D1,7,30,0,0,53,0,1,signed,Plan night 91
+00110,D2,0,30,0,0,60,0,0,open,Find a place
+00110,E,0,7,8,83,0,0,0,signed,Check return
+00110,F,0,23,0,0,67,0,0,signed,Find a place
+00110,G,7,0,0,0,83,0,0,signed,Find a place
+00110,H,7,0,0,0,83,0,0,signed,Find a place
+00110,J,0,0,0,0,0,0,0,waiting,Hear grower
+00110,K,0,0,0,0,0,0,0,waiting,Hear grower
+00111,A1,7,0,46,45,38,0,0,signed,Check return
+00111,A2,0,23,46,45,22,0,0,confirmed,Check return
+00111,B1,7,0,46,45,38,0,0,signed,Check return
+00111,B2,0,30,46,45,15,0,0,confirmed,Check return
+00111,C1,7,0,61,30,53,0,0,signed,Check return
+00111,C2,0,23,61,30,37,0,0,confirmed,Check return
+00111,D1,7,0,0,0,83,0,0,signed,Find a place
+00111,D2,0,30,0,0,60,0,0,open,Find a place
+00111,E,0,7,8,83,0,0,0,signed,Check return
+00111,F,0,23,61,30,37,0,0,signed,Check return
+00111,G,7,0,0,0,83,0,0,signed,Find a place
+00111,H,7,0,0,0,83,0,0,signed,Find a place
+00111,J,0,0,0,0,0,0,0,waiting,Hear grower
+00111,K,0,0,0,0,0,0,0,waiting,Hear grower
+01000,A1,30,30,0,0,30,0,1,signed,Plan night 91
+01000,A2,0,30,0,0,60,0,1,open,Plan night 91
+01000,B1,30,30,0,0,30,0,1,signed,Plan night 91
+01000,B2,0,7,0,0,83,0,0,open,Find a place
+01000,C1,30,60,0,0,0,1,0,signed,Review lease
+01000,C2,0,60,0,0,30,1,0,open,Review lease
+01000,D1,30,60,0,0,0,1,0,signed,Review lease
+01000,D2,0,67,0,0,23,1,0,open,Review lease
+01000,E,0,7,8,83,0,0,0,signed,Check return
+01000,F,0,0,0,0,90,0,0,signed,Find a place
+01000,G,30,60,0,0,0,1,0,signed,Review lease
+01000,H,30,60,0,0,0,1,0,signed,Review lease
+01000,J,0,0,0,0,0,0,0,referred,Check referral
+01000,K,0,0,0,0,0,0,0,referred,Check referral
+01001,A1,30,0,0,0,60,0,0,signed,Find a place
+01001,A2,0,0,0,0,90,0,0,open,Find a place
+01001,B1,30,0,0,0,60,0,0,signed,Find a place
+01001,B2,0,7,0,0,83,0,0,open,Find a place
+01001,C1,30,60,0,0,0,1,0,signed,Review lease
+01001,C2,0,60,0,0,30,1,0,open,Review lease
+01001,D1,30,60,0,0,0,1,0,signed,Review lease
+01001,D2,0,67,0,0,23,1,0,open,Review lease
+01001,E,0,7,8,83,0,0,0,signed,Check return
+01001,F,0,0,61,30,60,0,0,signed,Check return
+01001,G,30,60,0,0,0,1,0,signed,Review lease
+01001,H,30,60,0,0,0,1,0,signed,Review lease
+01001,J,0,0,0,0,0,0,0,referred,Check referral
+01001,K,0,0,0,0,0,0,0,referred,Check referral
+01010,A1,30,0,46,45,15,0,0,signed,Check return
+01010,A2,0,30,0,0,60,0,1,open,Plan night 91
+01010,B1,30,0,46,45,15,0,0,signed,Check return
+01010,B2,0,37,0,0,53,0,1,open,Plan night 91
+01010,C1,30,30,0,0,30,0,1,signed,Plan night 91
+01010,C2,0,0,0,0,90,0,0,open,Find a place
+01010,D1,30,0,0,0,60,0,0,signed,Find a place
+01010,D2,0,7,0,0,83,0,0,open,Find a place
+01010,E,0,7,8,83,0,0,0,signed,Check return
+01010,F,0,0,0,0,90,0,0,signed,Find a place
+01010,G,30,0,0,0,60,0,0,signed,Find a place
+01010,H,30,0,0,0,60,0,0,signed,Find a place
+01010,J,0,0,0,0,0,0,0,referred,Check referral
+01010,K,0,0,0,0,0,0,0,referred,Check referral
+01011,A1,30,0,46,45,15,0,0,signed,Check return
+01011,A2,0,0,0,0,90,0,0,open,Find a place
+01011,B1,30,0,46,45,15,0,0,signed,Check return
+01011,B2,0,7,0,0,83,0,0,open,Find a place
+01011,C1,30,0,61,30,30,0,0,signed,Check return
+01011,C2,0,0,0,0,90,0,0,open,Find a place
+01011,D1,30,0,0,0,60,0,0,signed,Find a place
+01011,D2,0,7,0,0,83,0,0,open,Find a place
+01011,E,0,7,8,83,0,0,0,signed,Check return
+01011,F,0,0,61,30,60,0,0,signed,Check return
+01011,G,30,0,0,0,60,0,0,signed,Find a place
+01011,H,30,0,0,0,60,0,0,signed,Find a place
+01011,J,0,0,0,0,0,0,0,referred,Check referral
+01011,K,0,0,0,0,0,0,0,referred,Check referral
+01100,A1,7,30,0,0,53,0,1,signed,Plan night 91
+01100,A2,0,53,0,0,37,0,1,open,Plan night 91
+01100,B1,7,30,0,0,53,0,1,signed,Plan night 91
+01100,B2,0,30,0,0,60,0,0,open,Find a place
+01100,C1,7,60,0,0,23,1,0,signed,Review lease
+01100,C2,0,83,0,0,7,1,0,open,Review lease
+01100,D1,7,60,0,0,23,1,0,signed,Review lease
+01100,D2,0,90,0,0,0,1,0,open,Review lease
+01100,E,0,7,8,83,0,0,0,signed,Check return
+01100,F,0,23,0,0,67,0,0,signed,Find a place
+01100,G,7,60,0,0,23,1,0,signed,Review lease
+01100,H,7,60,0,0,23,1,0,signed,Review lease
+01100,J,0,0,0,0,0,0,0,referred,Check referral
+01100,K,0,0,0,0,0,0,0,referred,Check referral
+01101,A1,7,0,0,0,83,0,0,signed,Find a place
+01101,A2,0,23,0,0,67,0,0,open,Find a place
+01101,B1,7,0,0,0,83,0,0,signed,Find a place
+01101,B2,0,30,0,0,60,0,0,open,Find a place
+01101,C1,7,60,0,0,23,1,0,signed,Review lease
+01101,C2,0,83,0,0,7,1,0,open,Review lease
+01101,D1,7,60,0,0,23,1,0,signed,Review lease
+01101,D2,0,90,0,0,0,1,0,open,Review lease
+01101,E,0,7,8,83,0,0,0,signed,Check return
+01101,F,0,23,61,30,37,0,0,signed,Check return
+01101,G,7,60,0,0,23,1,0,signed,Review lease
+01101,H,7,60,0,0,23,1,0,signed,Review lease
+01101,J,0,0,0,0,0,0,0,referred,Check referral
+01101,K,0,0,0,0,0,0,0,referred,Check referral
+01110,A1,7,0,46,45,38,0,0,signed,Check return
+01110,A2,0,53,0,0,37,0,1,open,Plan night 91
+01110,B1,7,0,46,45,38,0,0,signed,Check return
+01110,B2,0,60,0,0,30,0,1,open,Plan night 91
+01110,C1,7,30,0,0,53,0,1,signed,Plan night 91
+01110,C2,0,23,0,0,67,0,0,open,Find a place
+01110,D1,7,0,0,0,83,0,0,signed,Find a place
+01110,D2,0,30,0,0,60,0,0,open,Find a place
+01110,E,0,7,8,83,0,0,0,signed,Check return
+01110,F,0,23,0,0,67,0,0,signed,Find a place
+01110,G,7,0,0,0,83,0,0,signed,Find a place
+01110,H,7,0,0,0,83,0,0,signed,Find a place
+01110,J,0,0,0,0,0,0,0,referred,Check referral
+01110,K,0,0,0,0,0,0,0,referred,Check referral
+01111,A1,7,0,46,45,38,0,0,signed,Check return
+01111,A2,0,23,0,0,67,0,0,open,Find a place
+01111,B1,7,0,46,45,38,0,0,signed,Check return
+01111,B2,0,30,0,0,60,0,0,open,Find a place
+01111,C1,7,0,61,30,53,0,0,signed,Check return
+01111,C2,0,23,0,0,67,0,0,open,Find a place
+01111,D1,7,0,0,0,83,0,0,signed,Find a place
+01111,D2,0,30,0,0,60,0,0,open,Find a place
+01111,E,0,7,8,83,0,0,0,signed,Check return
+01111,F,0,23,61,30,37,0,0,signed,Check return
+01111,G,7,0,0,0,83,0,0,signed,Find a place
+01111,H,7,0,0,0,83,0,0,signed,Find a place
+01111,J,0,0,0,0,0,0,0,referred,Check referral
+01111,K,0,0,0,0,0,0,0,referred,Check referral
+10000,A1,30,30,0,0,30,0,1,signed,Plan night 91
+10000,A2,0,34,0,0,56,0,1,confirmed,Plan night 91
+10000,B1,30,30,0,0,30,0,1,signed,Plan night 91
+10000,B2,0,0,0,0,90,0,0,confirmed,Find a place
+10000,C1,30,60,0,0,0,1,0,signed,Review lease
+10000,C2,0,64,0,0,26,1,0,confirmed,Review lease
+10000,D1,30,60,0,0,0,1,0,signed,Review lease
+10000,D2,0,60,0,0,30,1,0,open,Review lease
+10000,E,0,0,8,83,7,0,0,signed,Check return
+10000,F,0,4,0,0,86,0,0,signed,Find a place
+10000,G,30,60,0,0,0,1,0,signed,Review lease
+10000,H,30,60,0,0,0,1,0,signed,Review lease
+10000,J,0,0,0,0,0,0,0,waiting,Hear grower
+10000,K,0,0,0,0,0,0,0,waiting,Hear grower
+10001,A1,30,0,0,0,60,0,0,signed,Find a place
+10001,A2,0,4,0,0,86,0,0,confirmed,Find a place
+10001,B1,30,0,0,0,60,0,0,signed,Find a place
+10001,B2,0,0,0,0,90,0,0,confirmed,Find a place
+10001,C1,30,60,0,0,0,1,0,signed,Review lease
+10001,C2,0,64,0,0,26,1,0,confirmed,Review lease
+10001,D1,30,60,0,0,0,1,0,signed,Review lease
+10001,D2,0,60,0,0,30,1,0,open,Review lease
+10001,E,0,0,8,83,7,0,0,signed,Check return
+10001,F,0,4,61,30,56,0,0,signed,Check return
+10001,G,30,60,0,0,0,1,0,signed,Review lease
+10001,H,30,60,0,0,0,1,0,signed,Review lease
+10001,J,0,0,0,0,0,0,0,waiting,Hear grower
+10001,K,0,0,0,0,0,0,0,waiting,Hear grower
+10010,A1,30,0,46,45,15,0,0,signed,Check return
+10010,A2,0,4,46,45,41,0,0,confirmed,Check return
+10010,B1,30,0,46,45,15,0,0,signed,Check return
+10010,B2,0,0,46,45,45,0,0,confirmed,Check return
+10010,C1,30,30,0,0,30,0,1,signed,Plan night 91
+10010,C2,0,34,0,0,56,0,1,confirmed,Plan night 91
+10010,D1,30,30,0,0,30,0,1,signed,Plan night 91
+10010,D2,0,0,0,0,90,0,0,open,Find a place
+10010,E,0,0,8,83,7,0,0,signed,Check return
+10010,F,0,4,0,0,86,0,0,signed,Find a place
+10010,G,30,0,0,0,60,0,0,signed,Find a place
+10010,H,30,0,0,0,60,0,0,signed,Find a place
+10010,J,0,0,0,0,0,0,0,waiting,Hear grower
+10010,K,0,0,0,0,0,0,0,waiting,Hear grower
+10011,A1,30,0,46,45,15,0,0,signed,Check return
+10011,A2,0,4,46,45,41,0,0,confirmed,Check return
+10011,B1,30,0,46,45,15,0,0,signed,Check return
+10011,B2,0,0,46,45,45,0,0,confirmed,Check return
+10011,C1,30,0,61,30,30,0,0,signed,Check return
+10011,C2,0,4,61,30,56,0,0,confirmed,Check return
+10011,D1,30,0,0,0,60,0,0,signed,Find a place
+10011,D2,0,0,0,0,90,0,0,open,Find a place
+10011,E,0,0,8,83,7,0,0,signed,Check return
+10011,F,0,4,61,30,56,0,0,signed,Check return
+10011,G,30,0,0,0,60,0,0,signed,Find a place
+10011,H,30,0,0,0,60,0,0,signed,Find a place
+10011,J,0,0,0,0,0,0,0,waiting,Hear grower
+10011,K,0,0,0,0,0,0,0,waiting,Hear grower
+10100,A1,7,30,0,0,53,0,1,signed,Plan night 91
+10100,A2,0,57,0,0,33,0,1,confirmed,Plan night 91
+10100,B1,7,30,0,0,53,0,1,signed,Plan night 91
+10100,B2,0,23,0,0,67,0,0,confirmed,Find a place
+10100,C1,7,60,0,0,23,1,0,signed,Review lease
+10100,C2,0,87,0,0,3,1,0,confirmed,Review lease
+10100,D1,7,60,0,0,23,1,0,signed,Review lease
+10100,D2,0,83,0,0,7,1,0,open,Review lease
+10100,E,0,0,8,83,7,0,0,signed,Check return
+10100,F,0,27,0,0,63,0,0,signed,Find a place
+10100,G,7,60,0,0,23,1,0,signed,Review lease
+10100,H,7,60,0,0,23,1,0,signed,Review lease
+10100,J,0,0,0,0,0,0,0,waiting,Hear grower
+10100,K,0,0,0,0,0,0,0,waiting,Hear grower
+10101,A1,7,0,0,0,83,0,0,signed,Find a place
+10101,A2,0,27,0,0,63,0,0,confirmed,Find a place
+10101,B1,7,0,0,0,83,0,0,signed,Find a place
+10101,B2,0,23,0,0,67,0,0,confirmed,Find a place
+10101,C1,7,60,0,0,23,1,0,signed,Review lease
+10101,C2,0,87,0,0,3,1,0,confirmed,Review lease
+10101,D1,7,60,0,0,23,1,0,signed,Review lease
+10101,D2,0,83,0,0,7,1,0,open,Review lease
+10101,E,0,0,8,83,7,0,0,signed,Check return
+10101,F,0,27,61,30,33,0,0,signed,Check return
+10101,G,7,60,0,0,23,1,0,signed,Review lease
+10101,H,7,60,0,0,23,1,0,signed,Review lease
+10101,J,0,0,0,0,0,0,0,waiting,Hear grower
+10101,K,0,0,0,0,0,0,0,waiting,Hear grower
+10110,A1,7,0,46,45,38,0,0,signed,Check return
+10110,A2,0,27,46,45,18,0,0,confirmed,Check return
+10110,B1,7,0,46,45,38,0,0,signed,Check return
+10110,B2,0,23,46,45,22,0,0,confirmed,Check return
+10110,C1,7,30,0,0,53,0,1,signed,Plan night 91
+10110,C2,0,57,0,0,33,0,1,confirmed,Plan night 91
+10110,D1,7,30,0,0,53,0,1,signed,Plan night 91
+10110,D2,0,23,0,0,67,0,0,open,Find a place
+10110,E,0,0,8,83,7,0,0,signed,Check return
+10110,F,0,27,0,0,63,0,0,signed,Find a place
+10110,G,7,0,0,0,83,0,0,signed,Find a place
+10110,H,7,0,0,0,83,0,0,signed,Find a place
+10110,J,0,0,0,0,0,0,0,waiting,Hear grower
+10110,K,0,0,0,0,0,0,0,waiting,Hear grower
+10111,A1,7,0,46,45,38,0,0,signed,Check return
+10111,A2,0,27,46,45,18,0,0,confirmed,Check return
+10111,B1,7,0,46,45,38,0,0,signed,Check return
+10111,B2,0,23,46,45,22,0,0,confirmed,Check return
+10111,C1,7,0,61,30,53,0,0,signed,Check return
+10111,C2,0,27,61,30,33,0,0,confirmed,Check return
+10111,D1,7,0,0,0,83,0,0,signed,Find a place
+10111,D2,0,23,0,0,67,0,0,open,Find a place
+10111,E,0,0,8,83,7,0,0,signed,Check return
+10111,F,0,27,61,30,33,0,0,signed,Check return
+10111,G,7,0,0,0,83,0,0,signed,Find a place
+10111,H,7,0,0,0,83,0,0,signed,Find a place
+10111,J,0,0,0,0,0,0,0,waiting,Hear grower
+10111,K,0,0,0,0,0,0,0,waiting,Hear grower
+11000,A1,30,30,0,0,30,0,1,signed,Plan night 91
+11000,A2,0,34,0,0,56,0,1,open,Plan night 91
+11000,B1,30,30,0,0,30,0,1,signed,Plan night 91
+11000,B2,0,0,0,0,90,0,0,open,Find a place
+11000,C1,30,60,0,0,0,1,0,signed,Review lease
+11000,C2,0,64,0,0,26,1,0,open,Review lease
+11000,D1,30,60,0,0,0,1,0,signed,Review lease
+11000,D2,0,60,0,0,30,1,0,open,Review lease
+11000,E,0,0,8,83,7,0,0,signed,Check return
+11000,F,0,4,0,0,86,0,0,signed,Find a place
+11000,G,30,60,0,0,0,1,0,signed,Review lease
+11000,H,30,60,0,0,0,1,0,signed,Review lease
+11000,J,0,0,0,0,0,0,0,referred,Check referral
+11000,K,0,0,0,0,0,0,0,referred,Check referral
+11001,A1,30,0,0,0,60,0,0,signed,Find a place
+11001,A2,0,4,0,0,86,0,0,open,Find a place
+11001,B1,30,0,0,0,60,0,0,signed,Find a place
+11001,B2,0,0,0,0,90,0,0,open,Find a place
+11001,C1,30,60,0,0,0,1,0,signed,Review lease
+11001,C2,0,64,0,0,26,1,0,open,Review lease
+11001,D1,30,60,0,0,0,1,0,signed,Review lease
+11001,D2,0,60,0,0,30,1,0,open,Review lease
+11001,E,0,0,8,83,7,0,0,signed,Check return
+11001,F,0,4,61,30,56,0,0,signed,Check return
+11001,G,30,60,0,0,0,1,0,signed,Review lease
+11001,H,30,60,0,0,0,1,0,signed,Review lease
+11001,J,0,0,0,0,0,0,0,referred,Check referral
+11001,K,0,0,0,0,0,0,0,referred,Check referral
+11010,A1,30,0,46,45,15,0,0,signed,Check return
+11010,A2,0,34,0,0,56,0,1,open,Plan night 91
+11010,B1,30,0,46,45,15,0,0,signed,Check return
+11010,B2,0,30,0,0,60,0,1,open,Plan night 91
+11010,C1,30,30,0,0,30,0,1,signed,Plan night 91
+11010,C2,0,4,0,0,86,0,0,open,Find a place
+11010,D1,30,0,0,0,60,0,0,signed,Find a place
+11010,D2,0,0,0,0,90,0,0,open,Find a place
+11010,E,0,0,8,83,7,0,0,signed,Check return
+11010,F,0,4,0,0,86,0,0,signed,Find a place
+11010,G,30,0,0,0,60,0,0,signed,Find a place
+11010,H,30,0,0,0,60,0,0,signed,Find a place
+11010,J,0,0,0,0,0,0,0,referred,Check referral
+11010,K,0,0,0,0,0,0,0,referred,Check referral
+11011,A1,30,0,46,45,15,0,0,signed,Check return
+11011,A2,0,4,0,0,86,0,0,open,Find a place
+11011,B1,30,0,46,45,15,0,0,signed,Check return
+11011,B2,0,0,0,0,90,0,0,open,Find a place
+11011,C1,30,0,61,30,30,0,0,signed,Check return
+11011,C2,0,4,0,0,86,0,0,open,Find a place
+11011,D1,30,0,0,0,60,0,0,signed,Find a place
+11011,D2,0,0,0,0,90,0,0,open,Find a place
+11011,E,0,0,8,83,7,0,0,signed,Check return
+11011,F,0,4,61,30,56,0,0,signed,Check return
+11011,G,30,0,0,0,60,0,0,signed,Find a place
+11011,H,30,0,0,0,60,0,0,signed,Find a place
+11011,J,0,0,0,0,0,0,0,referred,Check referral
+11011,K,0,0,0,0,0,0,0,referred,Check referral
+11100,A1,7,30,0,0,53,0,1,signed,Plan night 91
+11100,A2,0,57,0,0,33,0,1,open,Plan night 91
+11100,B1,7,30,0,0,53,0,1,signed,Plan night 91
+11100,B2,0,23,0,0,67,0,0,open,Find a place
+11100,C1,7,60,0,0,23,1,0,signed,Review lease
+11100,C2,0,87,0,0,3,1,0,open,Review lease
+11100,D1,7,60,0,0,23,1,0,signed,Review lease
+11100,D2,0,83,0,0,7,1,0,open,Review lease
+11100,E,0,0,8,83,7,0,0,signed,Check return
+11100,F,0,27,0,0,63,0,0,signed,Find a place
+11100,G,7,60,0,0,23,1,0,signed,Review lease
+11100,H,7,60,0,0,23,1,0,signed,Review lease
+11100,J,0,0,0,0,0,0,0,referred,Check referral
+11100,K,0,0,0,0,0,0,0,referred,Check referral
+11101,A1,7,0,0,0,83,0,0,signed,Find a place
+11101,A2,0,27,0,0,63,0,0,open,Find a place
+11101,B1,7,0,0,0,83,0,0,signed,Find a place
+11101,B2,0,23,0,0,67,0,0,open,Find a place
+11101,C1,7,60,0,0,23,1,0,signed,Review lease
+11101,C2,0,87,0,0,3,1,0,open,Review lease
+11101,D1,7,60,0,0,23,1,0,signed,Review lease
+11101,D2,0,83,0,0,7,1,0,open,Review lease
+11101,E,0,0,8,83,7,0,0,signed,Check return
+11101,F,0,27,61,30,33,0,0,signed,Check return
+11101,G,7,60,0,0,23,1,0,signed,Review lease
+11101,H,7,60,0,0,23,1,0,signed,Review lease
+11101,J,0,0,0,0,0,0,0,referred,Check referral
+11101,K,0,0,0,0,0,0,0,referred,Check referral
+11110,A1,7,0,46,45,38,0,0,signed,Check return
+11110,A2,0,57,0,0,33,0,1,open,Plan night 91
+11110,B1,7,0,46,45,38,0,0,signed,Check return
+11110,B2,0,53,0,0,37,0,1,open,Plan night 91
+11110,C1,7,30,0,0,53,0,1,signed,Plan night 91
+11110,C2,0,27,0,0,63,0,0,open,Find a place
+11110,D1,7,0,0,0,83,0,0,signed,Find a place
+11110,D2,0,23,0,0,67,0,0,open,Find a place
+11110,E,0,0,8,83,7,0,0,signed,Check return
+11110,F,0,27,0,0,63,0,0,signed,Find a place
+11110,G,7,0,0,0,83,0,0,signed,Find a place
+11110,H,7,0,0,0,83,0,0,signed,Find a place
+11110,J,0,0,0,0,0,0,0,referred,Check referral
+11110,K,0,0,0,0,0,0,0,referred,Check referral
+11111,A1,7,0,46,45,38,0,0,signed,Check return
+11111,A2,0,27,0,0,63,0,0,open,Find a place
+11111,B1,7,0,46,45,38,0,0,signed,Check return
+11111,B2,0,23,0,0,67,0,0,open,Find a place
+11111,C1,7,0,61,30,53,0,0,signed,Check return
+11111,C2,0,27,0,0,63,0,0,open,Find a place
+11111,D1,7,0,0,0,83,0,0,signed,Find a place
+11111,D2,0,23,0,0,67,0,0,open,Find a place
+11111,E,0,0,8,83,7,0,0,signed,Check return
+11111,F,0,27,61,30,33,0,0,signed,Check return
+11111,G,7,0,0,0,83,0,0,signed,Find a place
+11111,H,7,0,0,0,83,0,0,signed,Find a place
+11111,J,0,0,0,0,0,0,0,referred,Check referral
+11111,K,0,0,0,0,0,0,0,referred,Check referral

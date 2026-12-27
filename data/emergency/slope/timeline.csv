@@ -1,0 +1,161 @@
+run,round,time,choice,action,reveal,update
+00000,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00000,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00000,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+00000,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+00000,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00001,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00001,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00001,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+00001,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+00001,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00010,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00010,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00010,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+00010,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+00010,5,Day 61,A,Arrange three rooms,Debrief,5 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00011,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00011,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00011,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+00011,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+00011,5,Day 61,B,Escort the inspectors,Debrief,8 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00100,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00100,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00100,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+00100,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+00100,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00101,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00101,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00101,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+00101,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+00101,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00110,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00110,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00110,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+00110,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+00110,5,Day 61,A,Arrange three rooms,Debrief,5 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+00111,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+00111,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+00111,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+00111,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+00111,5,Day 61,B,Escort the inspectors,Debrief,8 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+01000,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01000,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01000,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+01000,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+01000,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01001,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01001,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01001,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+01001,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+01001,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01010,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01010,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01010,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+01010,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+01010,5,Day 61,A,Arrange three rooms,Debrief,3 of 12 displaced households returned. 6 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01011,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01011,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01011,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+01011,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+01011,5,Day 61,B,Escort the inspectors,Debrief,5 of 12 displaced households returned. 7 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01100,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01100,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01100,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+01100,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+01100,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01101,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01101,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01101,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+01101,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+01101,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01110,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01110,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01110,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+01110,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+01110,5,Day 61,A,Arrange three rooms,Debrief,3 of 12 displaced households returned. 6 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+01111,1,Night 1,A,Open the Vesca hall,Day 3,Three Vesca households have the hall for a week. Three at the harbour still need places.
+01111,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+01111,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+01111,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+01111,5,Day 61,B,Escort the inspectors,Debrief,5 of 12 displaced households returned. 7 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+10000,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10000,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10000,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+10000,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+10000,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10001,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10001,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10001,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+10001,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+10001,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10010,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10010,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10010,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+10010,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+10010,5,Day 61,A,Arrange three rooms,Debrief,5 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10011,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10011,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10011,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+10011,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+10011,5,Day 61,B,Escort the inspectors,Debrief,8 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10100,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10100,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10100,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+10100,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+10100,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10101,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10101,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10101,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+10101,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+10101,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10110,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10110,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10110,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+10110,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+10110,5,Day 61,A,Arrange three rooms,Debrief,5 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+10111,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+10111,2,Day 3,A,Hear four tenancy claims,Day 8,Witnesses confirmed three tenancy agreements. One claim remains open. Both growers await review.
+10111,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+10111,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 5 households are back.
+10111,5,Day 61,B,Escort the inspectors,Debrief,8 of 12 displaced households returned. 4 lack a confirmed place on night 90. 1 tenancy claim remains open. Check temporary stays before night 91.
+11000,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11000,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11000,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+11000,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+11000,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11001,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11001,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11001,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+11001,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+11001,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11010,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11010,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11010,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+11010,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+11010,5,Day 61,A,Arrange three rooms,Debrief,3 of 12 displaced households returned. 6 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11011,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11011,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11011,3,Day 8,A,Extend six host stays,Day 31,Six households stayed with hosts through night 30. Five had no confirmed place for those 23 nights.
+11011,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+11011,5,Day 61,B,Escort the inspectors,Debrief,5 of 12 displaced households returned. 7 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11100,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11100,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11100,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+11100,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+11100,5,Day 61,A,Arrange three rooms,Debrief,1 of 12 displaced households returned. 2 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11101,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11101,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11101,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+11101,4,Day 31,A,Lease six homes,Day 61,Six households took leases through night 90. One is home. Five still have no confirmed place.
+11101,5,Day 61,B,Escort the inspectors,Debrief,2 of 12 displaced households returned. 4 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11110,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11110,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11110,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+11110,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+11110,5,Day 61,A,Arrange three rooms,Debrief,3 of 12 displaced households returned. 6 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.
+11111,1,Night 1,B,Open the school hall,Day 3,Three harbour households have the school hall for four nights. Three in Vesca still need places.
+11111,2,Day 3,B,Hear both growers,Day 8,"Both growers received referrals, including the one missing from the plot list. Four tenancy claims remain open."
+11111,3,Day 8,B,Reserve five rooms,Day 31,Five households used rooms through night 30. Six had no confirmed place after the host stays ended.
+11111,4,Day 31,B,Repair three buildings,Day 61,Three repairs finished. A and B passed on day 46. C still awaits clearance. 3 households are back.
+11111,5,Day 61,B,Escort the inspectors,Debrief,5 of 12 displaced households returned. 7 lack a confirmed place on night 90. 4 tenancy claims remain open. Check temporary stays before night 91.

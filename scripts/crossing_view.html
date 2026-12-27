@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Crossing closures</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113a3d;--teal:#026c65;--sea:#c8e3e3;--muted:#4e6d6c;--paper:#fcfbf5;--line:#cbd6cc;--rust:#a43b25;--gold:#ab6310}
+body{margin:0;color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",sans-serif;background:var(--paper)}
+header{height:64px;background:#113c40;color:#fff;display:flex;align-items:center;padding:0 28px;gap:15px}
+header strong{font:600 25px Georgia,serif;letter-spacing:-.3px}header span{font-size:13px;border-left:1px solid #678887;padding:2px 0 2px 15px;color:#c2dcd5}
+header small{margin-left:auto;color:#c2dcd5}header svg{height:34px;width:36px}
+main{display:grid;grid-template-columns:clamp(380px,33vw,494px) 1fr;height:calc(100dvh - 64px);min-height:645px}
+aside{padding:24px clamp(22px,2.1vw,36px);overflow:auto;border-right:1px solid #b1c6be;scrollbar-width:thin}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,2.4vw,36px)/1.13 Georgia,serif;letter-spacing:-1px;margin-bottom:16px}
+h2{font-size:17px;margin-top:19px}
+label,.cap{font-weight:650;font-size:12px;letter-spacing:.035em;display:block;color:#3b625f}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bbccc4;border-radius:6px;padding:8px 10px}
+select{max-width:100%;width:100%;font-weight:550;font-size:14px;min-height:40px;margin-top:4px}
+button:hover,select:hover{border-color:var(--teal);background:#eff7ef}
+:focus-visible{outline:3px solid #b86917;outline-offset:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.quick{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 15px}
+.quick button{background:transparent;color:var(--teal);font-size:12px;padding:3px 8px;border-radius:20px}
+.quick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#season{width:auto;min-height:32px;padding:3px 8px;margin:0}
+#code,summary,#note,.details,.hint{color:var(--muted);font-size:12px}
+#code{overflow-wrap:anywhere}
+.measure{margin:18px 0 12px;padding:13px 0 12px;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.measure>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure b{display:block;color:var(--rust);font-size:clamp(28px,2.75vw,39px);line-height:1.24;letter-spacing:-1.6px}
+.measure b#delay{color:var(--gold)}
+.measure p{font-size:13px;margin:6px 0;color:var(--muted)}
+#threshold{font-size:13px;border-left:3px solid var(--teal);margin:7px 0 17px;padding-left:9px}
+#plans{display:grid;gap:5px;margin:6px 0}
+#plans button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:5px;font-size:13px;padding:8px 10px}
+#plans button[aria-pressed=true]{border:1.5px solid var(--teal);background:#e8f1e9;color:#064c48;font-weight:650;padding:7.5px 9.5px}
+#plans b{font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:650;margin-top:15px}
+.details p{margin:7px 0}
+#list{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:5px}
+td,th{padding:4px 1px;text-align:right;border-top:1px solid var(--line)}
+th{font-size:11px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+#geo{position:relative;overflow:hidden;background:var(--sea)}
+#sheet{height:100%;width:100%;display:block;touch-action:none;cursor:grab}
+#sheet:active{cursor:grabbing}
+#markers circle{cursor:pointer;stroke:#fffcf2;stroke-width:1.5;fill:#1e555a}
+#markers circle:hover{stroke:#103d40;fill:#fff;stroke-width:5}
+#labels,#focus,#impacts,#hospitals{pointer-events:none}
+#labels text{fill:#153437;font:600 20px "Avenir Next","Segoe UI",sans-serif;stroke:#fcf9ea;stroke-width:4;stroke-linejoin:round;paint-order:stroke;letter-spacing:-.4px}
+#geo .tools{position:absolute;top:17px;right:17px;display:grid;box-shadow:0 2px 10px #0f45471a;border-radius:8px;overflow:hidden}
+.tools button{width:42px;height:40px;border:none;border-radius:0;font:22px system-ui}
+.tools button+button{border-top:1px solid #d5dfd9}
+#key{position:absolute;left:2%;bottom:3%;background:#fffcf0f0;border-radius:8px;box-shadow:0 2px 8px #0f454718;padding:13px 16px;font-size:12px;pointer-events:none}
+#key div{display:flex;align-items:center;gap:9px;margin:3px 0}
+i{border-radius:50%;display:inline-block;width:10px;height:10px;background:var(--icon)}
+#caption{position:absolute;left:18px;top:18px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#2d5a5a}
+@media(max-width:850px){main{grid-template-columns:350px 1fr}#key{font-size:11px}aside{padding:17px}#caption{font-size:10px}}
+@media(max-width:740px){main{display:flex;flex-direction:column;height:auto}#geo{order:-1;min-height:300px;height:min(46dvh,100vw)}aside{overflow:visible;border:none;padding:17px 20px 36px}header{height:50px;padding:0 12px;gap:8px}header strong{font-size:21px}header span{display:none}header small{font-size:11px}header svg{width:28px}#key{bottom:1%;font-size:9px;line-height:1.1;padding:5px 8px}#key div{margin:2px 0;gap:4px}i{width:7px;height:7px}#caption{left:10px;top:9px;font-size:8px}.tools button{width:32px;height:34px;font-size:18px}#geo .tools{right:7px;top:7px}h1{font-size:26px;margin-bottom:14px}.measure{margin-top:11px}#labels text{font-size:27px}}
+</style></head>
+<body>
+<header><svg viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="#f4d790" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 6 22 17 26 12 34 23M4 28Q10 25 17 28T32 28"/><circle cx="26" cy="5" r="2" fill="#f4d790"/></svg><strong>Solmara</strong><span>National atlas</span><small id="edition"></small></header>
+<main>
+<aside>
+<h1>When a crossing closes</h1>
+<label for="asset">Choose one of 175 crossings or ferries</label>
+<select id="asset"></select>
+<div class="quick" id="shortcuts"></div>
+<div class="row"><label for="season">Travel conditions</label><select id="season"><option value="rainy">Rainy season</option><option value="dry">Dry season</option></select></div>
+<h2 id="title"></h2>
+<p id="code"></p>
+<div aria-live="polite">
+<div class="measure"><div>
+<div><span class="cap">Lose every route</span><b id="cut"></b></div>
+<div><span class="cap">Take a longer route</span><b id="delay"></b></div>
+</div><p id="extra"></p></div>
+<p id="threshold"></p>
+</div>
+<div class="row cap"><span>Hospital locations</span><span>Residents cut off</span></div>
+<div id="plans">
+<button id="named">5 mapped hospitals <b></b></button>
+<button id="min_time">14 sites · shortest mean trip <b></b></button>
+<button id="max_60">14 sites · most within an hour <b></b></button>
+</div>
+<p id="note">Select a row to compare. The district totals include nine hospitals without coordinates. Both 14-site layouts are hypothetical.</p>
+<h2 id="placesTitle"></h2>
+<table id="list"><thead><tr><th>Settlement</th><th>Residents</th><th>Effect</th></tr></thead><tbody></tbody></table>
+<details class="details"><summary>How to interpret this experiment</summary>
+<p>Every scenario closes one crossing or ferry and recalculates the fastest journey from each of 415 place centres. The clock includes ferry waits and walking where needed. A vehicle is assumed available on open roads.</p>
+<p>The map marks a place when residents lose every route to a hospital in the selected set or their fastest journey gets longer. The one-hour comparison includes both groups. The table is sorted by population. No hospital capacity, chance of failure or emergency response is implied.</p>
+<p>Markers show crossing positions or the midpoint of a sailing. Several crossings can share a road name. Use the crossing identifier to join the results to the national network.</p></details>
+</aside>
+<section id="geo" aria-label="Map of affected settlements">
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1441 1441" aria-label="Crossings, hospital sites and settlement impacts">
+<defs><clipPath id="cutout"><path id="shore" clip-rule="evenodd"/></clipPath></defs>
+<image href="%%SURFACE%%" width="1441" height="1441" clip-path="url(#cutout)" opacity=".8"/>
+<use href="#shore" stroke="#658889" stroke-width="1.7" fill="none"/>
+<g fill="none"><path id="streams" stroke="#438498" stroke-width="1.75" opacity=".8"/>
+<path id="lakes" stroke="#438498" fill="#82bfca" stroke-width="2"/>
+<path id="roads" stroke="#fff4d9" stroke-width="2.8"/><g id="ferries" stroke-width="3" stroke-dasharray="9 7"/></g>
+<g id="markers"/><g id="impacts" stroke="white" stroke-width="2"/><g id="hospitals"/><g id="labels"/><g id="focus"/>
+<g transform="translate(1165 1350)" stroke="#427074" fill="none" stroke-width="2"><path d="M0 0v9h200v-9M100 0v9"/><text x="100" y="-8" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#335f61" stroke="none">20 km</text></g>
+</svg>
+<div id="caption">HOSPITAL ACCESS</div>
+<div class="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view">⌂</button></div>
+<div id="key"><div><i style="--icon:#123b40"></i>Crossing or ferry</div><div><i style="--icon:#a83053;border-radius:2px"></i>Selected closure</div><div><i style="--icon:#cc4128"></i>No hospital route</div><div><i style="--icon:#efa42e"></i>Longer journey</div><div><i style="--icon:#0e4865;border-radius:0"></i>Mapped hospital</div><div id="hypothesis"><i style="--icon:#057b68;border-radius:0;transform:rotate(45deg)"></i>Hypothetical site</div></div>
+</section>
+</main>
+<script id="atlas" type="application/json">%%ATLAS%%</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const atlas=JSON.parse(el("atlas").textContent);
+const {assets,places,runs}=atlas;
+const fmt=n=>n.toLocaleString("en-US");
+const text=(id,value)=>{el(id).textContent=value};
+function svg(group,tag,attributes,content){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [a,b] of Object.entries(attributes)) node.setAttribute(a,b);
+  if(content)node.textContent=content;
+  group.append(node);return node;
+}
+const xy=(x,y)=>"translate("+x+" "+y+")";
+let active="TC-TN-4579748_45981617",plan="named";
+const plans=["named","min_time","max_60"],season=()=>el("season").value;
+const result=(id,config=plan)=>runs[season()+"/"+config][id];
+const pick=id=>{
+  active=id;
+  el("asset").value=id;
+  if(size<1441)zoom(1);
+  render();
+};
+text("edition","Fictional geography  /  "+atlas.version);
+for(const id of ["shore","roads","lakes","streams"])el(id).setAttribute("d",atlas[id]);
+for(const [id,title] of [[active,"South Cape"],["TC-TN--22358638_-1866560","Havna"],["FR-02","Pyr Ferry"],["TC-TN-56513671_-35411362","Pelano"]]){
+  const b=document.createElement("button");b.textContent=title;b.dataset.asset=id;
+  b.onclick=()=>pick(id);el("shortcuts").append(b);
+}
+const ordering=Object.keys(assets).sort((a,b)=>assets[a].name.localeCompare(assets[b].name)||a.localeCompare(b));
+ordering.forEach((id,i)=>{
+  const a=assets[id], [x,y]=a.xy;
+  const name=a.name+(a.near?" · near "+a.near:"");
+  el("asset").add(new Option(name+"  /  "+String(i+1).padStart(3,"0"),id));
+  const mark=svg(el("markers"),"circle",{cx:x,cy:y,r:6.5,"data-id":id});
+  svg(mark,"title",{},name);
+  mark.onclick=()=>pick(id);
+});
+el("asset").onchange=e=>pick(e.target.value);
+el("season").onchange=()=>render();
+for(const id of plans) el(id).onclick=()=>{plan=id;render()};
+function render(){
+  const a=assets[active],r=result(active);
+  for(const id of plans){
+    el(id).setAttribute("aria-pressed",id===plan);
+    el(id).querySelector("b").textContent=fmt(result(active,id).cut);
+  }
+  for(const b of el("shortcuts").children)b.setAttribute("aria-pressed",b.dataset.asset===active);
+  text("title",a.name);
+  text("code",(a.assumed?"Assumed ":"")+a.kind+" · "+active);
+  text("cut",fmt(r.cut));text("delay",fmt(r.delay));
+  text("extra",r.delay?"Longest detour adds "+r.max.toFixed(2)+" minutes.":"No additional delays on routes that remain open.");
+  const shift = r.hour ? fmt(r.hour)+" fewer residents can reach hospital within an hour." :
+    r.cut && !r.delay ? "Everyone cut off already needed more than an hour to reach hospital." :
+    "The number within an hour of hospital stays the same.";
+  text("threshold",shift);
+  text("placesTitle",fmt(r.points.length)+(r.points.length===1?" place affected":" places affected"));
+  el("hypothesis").style.display=plan==="named"?"none":"flex";
+  for(const g of ["hospitals","impacts","focus","labels","ferries"])el(g).replaceChildren();
+  for(const [id,item] of Object.entries(assets)) if(item.route) svg(el("ferries"),"path",{d:item.route,stroke:id===active?"#a83053":"#4e878d"});
+  const [x,y]=a.xy;
+  svg(el("focus"),"path",{d:"M-19 -19H19V19H-19Z",transform:xy(x,y),fill:"#a83053",stroke:"#fff","stroke-width":4});
+  svg(el("focus"),"path",{d:"M-9 -9L9 9 M-9 9L9 -9",transform:xy(x,y),stroke:"#fff","stroke-width":5});
+  const body=el("list").tBodies[0];body.replaceChildren();
+  const affected=[...r.points].sort(([a],[b])=>places[b].n-places[a].n);
+  for(const [id,delta] of affected){
+    const p=places[id],[u,v]=p.xy;
+    svg(el("impacts"),"circle",{cx:u,cy:v,r:7+Math.min(8,Math.sqrt(p.n)/26),fill:delta===null?"#cc4128":"#efa42e"});
+    const row=body.insertRow();row.title=p.district+" district · "+id;
+    const time=delta===null?"No route":delta<1?"<1 min extra":"+"+fmt(Math.round(delta))+" min";
+    for(const value of [p.name,fmt(p.n),time])row.insertCell().textContent=value;
+  }
+  for(const [id,site] of Object.entries(atlas.sites)){
+    svg(el("hospitals"),"path",{transform:xy(...site.xy),d:"M-10 -10H10V10H-10Z M-6 0H6 M0 -6V6",fill:"#0e4865",stroke:"#fff","stroke-width":3});
+  }
+  for(const k of (atlas.options[plan]||[])){
+    svg(el("hospitals"),"path",{transform:xy(...places[k].xy),d:"M0 -13L13 0 0 13 -13 0Z",fill:"#057b68",stroke:"#fff","stroke-width":3});
+  }
+  const picked=new Set(affected.slice(0,4).map(([id])=>id));
+  const occupied=[[x,y]];
+  for(const k of [...new Set([...picked,"ST-0012","ST-0649","ST-0516","ST-0013","ST-0271","ST-0739"])]){
+    const p=places[k],[u,v]=p.xy;
+    if(occupied.some(([a,b])=>Math.abs(a-u)<140 && Math.abs(b-v)<55))continue;
+    occupied.push(p.xy);
+    svg(el("labels"),"text",{x:u,y:v-21,"text-anchor":"middle"},p.name);
+  }
+}
+const sheet=el("sheet");let size=1441,left=0,topY=0,start;
+function fit(){
+  size=Math.max(150,Math.min(1441,size));
+  left=Math.max(0,Math.min(1441-size,left));topY=Math.max(0,Math.min(1441-size,topY));
+  sheet.setAttribute("viewBox",[left,topY,size,size].join(" "));
+}
+function zoom(f){
+  const [x,y]=assets[active].xy;size*=f;left=x-size/2;topY=y-size/2;fit();
+}
+el("plus").onclick=()=>zoom(.64);el("minus").onclick=()=>zoom(1/.64);
+el("reset").onclick=()=>{size=1441;fit()};
+sheet.onpointerdown=e=>{
+  if(e.target.closest("#markers"))return;
+  sheet.setPointerCapture(e.pointerId);
+  start=[e.clientX,e.clientY,left,topY];
+};
+sheet.onpointermove=e=>{
+  if(!start)return;
+  const scale=size/Math.min(sheet.clientWidth,sheet.clientHeight);
+  left=start[2]-(e.clientX-start[0])*scale;topY=start[3]-(e.clientY-start[1])*scale;fit();
+};
+sheet.onpointerup=sheet.onpointercancel=()=>{start=null};
+pick(active);
+</script>
+</body></html>

@@ -23,6 +23,7 @@ test("page, map, data categories and travel outcomes have four translations", ()
     ...Array.from(script.matchAll(/\bt\("([^"]+)"\)/g), m => m[1]),
     ...context.developmentZones.map(zone => zone.id),
     ...gazetteer.features.map(f => f.properties.place_type),
+    ...gazetteer.features.map(f => f.properties.mobile),
     ...travel.times.features.map(f => f.properties.status).filter(status => status !== "reachable"),
     "reliable-4g", "patchy-4g", "voice-only", "none",
   ]);
@@ -31,7 +32,8 @@ test("page, map, data categories and travel outcomes have four translations", ()
     assert.equal(t("title"), title);
     for (const key of keys) assert.ok(t(key)?.trim(), code + " " + key);
   }
-  for (const key of ["language", "legend", "travel", "offline", "locations", "mapData"]) {
+  assert.ok(html.includes('href="miniature/index.html"'));
+  for (const key of ["terrain3D", "language", "legend", "travel", "offline", "locations", "mapData"]) {
     assert.ok(keys.has(key), key);
   }
 });
@@ -85,5 +87,58 @@ test("the two seasonal downloads and displayed land layers remain distinct", () 
   assert.deepEqual(globalThis.solmaraLand.palette,require("../data/country/land-palette.json"));
   for (const [key,name] of [["builtUp","built-up"],["farmland","farmland"],["streets","streets"],["blocks","blocks"],["roofs","roofs"]]) {
     assert.deepEqual(globalThis.solmaraLand[key],JSON.parse(readFileSync(require.resolve("../data/country/"+name+".geojson"),"utf8")));
+  }
+});
+
+test("intermittent internet and seasonal rivers are different concepts", () => {
+  for (const code of ["en","fr","eo","ar"]) {
+    const {t}=globalThis.atlasLocale(code);
+    assert.notEqual(t("intermittent"),t("seasonalFlow"));
+    assert.ok(t("seasonalFlow"));
+  }
+  assert.equal(globalThis.atlasLocale("en").t("intermittent"),"Comes and goes");
+  assert.equal(globalThis.atlasLocale("en").t("seasonalFlow"),"Seasonal flow");
+});
+
+test("the current population viewer is linked above the four-language story map", () => {
+  const intro = html.split('<div class="explorer">')[0];
+  assert.ok(intro.includes('<a href="data/reconciled/index.html" hreflang="en" data-i18n="currentViewer">'));
+  for (const [code, language] of Object.entries({en:/English/, fr:/anglais/, eo:/angla/, ar:/الإنجليزية/})) {
+    const label = globalThis.atlasLocale(code).t("currentViewer");
+    for (const word of [/G2/, /P2/, /415/, language]) assert.match(label, word);
+  }
+});
+
+test("story destinations differ from town-centre comparisons in each language", () => {
+  const {sites} = require("../data/country/map.json");
+  assert.equal(sites.length, 70);
+  assert.ok(!sites.some(s => s.id === "HF-187"));
+  const eastmere = travel.times.features.find(f => f.properties.travelId === "ST-0012/hospital/dry/road");
+  assert.equal(eastmere.properties.destinationId, "HF-187");
+  assert.ok(html.includes('data-i18n="storyScope"'));
+  for (const [code, civil, planned] of [
+    ["en", /civil registration/i, /plan/i], ["fr", /état civil/i, /plan/i],
+    ["eo", /civila registrado/i, /plan/i], ["ar", /السجل المدني/, /الخطة/],
+  ]) {
+    const {t} = globalThis.atlasLocale(code);
+    for (const key of ["storyScope", "serviceNote"]) {
+      assert.match(t(key), /2026\.5/);
+      assert.match(t(key), /70/);
+    }
+    for (const key of ["office", "travel", "regionalNote"]) assert.match(t(key), civil);
+    for (const term of [/14/, /22/, /33/, /Navaro/, /HF-187/]) assert.match(t("regionalNote"), term);
+    assert.match(t("firstContact"), planned);
+  }
+});
+
+test("the referral and registration lines are a sample from the story sites", () => {
+  const links = require("../data/country/map.json").sites.filter(site => site.link);
+  assert.equal(links.filter(site => site.category === "health").length, 12);
+  assert.equal(links.filter(site => site.category === "government").length, 2);
+  for (const [code, example] of Object.entries({en:/example/i, fr:/exemple/i, eo:/ekzempl/i, ar:/أمثلة/})) {
+    const label = globalThis.atlasLocale(code).t("serviceLinks");
+    assert.match(label, example);
+    assert.match(label, /12/);
+    assert.match(label, /\b2\b/);
   }
 });

@@ -1,0 +1,297 @@
+{
+  "cases": {
+    "current": {
+      "channel_centres_100m": 0,
+      "channel_centres_400m": 0,
+      "contacts_by_class": {},
+      "crossings_over_100m": 0,
+      "crossings_over_1m": 0,
+      "inserted_vertices": 133,
+      "lakes": {
+        "Lake Brenna": 8.89,
+        "Lake Indara": 8.097
+      },
+      "occupied_roofs_intersected": 0,
+      "own_cell_places": 409,
+      "places_with_channel_entrances": 0,
+      "places_with_intersected_roofs": 0,
+      "residents_of_intersected_roofs": 0,
+      "river_reaches": 332,
+      "roofs_intersected": 0,
+      "unmatched_contacts": 0
+    },
+    "terrain": {
+      "channel_centres_100m": 7,
+      "channel_centres_400m": 42,
+      "contacts_by_class": {
+        "local road": 33,
+        "main road": 15,
+        "trail": 40
+      },
+      "crossings_over_100m": 36,
+      "crossings_over_1m": 58,
+      "inserted_vertices": 79,
+      "lakes": {
+        "Lake Brenna": 8.89,
+        "Lake Indara": 7
+      },
+      "occupied_roofs_intersected": 627,
+      "own_cell_places": 169,
+      "places_with_channel_entrances": 60,
+      "places_with_intersected_roofs": 53,
+      "residents_of_intersected_roofs": 3424,
+      "river_reaches": 329,
+      "roofs_intersected": 642,
+      "unmatched_contacts": 88
+    }
+  },
+  "crossings": 171,
+  "fine": {
+    "active_cells": 762649,
+    "added_channel_cells": 1506,
+    "changed_outlets": 172548,
+    "changed_receivers": 21261,
+    "places_over_km": 20,
+    "removed_channel_cells": 1456,
+    "shifted_places": 81
+  },
+  "note": "Fictional drainage sensitivity. Co-location is a geometry check only. No flooding or transport failure is inferred.",
+  "overlap": [
+    {
+      "added_cells": 381,
+      "added_doors": 4136,
+      "added_residents": 21059,
+      "current_cells": 0,
+      "current_doors": 0,
+      "current_residents": 0,
+      "removed_cells": 0,
+      "removed_doors": 0,
+      "removed_residents": 0,
+      "sample": "entrance",
+      "screen": "channel",
+      "terrain_cells": 381,
+      "terrain_doors": 4136,
+      "terrain_residents": 21059
+    },
+    {
+      "added_cells": 104,
+      "added_doors": 1014,
+      "added_residents": 5169,
+      "current_cells": 160,
+      "current_doors": 1731,
+      "current_residents": 8195,
+      "removed_cells": 112,
+      "removed_doors": 1275,
+      "removed_residents": 6013,
+      "sample": "entrance",
+      "screen": "dry_5",
+      "terrain_cells": 152,
+      "terrain_doors": 1470,
+      "terrain_residents": 7351
+    },
+    {
+      "added_cells": 29,
+      "added_doors": 279,
+      "added_residents": 1212,
+      "current_cells": 21,
+      "current_doors": 224,
+      "current_residents": 1007,
+      "removed_cells": 17,
+      "removed_doors": 184,
+      "removed_residents": 803,
+      "sample": "entrance",
+      "screen": "dry_10",
+      "terrain_cells": 33,
+      "terrain_doors": 319,
+      "terrain_residents": 1416
+    },
+    {
+      "added_cells": 0,
+      "added_doors": 0,
+      "added_residents": 0,
+      "current_cells": 0,
+      "current_doors": 0,
+      "current_residents": 0,
+      "removed_cells": 0,
+      "removed_doors": 0,
+      "removed_residents": 0,
+      "sample": "entrance",
+      "screen": "dry_20",
+      "terrain_cells": 0,
+      "terrain_doors": 0,
+      "terrain_residents": 0
+    },
+    {
+      "added_cells": 389,
+      "added_doors": 4140,
+      "added_residents": 21063,
+      "current_cells": 0,
+      "current_doors": 0,
+      "current_residents": 0,
+      "removed_cells": 0,
+      "removed_doors": 0,
+      "removed_residents": 0,
+      "sample": "building",
+      "screen": "channel",
+      "terrain_cells": 389,
+      "terrain_doors": 4140,
+      "terrain_residents": 21063
+    },
+    {
+      "added_cells": 105,
+      "added_doors": 998,
+      "added_residents": 5086,
+      "current_cells": 162,
+      "current_doors": 1737,
+      "current_residents": 8239,
+      "removed_cells": 113,
+      "removed_doors": 1287,
+      "removed_residents": 6090,
+      "sample": "building",
+      "screen": "dry_5",
+      "terrain_cells": 154,
+      "terrain_doors": 1448,
+      "terrain_residents": 7235
+    },
+    {
+      "added_cells": 30,
+      "added_doors": 269,
+      "added_residents": 1180,
+      "current_cells": 21,
+      "current_doors": 228,
+      "current_residents": 1024,
+      "removed_cells": 17,
+      "removed_doors": 192,
+      "removed_residents": 840,
+      "sample": "building",
+      "screen": "dry_10",
+      "terrain_cells": 34,
+      "terrain_doors": 305,
+      "terrain_residents": 1364
+    },
+    {
+      "added_cells": 0,
+      "added_doors": 0,
+      "added_residents": 0,
+      "current_cells": 0,
+      "current_doors": 0,
+      "current_residents": 0,
+      "removed_cells": 0,
+      "removed_doors": 0,
+      "removed_residents": 0,
+      "sample": "building",
+      "screen": "dry_20",
+      "terrain_cells": 0,
+      "terrain_doors": 0,
+      "terrain_residents": 0
+    }
+  ],
+  "parent": {
+    "active_cells": 47696,
+    "added_channel_cells": 276,
+    "changed_outlets": 10124,
+    "changed_receivers": 1290,
+    "places_over_km": 21,
+    "removed_channel_cells": 268,
+    "shifted_places": 63
+  },
+  "parents": {
+    "G2": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+    "P2": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+    "national": "27e37d30b358dad14b20af15dcd381007de576a836db5bde4140d90a331859f1"
+  },
+  "places": 415,
+  "tracks": [
+    {
+      "extra_min": 0.0,
+      "extra_track_m": 0,
+      "neighbour_over_50m": 4,
+      "occupied_doors": 6113,
+      "places": 19,
+      "residents": 28876,
+      "within60": 15629,
+      "zone": "irrigated-farming"
+    },
+    {
+      "extra_min": 0.0,
+      "extra_track_m": 0,
+      "neighbour_over_50m": 1,
+      "occupied_doors": 2532,
+      "places": 47,
+      "residents": 14299,
+      "within60": 0,
+      "zone": "remote-highland"
+    },
+    {
+      "extra_min": 0.0,
+      "extra_track_m": 0,
+      "neighbour_over_50m": 30,
+      "occupied_doors": 41391,
+      "places": 102,
+      "residents": 208064,
+      "within60": 82870,
+      "zone": "rural-smallholder"
+    },
+    {
+      "extra_min": 15.0,
+      "extra_track_m": 500,
+      "neighbour_over_50m": 4,
+      "occupied_doors": 6113,
+      "places": 19,
+      "residents": 28876,
+      "within60": 12268,
+      "zone": "irrigated-farming"
+    },
+    {
+      "extra_min": 15.0,
+      "extra_track_m": 500,
+      "neighbour_over_50m": 1,
+      "occupied_doors": 2532,
+      "places": 47,
+      "residents": 14299,
+      "within60": 0,
+      "zone": "remote-highland"
+    },
+    {
+      "extra_min": 15.0,
+      "extra_track_m": 500,
+      "neighbour_over_50m": 30,
+      "occupied_doors": 41391,
+      "places": 102,
+      "residents": 208064,
+      "within60": 58897,
+      "zone": "rural-smallholder"
+    },
+    {
+      "extra_min": 30.0,
+      "extra_track_m": 1000,
+      "neighbour_over_50m": 4,
+      "occupied_doors": 6113,
+      "places": 19,
+      "residents": 28876,
+      "within60": 5264,
+      "zone": "irrigated-farming"
+    },
+    {
+      "extra_min": 30.0,
+      "extra_track_m": 1000,
+      "neighbour_over_50m": 1,
+      "occupied_doors": 2532,
+      "places": 47,
+      "residents": 14299,
+      "within60": 0,
+      "zone": "remote-highland"
+    },
+    {
+      "extra_min": 30.0,
+      "extra_track_m": 1000,
+      "neighbour_over_50m": 30,
+      "occupied_doors": 41391,
+      "places": 102,
+      "residents": 208064,
+      "within60": 35103,
+      "zone": "rural-smallholder"
+    }
+  ],
+  "validated_grids": 9
+}

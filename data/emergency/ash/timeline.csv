@@ -1,0 +1,161 @@
+run,round,time,choice,action,reveal,update
+00000,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00000,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00000,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+00000,4,Day 6,A,Run the longer list,Day 8,"56 people crossed on day 6, including 0 originally missing from the list."
+00000,5,Day 8,A,Replenish island stores,Debrief,26 still wait at Carrowen and 14 on Pyr. 13 pairs still need assistance. The relief point issued packs on 10 of 10 days.
+00001,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00001,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00001,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+00001,4,Day 6,A,Run the longer list,Day 8,"56 people crossed on day 6, including 0 originally missing from the list."
+00001,5,Day 8,B,Run another passenger trip,Debrief,14 still wait at Carrowen and 4 on Pyr. 9 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+00010,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00010,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00010,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+00010,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+00010,5,Day 8,A,Replenish island stores,Debrief,34 still wait at Carrowen and 14 on Pyr. 7 pairs still need assistance. The relief point issued packs on 10 of 10 days.
+00011,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00011,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00011,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+00011,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+00011,5,Day 8,B,Run another passenger trip,Debrief,22 still wait at Carrowen and 2 on Pyr. 3 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+00100,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00100,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00100,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+00100,4,Day 6,A,Run the longer list,Day 8,"60 people crossed on day 6, including 0 originally missing from the list."
+00100,5,Day 8,A,Replenish island stores,Debrief,26 still wait at Carrowen and 10 on Pyr. 7 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+00101,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00101,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00101,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+00101,4,Day 6,A,Run the longer list,Day 8,"60 people crossed on day 6, including 0 originally missing from the list."
+00101,5,Day 8,B,Run another passenger trip,Debrief,14 still wait at Carrowen and 0 on Pyr. 0 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+00110,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00110,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00110,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+00110,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+00110,5,Day 8,A,Replenish island stores,Debrief,34 still wait at Carrowen and 14 on Pyr. 7 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+00111,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+00111,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+00111,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+00111,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+00111,5,Day 8,B,Run another passenger trip,Debrief,22 still wait at Carrowen and 2 on Pyr. 0 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+01000,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01000,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01000,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+01000,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 12 originally missing from the list."
+01000,5,Day 8,A,Replenish island stores,Debrief,30 still wait at Carrowen and 8 on Pyr. 13 pairs still need assistance. The relief point issued packs on 10 of 10 days.
+01001,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01001,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01001,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+01001,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 12 originally missing from the list."
+01001,5,Day 8,B,Run another passenger trip,Debrief,18 still wait at Carrowen and 4 on Pyr. 9 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+01010,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01010,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01010,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+01010,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 16 originally missing from the list."
+01010,5,Day 8,A,Replenish island stores,Debrief,38 still wait at Carrowen and 16 on Pyr. 5 pairs still need assistance. The relief point issued packs on 10 of 10 days.
+01011,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01011,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01011,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+01011,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 16 originally missing from the list."
+01011,5,Day 8,B,Run another passenger trip,Debrief,26 still wait at Carrowen and 4 on Pyr. 3 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+01100,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01100,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01100,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+01100,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 16 originally missing from the list."
+01100,5,Day 8,A,Replenish island stores,Debrief,30 still wait at Carrowen and 8 on Pyr. 5 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+01101,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01101,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01101,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+01101,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 16 originally missing from the list."
+01101,5,Day 8,B,Run another passenger trip,Debrief,18 still wait at Carrowen and 0 on Pyr. 0 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+01110,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01110,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01110,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+01110,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 18 originally missing from the list."
+01110,5,Day 8,A,Replenish island stores,Debrief,38 still wait at Carrowen and 16 on Pyr. 1 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+01111,1,Hour 6,A,Release island stores,Day 2,0 first-night beds confirmed. Pyr starts with 4 days of packs.
+01111,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+01111,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+01111,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 18 originally missing from the list."
+01111,5,Day 8,B,Run another passenger trip,Debrief,26 still wait at Carrowen and 4 on Pyr. 0 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+10000,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10000,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10000,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+10000,4,Day 6,A,Run the longer list,Day 8,"56 people crossed on day 6, including 0 originally missing from the list."
+10000,5,Day 8,A,Replenish island stores,Debrief,26 still wait at Carrowen and 14 on Pyr. 13 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+10001,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10001,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10001,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+10001,4,Day 6,A,Run the longer list,Day 8,"56 people crossed on day 6, including 0 originally missing from the list."
+10001,5,Day 8,B,Run another passenger trip,Debrief,14 still wait at Carrowen and 4 on Pyr. 9 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+10010,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10010,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10010,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+10010,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+10010,5,Day 8,A,Replenish island stores,Debrief,34 still wait at Carrowen and 14 on Pyr. 7 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+10011,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10011,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10011,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+10011,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+10011,5,Day 8,B,Run another passenger trip,Debrief,22 still wait at Carrowen and 2 on Pyr. 3 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+10100,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10100,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10100,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+10100,4,Day 6,A,Run the longer list,Day 8,"60 people crossed on day 6, including 0 originally missing from the list."
+10100,5,Day 8,A,Replenish island stores,Debrief,26 still wait at Carrowen and 10 on Pyr. 7 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+10101,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10101,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10101,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+10101,4,Day 6,A,Run the longer list,Day 8,"60 people crossed on day 6, including 0 originally missing from the list."
+10101,5,Day 8,B,Run another passenger trip,Debrief,14 still wait at Carrowen and 0 on Pyr. 0 pairs still need assistance. The relief point issued packs on 5 of 10 days.
+10110,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10110,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10110,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+10110,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+10110,5,Day 8,A,Replenish island stores,Debrief,34 still wait at Carrowen and 14 on Pyr. 7 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+10111,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+10111,2,Day 2,A,Check repeat bookings,Day 3,Clerks released 6 repeat holds. Host visits are pending.
+10111,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+10111,4,Day 6,B,Allow more transfer time,Day 8,"48 people crossed on day 6, including 0 originally missing from the list."
+10111,5,Day 8,B,Run another passenger trip,Debrief,22 still wait at Carrowen and 2 on Pyr. 0 pairs still need assistance. The relief point issued packs on 5 of 10 days.
+11000,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11000,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11000,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+11000,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 12 originally missing from the list."
+11000,5,Day 8,A,Replenish island stores,Debrief,30 still wait at Carrowen and 8 on Pyr. 13 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+11001,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11001,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11001,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+11001,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 12 originally missing from the list."
+11001,5,Day 8,B,Run another passenger trip,Debrief,18 still wait at Carrowen and 4 on Pyr. 9 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+11010,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11010,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11010,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+11010,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 16 originally missing from the list."
+11010,5,Day 8,A,Replenish island stores,Debrief,38 still wait at Carrowen and 16 on Pyr. 5 pairs still need assistance. The relief point issued packs on 9 of 10 days.
+11011,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11011,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11011,3,Day 3,A,Send five days of packs,Day 6,Carriers confirm 5 days of packs for day 4. No passengers crossed.
+11011,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 16 originally missing from the list."
+11011,5,Day 8,B,Run another passenger trip,Debrief,26 still wait at Carrowen and 4 on Pyr. 3 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+11100,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11100,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11100,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+11100,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 16 originally missing from the list."
+11100,5,Day 8,A,Replenish island stores,Debrief,30 still wait at Carrowen and 8 on Pyr. 5 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+11101,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11101,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11101,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+11101,4,Day 6,A,Run the longer list,Day 8,"58 people crossed on day 6, including 16 originally missing from the list."
+11101,5,Day 8,B,Run another passenger trip,Debrief,18 still wait at Carrowen and 0 on Pyr. 0 pairs still need assistance. The relief point issued packs on 5 of 10 days.
+11110,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11110,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11110,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+11110,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 18 originally missing from the list."
+11110,5,Day 8,A,Replenish island stores,Debrief,38 still wait at Carrowen and 16 on Pyr. 1 pairs still need assistance. The relief point issued packs on 7 of 10 days.
+11111,1,Hour 6,B,Open host rooms,Day 2,24 first-night beds confirmed. Pyr starts with 2 days of packs.
+11111,2,Day 2,B,Visit hosts,Day 3,Teams found 26 unlisted travellers. Repeated reservations still hold seats.
+11111,3,Day 3,B,Send equipment too,Day 6,Carriers confirm 3 days of packs for day 4. No passengers crossed.
+11111,4,Day 6,B,Allow more transfer time,Day 8,"42 people crossed on day 6, including 18 originally missing from the list."
+11111,5,Day 8,B,Run another passenger trip,Debrief,26 still wait at Carrowen and 4 on Pyr. 0 pairs still need assistance. The relief point issued packs on 5 of 10 days.

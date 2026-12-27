@@ -18,16 +18,16 @@ panel for the service symbols. Numbers count nearby sites. For any of the 70 sit
 enable All facility trips (select rows) and select individual journeys in
 its attribute table. Use originName, siteId, season and mode to find a trip.
 
-Turn on All health facilities to see the 14 hospitals, 102 health centres and
-145 nursing stations with their beds, staff, power, water and connection.
+Story links show schematic connections. Enable All health facilities or
+All civil registration offices to inspect the full networks. Nearest travel
+compares settlement anchors for 14 hospitals and 22 permanent civil counters.
 
-Turn on All 22 civil registration offices to see where births and deaths are
-registered, with the births and registration rate of each district.
+Open geography/solmara-terrain.qgz for the 2026.5 elevation surface, rivers,
+catchments, mobile service and crossings. Drag Solmara-scenarios.geojson from
+the same folder onto the map for six worked journeys. Use the GeoPackage in
+geography/ with scripts/simulate_access.py. Read the geography notes there.
 
-Story links show schematic connections. Travel time gives the trip between
-settlement centres to the nearest hospital or civil registration office.
-
-Open solmara.qgz for physical geography only. The print layouts for Country
+Open solmara.qgz for the underlying service map. The print layouts for Country
 and Marindi valley have keys for the base geography.
 https://github.com/dpgcollaborative/solmara-atlas
 """
@@ -41,6 +41,8 @@ def put(archive, name, contents):
 
 
 def package():
+    current = DATA / "reconciled"
+    portal = current / "index.html"
     with ZipFile(DATA / "solmara-qgis.zip", "w") as qgis:
         for name in (
             "solmara.qgz",
@@ -52,7 +54,28 @@ def package():
             put(qgis, name, (DATA / "qgis" / name).read_bytes())
         for name in ("LICENSE", "licenses/Azgaar-MIT.txt"):
             put(qgis, name, (ROOT / name).read_bytes())
-        put(qgis, "README.txt", README)
+        for path in sorted((DATA / "geography").iterdir()):
+            if path.suffix in {".tif", ".gpkg", ".qgz", ".json", ".geojson"}:
+                put(qgis, "geography/" + path.name, path.read_bytes())
+        for name in (
+            "RIVERS.md",
+            "data/source/river-names.json",
+            "data/source/solmara-2026.4.gpkg",
+            "data/source/travel.json",
+            "scripts/simulate_access.py",
+            "scripts/qgis_network.py",
+        ):
+            put(qgis, name, (ROOT / name).read_bytes())
+        put(qgis, "geography/README.md", (ROOT / "miniature/README.md").read_bytes())
+        guide = README
+        if portal.is_file():
+            for name in ("Services.gpkg", "Services.qgz"):
+                put(qgis, "reconciled/" + name, (current / name).read_bytes())
+            guide = (
+                "For current national coverage and hospital access open reconciled/Services.qgz alongside Services.gpkg. The following older projects illustrate service stories.\n\n"
+                + guide
+            )
+        put(qgis, "README.txt", guide)
 
     index = (ROOT / "index.html").read_text(encoding="utf-8")
     index, replaced = re.subn(
@@ -61,7 +84,25 @@ def package():
     if replaced != 1:
         raise ValueError("Expected one offline bundle link in index.html")
     with ZipFile(DATA / "solmara-web-map.zip", "w") as web:
+        if portal.is_file():
+            # The lightweight map bundle remains usable without the J2 door shards.
+            viewer = portal.read_text().replace(
+                '<a href="journeys/index.html">Door journeys ↗</a>', ""
+            )
+            viewer = viewer.replace(
+                'href="cases/index.html"', 'href="../../journeys/index.html"'
+            )
+            put(web, "data/reconciled/index.html", viewer)
+        else:
+            index = re.sub(
+                r'<p class="lede"><strong><a href="data/reconciled/index.html".*?</strong></p>',
+                "",
+                index,
+            )
         put(web, "index.html", index)
+        for name in ("journeys/index.html", "JOURNEYS.md"):
+            if (ROOT / name).is_file():
+                put(web, name, (ROOT / name).read_bytes())
         for name in (
             "README.md",
             "DATA.md",
@@ -69,6 +110,13 @@ def package():
             "HOUSEHOLD-ECONOMY.md",
             "HEALTH.md",
             "PROVENANCE.md",
+            "RIVERS.md",
+            "data/source/river-names.json",
+            "data/source/solmara-2026.4.gpkg",
+            "data/source/travel.json",
+            "scripts/simulate_access.py",
+            "scripts/qgis_network.py",
+            "miniature/vendor/three/LICENSE",
             "LICENSE",
             "data/solmara-qgis.zip",
         ):
@@ -78,12 +126,15 @@ def package():
             put(web, name, contents)
         for directory in (
             "assets",
+            "miniature",
+            "data/geography",
             "licenses",
             "maps",
             "data/administrative",
             "data/context",
             "data/country",
             "data/health",
+            "data/source/services",
         ):
             for path in sorted((ROOT / directory).rglob("*")):
                 if (
@@ -91,6 +142,11 @@ def package():
                     and not path.name.startswith(".")
                     and path.suffix
                     in {
+                        ".html",
+                        ".md",
+                        ".qgz",
+                        ".gpkg",
+                        ".tif",
                         ".csv",
                         ".json",
                         ".geojson",

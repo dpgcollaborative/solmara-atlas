@@ -4,19 +4,31 @@
 
 The [9 km² valley build](REGION.md) extends the same square to Marindi District Hospital, both river crossings and the valley road. It adds aerial roof selection, walking, cycling and driving directions and an editable Blender study of the market walk.
 
-Open the page in a WebGL 2 browser. **Take the tour** descends from the valley to Elvessa Corgan's stall. **Routes** includes the 200 m Orchard walk, a ride to the far bank, two drives and the trip from the Orchard access point to the market. Pause, scrub or take over. Select the speaker to hear voices, the courier, birds, rain and bicycle sounds.
+Open the page in a WebGL 2 browser. **Take the tour** descends from the valley to Elvessa Corgan's stall. **Routes** includes the 200 m Orchard walk, a ride to the far bank, two drives and the trip from the Orchard access point to the market. Pause, scrub or take over. Select the speaker to hear the street, rain and the sounds of the bike, car and plane.
 
 Use the map to find a door, choose a landmark or place a marker. **Fly here** goes above the marker. **Walk here** follows a connected path between nearby points on the mapped network. The marked location can be away from a path. Water and gaps in the cropped graph can make a walk unavailable. Searching for an address places the camera near the door. The address register retains authority over entrances and the complete approaches.
 
 | Action | Controls |
 |---|---|
 | Look around | Drag the view |
+| Fly, walk, cycle or drive | 1, 2, 3 or 4 |
+| Restart the current trail approach | R |
 | Move and steer | W A S D, arrow keys or touch arrows and drag |
 | Sidestep | Q or E on foot or in flight |
 | Change altitude or zoom | Scroll, or use + and − in flight |
 | Accelerate or brake | Shift or Space |
 | Hide the interface | H or the frame icon |
 | Leave the tour or a panel | Escape |
+
+## Play the Marindi trail
+
+Choose **Play the trail** and hold ↑ or W to fly the Sunbird through the river ring. Select **Next stop** to begin each approach. Cross Island Road by car, pedal to the Orchard turn, walk to the house under the mango tree, find the south market doors and finish at Stall 12. The six stamps last until the page closes or reloads. Pause with the × button to roam and choose **Resume trail** to continue. There is no timer.
+
+Keep moving forward to bring the plane into view. It banks as you turn and glides away as you slow. Reduced motion keeps the map camera. The car follows bends and slows for corners. Tap left or right just before a junction to pick the next road. Brake with Space, then use ↓ or S to reverse. Switching to a vehicle over water finds a nearby street. Decorative traffic has no collision response.
+
+The [trail](discovery.js), [driving](driving.js) and [flight](flying.js) controls work in the district and valley builds. A local scene can supply detailed vehicle and market models through the optional [fleet](fleet.js) and [market](market-fit.js) adapters. The base page uses its original models.
+
+A local [scenery pack](scenery.js) can supply static models at street, district and aerial detail. When present it fits [windows and doors](homes.js), [open gates](yards.js), [paving finishes](road-detail.js), [street trees and lighting](streets.js), [planting](groves.js) and [market pitches](pitches.js) to the current plan. [Neighbourhood walkers](neighbours.js) use the rendered footways. Their short loops are illustrative. Registered doors, journey lengths and address searches still come from the Atlas. The default page loads no external models.
 
 ## What the district represents
 

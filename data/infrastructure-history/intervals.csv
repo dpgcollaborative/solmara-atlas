@@ -1,0 +1,66 @@
+key,site_id,aspect,value,effective,recorded,summary,until,source,basis,replaces,unit,kind,case,phase,access_point,door_id,calendar_days,limit,reviewed_by
+AS-001,SC-001,classrooms,6,2015-01-01,2015-01-01,Marindi Primary has six furnished teaching rooms.,2018-09-03,,assumption,,rooms,state,marindi,history,,,1341,next_record,2026-04-30
+AS-003,SC-005,classrooms,8,2015-01-01,2015-01-01,The Pyr inventory counts eight furnished rooms across both levels.,2021-08-16,,assumption,,rooms,state,pyr,history,,,2419,next_record,2026-04-30
+AS-004,SC-005,lower_secondary_rooms,2,2015-01-01,2015-01-01,The timetable reserves two of the eight rooms for lower secondary.,2023-02-06,,assumption,,rooms,state,pyr,history,,,2958,next_record,2026-04-30
+MA-001,HF-002,beds,87,2015-01-01,2015-01-01,The opening inventory counts beds across the existing wards.,2017-08-14,,assumption,,beds,state,marindi,history,,,956,next_record,2026-04-30
+MA-004,HF-002,appointment_slots,16,2015-01-01,2015-01-01,Two desks each reserve four hours for half-hour appointments.,2019-04-08,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,1558,next_record,2026-04-30
+MA-006,HC-001,appointment_slots,12,2015-01-01,2015-01-01,One desk reserves four hours for twenty-minute appointments.,2020-07-06,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,2013,next_record,2026-04-30
+MA-008,PS-002,appointment_slots,6,2015-01-01,2015-01-01,The registrar reserves two hours for twenty-minute appointments.,2018-01-15,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,1110,next_record,2026-04-30
+MA-012,SC-001,school_meals,no,2015-01-01,2015-01-01,Marindi Primary runs classes without a meal service.,2016-02-01,,assumption,,,state,marindi,history,,,396,next_record,2026-04-30
+MA-014,BK-001,benefit_deposits,no,2015-01-01,2015-01-01,The branch offers savings accounts without direct benefit deposits.,2024-09-09,,assumption,,,state,marindi,history,,,3539,next_record,2026-04-30
+MA-013,SC-001,school_meals,yes,2016-02-01,2016-02-08,A kitchen extension lets the school start serving lunch.,2026-05-01,,assumption,,,state,marindi,history,,,3742,cutoff,2026-04-30
+HA-001,PS-004,power_loss,interrupted,2017-06-05,2017-06-05,The civil counter relies on the grid for desk lighting.,2022-10-28,,assumption,,,state,pyr,history,,,1971,next_record,2026-04-30
+MA-002,HF-002,beds,99,2017-08-14,2017-08-18,A converted store wing adds twelve beds.,2024-06-03,,assumption,,beds,state,marindi,history,,,2485,next_record,2026-04-30
+MA-009,PS-002,appointment_slots,9,2018-01-15,2018-01-15,A third hour at the counter adds three appointment slots.,2023-12-18,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,2163,next_record,2026-04-30
+AS-002,SC-001,classrooms,7,2018-09-03,2018-09-03,A former staff workroom becomes a seventh classroom.,2026-05-01,,assumption,,rooms,state,marindi,history,,,2797,cutoff,2026-04-30
+MA-005,HF-002,appointment_slots,24,2019-04-08,2019-04-08,A third intake desk adds a four-hour session.,2025-08-04,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,2310,next_record,2026-04-30
+AS-007,HF-012,nurses,1,2020-01-01,2020-01-01,The station lists one nurse on the staff roster.,2022-05-02,,assumption,,nurses,state,pyr,history,,,852,next_record,2026-04-30
+MA-007,HC-001,appointment_slots,24,2020-07-06,2020-07-06,The centre fits a second desk alongside the first and doubles intake slots.,2026-01-01,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,2005,next_record,2026-04-30
+MH-001,MK-001,stalls,36,2021-01-11,2021-01-11,The council marks out three rows of twelve pitches in the hall built in 2020.,2024-01-15,,assumption,,illustrative pitches per session,state,marindi,history,,,1099,next_record,2026-04-30
+AS-005,SC-005,classrooms,9,2021-08-16,2021-08-16,Fitting desks in a spare room gives primary classes another room.,2026-05-01,,assumption,,rooms,state,pyr,history,,,1719,cutoff,2026-04-30
+AS-008,HF-012,nurses,2,2022-05-02,2022-05-06,The station fills a second nursing post.,2026-01-01,,assumption,,nurses,state,pyr,history,,,1340,next_record,2026-04-30
+HA-002,PS-004,power_loss,backup,2022-10-28,2022-11-02,A new backup circuit supplies the counter lights and one workstation.,2026-01-01,,assumption,,,state,pyr,history,,,1161,next_record,2026-04-30
+AS-006,SC-005,lower_secondary_rooms,3,2023-02-06,2023-02-06,Lower secondary takes one room from primary in the same shift.,2026-05-01,,assumption,,rooms,state,pyr,history,,,1180,cutoff,2026-04-30
+PY-002,HF-012,radio,working,2023-07-03,2023-07-03,The nursing station completes a radio check with Carrowen.,2023-07-11,,assumption,,,state,pyr,history,,,8,next_record,2026-04-30
+PY-003,HF-012,radio,out_of_service,2023-07-11,2023-07-12,A broken aerial interrupts routine reporting. Staff log reports on paper.,2023-07-14,,assumption,,,state,pyr,history,,,3,next_record,2026-04-30
+PY-004,HF-012,radio,working,2023-07-14,2023-07-17,The replacement aerial passes a test valid until the next check on 1 August.,2023-08-01,,assumption,,,state,pyr,history,,,18,expiry,2026-04-30
+MA-011,PS-002,appointment_slots,12,2023-12-18,2024-01-16,The office corrects the return. One of the five hours was for filing.,2026-01-01,,assumption,MA-010,illustrative front desk slots per staffed day,state,marindi,history,,,745,next_record,2026-04-30
+MH-003,MK-001,stalls,48,2024-01-15,2024-01-16,Moving crate storage frees space for a fourth row of twelve pitches.,2026-01-01,,assumption,,illustrative pitches per session,state,marindi,history,,,717,next_record,2026-04-30
+MA-003,HF-002,beds,115,2024-06-03,2024-06-05,The new ward adds sixteen beds to the hospital inventory.,2026-01-01,,assumption,,beds,state,marindi,history,,,577,next_record,2026-04-30
+MA-015,BK-001,benefit_deposits,yes,2024-09-09,2024-09-09,The branch adds direct deposit for government benefits.,2026-05-01,E-004,source,,,state,marindi,history,,,599,cutoff,2026-04-30
+HA-003,TR-001,grid_supply,off,2025-02-11,2025-02-11,Staff report a power cut at the terminal.,2025-02-13,,assumption,,,state,cyclone,history,,,2,next_record,2026-04-30
+HA-005,TR-001,freight_intake,paused,2025-02-11,2025-02-11,The terminal stops accepting freight while staff check the scales.,2025-02-28,,assumption,,,state,cyclone,history,,,17,next_record,2026-04-30
+CY-014,HF-173,grid_supply,off,2025-02-11,2025-02-14,The grid supply fails at the station.,2025-02-17,,assumption,,,state,cyclone,history,,,6,next_record,2026-04-30
+CY-018,HF-174,clinic_service,closed,2025-02-12,2025-02-14,The duty roster confirms a temporary suspension of care.,2025-02-17,,assumption,,,state,cyclone,history,,,5,next_record,2026-04-30
+HA-007,TR-001,grid_supply,restored,2025-02-13,2025-02-13,Power returns at the terminal. Freight intake requires a separate check of the scales.,2025-03-01,,assumption,,,state,cyclone,history,,,16,expiry,2026-04-30
+CY-004,HF-169,clinic_service,open,2025-02-14,2025-02-14,The duty log confirms the clinic is seeing patients.,2025-04-01,,assumption,,,state,cyclone,history,,,46,expiry,2026-04-30
+CY-005,HF-169,reporting_channel,available,2025-02-14,2025-02-14,Staff complete a test call.,2025-04-01,,assumption,,,state,cyclone,history,,,46,expiry,2026-04-30
+CY-009,HF-172,clinic_service,open,2025-02-14,2025-02-14,A field visit confirms the nursing station is open.,2025-04-01,,assumption,,,state,cyclone,history,,,46,expiry,2026-04-30
+CY-010,HF-172,reporting_channel,unavailable,2025-02-14,2025-02-14,The station cannot transmit the forms. Staff keep paper copies.,2025-03-11,,assumption,,,state,cyclone,history,,,25,next_record,2026-04-30
+CY-016,HF-173,reporting_channel,unavailable,2025-02-14,2025-02-14,The reporting terminal is out of service.,2025-02-20,,assumption,,,state,cyclone,history,,,6,next_record,2026-04-30
+CY-006,HF-171,clinic_service,open,2025-02-14,2025-02-16,A runner brings the signed duty log.,2025-04-01,,assumption,,,state,cyclone,history,,,46,expiry,2026-04-30
+CY-007,HF-171,reporting_channel,unavailable,2025-02-14,2025-02-16,The radio cannot reach the district desk.,2025-02-21,,assumption,,,state,cyclone,history,,,7,next_record,2026-04-30
+CY-013,HF-173,clinic_service,open,2025-02-14,2025-02-16,The duty log corrects the entry. Only the reporting desk had closed.,2025-04-01,,assumption,CY-012,,state,cyclone,history,,,46,expiry,2026-04-30
+CY-015,HF-173,grid_supply,restored,2025-02-17,2025-02-17,Staff confirm power at the sockets.,2025-04-01,,assumption,,,state,cyclone,history,,,43,expiry,2026-04-30
+CY-019,HF-174,clinic_service,open,2025-02-17,2025-02-18,Staff resume consultations.,2025-04-01,,assumption,,,state,cyclone,history,,,43,expiry,2026-04-30
+CY-017,HF-173,reporting_channel,available,2025-02-20,2025-02-20,A replacement terminal passes a transmission test.,2025-04-01,,assumption,,,state,cyclone,history,,,40,expiry,2026-04-30
+CY-008,HF-171,reporting_channel,available,2025-02-21,2025-02-21,The district desk confirms a two-way radio check.,2025-04-01,,assumption,,,state,cyclone,history,,,39,expiry,2026-04-30
+HA-008,TR-001,freight_intake,resumed,2025-02-28,2025-03-03,The scales pass inspection and the terminal accepts freight again.,2025-03-01,,assumption,,,state,cyclone,history,,,1,expiry,2026-04-30
+CY-011,HF-172,reporting_channel,available,2025-03-11,2025-03-11,The station sends a test form successfully.,2025-04-01,,assumption,,,state,cyclone,history,,,21,expiry,2026-04-30
+AS-010,HF-012,task_light,working,2025-05-30,2025-06-02,The station installs and tests a rechargeable examination lamp.,2025-06-03,,assumption,,,state,pyr,history,,,4,next_record,2026-04-30
+AS-011,HF-012,task_light,out_of_service,2025-06-03,2025-06-03,A broken switch takes the examination lamp out of use.,2025-06-05,,assumption,,,state,pyr,history,,,2,next_record,2026-04-30
+AS-012,HF-012,task_light,working,2025-06-05,2025-06-06,A replacement switch passes the lamp test. The next check is due on 1 July.,2025-07-01,,assumption,,,state,pyr,history,,,26,expiry,2026-04-30
+MA-021,HF-002,appointment_slots,16,2025-08-04,2025-08-04,Two desks handle appointments while carpenters refit the third.,2025-08-18,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,14,next_record,2026-04-30
+MA-022,HF-002,appointment_slots,24,2025-08-18,2025-08-19,The third desk resumes appointments. Staff report the change the next day.,2026-01-01,,assumption,,illustrative front desk slots per staffed day,state,marindi,history,,,136,next_record,2026-04-30
+MH-004,MK-001,south_entrance,closed,2025-08-28,2025-08-28,The council fences off the south entrance to replace cracked paving.,2025-08-30,,assumption,,,state,marindi,history,main,D-0516-10948,2,next_record,2026-04-30
+MH-008,MK-001,south_entrance,clear,2025-08-30,2025-09-02,The council removes the fence and clears the approach until the next inspection on 8 September.,2025-09-08,,assumption,,,state,marindi,history,main,D-0516-10948,9,expiry,2026-04-30
+AS-009,HF-012,nurses,2,2026-01-01,2026-01-01,P2 counts nurses assigned to Pyr. Daily cover is unknown.,2026-05-01,,snapshot,,nurses,state,pyr,opening,,,120,cutoff,2026-04-30
+HA-009,PS-004,power_loss,backup,2026-01-01,2026-01-01,The civil office lists backup power. Its running time is unknown.,2026-05-01,,snapshot,,,state,pyr,opening,,,120,cutoff,2026-04-30
+HA-010,TR-001,power_loss,interrupted,2026-01-01,2026-01-01,The terminal inherits the harbour area's assumed exposure to a power cut.,2026-05-01,,snapshot,,,state,pyr,opening,,,120,cutoff,2026-04-30
+MA-016,HC-001,connection,fixed,2026-01-01,2026-01-01,P2 gives the connection type without an installation date.,2026-05-01,,snapshot,,,state,marindi,opening,,,120,cutoff,2026-04-30
+MA-017,HF-002,beds,115,2026-01-01,2026-01-01,The P2 health register counts installed beds.,2026-05-01,,snapshot,,beds,state,marindi,opening,,,120,cutoff,2026-04-30
+MA-018,HF-002,appointment_slots,24,2026-01-01,2026-01-01,P2 retains the illustrative I1 appointment schedule.,2026-05-01,,snapshot,,illustrative front desk slots per staffed day,state,marindi,opening,,,120,cutoff,2026-04-30
+MA-019,HC-001,appointment_slots,24,2026-01-01,2026-01-01,P2 retains the illustrative I1 appointment schedule.,2026-05-01,,snapshot,,illustrative front desk slots per staffed day,state,marindi,opening,,,120,cutoff,2026-04-30
+MA-020,PS-002,appointment_slots,12,2026-01-01,2026-01-01,P2 retains the illustrative I1 appointment schedule.,2026-05-01,,snapshot,,illustrative front desk slots per staffed day,state,marindi,opening,,,120,cutoff,2026-04-30
+MH-009,MK-001,stalls,48,2026-01-01,2026-01-01,"The council plan allows 48 pitches per session, Monday to Saturday from 06:30 to 17:00.",2026-05-01,,snapshot,,illustrative pitches per session,state,marindi,opening,,,120,cutoff,2026-04-30
+MH-010,AT-002,requires,power|bank_link|card,2026-01-01,2026-01-01,"The bank lists power, a bank link and a card as requirements. Its example hours are 06:00 to 22:00 daily.",2026-05-01,,snapshot,,,state,marindi,opening,,,120,cutoff,2026-04-30

@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import {stat} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+import {resolve} from "node:path";
+
+const file=resolve(process.argv[2]||"data/climate/Climate.html");
+await stat(file);
+const {chromium}=await import(process.env.SOLMARA_PLAYWRIGHT||"playwright");
+const browser=await chromium.launch();
+const errors=[];
+try {
+  const page=await browser.newPage({viewport:{width:1500,height:975},deviceScaleFactor:1});
+  page.setDefaultTimeout(7500);
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("requestfailed",r=>errors.push(r.url()));
+  page.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+  page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+  const el=id=>page.locator("#"+id), text=id=>el(id).innerText(), select=(id,v)=>el(id).selectOption(v);
+  async function stable(){
+    await page.waitForFunction(()=>{const c=document.querySelector("canvas");return c?.dataset.ready==="yes"&&
+      c.width===Math.round(c.clientWidth*devicePixelRatio)&&c.height===Math.round(c.clientHeight*devicePixelRatio)});
+    assert.equal(await page.evaluate(()=>[document.documentElement,document.querySelector("#details")].some(
+      e=>e.scrollWidth>e.clientWidth+1)),false);
+  }
+  async function capture(name){
+    await stable();
+    assert.deepEqual(errors,[]);
+    const stats=await el("map").evaluate(c=>{
+      const pixels=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+      let n=0;
+      for(let i=0;i<pixels.length;i+=40)if(pixels[i]<125&&pixels[i+1]<152&&pixels[i+2]<152)n++;
+      return n;
+    });
+    assert.ok(stats>55,"Map should contain visible data "+stats);
+    if(process.env.SOLMARA_VIEWS)await page.screenshot({path:resolve(process.env.SOLMARA_VIEWS,name+".png"),fullPage:true});
+  }
+  await page.goto(pathToFileURL(file).href);
+  assert.deepEqual(errors,[]);
+  await capture("seasons");
+  assert.equal(await page.locator("#place option").count(),416);
+  assert.match(await text("metric"),/316/);
+  assert.match(await text("change"),/6\.5|6\.4/);
+  assert.match(await text("agreement"),/13/);
+  assert.match(await text("metricLabel"),/at home/);
+  assert.equal(await page.locator("#series [data-month]").count(),12);
+  const future=await el("map").screenshot();
+  await el("ref").click();await stable();
+  assert.match(await text("date"),/1995/);
+  assert.equal(future.equals(await el("map").screenshot()),false);
+  await el("new").click();
+  await page.locator('#series [data-month="6"]').focus();
+  assert.match(await text("readout"),/June.*mm/);
+  await page.locator('#series [data-month="2"]').click();
+  assert.match(await text("readout"),/February.*mm/);
+  await select("pathway","ssp585");await select("period","2080");
+  assert.match(await text("metric"),/284/);
+  assert.match(await text("agreement"),/16/);
+  await capture("dry-end");
+  await select("measure","temp_c");
+  assert.match(await text("change"),/2\.83/);
+  await capture("temperature");
+  await select("place","ST-0904");
+  assert.match(await text("spot"),/Orvan/);
+  assert.match(await text("metric"),/24\.0/);
+  await capture("orvan");
+  await select("place","ST-0516");
+  await select("measure","rain_mm");
+  assert.match(await text("placeLine"),/4\.9 km/);
+  await capture("marindi");
+  assert.match(await text("uncertainty"),/ensemble/);
+  await select("place","ST-0012");
+  const box=await el("map").boundingBox();
+  await page.mouse.click(box.x+box.width/2,box.y+box.height/2-12);
+  await stable();assert.equal(await el("place").inputValue(),"ST-0012");
+  await select("place","all");
+  await el("coast").click();
+  assert.match(await text("metric"),/35,083/);
+  assert.match(await text("rows"),/30,927/);
+  assert.match(await text("uncertainty"),/8,864/);
+  await capture("coast");
+  await select("place","ST-0649");await stable();
+  assert.match(await text("ticks"),/Other homes/);
+  assert.ok(+await el("map").getAttribute("data-homes")>0);
+  assert.ok(+await el("map").getAttribute("data-other")>0);
+  assert.match(await text("metric"),/8,384/);
+  await capture("navaro");await select("place","all");
+  await select("level","300");assert.match(await text("metric"),/252,187/);
+  await select("level","25");assert.match(await text("metric"),/2,194/);
+  await el("storms").click();
+  assert.match(await text("metricLabel"),/hospital route/);
+  assert.match(await text("metric"),/89,064/);
+  assert.match(await text("change"),/66,466/);
+  await capture("access");
+  await select("policy","expanded");assert.match(await text("metric"),/395,360/);
+  await select("increase","28");assert.match(await text("metric"),/614,907/);
+  await select("increase","0");assert.match(await text("metric"),/226,848/);
+  await el("plus").click();await stable();
+  assert.ok(+await el("map").getAttribute("data-zoom")>1);
+  await el("fit").click();await stable();
+  await el("climate").click();await select("measure","wet_mm");await stable();
+  await el("notes").click();assert.ok(await page.locator("dialog").isVisible());
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({width:1024,height:740});await capture("tablet");
+  await page.setViewportSize({width:390,height:844});await stable();
+  await capture("wet-phone");
+  await el("coast").click();await select("level","100");await capture("coast-phone");
+  await el("storms").click();await capture("access-phone");
+  assert.deepEqual(errors,[]);
+  console.log("Verified all three modes offline, 415 places, seasonal and ensemble changes, storms, coasts, detailed charts and responsive canvas.");
+}finally{await browser.close()}

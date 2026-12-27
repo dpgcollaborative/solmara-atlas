@@ -1,0 +1,6 @@
+site_id,service,activity,plan_key,planned_for,plan_basis,report_key,effective,recorded,status,basis,source,offered_slots
+ID-004,id-outreach,id_intake,PY-005,2026-02-09,assumption,PY-007,2026-02-09,2026-02-09,delayed,source,E-009,
+HF-012,nursingStations,vaccine_cargo,PY-006,2026-02-09,assumption,PY-008,2026-02-09,2026-02-09,held_at_harbour,source,E-157,
+ID-004,id-outreach,id_intake,PY-009,2026-02-16,assumption,PY-011,2026-02-16,2026-02-16,offline_intake,source,E-010,
+PS-008,outreach,civil_intake,PY-010,2026-02-23,assumption,PY-013,2026-02-23,2026-02-24,held,assumption,,6
+HF-012,nursingStations,vaccination_visit,PY-014,2026-04-21,assumption,PY-015,2026-04-21,2026-04-21,catch_up,source,E-164,

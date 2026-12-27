@@ -36,6 +36,13 @@ globalThis.worldCorridor=function(T,kit,plan,surface,nav,residents){
   }
   const island=street("Island Road","alignment"),hospital=street("Hospital Road","street");
   let patch;
+  function addPaint(model,materials){
+    model.traverse(o=>{
+      if(!o.isMesh)return;
+      o.material=o.material.clone();
+      materials.push({m:o.material,opacity:o.material.opacity,transparent:o.material.transparent});
+    });
+  }
   function vehicle(road,kind,paint,phase,speed,lane){
     const bike=kind==="Courier";
     const model=bike?residents?.getObjectByName("Courier")?.clone():MarindiVehicle(kit,{kind,paint});
@@ -53,11 +60,7 @@ globalThis.worldCorridor=function(T,kit,plan,surface,nav,residents){
     // Keep fades private to each passing vehicle. The kit shares materials
     // with parked cars and the original courier back in Orchard Lane.
     const materials=[];
-    model.traverse(o=>{
-      if(!o.isMesh)return;
-      o.material=o.material.clone();
-      materials.push({m:o.material,opacity:o.material.opacity,transparent:o.material.transparent});
-    });
+    addPaint(model,materials);
     model.visible=false;
     group.add(model);
     traffic.push({model,road,start,end,lane,phase,speed,materials,wheels,
@@ -149,5 +152,14 @@ globalThis.worldCorridor=function(T,kit,plan,surface,nav,residents){
       actor.update(t*speed);
     }
   }
-  return {group,update};
+  function installFreight(fit){
+    for(const entry of traffic){
+      if(entry.model.name!=="van")continue;
+      const body=fit(entry.model);
+      addPaint(body,entry.materials);
+      entry.radius=1.2;
+      entry.half=2.61;
+    }
+  }
+  return {group,update,installFreight};
 };

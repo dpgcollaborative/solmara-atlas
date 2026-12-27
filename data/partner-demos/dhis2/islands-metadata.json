@@ -1,0 +1,103 @@
+{
+  "dataElements": [
+    {
+      "id": "S08415b80d8",
+      "code": "XS_RAIN_MM",
+      "name": "Solmara Baseline rain mm 1995-2014",
+      "shortName": "Solmara Baseline rain mm 1995-2014",
+      "domainType": "AGGREGATE",
+      "valueType": "NUMBER",
+      "aggregationType": "AVERAGE",
+      "zeroIsSignificant": true
+    },
+    {
+      "id": "S68fb79136c",
+      "code": "XS_TEMP_C",
+      "name": "Solmara Baseline mean °C 1995-2014",
+      "shortName": "Solmara Baseline mean °C 1995-2014",
+      "domainType": "AGGREGATE",
+      "valueType": "NUMBER",
+      "aggregationType": "AVERAGE",
+      "zeroIsSignificant": true
+    },
+    {
+      "id": "Sed8b466d64",
+      "code": "XS_CARGO_HELD",
+      "name": "Solmara Vaccine cargo held at harbour",
+      "shortName": "Solmara Vaccine cargo held at harbour",
+      "domainType": "AGGREGATE",
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "aggregationType": "LAST_IN_PERIOD",
+      "zeroIsSignificant": true
+    },
+    {
+      "id": "S952cf20e00",
+      "code": "XS_CATCH_UP",
+      "name": "Solmara Catch-up vaccination visit",
+      "shortName": "Solmara Catch-up vaccination visit",
+      "domainType": "AGGREGATE",
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "aggregationType": "LAST_IN_PERIOD",
+      "zeroIsSignificant": true
+    }
+  ],
+  "dataSets": [
+    {
+      "id": "S6d6fd493b1",
+      "code": "XS_CLIMATE",
+      "name": "Solmara Place climate 1995-2014",
+      "shortName": "Solmara Place climate 1995-2014",
+      "periodType": "Monthly",
+      "organisationUnits": [
+        {
+          "id": "S235bff630b"
+        },
+        {
+          "id": "S0881deaac8"
+        },
+        {
+          "id": "Sea515424cb"
+        },
+        {
+          "id": "Sc3c44b4bd0"
+        }
+      ],
+      "dataSetElements": [
+        {
+          "dataElement": {
+            "id": "S08415b80d8"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "S68fb79136c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S8180edafa1",
+      "code": "XS_ISLAND_SERVICE",
+      "name": "Solmara Pyr service observations",
+      "shortName": "Solmara Pyr service observations",
+      "periodType": "Daily",
+      "organisationUnits": [
+        {
+          "id": "Sc3c44b4bd0"
+        }
+      ],
+      "dataSetElements": [
+        {
+          "dataElement": {
+            "id": "Sed8b466d64"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "S952cf20e00"
+          }
+        }
+      ]
+    }
+  ]
+}

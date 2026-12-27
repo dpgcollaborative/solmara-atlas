@@ -1,0 +1,4 @@
+statement,field,season,reason,claims,prepared_m2,parcel_m2,successor
+S05,MV-0169,rains-2025,overlapping-claims,C05|C06,5100,5821,
+S06,MV-0145,rains-2025,extent-over-parcel,C09,5400,5117,
+S07,MV-0373,rains-2025,superseded,C01|C02,12000,13176,S09

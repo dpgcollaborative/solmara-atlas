@@ -1,0 +1,159 @@
+{
+  "id": "ash",
+  "title": "The return list at Pyr Landing",
+  "event": "Fictional ash advisory · August 2026",
+  "region": "Carrowen Harbour and Pyr Village",
+  "unit": "travellers",
+  "intro": "An ash advisory stops the Pyr ferry. People on both shores want to get home. Keep the island supply point open and find out who can actually make the crossing.",
+  "places": ["ST-0271", "ST-0739"],
+  "services": ["TR-001", "HF-012", "SC-005", "ID-004"],
+  "focus": ["ST-0739", "ST-0271", "ST-0739", "ST-0271", "ST-0739"],
+  "ferry": {"id": "FR-02", "edge": "NE-5103ecd993d25040", "harbour": "PT-0271", "landing": "PT-0739"},
+  "rounds": [
+    {
+      "time": "Hour 6",
+      "label": "Tonight",
+      "source": "Pyr Nursing Station radio · HF-012",
+      "title": "One order before the office closes",
+      "report": "Ash from an offshore eruption has stopped FR-02 in both directions. Pyr’s relief point has two days of supplies. At Carrowen, 24 people request a place tonight. The district can fund one local order now.",
+      "question": "Who will check on people left without a confirmed place to stay?",
+      "choices": [
+        ["Release island stores", "Buy two more days of packs from a supplier already on Pyr. Refer the lodging requests for follow-up."],
+        ["Open host rooms", "Confirm 24 suitable beds in Carrowen for one night, including space for companions. Keep the island’s two-day stock."]
+      ]
+    },
+    {
+      "time": "Day 2",
+      "label": "Lists",
+      "source": "Carrowen Harbour Ferry Terminal · TR-001",
+      "title": "Two copies of the same return?",
+      "report": "The operator has 76 booking rows. Some travellers rebooked on paper after a cancellation. Others staying with hosts have no entry. One shift remains for teams on both shores before the list closes.",
+      "question": "How can a traveller correct a mistaken match privately without a phone or ID card?",
+      "choices": [
+        ["Check repeat bookings", "Confirm repeated reservations with travellers and free the extra seats. Unlisted people wait for a later review."],
+        ["Visit hosts", "Ask travellers directly about missing entries and assistance. Unchecked repeats hold seats until the gate closes. No standby list."]
+      ]
+    },
+    {
+      "time": "Day 3",
+      "label": "Freight",
+      "source": "Landing crew and Pyr Island School · SC-005",
+      "title": "Freight clearance only",
+      "report": "The operator confirms one cargo run. Carriers can reach the relief point beside the school before day 4 distribution. The first 3.15 km from the landing follow a trail. A local team can use extra transfer equipment on every passenger trip.",
+      "question": "Who will confirm that the goods reached the village and assistance is available at both ends?",
+      "choices": [
+        ["Send five days of packs", "Use the full load for the relief point. Keep existing assistance at the landing."],
+        ["Send equipment too", "Send three days of packs and equipment for four more assisted pairs per direction on each passenger trip."]
+      ]
+    },
+    {
+      "time": "Day 6",
+      "label": "Boarding",
+      "source": "Ferry operator · Carrowen to Pyr and back",
+      "title": "A seat and a way off the boat",
+      "report": "The operator clears one passenger round trip. A traveller requesting assisted transfer and their chosen companion take two seats and stay together. The same crew must meet both legs. Allow for any unresolved repeat bookings.",
+      "question": "Whose journey would a full boat still leave unfinished?",
+      "choices": [
+        ["Run the longer list", "Plan 32 seats and two assisted pairs each way, plus any equipment capacity. Keep companions and mobility aids together."],
+        ["Allow more transfer time", "Plan 24 seats and six assisted pairs each way, plus any equipment capacity. Keep companions and mobility aids together."]
+      ]
+    },
+    {
+      "time": "Day 8",
+      "label": "Return",
+      "source": "Joint review · Both landing desks",
+      "title": "One more crossing window",
+      "report": "Private reviews now confirm six repeat bookings and 26 people missing from the original list. That leaves 96 distinct travellers across both shores, including those already carried. One final crew shift is available on day 9. There is no confirmed trip after that.",
+      "question": "By day 10, who needs another contact and when will supplies run out?",
+      "choices": [
+        ["Replenish island stores", "Deliver four more days of packs before day 9 distribution. Keep every unresolved return on the follow-up list."],
+        ["Run another passenger trip", "Run 12 seats each way, with two assisted pairs plus any equipment capacity per leg. All remaining travellers can be considered."]
+      ]
+    }
+  ],
+  "batches": [
+    {"id":"A","home":"ST-0739","at":"ST-0271","count":12,"listed":true,"repeat":4,"paired":true,"beds":12},
+    {"id":"B","home":"ST-0739","at":"ST-0271","count":10,"listed":false,"repeat":0,"paired":true,"beds":0},
+    {"id":"C","home":"ST-0739","at":"ST-0271","count":6,"listed":false,"repeat":0,"paired":false,"beds":0},
+    {"id":"D","home":"ST-0739","at":"ST-0271","count":30,"listed":true,"repeat":0,"paired":false,"beds":12},
+    {"id":"E","home":"ST-0271","at":"ST-0739","count":8,"listed":true,"repeat":2,"paired":true,"beds":0},
+    {"id":"F","home":"ST-0271","at":"ST-0739","count":4,"listed":false,"repeat":0,"paired":true,"beds":0},
+    {"id":"G","home":"ST-0271","at":"ST-0739","count":6,"listed":false,"repeat":0,"paired":false,"beds":0},
+    {"id":"H","home":"ST-0271","at":"ST-0739","count":20,"listed":true,"repeat":0,"paired":false,"beds":0}
+  ],
+  "metrics": {
+    "waiting": "Travellers still waiting · day 10",
+    "stock_days": "Pyr relief days covered out of 10",
+    "pairs_waiting": "Assisted pairs still waiting",
+    "waiting_harbour": "People waiting at Carrowen",
+    "waiting_pyr": "People waiting on Pyr",
+    "lodged": "Confirmed beds · first night",
+    "gap_days": "Days without relief packs",
+    "reserve_days": "Stock days left after day 10",
+    "first": "People carried · day 6",
+    "second": "People carried · day 9",
+    "unlisted_first": "Initially unlisted people carried · day 6",
+    "held": "Seats held by repeats · day 6",
+    "bookings": "Original booking rows",
+    "repeats": "Duplicate return rows",
+    "unlisted": "People missing from original list",
+    "travellers": "Distinct travellers"
+  },
+  "columns": {
+    "bookings": "Booking rows",
+    "pairs": "Assisted pairs",
+    "lodged": "Beds",
+    "first": "Day 6",
+    "second": "Day 9",
+    "waiting": "Waiting"
+  },
+  "highlights": ["waiting", "stock_days"],
+  "assumptions": [
+    "G2 maps the Pyr Ferry, two ports and nearby services. The offshore eruption, weather, sailing clearances, contracts, crews and assisted transfers are invented. The map cannot establish safe passage. No cyclone payment or registry decision applies.",
+    "The relief point serves one fixed group of island residents. A stock day means enough packs for one daily issue there. It excludes travellers and cannot establish food security. Cargo reaches the point before distribution on days 4 and 9. Later deliveries cannot cover past gaps.",
+    "Each batch counts different people. Four extra return rows at Carrowen and two on Pyr hold seats until checked. A private review on day 8 settles all omissions and repeats. The visiting ID team at ID-004 has no role in approving travel.",
+    "For each sailing, read groups in file order on each shore. Pairs go first, then unlisted solo travellers once found, then listed solo travellers. Skip anyone lacking a place, a confirmed entry or the requested support. Waiting travellers can try again. A crossing includes a confirmed handover at the other end. Arrival at home remains unknown."
+  ],
+  "sources": [
+    {
+      "title": "Vanuatu NDMO · Ambae review, January 2018, pp. 19–21",
+      "url": "https://ndmo.gov.vu/resources/downloads/41-past-disaster-events/43-volcanic-activity-ambae-ambrym/55-lessons-learnt-reports?download=180%3A01-ndmo-ambae-response-operational-summary-and-review-report#page=19",
+      "lesson": "Supplies preceded returns. Potential returnees and actual boardings differed. Keep separate counts here. The review does not attribute that gap to duplicate bookings.",
+      "rounds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Vanuatu Gender and Protection Cluster · Ambae, April 2018, p. 1",
+      "url": "https://ndmo.gov.vu/resources/downloads/106-cluster-materials/31-gender-and-protection-cluster/69-iec-materials-ambae-2018?download=205%3Agpc-key-issues-and-responses-april-2018#page=1",
+      "lesson": "The review calls for assistance, keeping people together and retaining mobility devices. The paired requests and transfer limits here are fictional.",
+      "rounds": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "UNICEF Pacific · Tonga, January 2023, sections 1–2",
+      "url": "https://www.unicef.org/pacificislands/media/3786/file/Tonga%3A%20One%20Year%20On.pdf#page=3",
+      "lesson": "UNICEF reports shipping supplies and supporting local distributions after an eruption and tsunami. Count a daily issue at Pyr separately from cargo at the landing. No quantities or ash effects transfer.",
+      "rounds": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "title": "Tonga response evaluation · 7 December 2023, pp. 17 and 33–34",
+      "url": "https://www.careevaluations.org/wp-content/uploads/Hunga-Tonga-Hunga-Haapai-Volcano-and-Tsunami-Response-evaluation-report-FINAL-for-circulation.pdf#page=17",
+      "lesson": "Phone access limited outer-island interviews. Evaluators did not directly interview people with disabilities. Invite private requests in person, then check with the traveller whether the proposed assistance works.",
+      "rounds": [
+        2,
+        4
+      ]
+    }
+  ]
+}

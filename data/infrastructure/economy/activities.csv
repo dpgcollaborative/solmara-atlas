@@ -1,0 +1,1610 @@
+place_id,profile,activity,label,isic4_division,flow,evidence,source_ids,evidence_scope
+LC-010101-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010101-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010101-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010101-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010101-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010101-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010101-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010101-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010101-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010101-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010101-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010101-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010101-04,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010101-04,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010101-04,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010101-04,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010101-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010101-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010101-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010101-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-01,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010102-01,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010102-01,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010102-01,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-02,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010102-02,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010102-02,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010102-02,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010102-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010102-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010102-04,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010102-04,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010102-04,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010102-04,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-05,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010102-05,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010102-05,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-05,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010102-06,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010102-06,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010102-06,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010102-06,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010201-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010201-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-010201-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-010201-02,commute,construction,House construction,41,casual,candidate,,scenario
+LC-010201-02,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010201-02,commute,garden,Household food garden,,food,candidate,,scenario
+LC-010201-02,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-010201-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010201-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-010201-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-010201-04,commute,construction,House construction,41,casual,candidate,,scenario
+LC-010201-04,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010201-04,commute,garden,Household food garden,,food,candidate,,scenario
+LC-010201-04,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-010202-01,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-01,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-01,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-01,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010202-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010202-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-04,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-04,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-04,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-04,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-04,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-05,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-05,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-05,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-05,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010202-06,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-06,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-06,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-06,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-06,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-07,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-07,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-07,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-07,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-07,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-08,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-08,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-08,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-08,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-08,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010202-09,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010202-09,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010202-09,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010202-09,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010202-09,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010203-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010203-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010203-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-02,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-02,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-02,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-02,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-04,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-04,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-04,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-04,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-06,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-06,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-06,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-06,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-07,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010203-07,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010203-07,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-07,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-08,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-08,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-08,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-08,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010203-09,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010203-09,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010203-09,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010203-09,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010204-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010204-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-04,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-04,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-04,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-04,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-04,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-05,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-05,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-05,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-05,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-05,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-06,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-06,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-06,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-06,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-06,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010204-07,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010204-07,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010204-07,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010204-07,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010204-07,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010301-01,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010301-01,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010301-01,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010301-01,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010301-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010301-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010301-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010301-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010301-03,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010301-03,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010301-03,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010301-03,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010301-04,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010301-04,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010301-04,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010301-04,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010302-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010302-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010302-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-02,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-02,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010302-02,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010302-02,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010302-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010302-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-04,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-04,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010302-04,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010302-04,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-05,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010302-05,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010302-05,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-05,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-06,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010302-06,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010302-06,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-06,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-07,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-07,inland,garden,Household food garden,,food,candidate,,scenario
+LC-010302-07,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-010302-07,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-08,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010302-08,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010302-08,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-08,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010302-09,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-010302-09,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-010302-09,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-010302-09,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-010303-01,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-01,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-01,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-01,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010303-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010303-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-04,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-04,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-04,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-04,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-04,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-05,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-05,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-05,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-05,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-05,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-06,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-06,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-06,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-06,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-010303-07,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-07,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-07,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-07,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-07,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-08,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-08,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-08,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-08,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-08,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010303-09,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-010303-09,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-010303-09,farms,garden,Household food garden,,food,candidate,,scenario
+LC-010303-09,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010303-09,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-010304-01,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-010304-01,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-01,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-02,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-010304-02,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-02,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-03,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-010304-03,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-03,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-04,trail,garden,Household food garden,,food,candidate,,scenario
+LC-010304-04,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-04,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-05,trail,garden,Household food garden,,food,candidate,,scenario
+LC-010304-05,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-05,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-06,trail,garden,Household food garden,,food,candidate,,scenario
+LC-010304-06,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-06,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-010304-07,trail,garden,Household food garden,,food,candidate,,scenario
+LC-010304-07,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-010304-07,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020101-01,island,garden,Household food garden,,food,candidate,,scenario
+LC-020101-01,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020101-01,island,family,Family remittance,,transfer,candidate,,scenario
+LC-020101-01,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-020101-01,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020101-02,island,garden,Household food garden,,food,candidate,,scenario
+LC-020101-02,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020101-02,island,family,Family remittance,,transfer,candidate,,scenario
+LC-020101-02,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-020101-02,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020101-03,island,garden,Household food garden,,food,candidate,,scenario
+LC-020101-03,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020101-03,island,family,Family remittance,,transfer,candidate,,scenario
+LC-020101-03,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-020101-03,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020102-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020102-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020102-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020102-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020102-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020102-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020102-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020102-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020102-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020102-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020102-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020102-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020103-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020103-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020103-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020103-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020103-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020103-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020103-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020103-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020103-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020103-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020103-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020103-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020103-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020103-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020103-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020103-04,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020103-04,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020103-04,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020103-04,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020103-04,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020104-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020104-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020104-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020104-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020104-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020104-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020104-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020104-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020104-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020104-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020104-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020104-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020104-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020104-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020104-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020104-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020105-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020105-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020105-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020105-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020105-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020105-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020105-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020105-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020105-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020105-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020105-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-020105-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-020105-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-020105-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020105-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020106-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020106-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020106-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020106-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020106-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020106-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020106-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020106-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020106-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020106-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020106-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020106-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020107-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020107-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020107-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-02,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-02,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020107-02,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020107-02,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020107-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020107-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020107-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020107-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020107-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020107-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020107-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020107-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020107-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020107-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020201-01,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-01,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-01,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-01,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-02,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-02,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-02,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-02,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-03,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-03,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-03,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-03,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-04,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-04,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-04,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-04,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-05,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-05,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-05,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-05,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-06,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-06,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-06,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-06,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020201-07,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-020201-07,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-020201-07,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020201-07,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-020202-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-06,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-06,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-06,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-07,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-07,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-07,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-08,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-08,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-08,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020202-09,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020202-09,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020202-09,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020203-01,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020203-01,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020203-01,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020203-01,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020203-02,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020203-02,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020203-02,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020203-02,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020203-03,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020203-03,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020203-03,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020203-03,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020204-01,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020204-01,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020204-01,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020204-02,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020204-02,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020204-02,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020204-03,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020204-03,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020204-03,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020205-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020205-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020205-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020205-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020205-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020205-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020205-03,commute,construction,House construction,41,casual,candidate,,scenario
+LC-020205-03,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020205-03,commute,garden,Household food garden,,food,candidate,,scenario
+LC-020205-03,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-020205-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020205-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020205-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020205-05,commute,construction,House construction,41,casual,candidate,,scenario
+LC-020205-05,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020205-05,commute,garden,Household food garden,,food,candidate,,scenario
+LC-020205-05,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-020206-01,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020206-01,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020206-01,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020206-02,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020206-02,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020206-02,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020206-03,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020206-03,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020206-03,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020206-04,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020206-04,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020206-04,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020206-05,plots,garden,Household food garden,,food,candidate,,scenario
+LC-020206-05,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020206-05,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020207-01,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020207-01,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020207-01,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020207-01,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020207-02,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020207-02,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020207-02,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020207-02,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020207-03,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020207-03,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020207-03,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020207-03,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020207-04,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+LC-020207-04,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+LC-020207-04,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-020207-04,valley,garden,Household food garden,,food,candidate,,scenario
+LC-020208-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-05,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-05,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-05,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-05,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-06,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-06,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020208-06,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020208-06,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-07,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-07,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-07,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-07,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-08,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-08,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-08,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-08,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020208-09,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020208-09,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020208-09,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020208-09,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-01,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-01,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020301-01,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020301-01,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020301-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020301-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020301-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020301-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020301-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020301-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020301-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020301-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020301-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020301-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020301-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020301-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020301-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020301-06,trail,garden,Household food garden,,food,candidate,,scenario
+LC-020301-06,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-020301-06,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020301-07,trail,garden,Household food garden,,food,candidate,,scenario
+LC-020301-07,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-020301-07,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020301-08,trail,garden,Household food garden,,food,candidate,,scenario
+LC-020301-08,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-020301-08,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-020302-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020302-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020302-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020302-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020302-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020302-06,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020302-06,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-020302-06,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-020303-01,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020303-01,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020303-01,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020303-01,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020303-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020303-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020303-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020303-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020303-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020303-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020303-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020303-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020303-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020303-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020303-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020303-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020303-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020303-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-020303-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-020303-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020304-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020304-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020304-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020304-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020304-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020304-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020304-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020304-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-020304-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-020304-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-020304-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-020304-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030101-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030101-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030101-03,commute,construction,House construction,41,casual,candidate,,scenario
+LC-030101-03,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-03,commute,garden,Household food garden,,food,candidate,,scenario
+LC-030101-03,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-030101-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030101-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030101-06,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-06,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-06,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030101-07,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030101-07,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030101-07,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030102-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030102-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030102-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030102-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030102-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030102-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030102-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030102-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030102-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030102-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030102-03,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030102-03,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030102-03,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030102-03,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030103-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030103-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030103-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030103-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030103-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030103-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030103-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030103-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030103-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030103-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-030103-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030103-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030104-01,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030104-01,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030104-01,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030104-01,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030104-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030104-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030104-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030104-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030104-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030104-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030104-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030104-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030104-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030105-01,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030105-01,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030105-01,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030105-02,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030105-02,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030105-02,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030105-03,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030105-03,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030105-03,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030105-04,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030105-04,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030105-04,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030105-05,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030105-05,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030105-05,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030201-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030201-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030201-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030201-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030201-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030201-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030201-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030201-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030201-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030201-03,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030201-03,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030201-03,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030201-03,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030202-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030202-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030202-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030202-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030202-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030202-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030202-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030202-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030202-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030202-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030202-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030202-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030202-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030202-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030202-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030202-04,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030202-04,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030202-04,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030202-04,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030202-05,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030202-05,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030202-05,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030202-05,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030202-05,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030203-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-06,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-06,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-06,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030203-07,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030203-07,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030203-07,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030204-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030204-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030204-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030204-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030204-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030204-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030204-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030204-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030204-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030204-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030204-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030204-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030204-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030204-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030204-04,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030204-04,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030204-04,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030204-04,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030204-05,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030204-05,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030204-05,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030204-05,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-030205-01,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030205-01,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-01,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-02,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030205-02,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-02,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-03,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030205-03,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-03,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-04,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030205-04,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-04,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-05,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030205-05,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-05,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-06,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030205-06,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-06,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-07,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030205-07,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-07,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-08,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030205-08,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-08,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030205-09,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030205-09,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030205-09,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030301-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030301-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030301-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030301-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030301-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030301-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030301-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030301-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030301-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030301-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030301-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030301-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030302-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030302-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030302-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030302-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030302-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030302-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030302-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030302-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030302-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030302-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030302-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030302-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030302-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030302-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030302-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030303-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030303-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030303-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030303-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030303-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030303-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030303-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030303-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030303-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030303-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030303-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030303-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030303-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030303-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-030303-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-030304-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030304-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030304-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030304-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030304-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030304-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030304-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030304-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030304-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030304-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030304-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030304-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030304-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030304-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030304-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030305-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030305-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030305-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030305-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030305-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030305-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030305-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030305-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030306-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030306-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030306-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030306-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030306-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030306-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030306-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030306-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030306-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030306-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030306-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030306-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030306-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030306-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030306-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030307-01,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030307-01,inland,garden,Household food garden,,food,candidate,,scenario
+LC-030307-01,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030307-01,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030307-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030307-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030307-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030307-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030308-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030308-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030308-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030308-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030308-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030308-02,commute,construction,House construction,41,casual,candidate,,scenario
+LC-030308-02,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030308-02,commute,garden,Household food garden,,food,candidate,,scenario
+LC-030308-02,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-030308-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-030308-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-030308-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-030308-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030308-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-030309-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-030309-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030309-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-06,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-06,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-06,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-06,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030309-07,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030309-07,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-030309-07,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-030309-07,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-030310-01,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-01,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-01,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-01,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-01,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-02,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-02,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-02,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-02,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-02,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-03,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-03,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-03,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-03,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-03,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-04,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-04,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-04,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-04,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-04,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-05,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-05,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-05,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-05,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-05,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-06,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-06,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-06,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-06,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-06,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030310-07,island,garden,Household food garden,,food,candidate,,scenario
+LC-030310-07,island,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-030310-07,island,family,Family remittance,,transfer,candidate,,scenario
+LC-030310-07,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+LC-030310-07,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-030311-01,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030311-01,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030311-01,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-02,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030311-02,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030311-02,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-03,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030311-03,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-03,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030311-04,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-030311-04,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030311-04,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-05,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030311-05,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-05,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-030311-06,trail,garden,Household food garden,,food,candidate,,scenario
+LC-030311-06,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-030311-06,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040101-01,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-01,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-01,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-01,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040101-02,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-02,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-02,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-02,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040101-03,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-03,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-03,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-03,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040101-04,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-04,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-04,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-04,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040101-05,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-05,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-05,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-05,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040101-06,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040101-06,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040101-06,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040101-06,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040102-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040102-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040102-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040102-02,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040102-02,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040102-02,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040102-02,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040102-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040102-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040102-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040102-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040102-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040102-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040102-05,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040102-05,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040102-05,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040102-05,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040103-01,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-01,inland,garden,Household food garden,,food,candidate,,scenario
+LC-040103-01,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040103-01,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040103-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040103-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040103-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040103-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-03,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-03,inland,garden,Household food garden,,food,candidate,,scenario
+LC-040103-03,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040103-03,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040103-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040103-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040103-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040103-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-040103-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040103-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040103-06,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040103-06,inland,garden,Household food garden,,food,candidate,,scenario
+LC-040103-06,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040103-06,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040104-01,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-01,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-01,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-01,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-02,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-02,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-02,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-02,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-03,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-03,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-03,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-03,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-04,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-04,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-04,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-04,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-05,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-05,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-05,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-05,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-06,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-06,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-06,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-06,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-07,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-07,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-07,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-07,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-08,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-08,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-08,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040104-08,dryland,garden,Household food garden,,food,candidate,,scenario
+LC-040104-09,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040104-09,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040104-09,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040104-09,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040104-09,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040105-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040105-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040105-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040105-02,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040105-02,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040105-02,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040105-02,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040105-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040105-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040105-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040105-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040105-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040105-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040105-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040105-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040105-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040106-01,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-01,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-01,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-01,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-01,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-02,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-02,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-02,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-02,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-02,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-03,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-03,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-03,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-03,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-03,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-04,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-04,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-04,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-04,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-04,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-05,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-05,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-05,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-05,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-05,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-06,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-06,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-06,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-06,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-06,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-07,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-07,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-07,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-07,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-07,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-08,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-08,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-08,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-08,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-08,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-09,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+LC-040106-09,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+LC-040106-09,farms,garden,Household food garden,,food,candidate,,scenario
+LC-040106-09,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-09,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+LC-040106-10,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-040106-10,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-10,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040106-11,foothill,garden,Household food garden,,food,candidate,,scenario
+LC-040106-11,foothill,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040106-11,foothill,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040106-12,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040106-12,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040106-12,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040201-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040201-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040201-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040201-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040201-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040201-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040201-03,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040201-03,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040201-03,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040201-03,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040201-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040201-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040201-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040202-01,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040202-01,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040202-01,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040202-01,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040202-02,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040202-02,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040202-02,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040202-02,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040202-03,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+LC-040202-03,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+LC-040202-03,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040202-03,corridor,garden,Household food garden,,food,candidate,,scenario
+LC-040203-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040203-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040203-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040203-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040203-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040203-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040203-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040203-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040203-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040203-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040203-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040203-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040204-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040204-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040204-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040204-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040204-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040204-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040204-03,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040204-03,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040204-03,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040204-03,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040204-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040204-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040204-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040204-05,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040204-05,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040204-05,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040204-05,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040205-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040205-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040205-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040205-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040205-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040205-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040205-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040205-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040205-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040301-01,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040301-01,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040301-01,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040301-01,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040301-02,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040301-02,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040301-02,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040301-02,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040301-03,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040301-03,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040301-03,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040301-03,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040301-04,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+LC-040301-04,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+LC-040301-04,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040301-04,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040301-05,inland,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+LC-040301-05,inland,garden,Household food garden,,food,candidate,,scenario
+LC-040301-05,inland,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040301-05,inland,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+LC-040301-06,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040301-06,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040301-06,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040302-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040302-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040302-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040302-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040302-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040302-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040302-03,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040302-03,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040302-03,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040302-03,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040302-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040302-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040302-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040302-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040302-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040302-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040302-06,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040302-06,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040302-06,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040302-07,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040302-07,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040302-07,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040302-08,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040302-08,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040302-08,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040303-01,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040303-01,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-01,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040303-01,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040303-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040303-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040303-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040303-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040303-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040303-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040303-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040303-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040303-06,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-06,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040303-06,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040303-07,commute,construction,House construction,41,casual,candidate,,scenario
+LC-040303-07,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040303-07,commute,garden,Household food garden,,food,candidate,,scenario
+LC-040303-07,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+LC-040304-01,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040304-01,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040304-01,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040304-02,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040304-02,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040304-02,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040304-03,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040304-03,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040304-03,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040304-04,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040304-04,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040304-04,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040304-05,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+LC-040304-05,fringe,garden,Household food garden,,food,candidate,,scenario
+LC-040304-05,fringe,construction,House construction,41,casual,candidate,,scenario
+LC-040305-01,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040305-01,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040305-01,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040305-02,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040305-02,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040305-02,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040305-03,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040305-03,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040305-03,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040305-04,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040305-04,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040305-04,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+LC-040305-05,trail,garden,Household food garden,,food,candidate,,scenario
+LC-040305-05,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+LC-040305-05,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0012,port,port,Cargo handling and storage,52,wage,candidate,,scenario
+ST-0012,port,marine,Boat engine repair,33,enterprise,candidate,,scenario
+ST-0012,port,power,Electricity supply,35,wage,candidate,,scenario
+ST-0012,port,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0013,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0013,town,services,Public administration,84,wage,candidate,,scenario
+ST-0013,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0013,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0014,packing,grading,Produce grading and packing,,casual,example,AG-003,facility only
+ST-0014,packing,port,Cargo handling and storage,52,wage,candidate,,scenario
+ST-0014,packing,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0014,packing,trader,Produce wholesale,46,enterprise,candidate,,scenario
+ST-0060,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0060,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0060,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0060,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0102,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0102,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0102,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0102,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0107,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0107,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0107,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0107,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0107,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0115,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0115,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0115,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0115,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0149,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0149,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0149,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0149,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0187,island,garden,Household food garden,,food,candidate,,scenario
+ST-0187,island,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0187,island,family,Family remittance,,transfer,candidate,,scenario
+ST-0187,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+ST-0187,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0208,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0208,town,services,Public administration,84,wage,candidate,,scenario
+ST-0208,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0208,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0210,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0210,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0210,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0210,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0210,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0238,pharmacy,pharmacy,Proposed pharmacy retail,47,enterprise,candidate,,scenario
+ST-0238,pharmacy,care,Health services,86,wage,candidate,,scenario
+ST-0238,pharmacy,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0238,pharmacy,director,Company director pay,,wage,example,L-015,receipts
+ST-0238,pharmacy,pharmacist,Pharmacist with a separate employer,,wage,example,L-016,receipts
+ST-0271,landing,fish_sale,Catch sold at landing,03,enterprise,example,L-008,receipts
+ST-0271,landing,own_fish,Catch retained for food,,food,example,HH-0000005,household
+ST-0271,landing,teach,School education,85,wage,example,L-009,receipts
+ST-0271,landing,sea,Coastal passenger transport,50,wage,example,TR-001,facility only
+ST-0272,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0272,town,services,Public administration,84,wage,candidate,,scenario
+ST-0272,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0272,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0282,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0282,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0282,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0282,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0282,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0292,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0292,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0292,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0292,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0292,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0325,beans,beans,Beans for the cooperative,01,enterprise,example,L-003,receipts
+ST-0325,beans,field,Seasonal crop labour,01,casual,example,L-004,receipts
+ST-0325,beans,grant,Child grant,,transfer,example,L-005,receipts
+ST-0325,beans,garden,Household food garden,,food,candidate,,scenario
+ST-0361,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0361,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0361,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0361,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0370,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0370,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0370,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0370,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0384,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0384,town,services,Public administration,84,wage,candidate,,scenario
+ST-0384,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0384,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0392,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0392,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0392,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0392,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0408,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0408,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0408,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0408,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0447,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0447,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0447,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0447,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0455,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0455,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0455,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0455,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0457,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0457,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0457,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0457,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0463,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0463,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0463,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0463,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0463,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0478,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0478,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0478,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0478,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0486,valley,veg_sale,Market gardening,01,enterprise,candidate,,scenario
+ST-0486,valley,rice,Paddy cultivation,01,enterprise,candidate,,scenario
+ST-0486,valley,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0486,valley,garden,Household food garden,,food,candidate,,scenario
+ST-0500,plots,garden,Household food garden,,food,candidate,,scenario
+ST-0500,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0500,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0511,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0511,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0511,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0511,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0516,hall,shop,Retail stall or shop,47,enterprise,example,L-001,receipts
+ST-0516,hall,repairs,Workshop repair,,wage,example,L-002,receipts
+ST-0516,hall,cafe,Meal preparation and service,56,casual,example,L-007,receipts
+ST-0516,hall,grading,Produce grading and packing,,casual,example,L-011,receipts
+ST-0516,hall,services,Public administration,84,wage,example,L-012|L-013,receipts
+ST-0516,hall,care,Health services,86,wage,example,L-014,receipts
+ST-0516,hall,trader,Produce wholesale,46,enterprise,candidate,,scenario
+ST-0524,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0524,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0524,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0524,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0526,plots,garden,Household food garden,,food,candidate,,scenario
+ST-0526,plots,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0526,plots,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0529,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0529,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0529,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0529,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0542,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0542,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0542,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0542,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0544,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0544,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0544,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0544,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0555,corridor,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0555,corridor,port,Cargo handling and storage,52,wage,candidate,,scenario
+ST-0555,corridor,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0555,corridor,garden,Household food garden,,food,candidate,,scenario
+ST-0562,fringe,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0562,fringe,garden,Household food garden,,food,candidate,,scenario
+ST-0562,fringe,construction,House construction,41,casual,candidate,,scenario
+ST-0566,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0566,town,services,Public administration,84,wage,candidate,,scenario
+ST-0566,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0566,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0582,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0582,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0582,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0582,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0604,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0604,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0604,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0604,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0604,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0615,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0615,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0615,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0615,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0640,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0640,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0640,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0640,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0640,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0649,capital,bank,Bank counter service,64,wage,example,L-010,receipts
+ST-0649,capital,services,Public administration,84,wage,candidate,,scenario
+ST-0649,capital,care,Health services,86,wage,candidate,,scenario
+ST-0649,capital,teach,School education,85,wage,candidate,,scenario
+ST-0649,capital,family,Family remittance,,transfer,example,HH-0000006,household
+ST-0657,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0657,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0657,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0657,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0692,vegetables,veg_sale,Market gardening,01,enterprise,example,AG-002,facility only
+ST-0692,vegetables,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0692,vegetables,trader,Produce wholesale,46,enterprise,candidate,,scenario
+ST-0692,vegetables,garden,Household food garden,,food,candidate,,scenario
+ST-0701,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0701,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0701,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0701,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0703,town,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0703,town,services,Public administration,84,wage,candidate,,scenario
+ST-0703,town,truck,Road haulage,49,enterprise,candidate,,scenario
+ST-0703,town,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0711,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0711,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0711,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0711,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0713,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0713,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0713,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0713,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0721,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0721,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0721,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0721,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0721,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0722,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0722,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0722,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0722,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0730,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0730,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0730,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0730,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0737,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0737,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0737,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0737,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0739,island,garden,Household food garden,,food,candidate,,scenario
+ST-0739,island,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0739,island,family,Family remittance,,transfer,example,HH-0000003,household
+ST-0739,island,sea,Coastal passenger transport,50,wage,candidate,,scenario
+ST-0739,island,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0739,island,pension,Pension payment,,transfer,example,L-006,receipts
+ST-0901,trail,garden,Household food garden,,food,candidate,,scenario
+ST-0901,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+ST-0901,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0902,trail,garden,Household food garden,,food,candidate,,scenario
+ST-0902,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+ST-0902,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0903,trail,garden,Household food garden,,food,candidate,,scenario
+ST-0903,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+ST-0903,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0904,trail,garden,Household food garden,,food,candidate,,scenario
+ST-0904,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+ST-0904,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0905,trail,garden,Household food garden,,food,candidate,,scenario
+ST-0905,trail,porter,Paid carrying on foot,,casual,candidate,,scenario
+ST-0905,trail,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0906,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0906,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0906,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0906,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0907,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0907,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0907,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0907,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario
+ST-0908,dryland,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0908,dryland,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0908,dryland,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0908,dryland,garden,Household food garden,,food,candidate,,scenario
+ST-0909,commute,construction,House construction,41,casual,candidate,,scenario
+ST-0909,commute,shop,Retail stall or shop,47,enterprise,candidate,,scenario
+ST-0909,commute,garden,Household food garden,,food,candidate,,scenario
+ST-0909,commute,cafe,Meal preparation and service,56,casual,candidate,,scenario
+ST-0910,farms,roots,Roots for sale,01,enterprise,candidate,,scenario
+ST-0910,farms,spices,Smallholder spice crops,01,enterprise,candidate,,scenario
+ST-0910,farms,garden,Household food garden,,food,candidate,,scenario
+ST-0910,farms,livestock,Small livestock,01,enterprise,candidate,,scenario
+ST-0910,farms,field,Seasonal crop labour,01,casual,candidate,,scenario
+ST-0911,shore,own_fish,Catch retained for food,,food,candidate,,scenario
+ST-0911,shore,fish_sale,Catch sold at landing,03,enterprise,candidate,,scenario
+ST-0911,shore,drying,Fish drying and processing,10,enterprise,candidate,,scenario
+ST-0911,shore,orchard,Coconut and fruit plots,01,enterprise,candidate,,scenario

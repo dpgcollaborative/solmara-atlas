@@ -1,0 +1,22 @@
+site_id,name,kind,place_id,place,district_code,operator,door_id,address_id,shelter_address_id,stop_id,as_of,position,longitude,latitude
+AT-002,Marindi Market Hall ATM,atm,ST-0516,Marindi,XS-0202,MCB,D-0516-10948X,AD-ST-0516-301917-8857240-ATM,,AT-002,2026-01-01,entrance,79.19112634,-10.33277402
+BK-001,Marindi Community Bank,bank-branch,ST-0516,Marindi,XS-0202,MCB,D-0516-10882,AD-ST-0516-301840-8857307,,BK-001,2026-01-01,entrance,79.1901634,-10.3321975
+HC-001,Marindi Community Health Centre,health-centre,ST-0516,Marindi,XS-0202,MOH,D-0516-10749,AD-ST-0516-301666-8857706,,HC-001,2026-01-01,entrance,79.18888834,-10.32833956
+HF-002,Marindi District Hospital,district-hospital,ST-0516,Marindi,XS-0202,MOH,D-0516-11455,AD-ST-0516-302439-8858081,,HF-002,2026-01-01,entrance,79.1959934,-10.32518774
+HF-012,Pyr Nursing Station,nursing-station,ST-0739,Pyr Village,XS-0303,MOH,D-0739-16477,AD-ST-0739-402647-8802069,,HF-012,2026-01-01,entrance,80.1094769,-10.8353195
+HF-169,Telga Health Centre,health-centre,ST-0282,Telga,XS-0303,MOH,,,,ST-0282,2026-01-01,register point,80.049535,-10.417529
+HF-171,Corga Health Centre,health-centre,ST-0737,Corga,XS-0303,MOH,,,,ST-0737,2026-01-01,register point,79.97524,-10.632983
+HF-172,Peira Nursing Station,nursing-station,ST-0149,Peira,XS-0303,MOH,,,,ST-0149,2026-01-01,register point,80.070434,-10.374939
+HF-173,Tamor Nursing Station,nursing-station,ST-0210,Tamor,XS-0303,MOH,,,,ST-0210,2026-01-01,register point,80.041903,-10.35717
+HF-174,Casteno Nursing Station,nursing-station,ST-0478,Casteno,XS-0303,MOH,,,,ST-0478,2026-01-01,register point,80.083275,-10.365865
+HF-175,Selvano Nursing Station,nursing-station,ST-0604,Selvano,XS-0303,MOH,,,,ST-0604,2026-01-01,register point,80.040117,-10.398484
+ID-003,Carrowen National ID Centre,id-centre,ST-0271,Carrowen Harbour,XS-0303,NIA,D-0271-07935,AD-ST-0271-397018-8842615,,ID-003,2026-01-01,entrance,80.05907232,-10.46867587
+ID-004,Pyr National ID Outreach,id-outreach,ST-0739,Pyr Village,XS-0303,NIA,D-0739-16399,AD-ST-0739-402501-8802046,,ID-004,2026-01-01,entrance,80.10805289,-10.83563367
+MK-001,Marindi Market Hall,market,ST-0516,Marindi,XS-0202,MMC,D-0516-10948,AD-ST-0516-301917-8857240,,MK-001,2026-01-01,entrance,79.19100707,-10.33287572
+PS-002,Marindi Civil Registration Office,cr-office,ST-0516,Marindi,XS-0202,CRPD,D-0516-11133,AD-ST-0516-302107-8857536,,PS-002,2026-01-01,entrance,79.19282525,-10.33004667
+PS-004,Carrowen Civil Registration Office,cr-office,ST-0271,Carrowen Harbour,XS-0303,CRPD,D-0271-07976,AD-ST-0271-397074-8842481,,PS-004,2026-01-01,entrance,80.05957432,-10.46988987
+PS-008,Pyr Civil Registration Outreach,outreach,ST-0739,Pyr Village,XS-0303,CRPD,D-0739-16358,AD-ST-0739-402408-8802144,,PS-008,2026-01-01,entrance,80.10717311,-10.83485433
+SC-001,Marindi Primary,primary-school,ST-0516,Marindi,XS-0202,MOE,D-0516-10633,AD-ST-0516-301528-8857598,,SC-001,2026-01-01,entrance,79.18740834,-10.32955571
+SC-005,Pyr Island School,combined-school,ST-0739,Pyr Village,XS-0303,MOE,D-0739-16231,AD-ST-0739-402111-8802252,,SC-005,2026-01-01,entrance,80.10467511,-10.83384806
+SC-006,Carrowen Harbour Primary,primary-school,ST-0271,Carrowen Harbour,XS-0303,MOE,D-0271-07654,AD-ST-0271-396542-8842623,AD-ST-0271-396542-8842623-SHELTER,SC-006,2026-01-01,entrance,80.0545974,-10.46872963
+TR-001,Carrowen Harbour Ferry Terminal,ferry-terminal,ST-0271,Carrowen Harbour,XS-0303,IL,D-0271-08214,AD-ST-0271-397426-8842152,,TR-001,2026-01-01,entrance,80.06276085,-10.47281852

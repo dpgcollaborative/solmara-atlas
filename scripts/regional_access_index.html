@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solmara · Regional journeys</title>
+    <link rel="stylesheet" href="view.css" />
+  </head>
+  <body>
+    <header>
+      <svg
+        width="42"
+        height="42"
+        viewBox="0 0 48 42"
+        fill="none"
+        stroke="#ffcf71"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 29L18 7L28 21L34 14L45 29M6 35Q19 31 24 35T42 35" />
+        <circle cx="34" cy="5" r="3" fill="#ffcf71" />
+      </svg>
+      <b>Solmara</b><span>Regional journeys</span><small>Fictional geography · R1</small>
+      <button id="network">Explore 415 places</button>
+      <select id="example" aria-label="Explore a journey">
+        <option value="">Try a journey</option>
+        <option value="pyr">Pyr · Clinic and last ferry</option>
+        <option value="bank">Pyr · Collect a pension</option>
+        <option value="nor">Nor · Market day</option>
+        <option value="chair">Nor · Boarding with help</option>
+        <option value="orvan">Orvan · Reach the road</option>
+        <option value="south">South Cape · Seasonal bus</option>
+        <option value="galel">Galel · Market connection</option>
+        <option value="islands">Nor to Pyr · Two ferries</option>
+      </select>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <div class="layout">
+      <button id="edit" aria-expanded="false">Change journey</button>
+      <aside>
+        <form id="options">
+          <h2>01 &nbsp; From</h2>
+          <label>Starting settlement<select id="place"></select></label>
+          <label
+            >Address or door ID<input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Start at settlement stop"
+          /></label>
+          <div id="results" hidden></div>
+          <div class="inline">
+            <small id="origin"></small><button id="reset" type="button">Use stop</button>
+          </div>
+          <label>Destination<select id="target"></select></label>
+          <h2>02 &nbsp; Journey</h2>
+          <div class="pair">
+            <label>Day<select id="day"></select></label
+            ><label>Leave at<input type="time" id="departure" required /></label>
+          </div>
+          <div class="pair">
+            <label>Traveller<select id="profile"></select></label
+            ><label
+              >Weather<select id="weather">
+                <option value="dry">Dry</option>
+                <option value="rain">Rain</option>
+                <option value="storm">Storm</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Travel between stops<select id="mode">
+              <option value="public">Walk, bus and ferry</option>
+              <option value="walk">Walk only · no ferries</option>
+            </select></label
+          >
+          <div class="pair">
+            <label>Visit length<select id="visit"></select></label
+            ><label>Walk limit¹<select id="walkLimit"></select></label>
+          </div>
+          <small>¹ Per regional walking leg. Local M2 paths are separate.</small>
+          <label class="check"
+            ><input type="checkbox" id="proposal" />Use proposed M2 local paths</label
+          >
+          <h2>03 &nbsp; Boarding &amp; changes</h2>
+          <label
+            >Assistance at both ends<select id="crew">
+              <option value="unknown">Unconfirmed</option>
+              <option value="booked">Booked in advance</option>
+              <option value="unavailable">Unavailable</option>
+            </select></label
+          >
+          <label
+            >Ferry landing conditions<select id="landing">
+              <option value="unknown">Unknown gangways</option>
+              <option value="level">Both level in this exercise</option>
+              <option value="island">Steps on the island</option>
+              <option value="mainland">Steps on the mainland</option>
+            </select></label
+          >
+          <div class="pair">
+            <label>Ferry delay<select id="delay"></select></label
+            ><label>Cancel line<select id="closed"></select></label>
+          </div>
+          <button id="restore" type="button" hidden>Restore full departures</button>
+        </form>
+        <button id="guide">Assumptions and sources</button>
+      </aside>
+      <main>
+        <section class="heading">
+          <h2 id="route"></h2>
+          <h1 id="title">Tracing the journey…</h1>
+          <div class="toggles"><button id="out"></button><button id="back"></button></div>
+        </section>
+        <section class="map">
+          <canvas
+            tabindex="0"
+            aria-label="Itinerary map. Arrow keys pan, plus and minus zoom, Home fits the selection."
+          ></canvas>
+          <div class="tools">
+            <button id="plus" aria-label="Zoom in">+</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="fit" aria-label="Fit selection">⌖</button>
+          </div>
+          <div id="busy" role="status">Loading paths…</div>
+        </section>
+        <div class="legend">
+          <span>Walk</span><span>Bus</span><span>Ferry</span><button id="all">Whole route</button>
+        </div>
+        <section id="detail" aria-live="polite"></section>
+      </main>
+      <article>
+        <div class="rhead">
+          <h2 id="which">Outward journey</h2>
+          <button id="save">Save JSON</button>
+        </div>
+        <div id="summary" aria-live="polite"></div>
+        <div id="steps"></div>
+        <p class="fine">
+          Illustrative timings. Regional access remains unverified. A service window does not
+          guarantee assistance, space or service.
+        </p>
+      </article>
+    </div>
+    <dialog>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="report"></div>
+    </dialog>
+    <script src="journeys.js"></script>
+    <script src="timetable.js"></script>
+    <script src="access.js"></script>
+    <script src="rules.js"></script>
+    <script src="cost.js"></script>
+    <script src="graph.js"></script>
+    <script src="engine.js"></script>
+    <script src="map.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>

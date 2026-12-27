@@ -1,0 +1,17 @@
+{
+  "dataSet": "S8180edafa1",
+  "dataValues": [
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "20260209",
+      "dataElement": "Sed8b466d64",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "20260421",
+      "dataElement": "S952cf20e00",
+      "value": "1"
+    }
+  ]
+}

@@ -314,9 +314,10 @@ globalThis.worldLandscape=function(T,kit,data,surface,tiles,mounts=[]){
     return !surface.onPath(x,z,pad);
   }
 
-  const shapes={},stands=[],batches=new Map(),placed=new Map();
+  const shapes={},stands=[],batches=new Map(),placed=new Map(),beds=[];
   const model=new T.Object3D(),color=new T.Color();
   function instance(kind,x,z,h,random){
+    if(kind==="garden"||kind==="heliconia")beds.push({x,z,radius:1.55*h});
     if(kind!=="forest")shadeGround(x,z,(kind==="tree"?5.9:kind==="palm"?3.2:1.9)*h,.54);
     const size=kind==="forest"?420:kind==="garden" || kind==="bank"?200:125;
     const a=floor(x/size),b=floor(z/size),key=kind+"/"+a+"/"+b;
@@ -356,6 +357,23 @@ globalThis.worldLandscape=function(T,kit,data,surface,tiles,mounts=[]){
 
   // Parallel crop ridges. Each small plot follows the grade independently.
   const patches=new Map(),fieldMaterial=new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide});
+  let soilMaterial;
+  // The optional bean kit supplies a 72 cm row with a 10.8 cm crest.
+  // Continue that section over the field, sampling the actual terrain.
+  function cultivate(){
+    if(soilMaterial)return;
+    const random=kit.random(532),bytes=new Uint8Array(128*128*4);
+    for(let i=0;i<bytes.length;i+=4){
+      const tone=random()<.04?68+random()*78:164+random()*91;
+      bytes[i]=bytes[i+1]=bytes[i+2]=tone;bytes[i+3]=255;
+    }
+    const grit=new T.DataTexture(bytes,128,128);
+    grit.wrapS=grit.wrapT=T.RepeatWrapping;
+    grit.magFilter=T.LinearFilter;grit.minFilter=T.LinearMipmapLinearFilter;
+    grit.generateMipmaps=true;grit.needsUpdate=true;
+    soilMaterial=new T.MeshLambertMaterial({map:grit,vertexColors:true,side:T.DoubleSide});
+    lastX=Infinity;
+  }
   function plot(x,z,w,d,random){
     if(sampleBank(x,z)<24+Math.hypot(w,d)/2)return false;
     const angle=(random()-.5)*.49+(random()<.5?PI*.5:0),c=cos(angle),s=sin(angle);
@@ -368,7 +386,50 @@ globalThis.worldLandscape=function(T,kit,data,surface,tiles,mounts=[]){
   }
   function fieldGeometry(plots){
     const soil=[],colors=[],tex=[],faces=[];
-    for(const {x,z,w,d,c,s,tint} of plots){
+    function furrows({x,z,w,d,c,s,close}){
+      const seed=Math.imul(floor(x*11),728393)^Math.imul(floor(z*11),12431);
+      const random=kit.random(seed),rows=Math.round(w/.72),steps=close?6:2;
+      const run=Math.ceil(d/(close?.57:4)),base=soil.length/3,starts=[];
+      const earth=[0x956746,0x895638,0x87593e,0x795335][seed&3];
+      function point(a,h,b,tint,light){
+        const k=soil.length/3;
+        soil.push(a,h,b);
+        color.set(tint).multiplyScalar(light).toArray(colors,colors.length);
+        tex.push(a*.61,b*.61);
+        return k;
+      }
+      for(let i=0;i<=rows*steps;i++){
+        const u=(i/(rows*steps)-.5)*w,crest=sin(PI*(i%steps)/steps)**1.5;
+        for(let j=0;j<=run;j++){
+          const v=(j/run-.5)*d,a=x+u*c+v*s,b=z+v*c-u*s;
+          const edge=!j||j===run||!i||i===rows*steps;
+          const h=ground(a,b)+(edge?-.036:.006+crest*(.092+.015*random()));
+          const k=point(a,h,b,earth,.53+.54*crest+random()*.2);
+          if(i&&j)faces.push(k-run-2,k,k-1,k-run-2,k-run-1,k);
+          if(close&&i%steps===steps/2&&j>1&&j<run-1)starts.push(k);
+        }
+      }
+      // Stagger the new growth, leaving some rows to show damp soil.
+      // Each rosette shares its root vertex with the crest beneath it.
+      for(const k of starts){
+        const row=floor((k-base)/((run+1)*steps));
+        if((row+(seed&3))%5===1||random()<.16)continue;
+        const a=soil[3*k],h=soil[3*k+1],b=soil[3*k+2],size=.12+random()*.11;
+        const tint=[0x74a13c,0x5c8c42,0x889f43][row%3],angle=random()*tau;
+        for(let n=0;n<5;n++){
+          const dir=angle+n*2.4,r=size*(.43+.15*n),u=cos(dir)*r,v=sin(dir)*r;
+          const y=h+size*(.84-n*.09);
+          const l=point(a+.55*u+.32*v,y,b+.55*v-.32*u,tint,.84);
+          const m=point(a+.52*u,y+.18*size,b+.52*v,tint,1.21);
+          const q=point(a+.55*u-.32*v,y,b+.55*v+.32*u,tint,.68);
+          const tip=point(a+u,y+.04*size,b+v,tint,1.34);
+          faces.push(k,l,m,k,m,q,l,tip,m,m,tip,q);
+        }
+      }
+    }
+    for(const plot of plots){
+      const {x,z,w,d,c,s,tint}=plot;
+      if(soilMaterial&&w<=32){furrows(plot);continue}
       color.set(tint);
       const rows=Math.ceil(w/(w>32?3.8:1.53)),segments=Math.ceil(d/(d>32?10:6));
       for(let i=0;i<=rows*2;i++)for(let j=0;j<=segments;j++){
@@ -531,8 +592,19 @@ globalThis.worldLandscape=function(T,kit,data,surface,tiles,mounts=[]){
         if(patch.mesh){
           group.remove(patch.mesh);patch.mesh.geometry.dispose();patch.mesh=null;
         }
+        continue;
+      }
+      let dirty=patch.mesh&&soilMaterial&&patch.mesh.material!==soilMaterial;
+      if(soilMaterial)for(const p of patch.plots){
+        const close=Math.hypot(p.x-x,p.z-z,height)<(p.close?64:48);
+        if(close!==!!p.close){p.close=close;dirty=true}
+      }
+      if(dirty&&patch.mesh){
+        patch.mesh.geometry.dispose();
+        patch.mesh.geometry=fieldGeometry(patch.plots);
+        patch.mesh.material=soilMaterial;
       }else if(!patch.mesh){
-        patch.mesh=new T.Mesh(fieldGeometry(patch.plots),fieldMaterial);
+        patch.mesh=new T.Mesh(fieldGeometry(patch.plots),soilMaterial??fieldMaterial);
         patch.mesh.name="Vegetable plots";patch.mesh.receiveShadow=true;
         group.add(patch.mesh);
       }
@@ -565,5 +637,10 @@ globalThis.worldLandscape=function(T,kit,data,surface,tiles,mounts=[]){
     for(const horizon of horizons.values())if(horizon.dirty)distant(horizon);
   }
   update(0,0,350,0,false);
-  return {group,update,trunks,stats};
+  // Optional planting kits run once before the first render. Share the same
+  // exclusion index, terrain triangles, soil shading and cultivated patches.
+  function* plots(){
+    for(const patch of patches.values())yield* patch.plots;
+  }
+  return {group,update,trunks,stats,planting:{clear,ground,shadeGround,plots,beds,cultivate}};
 };

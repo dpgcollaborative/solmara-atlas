@@ -62,13 +62,15 @@
       };
     }
     function resize(){
-      world.resize(quality);dirty=true;
+      world.resize(quality);stage="";dirty=true;
       if(!el("drawer").hidden)drawFull();
     }
     function touch(){
       dirty=true;
       const available=matchMedia("(pointer:coarse)").matches||innerWidth<=800;
-      el("move").hidden=!available||!!playing;
+      el("steer").hidden=el("move").hidden=!available||!!playing;
+      el("altitude").hidden=el("move").hidden||p.mode!=="fly";
+      el("brake").hidden=p.mode==="walk";
       el("choices").hidden=el("modes").hidden=!!playing;
       el("player").hidden=!playing;
       for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===p.mode);
@@ -85,7 +87,7 @@
       if(extended&&!d&&(id==="hospital"||id==="home"))origin=plan.search(id==="hospital"?"HF-002":"4 Orchard Lane")[0];
       p=d?.siteId==="HF-002"&&stops.hospital?{...stops.hospital}:d?travel.door(d):{...stops[id]};
       if(d)caption(d.title,d.siteId||d.address||"Marindi");
-      else caption(names[id],subtitles[id]||"MARINDI");
+      else caption(names[id]||stops[id].title||"Marindi",subtitles[id]||"MARINDI");
       touch();
     }
     function describe(){
@@ -114,9 +116,9 @@
       close();leave();
       if(mode!==p.mode){
         if(mode==="fly"){
-          p={...p,mode,height:68,pitch:-.57,speed:0,fov:57};
+          p={x:p.x,z:p.z,yaw:p.yaw,mode,height:68,pitch:-.57,speed:0,fov:57};
         }else{
-          const snapped=nav.snap(p.x,p.z,mode);
+          const snapped=travel.landing(p,mode);
           const stay=mode==="walk"&&nav.free(p.x,p.z,mode);
           const pose=stay?p:snapped;
           if(!pose){note("No road close enough here.");return}
@@ -126,6 +128,70 @@
         }
         origin=null;describe();touch();
       }
+    }
+    const trail=world.trail,stamps=el("trailStamps");
+    const badges=["fly","drive","bike","house","market","fruit"];
+    for(const name of badges){
+      const token=document.createElement("span");
+      icon(token,name);stamps.append(token);
+    }
+    let stage="",advance=false;
+    function nextStop(){
+      close();leave();keys.clear();drag=null;origin=null;
+      if(trail.status(p).done)trail.reset();
+      p=trail.nearby();
+      stage="";advance=false;
+      touch();describe();
+      el("note").hidden=true;
+    }
+    el("trailStart").onclick=el("trailGo").onclick=nextStop;
+    el("trailClose").onclick=()=>{
+      trail.stop();stage="";advance=false;
+      el("trailCard").hidden=true;el("trailStart").hidden=false;
+      const progress=trail.status(p);
+      el("trailStart").lastChild.textContent=progress.earned&&!progress.done?"Resume trail":"Play the trail";
+    };
+    function trailGuide(dt){
+      const manual=!playing&&!active?.panel.matches("#drawer");
+      const state=trail.update(p,dt,manual);
+      const {earned,total,target,event,done}=state;
+      el("trail").hidden=!manual;
+      if(!manual||!state.active)return null;
+      if(event){
+        advance=true;
+        if(done)el("note").hidden=true;
+        else note(event.title+" stamp collected!");
+        if(done){
+          keys.clear();
+          p={...stops.stall};
+          describe();touch();
+        }
+      }
+      const prompt=advance&&target?.mode===p.mode&&p.speed&&target.distance<target.radius*2;
+      if(prompt)advance=false;
+      const key=[earned,advance,p.mode].join("/");
+      if(key!==stage){
+        stage=key;
+        el("trailStart").hidden=true;el("trailCard").hidden=false;
+        el("score").textContent="MARINDI TRAIL   "+earned+" / "+total;
+        [...stamps.children].forEach((b,i)=>b.className=i<earned?"won":i===earned?"aim":"");
+        el("trailTitle").textContent=done?"Trail complete":target.title;
+        el("trailTask").textContent=done?"Six stamps, from the river to Stall 12.":target.action;
+        const btn=el("trailGo"),mismatch=target&&target.mode!==p.mode;
+        btn.textContent=done?"Play again":advance?"Next stop":mismatch?"Start nearby":"Try again";
+        btn.classList.toggle("gold",done||advance||mismatch);
+        el("bearing").hidden=done;
+        el("hint").textContent=el("move").hidden?
+          "Hold ↑ to go  ·  ← → to steer  ·  Shift to speed up":"Hold ↑ to move. Steer with ← and →.";
+        el("hint").hidden=done||!!advance;
+      }
+      if(target){
+        const m=Math.round(target.distance);
+        const metres=m>999?(m/1000).toFixed(1)+" km":m+" m";
+        if(el("metres").textContent!==metres)el("metres").textContent=metres;
+        el("needle").style.transform="rotate("+target.direction+"rad)";
+      }
+      return target;
     }
     function pause(state=!paused){
       paused=state;
@@ -294,7 +360,7 @@
         if(sound){sound=false;loops.forEach(v=>v.pause());await context.suspend()}
         else{
           await Promise.all([context.resume(),...loops.map(v=>v.play())]);
-          audio=audio||await orchardSound(context);
+          audio=audio||await (globalThis.worldStreetSound??orchardSound)(context);
           wheel=wheel||worldWheel(context);
           sound=true;
         }
@@ -343,7 +409,8 @@
       choose(hit.door,"walk");
     };
     canvas.onlostpointercapture=()=>{drag=null};
-    for(const [id,k] of [["forward","w"],["reverse","s"]]){
+    for(const [id,k] of [["forward","w"],["reverse","s"],["steerLeft","a"],["steerRight","d"],
+                         ["climb","+"],["descend","-"],["boost","shift"],["brake"," "]] ){
       const b=el(id);
       b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(k)};
       b.onlostpointercapture=b.onpointercancel=()=>keys.delete(k);
@@ -354,14 +421,22 @@
       if(k==="escape"){if(active)close();else if(el("hud").hidden)clean(false);else leave();return}
       if(e.metaKey||e.ctrlKey||e.altKey||e.target===input)return;
       if(k==="h"){if(!e.repeat)clean(!el("hud").hidden);return}
+      if(/^[1234]$/.test(k)){if(!e.repeat)switchMode(["fly","walk","bike","drive"][+k-1]);return}
+      if(k==="r"&&trail.status(p).active){if(!e.repeat)nextStop();return}
       if(k===" "&&playing){e.preventDefault();if(!e.repeat)el("pause").click();return}
       if(!["w","a","s","d","q","e","arrowup","arrowdown","arrowleft","arrowright","shift","+","=","-"," "].includes(k))return;
       if(e.target===el("scrub")&&k.startsWith("arrow"))return;
-      e.preventDefault();if(playing&&k!=="shift")leave();keys.add(k);
+      e.preventDefault();
+      // Arrival at the stall clears all held controls. A key that's still
+      // physically down must not walk the player out of the closing shot.
+      if(e.repeat)return;
+      if(playing&&k!=="shift")leave();
+      keys.add(k);
     });
     addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
     addEventListener("blur",()=>{drag=null;keys.clear()});
     addEventListener("resize",()=>{resize();touch()});
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     function tick(now){
       try{
         const raw=last?(now-last)*.001:0,dt=min(.09,raw);last=now;
@@ -374,16 +449,17 @@
           if(!paused){sample(elapsed+min(raw,.24)*rate);t+=dt}
         }else{
           t+=dt;
-          if(!active?.panel.matches("#drawer")&&(keys.size||p.speed)){
+          if(!active?.panel.matches("#drawer")&&(keys.size||p.speed||p.flight||p.driving?.steer||p.driving?.braking)){
             origin=null;
             travel.step(p,{forward:down("w","arrowup")-down("s","arrowdown"),turn:down("d","arrowright")-down("a","arrowleft"),
-              side:down("e")-down("q"),rise:down("+","=")-down("-"),fast:down("shift"),brake:down(" ")},dt);
+              side:down("e")-down("q"),rise:down("+","=")-down("-"),fast:!!down("shift"),brake:!!down(" "),reduced:reduced.matches},dt);
             if(now-lastLabel>135||!p.speed){describe();lastLabel=now}
             dirty=true;
           }
         }
         if(!playing||!paused||dirty||world.stats.pending){
-          world.draw(p,t,weather);frames++;
+          const goal=trailGuide(dt);
+          world.draw(p,t,weather,goal,!playing);frames++;
           if(dirty||now-mapTick>200){
             if(!el("hud").hidden)map(el("mini"),p,playing?.path);
             mapTick=now;dirty=false;
@@ -398,6 +474,7 @@
     }
     // Read-only diagnostics support offline tests in the exported file.
     api.inspect=()=>({...p,doors:doors.length,edition:data.version,buildings:data.buildings.length,bays:world.bays,
+      trail:trail.status(p),scenery:world.scenery,
       audio:sound?context.state:"off",weather,progress:playing?elapsed/playing.duration:0,paused:!!playing&&paused,
       journey:playing?.name,frames,fps:average?Math.round(1/average):0,quality,nearTiles:world.stats.nearTiles,
       resident:world.stats.resident,pending:world.stats.pending,loaded:world.stats.loaded,evicted:world.stats.evicted,

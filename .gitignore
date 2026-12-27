@@ -4,3 +4,28 @@
 *.qgz~
 __pycache__/
 *.gpkg.aux.xml
+
+# The installed research layers are verified by data/atlas-pack.json.
+# Keep the small G2 scene used by the browser and the original expansion rules.
+/data/addresses/*
+/data/cartography/*
+/data/climate/*
+/data/current/*
+/data/field/*
+/data/growth/*
+/data/journey-costs/*
+/data/mobility/*
+/data/mobility-national/*
+/data/national/*
+/data/population/*
+/data/reconciled/*
+/data/reference/*
+/data/regional-access/*
+/data/service-journeys/*
+/data/studies/*
+!/data/addresses/.gitignore
+!/data/growth/.gitignore
+!/data/growth/national/
+/data/growth/national/*
+!/data/growth/national/.gitignore
+!/data/reference/explorer/

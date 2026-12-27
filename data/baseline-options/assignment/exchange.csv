@@ -1,0 +1,5 @@
+place_id,site_id,position,before,after,services,refers_to
+LC-020102-04,HF-058,centre,2390,0,"antenatal,immunisation,outpatient",HF-056
+LC-020102-04,HF-009,entrance,0,2390,"antenatal,immunisation,outpatient,stabilisation",HF-002
+ST-0208,HF-009,entrance,6776,4386,"antenatal,immunisation,outpatient,stabilisation",HF-002
+ST-0208,HF-058,centre,6071,8461,"antenatal,immunisation,outpatient",HF-056

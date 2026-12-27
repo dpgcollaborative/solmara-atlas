@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solmara · Service journeys</title>
+    <link rel="stylesheet" href="view.css" />
+  </head>
+  <body>
+    <header>
+      <svg
+        width="42"
+        height="38"
+        viewBox="0 0 48 42"
+        fill="none"
+        stroke="#ffcf71"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M3 29L18 7L28 21L34 14L45 29M6 35Q19 31 24 35T42 35" />
+        <circle cx="34" cy="5" r="3" fill="#ffcf71" /></svg
+      ><b>Solmara</b><span>Service journeys</span><small>Fictional geography · Offline</small
+      ><select aria-label="Explore journeys" id="example">
+        <option value="">Explore a journey</option>
+        <option value="market">Orchard Lane to the market</option>
+        <option value="island">Pyr to a health centre</option>
+        <option value="hall">Carrowen shelter entrance</option>
+        <option value="camp">Orvan temporary site</option>
+        <option value="payment">Market Hall ATM</option>
+      </select>
+    </header>
+    <main>
+      <aside>
+        <section>
+          <h2>01 &nbsp; Starting point</h2>
+          <label>Settlement<select id="place"></select></label>
+          <label
+            >Door or address<input
+              type="search"
+              id="door"
+              autocomplete="off"
+              placeholder="Search an address or door ID"
+          /></label>
+          <div id="matches" hidden></div>
+          <div id="home"></div>
+        </section>
+        <section>
+          <h2>02 &nbsp; Service</h2>
+          <div class="pair">
+            <label
+              >Destination<select id="category">
+                <option value="health">Health centre</option>
+                <option value="payment">Cash withdrawal</option>
+                <option value="market" selected>Market</option>
+                <option value="shelter">Shelter</option>
+              </select></label
+            >
+            <label
+              >Inventory<select id="source">
+                <option value="authored">G2 named</option>
+                <option value="extra">Scenarios</option>
+              </select></label
+            >
+          </div>
+          <label id="hostField" hidden>Host settlement<select id="host"></select></label
+          ><label>Service location<select id="site"></select></label>
+          <div id="info"></div>
+        </section>
+        <section>
+          <h2>03 &nbsp; Travel conditions</h2>
+          <div class="pair">
+            <label>Travel profile<select id="profile"></select></label
+            ><label
+              >Weather<select id="weather">
+                <option value="dry">Dry</option>
+                <option value="rain">Rain</option>
+                <option value="storm">Storm</option>
+              </select></label
+            >
+          </div>
+          <label id="modeField"
+            >Between settlements<select id="mode">
+              <option value="mixed">Mixed · walking, vehicle, ferry</option>
+              <option value="walk">Walking only · no ferry</option>
+            </select></label
+          >
+          <div class="pair">
+            <label>Departure day<select id="day"></select></label
+            ><label>Local time<input type="time" id="clock" value="09:00" required /></label>
+          </div>
+          <button id="reverse" aria-pressed="false">⇄ &nbsp; Reverse trip</button>
+        </section>
+        <section>
+          <button id="coverage">Compare population access</button
+          ><button id="guide">How this study works</button>
+        </section>
+      </aside>
+      <article>
+        <div id="intro">
+          <div>
+            <h2 id="kicker"></h2>
+            <h1 id="title">Planning a journey…</h1>
+          </div>
+          <div class="options"><button id="baseline"></button><button id="proposal"></button></div>
+        </div>
+        <div id="frame">
+          <canvas
+            aria-label="Journey map. Use arrow keys to pan, plus or minus to zoom and Home to fit."
+            tabindex="0"
+          ></canvas>
+          <div class="tools">
+            <button id="plus" aria-label="Zoom in">+</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="fit" aria-label="Fit route">⛶</button>
+          </div>
+          <div id="busy" role="status">Reading local geography…</div>
+        </div>
+        <footer>
+          <div id="legs"></div>
+          <div class="strip">
+            <div>
+              <h2 id="condition"></h2>
+              <div id="arrival"></div>
+            </div>
+            <button id="details">Inspect trip</button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <dialog>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="report"></div>
+    </dialog>
+    <script src="journeys.js"></script>
+    <script src="reach.js"></script>
+    <script src="rules.js"></script>
+    <script src="cost.js"></script>
+    <script src="graph.js"></script>
+    <script src="map.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>

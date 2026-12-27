@@ -35,6 +35,8 @@
 <script defer src="../orchard/finish.js"></script>
 <script defer src="../orchard/walk.js"></script>
 <script defer src="plan.js"></script>
+<script defer src="driving.js"></script>
+<script defer src="flying.js"></script>
 <script defer src="travel.js"></script>
 <script defer src="directions.js"></script>
 <script defer src="mobility.js"></script>
@@ -46,6 +48,7 @@
 <script defer src="landscape.js"></script>
 <script defer src="verges.js"></script>
 <script defer src="film.js"></script>
+<script defer src="discovery.js"></script>
 <script defer src="scene.js"></script>
 <script defer src="chart.js"></script>
 <script defer src="icons.js"></script>
@@ -66,6 +69,21 @@
       <button id="help" aria-label="Movement and map details" data-icon="help" aria-expanded="false"></button>
     </nav>
   </header>
+  <div id="trail">
+    <button id="trailStart" class="gold" data-icon="route">Play the trail</button>
+    <section id="trailCard" class="glass" hidden aria-label="Marindi trail">
+      <div class="row"><small id="score">MARINDI TRAIL</small><button id="trailClose" data-icon="close" aria-label="Pause the trail"></button></div>
+      <div id="trailStamps" aria-hidden="true"></div>
+      <div id="clue" aria-live="polite">
+        <strong id="trailTitle"></strong>
+        <span id="trailTask"></span><span id="hint"></span>
+      </div>
+      <div class="row">
+        <button id="trailGo"></button>
+        <span id="bearing"><span id="needle" data-icon="up"></span><span id="metres"></span></span>
+      </div>
+    </section>
+  </div>
   <section id="skies" class="glass pop" hidden aria-label="Lighting">
     <button id="day" data-icon="sun">Morning</button>
     <button id="sunset" data-icon="horizon">Golden hour</button>
@@ -76,6 +94,8 @@
     <p>Drag the view to look around. Scroll to change altitude or zoom. Tap the map to find an address or choose a place.</p>
     <p id="aerialHelp" hidden>In flight, tap a roof to identify the building. Choose Visit to see its entrance or follow a route. Walking uses registered gates where the local path is clear. Bikes and cars use nearby street points.</p>
     <dl><dt>W S</dt><dd>Forward and back</dd><dt>A D</dt><dd>Turn or steer</dd><dt>Q E</dt><dd>Step sideways</dd><dt>+ −</dt><dd>Fly up and down</dd><dt>Shift</dt><dd>Move faster</dd><dt>Space</dt><dd>Brake or pause a trip</dd><dt>H</dt><dd>Hide or show controls</dd><dt>Esc</dt><dd>Back to free movement</dd></dl>
+    <p>Play the trail to collect six stamps. Hold ↑ or W to move through a ring. Start nearby puts you on course. Use R to try that approach again.</p>
+    <p>Press 1 to fly, 2 to walk, 3 to cycle or 4 to drive. Fly forward to bring the plane into view. The car follows bends. Press left or right just before a junction to choose a turn.</p>
     <p id="edition"></p>
     <p>Atlas streets and registered doors. People, traffic, planting and weather are illustrative. Tours compress time. Some routes leave the district and are unavailable here.</p>
   </section>
@@ -111,7 +131,17 @@
     <button id="leave" data-icon="close" aria-label="Leave tour"></button>
   </aside>
   <button id="map" aria-label="Open district map and find an address" aria-expanded="false"><canvas id="mini"></canvas><span data-icon="search">Explore</span></button>
+  <div id="steer" class="glass" hidden>
+    <button id="steerLeft" data-icon="up" aria-label="Turn left"></button>
+    <button id="steerRight" data-icon="up" aria-label="Turn right"></button>
+    <button id="boost" aria-label="Hold to go faster">Fast</button>
+  </div>
+  <div id="altitude" class="glass" hidden>
+    <button id="climb" aria-label="Fly higher">+</button>
+    <button id="descend" aria-label="Fly lower">−</button>
+  </div>
   <div id="move" class="glass">
+    <button id="brake" aria-label="Brake">Ⅱ</button>
     <button id="reverse" data-icon="down" aria-label="Back"></button>
     <button id="forward" data-icon="up" aria-label="Forward"></button>
   </div>

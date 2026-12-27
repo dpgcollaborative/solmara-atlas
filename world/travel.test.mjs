@@ -10,6 +10,13 @@ import "./travel.js";
 import {source} from "./export.mjs";
 const plan=worldPlan(source()),surface={ground:()=>0,water:()=>false};
 const nav=worldMobility(plan.data,surface),travel=worldTravel(plan,nav,surface);
+test("the bicycle can accelerate from rest at high display rates",()=>{
+  for(const fps of [60,90,120,144]){
+    const p={...travel.tour("ride").at(0),speed:0};
+    for(let i=0;i<fps;i++)travel.step(p,{forward:1},1/fps);
+    assert.ok(p.speed>3.3,"bike stalled at "+fps+" fps");
+  }
+});
 test("guided visits stay within one kilometre and arrive at their landmarks",()=>{
   for(const name of ["flight","walk","ride","drive","crossing","orchard"]){
     const tour=travel.tour(name);
@@ -35,6 +42,18 @@ test("ground controls cannot move outside the district or drive into the hall",(
   const landing=travel.door(door);
   assert.ok(nav.free(landing.x,landing.z,"walk"));
   assert.ok(Math.hypot(landing.x-door.x,landing.z-door.z)<10);
+});
+test("over open water, leave aerial mode on a usable street without adding a route across water",()=>{
+  const aerial={...travel.stops.air,x:0,z:0};
+  const coast=worldMobility(plan.data,{...surface,water:(x,z)=>Math.hypot(x,z)<25});
+  assert.equal(coast.snap(0,0,"drive"),null);
+  const local=worldTravel(plan,coast,surface);
+  for(const mode of ["drive","bike","walk"]){
+    const landing=local.landing(aerial,mode);
+    assert.ok(landing&&coast.free(landing.x,landing.z,mode),mode);
+    assert.ok(Math.hypot(landing.x,landing.z)<120&&Number.isFinite(landing.yaw),mode);
+  }
+  assert.equal(local.landing({...aerial,mode:"walk"},"drive"),null);
 });
 test("the market entrance and the ATM have independent arrivals",()=>{
   const a=travel.door(plan.search("AT-002")[0]),h=travel.door(plan.search("MK-001")[0]);

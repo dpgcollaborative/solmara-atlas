@@ -160,3 +160,64 @@ h2{font-size:32px;letter-spacing:-1.3px;margin:0}
   #trips{bottom:51px;max-height:calc(100% - 65px)}
   .pop{max-height:calc(100% - 76px)}
 }
+/* The trail is optional. Its stamps belong to this visit only. */
+#trail{position:absolute;left:var(--gap);top:94px;max-width:min(310px,calc(100vw - 2*var(--gap)))}
+#trailStart{height:44px;padding:0 19px;border-radius:26px;box-shadow:0 3px 20px #02191020}
+#trailCard{border-radius:20px;padding:13px 17px 15px;background:#0d2b28eb}
+#score{font-size:11px;color:var(--gold);letter-spacing:1.55px;white-space:pre}
+#trailClose{width:31px;height:31px;margin:-5px -5px 0 0;border-radius:50%}
+#trailStamps,#bearing{display:flex;align-items:center;gap:7px}
+#trailStamps{margin:8px 0 13px}
+#trailStamps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px dashed #fff8e472;color:#fff8e499}
+#trailStamps .won{color:var(--pine);background:#8ee2c0;border:1px solid #caffdc}
+#trailStamps .aim{color:var(--gold);border:1px solid var(--gold);box-shadow:0 0 0 3px #ffd7611a}
+#trailStamps svg{width:18px;height:18px}
+#trailTitle{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.6px}
+#clue span{display:block;font-size:14px;line-height:1.38;margin-top:6px}
+#clue #hint{font-size:12px;color:#bfdbce}
+#trailGo{font-size:13px;padding:0 15px;height:36px;border-radius:24px;transition:none}
+#trailGo:not(.gold){background:#ffffff1a}
+#trailGo.gold:hover{background:#ffda8a}
+#trailCard .row:last-child{margin-top:14px}
+#bearing{font-size:14px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+#steer,#altitude{display:flex;align-items:center;position:absolute;padding:4px;border-radius:26px;gap:1px;left:var(--gap);bottom:calc(var(--low) + 77px)}
+#steer button,#altitude button{touch-action:none;width:43px;height:44px;border-radius:50%}
+#steer button:active,#altitude button:active{background:#fffae92b}
+#steerLeft svg{transform:rotate(-90deg)}
+#steerRight svg{transform:rotate(90deg)}
+#altitude{left:auto;right:calc(var(--gap) + 56px);flex-direction:column;font-size:22px}
+#boost{color:var(--gold);font-size:12px}
+#hud:has(#trailCard:not([hidden])) #note{top:26px;white-space:normal}
+@media (pointer:coarse),(max-width:800px){
+  #caption:has(~ #steer:not([hidden])){bottom:calc(var(--low) + 142px);max-width:calc(100% - 146px)}
+  #caption h1,#caption h1.long{font-size:clamp(23px,6.6vw,35px)}
+  #choices{gap:4px}
+  #choices button{padding:0 11px;font-size:12px;gap:4px}
+  #trail{top:74px;width:calc(100vw - 149px);min-width:177px}
+  #trailCard{padding:10px 12px;border-radius:15px}
+  #trailClose{margin:0 -4px 0 0}
+  #trailStamps{margin:4px 0 10px;gap:4px}
+  #trailStamps span{width:min(7vw,28px);height:min(7vw,28px)}
+  #trailStamps svg,#needle svg{width:15px;height:15px}
+  #trailTitle{font-size:20px}
+  #score{font-size:9px;letter-spacing:.9px}
+  #trailGo{font-size:12px;padding:0 11px}
+  #clue span,#bearing{font-size:12px}
+  #trailCard .row:last-child{margin-top:9px}
+  #hud:has(#trailCard:not([hidden])) #note{top:auto;bottom:40%;left:50%;transform:translateX(-50%);width:max-content}
+  #hud:has(#trailCard:not([hidden])) #choices{display:none}
+}
+@media (max-width:1024px){
+  #hud:has(#reelBar:not([hidden])) #trail{top:127px}
+}
+@media (max-height:590px){
+  #trail{top:63px;max-width:230px}
+  #trailCard{padding:7px 12px}
+  #trailClose{width:26px;height:26px}
+  #trailStamps,#clue #hint,#hud:has(#trailCard:not([hidden])) #caption{display:none}
+  #trailTitle{font-size:18px}
+  #altitude{right:calc(var(--gap) + 57px)}
+}
+@media (max-height:520px) and (min-width:540px){
+  #steer,#altitude,#move{bottom:var(--low)}
+}

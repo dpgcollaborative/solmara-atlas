@@ -138,7 +138,10 @@ globalThis.worldTravel=function(plan,nav,surface){
       metres:t=>bike.metres(bikeTime(t))+steps(t)};
   }
   function lanePath(){return orchardRoute(plan.orchard).route}
+  const drive=globalThis.marindiDrive?.(nav,plan),air=globalThis.marindiFlightControls?.(plan,nav);
   function step(p,input,dt){
+    if(drive&&p.mode==="drive")return drive.step(p,input,dt);
+    if(air&&p.mode==="fly")return air.step(p,input,dt);
     const {forward=0,turn=0,side=0,rise=0,fast=false,brake=false}=input;
     const fly=p.mode==="fly",vehicle=p.mode==="drive"||p.mode==="bike",bike=p.mode==="bike";
     if(vehicle){
@@ -154,9 +157,23 @@ globalThis.worldTravel=function(plan,nav,surface){
       if(rise)p.height=clamp(p.height+rise*dt*max(24,p.height*.97),min(p.height,20),760);
     }else if(dx||dz){
       const q=nav.move(p.x,p.z,dx,dz,p.mode);
-      if(hypot(q.x-p.x,q.z-p.z)<.001)p.speed=0;
+      // A bicycle's first frame at 60 Hz covers less than one millimetre.
+      if(hypot(q.x-p.x,q.z-p.z)<1e-8)p.speed=0;
       p.x=q.x;p.z=q.z;
     }
   }
-  return {stops,tour,step,door};
+  function landing(p,mode){
+    const near=nav.snap(p.x,p.z,mode);
+    if(near||p.mode!=="fly")return near;
+    // A landing is a change of viewpoint. Only the flight camera can
+    // start over water. Never use this shortcut in a ground route.
+    let best;
+    for(const road of nav.roads){
+      const point=road.path.nearest(p.x,p.z);
+      if(best&&point.distance>=best.distance)continue;
+      if(nav.free(point.x,point.z,mode))best=point;
+    }
+    return best?{x:best.x,z:best.z,yaw:best.yaw}:null;
+  }
+  return {stops,tour,step,door,landing};
 };

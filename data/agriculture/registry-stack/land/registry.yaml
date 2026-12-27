@@ -1,0 +1,90 @@
+apiVersion: id.registrystack.org/formats/breg/project/v1
+kind: BRegProject
+project:
+  id: solmara-land
+  canonicalBaseIri: https://land.agriculture.solmara.example
+  version: 0.1.0
+  defaultLanguage: en
+  label: Agricultural land
+  description: Field outlines, agricultural classifications and dated user claims in separate records.
+
+package:
+  sourceRevision: solmara-land-ag1
+
+datasets:
+  land:
+    label: Agricultural land
+    description: Field outlines, agricultural classifications and dated user claims in separate records.
+
+vocabularies:
+  land-class:
+    values: [paddy, non-paddy]
+  relationship:
+    values: [customary, tenant, occupier]
+  standing:
+    values: [recorded, disputed, withdrawn]
+
+recordTypes:
+  parcel:
+    label: Field
+    description: The edition identifies the outline used for measurement. Area is rounded down to whole square metres.
+    route: parcels
+    primaryDataset: land
+    classification: restricted
+    mutationMode: create-only
+    constraints:
+      - {id: parcel-registration-key, type: unique, fields: [field-id]}
+      - {id: area-m2-bounds, type: int-range, field: area-m2, minimum: 1, maximum: 9007199254740991}
+    fields:
+      - {id: field-id, apiName: fieldId, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: geometry-edition, apiName: geometryEdition, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: land-class, apiName: landClass, type: vocabulary-code, vocabulary: land-class, required: true, classification: internal}
+      - {id: area-m2, apiName: areaM2, type: int64, required: true, classification: internal}
+      - {id: commune, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: district, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: observed-on, apiName: observedOn, type: date, required: true, classification: internal}
+      - {id: source-recorded, apiName: sourceRecorded, type: date, required: true, classification: internal}
+
+  interest:
+    label: Operating interest
+    description: One person’s claim to operate a field within a holding. Inclusive dates allow a change of cultivator. A disputed claim remains visible.
+    route: interests
+    primaryDataset: land
+    classification: restricted
+    mutationMode: create-only
+    constraints:
+      - {id: interest-registration-key, type: unique, fields: [claim-id]}
+      - {id: interest-business-key, type: unique, fields: [parcel, holding-id, producer-id, valid-from]}
+    fields:
+      - {id: claim-id, apiName: claimId, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: parcel, apiName: parcelId, type: reference, target: parcel, relationship: {inverseName: interests}, required: true, classification: internal}
+      - {id: holding-id, apiName: holdingId, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: restricted}
+      - {id: producer-authority, apiName: producerAuthority, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+      - {id: producer-id, apiName: producerId, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: restricted}
+      - {id: relationship, type: vocabulary-code, vocabulary: relationship, required: true, classification: restricted}
+      - {id: standing, type: vocabulary-code, vocabulary: standing, required: true, classification: restricted}
+      - {id: valid-from, apiName: validFrom, type: date, required: true, classification: internal}
+      - {id: valid-through, apiName: validThrough, type: date, required: true, classification: internal}
+      - {id: source-recorded, apiName: sourceRecorded, type: date, required: true, classification: internal}
+      - {id: district, type: string, minimumLength: 1, maximumLength: 64, required: true, classification: internal}
+
+accessProfiles:
+  land-registrar:
+    default: true
+    principalClaim: registry_principal
+    requiredScopes: [agriculture:land:register]
+    requiredPurposes: [land-registration]
+    permissions:
+      records:
+        - recordType: parcel
+          operations: [create, get]
+          readableFields: [field-id, geometry-edition, land-class, area-m2, commune, district, observed-on, source-recorded]
+          writableFields: [field-id, geometry-edition, land-class, area-m2, commune, district, observed-on, source-recorded]
+          rowBoundaries:
+            - {field: district, claim: district, operator: equals}
+        - recordType: interest
+          operations: [create, get]
+          readableFields: [claim-id, parcel, holding-id, producer-authority, producer-id, relationship, standing, valid-from, valid-through, source-recorded, district]
+          writableFields: [claim-id, parcel, holding-id, producer-authority, producer-id, relationship, standing, valid-from, valid-through, source-recorded, district]
+          rowBoundaries:
+            - {field: district, claim: district, operator: equals}

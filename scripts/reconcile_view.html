@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solmara · People and public services</title>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--ink:#102f3c;--dark:#102e3d;--sea:#dcecee;--teal:#03685e;--red:#af421d;--line:#d6dfda;--small:#46626b;--sand:#faf8ee;--gold:#ffc666}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}button{border:0;background:transparent;padding:.55em .75em;border-radius:5px;font-weight:600}button:hover{background:#e7f3ee;color:var(--teal)}
+:focus-visible{outline:3px solid #c75b03;outline-offset:2px}
+header{background:var(--dark);color:white;padding:0 3vw;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:76px}
+header a,header button{color:white;text-decoration:none;font-size:14px;font-weight:600}header a:hover{text-decoration:underline}
+.brand,.row,nav,.actions,.tabs,.legendbar,.key,.scale{display:flex;align-items:center;gap:12px}
+.brand b{font:normal 31px/1 Georgia,serif;letter-spacing:-.8px}.brand span{font-size:14px;padding:2px 0 2px 15px;border-left:1px solid #5a747c;color:#dcecee}
+.actions{gap:22px}#save{border:1px solid #749095}#save:hover{background:#205064;color:white}
+nav{min-height:60px;justify-content:space-between;background:white;padding:0 3vw;border-bottom:1px solid var(--line)}
+.tabs{gap:1.5vw;align-self:stretch}.tabs button{align-self:stretch;position:relative;border-radius:0;padding:.8em .45em;white-space:nowrap;color:var(--small)}
+.tabs [aria-pressed=true]{color:var(--teal)}.tabs [aria-pressed=true]:after{content:'';position:absolute;height:4px;bottom:0;left:4px;right:4px;background:var(--teal)}.tabs small{font:12px ui-monospace,monospace;margin-right:8px;color:#65858a}
+.stamp{font-size:12px;color:var(--small)}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,34vw,535px)}
+figure{margin:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100svh - 136px);min-height:650px;background:var(--sea);border-right:1px solid #b6ccd1;isolation:isolate;overflow:hidden}
+.cap,.overline,label.mini{color:var(--teal);font-size:11px;line-height:1.3;letter-spacing:.115em;font-weight:720;text-transform:uppercase}
+figcaption{padding:19px 3vw 0}figcaption h1{font:normal clamp(21px,2.1vw,34px)/1.1 Georgia,serif;letter-spacing:-.55px;margin:6px 0 4px}
+.canvas{flex:1;min-height:0;position:relative}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+#map path,#map circle{vector-effect:non-scaling-stroke}#map [data-area],#map [data-site],#map [data-place]{cursor:pointer}#map [data-area]:hover{stroke:#132f39;stroke-width:2.4px}
+#map text{font:600 10px -apple-system,sans-serif;fill:var(--ink);stroke:#f7f6ea;paint-order:stroke;stroke-linejoin:round;stroke-width:3px;pointer-events:none}
+#hover{position:absolute;pointer-events:none;background:var(--dark);color:white;font-size:13px;padding:7px 11px;border-radius:4px;max-width:245px;box-shadow:0 4px 10px #102e3d20}
+.tools{position:absolute;display:grid;right:16px;top:10px;box-shadow:0 1px 4px #0b3d4c22;border:1px solid #b9cfcf;background:#fffefaf0;border-radius:6px}
+.tools button{width:38px;height:38px;padding:0;font:600 19px system-ui}.tools button+button{border-top:1px solid var(--line)}
+.guide{margin:6px 3vw 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.legendbar,.key{gap:10px;flex-wrap:wrap;font-size:12px}.key{margin-top:8px;color:#294653;gap:7px}.legendbar span{display:flex;align-items:center;gap:5px}
+.legendbar i{display:inline-block;height:11px;width:21px;border-radius:2px;border:1px solid #1a34411c}
+.dot{display:inline-block;border-radius:100%;width:10px;height:10px;background:var(--dark);border:1.5px solid var(--dark)}.dot.hollow{background:#fffaf3;border:2px solid #a43a19}
+.scale{flex-direction:column;gap:4px;font-size:11px}.scale i{height:5px;border:solid var(--dark);border-width:0 1px 1px}
+aside{padding:24px clamp(19px,2.3vw,40px) 36px;min-width:0}
+select{width:100%;max-width:100%;background:white;border:1px solid #b9c9c8;border-radius:6px;padding:9px 26px 9px 10px;font-weight:530;text-overflow:ellipsis}select:focus{border-color:var(--teal)}
+.controls .row{margin-top:9px;gap:8px}.controls label.mini{display:block;margin:0 0 6px}.controls .row label{display:flex;align-items:center;gap:5px;font-size:13px}.controls input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+#filters{margin-top:10px}.controls .row #service{flex:1;min-width:0}#season{width:100px}
+#story{margin:24px 0 22px}
+h2{font:normal clamp(28px,2.5vw,38px)/1.08 Georgia,serif;letter-spacing:-.6px;margin:4px 0 12px}
+h3{font-size:15px;font-weight:670;margin:20px 0 7px}p{margin:6px 0 12px}b{font-weight:680}small,.note,.sub,details{font-size:13px;color:var(--small)}.sub{margin:5px 0 12px}
+#headline{font:normal clamp(38px,3.6vw,62px)/1.12 Georgia,serif;color:var(--teal);letter-spacing:-1.6px;margin:14px 0 2px}
+.bar{height:10px;border-radius:3px;overflow:hidden;background:#efe7d8;margin:8px 0 14px;display:flex}.bar i{height:100%;background:#14897d}.bar.alt i{background:#c35430}
+.metric{display:flex;gap:16px;justify-content:space-between;align-items:baseline;margin:7px 0}
+.metric b{text-align:right}.fine{font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.pair div{border-top:1px solid var(--line);padding-top:9px}.pair b{display:block;font-size:22px;font-weight:590}
+.call{background:#edf5ee;border-left:3px solid #298679;padding:12px 15px;margin:15px 0;font-size:14px}.warn{background:#fff2df;border-color:#cc6326}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.route,.back,.short{color:var(--teal);padding:6px 0;text-align:left;font-size:14px}
+.back{font-size:13px;margin:0 0 12px}.short{padding:5px 9px;border:1px solid var(--line);border-radius:5px}.shorts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#directory{padding-top:15px;border-top:1px solid var(--line)}#site{font-size:14px;margin:7px 0 10px}
+details{margin-top:17px}summary{cursor:pointer;font-weight:650;color:var(--ink)}.pyramidRow{display:grid;grid-template-columns:1fr 45px 1fr;align-items:center;text-align:center;font-size:11px;line-height:1.29}.pyramidRow i{height:10px;justify-self:end;background:#126b86}.pyramidRow i:last-child{justify-self:start;background:#c85b3e}
+.chart{width:100%;height:55px;display:block}.trend{margin-top:10px}
+[hidden]{display:none!important}
+@media(min-width:1500px){figure{min-height:745px}}
+@media(max-width:1050px){.stamp{max-width:265px;text-align:right}.scale{display:none}.brand span{font-size:13px}.actions{gap:12px}.tools{right:8px}}
+@media(max-width:840px){
+header{min-height:62px;gap:5px}.brand b{font-size:26px}.brand span,.stamp,.tabs small{display:none}nav{min-height:46px}.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{padding:10px 4px;font-size:14px}
+main{display:block}figure{position:relative;height:57svh;min-height:388px;max-height:690px;border-right:0}figcaption{padding:13px 5vw 0}figcaption h1{font-size:22px}.guide{margin:3px 5vw 10px}.legendbar,.key{font-size:11px;gap:6px}.key{margin-top:4px}.legendbar i{width:14px;height:9px}
+aside{padding:18px 5vw 32px}#story{margin:18px 0}#headline{margin-top:10px}.tools button{font-size:17px;width:32px;height:33px}
+.actions a,.actions button{font-size:12px}.actions button{padding:6px}.brand{gap:6px}.brand svg{width:30px}select{font-size:16px}
+}
+@media(max-width:400px){.brand b{font-size:23px}.actions{gap:6px}.brand svg{width:24px}.tabs button{font-size:13px}.cap,.overline{font-size:10px}figcaption h1{font-size:19px}.tools button{width:28px;height:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="39" height="40" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" stroke="#98c4bd" fill="none"/><path d="M21 2L31 32 21 27 11 32Z" fill="#ffc974"/><path d="M21 2V27L11 32Z" fill="#fff"/></svg><b>Solmara</b><span>People and public services</span></div>
+<div class="actions">__LINKS__<button id="save" title="Save the selected data as JSON">Export ↓</button></div>
+</header>
+<nav aria-label="Explore the country"><div class="tabs">
+<button data-mode="civil"><small>01</small>Registration</button><button data-mode="access"><small>02</small>Service access</button><button data-mode="people"><small>03</small>Population</button>
+</div><span class="stamp">Fictional country &nbsp; · &nbsp; 1 Jan 2026 &nbsp; · &nbsp; G2 + P2</span></nav>
+<main>
+<figure>
+<figcaption><div class="cap" id="subject"></div><h1 id="title"></h1></figcaption>
+<div class="canvas">
+<svg id="map" viewBox="0 0 748 668" role="group" aria-label="Map by commune. The location and site menus also select individual places."></svg>
+<div class="tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset" aria-label="Show country">⌂</button></div>
+<div id="hover" hidden></div>
+</div>
+<div class="guide"><div><div class="legendbar" id="legend"></div><div class="key" id="key"></div></div><div class="scale"><span>20 km</span><i id="ruler"></i></div></div>
+</figure>
+<aside>
+<section class="controls">
+<label class="mini" for="area">Area or settlement</label><select id="area"></select>
+<div class="row" id="cohort"><label><input id="byOne" type="checkbox">Show registration by age one</label></div>
+<div id="filters" hidden><div class="row"><select id="service" aria-label="Service"></select><select id="season" aria-label="Season"><option value="rainy">Rainy</option><option value="dry">Dry</option></select></div>
+<div class="row"><label><input type="checkbox" id="delay">Add 15 minutes at proxy stops</label></div></div>
+</section>
+<section id="story" aria-live="polite"></section>
+<section id="directory"><label class="mini" for="site">Find a permanent site</label><select id="site"></select>
+<div class="note">261 health sites and 22 civil registration counters. Select a point or look up its ID.</div>
+__CASES__<h3>Explore another place</h3>
+<div class="shorts"><button class="short" data-jump="civil/XS-040204">Navaro births</button><button class="short" data-jump="access/XS">Hospital access</button><button class="short" data-jump="access/ST-0739">Pyr counters</button><button class="short" data-jump="people/ST-0904">Orvan ages</button></div>
+</section>
+<details><summary>Data and assumptions</summary>
+<p>Solmara is a fictional country. The January 2026 service registers and area totals supply the national controls. P2 allocates people to G2 homes. Sex, age and registration estimates for settlements are simulated. No individual registration or clinical status is assigned.</p>
+<p>Access is the fastest mixed journey from an occupied entrance with walking, road travel and ferries. It excludes appointment availability, waits at sites, timetabled buses, cost and wheelchair feasibility. A proxy ends at the settlement stop. Different branches may share one stop.</p>
+<p>Register points are illustrative. Lines connecting referrals show relationships only. Dates, household totals and staffing refer to the baseline. Later events leave these counts unchanged.</p>
+</details>
+</aside></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

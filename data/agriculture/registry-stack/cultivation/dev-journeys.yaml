@@ -1,0 +1,343 @@
+apiVersion: id.registrystack.org/formats/rstack/journeys/v1alpha1
+kind: RStackJourneys
+journeys:
+- id: cultivation-register-1
+  steps:
+  - id: create-s01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s01
+    body:
+      data:
+        statementId: S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+    capture:
+      s01:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s01
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s01}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S01
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0373
+        /data/domainData/holdingId: H01
+        /data/domainData/season: dry-2025
+        /data/domainData/stage: partial
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: scheme
+        /data/domainData/observedOn: '2025-09-25'
+        /data/domainData/sourceRecorded: '2025-10-08'
+        /data/domainData/crop: rice
+        /data/domainData/preparedM2: 12500
+        /data/domainData/sownM2: 12000
+        /data/domainData/harvestedM2: 7800
+        /data/domainData/netM2: 7500
+        /data/domainData/sampleKgHa: 3520
+  - id: outside-s01
+    product: breg
+    as: lydessa
+    method: GET
+    path: /v1/records/statements/{{s01}}
+    expect:
+      status: 404
+  - id: duplicate-s01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 409
+    headers:
+      Idempotency-Key: duplicate-s01
+    body:
+      data:
+        statementId: ALT-S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+  - id: create-s02
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s02
+    body:
+      data:
+        statementId: S02
+        landAuthority: solmara-land
+        fieldId: MV-0372
+        holdingId: H01
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-26'
+        sourceRecorded: '2025-09-27'
+        crop: maize
+        preparedM2: 9600
+        sownM2: 9500
+        harvestedM2: 9500
+    capture:
+      s02:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s02
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s02}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S02
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0372
+        /data/domainData/holdingId: H01
+        /data/domainData/season: dry-2025
+        /data/domainData/stage: harvested
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: scheme
+        /data/domainData/observedOn: '2025-09-26'
+        /data/domainData/sourceRecorded: '2025-09-27'
+        /data/domainData/crop: maize
+        /data/domainData/preparedM2: 9600
+        /data/domainData/sownM2: 9500
+        /data/domainData/harvestedM2: 9500
+  - id: create-s03
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s03
+    body:
+      data:
+        statementId: S03
+        landAuthority: solmara-land
+        fieldId: MV-0034
+        holdingId: H02
+        season: dry-2025
+        stage: fallow
+        district: XS-0202
+        waterReport: shortage
+        observedOn: '2025-10-30'
+        sourceRecorded: '2025-10-31'
+        preparedM2: 0
+        sownM2: 0
+    capture:
+      s03:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s03
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s03}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S03
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0034
+        /data/domainData/holdingId: H02
+        /data/domainData/season: dry-2025
+        /data/domainData/stage: fallow
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: shortage
+        /data/domainData/observedOn: '2025-10-30'
+        /data/domainData/sourceRecorded: '2025-10-31'
+        /data/domainData/preparedM2: 0
+        /data/domainData/sownM2: 0
+  - id: create-s04
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s04
+    body:
+      data:
+        statementId: S04
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H02
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: rainfed
+        observedOn: '2025-12-10'
+        sourceRecorded: '2025-12-12'
+        crop: beans
+        preparedM2: 3200
+        sownM2: 3100
+    capture:
+      s04:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s04
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s04}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S04
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0168
+        /data/domainData/holdingId: H02
+        /data/domainData/season: rains-2025
+        /data/domainData/stage: growing
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: rainfed
+        /data/domainData/observedOn: '2025-12-10'
+        /data/domainData/sourceRecorded: '2025-12-12'
+        /data/domainData/crop: beans
+        /data/domainData/preparedM2: 3200
+        /data/domainData/sownM2: 3100
+  - id: create-s08
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s08
+    body:
+      data:
+        statementId: S08
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H03
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-23'
+        sourceRecorded: '2025-10-02'
+        crop: beans
+        preparedM2: 2850
+        sownM2: 2600
+        harvestedM2: 2600
+    capture:
+      s08:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s08
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s08}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S08
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0168
+        /data/domainData/holdingId: H03
+        /data/domainData/season: dry-2025
+        /data/domainData/stage: harvested
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: scheme
+        /data/domainData/observedOn: '2025-09-23'
+        /data/domainData/sourceRecorded: '2025-10-02'
+        /data/domainData/crop: beans
+        /data/domainData/preparedM2: 2850
+        /data/domainData/sownM2: 2600
+        /data/domainData/harvestedM2: 2600
+  - id: create-s09
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/statements
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-s09
+    body:
+      data:
+        statementId: S09
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-12-09'
+        sourceRecorded: '2025-12-15'
+        crop: rice
+        replaces: S07
+        preparedM2: 12000
+        sownM2: 11500
+    capture:
+      s09:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-s09
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/statements/{{s09}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/statementId: S09
+        /data/domainData/landAuthority: solmara-land
+        /data/domainData/fieldId: MV-0373
+        /data/domainData/holdingId: H01
+        /data/domainData/season: rains-2025
+        /data/domainData/stage: growing
+        /data/domainData/district: XS-0202
+        /data/domainData/waterReport: scheme
+        /data/domainData/observedOn: '2025-12-09'
+        /data/domainData/sourceRecorded: '2025-12-15'
+        /data/domainData/crop: rice
+        /data/domainData/replaces: S07
+        /data/domainData/preparedM2: 12000
+        /data/domainData/sownM2: 11500

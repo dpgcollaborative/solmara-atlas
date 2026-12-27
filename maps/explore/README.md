@@ -1,6 +1,6 @@
 # Solmara Maps
 
-[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
+[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
 
 ## Present offline
 
@@ -14,7 +14,7 @@ To take all the presentation views to another computer, run the following comman
 python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip
 ```
 
-Extract the entire archive and open its `index.html`. The two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
+Extract the entire archive and open its `index.html`. The capital guide, two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
 
 ## Restore the research files
 
@@ -38,7 +38,7 @@ node --test tests/*.js tests/test_river_names.mjs world/*.test.mjs maps/explore/
 
 ## Build the map
 
-Use Node 24, GDAL with matching PROJ data (`ogr2ogr`, `gdalwarp` and `gdal_translate` on PATH), the restored research files, the partner exercises and Journey Costs. Run from the checkout root. Choose unused output paths.
+Use Node 24, GDAL with matching PROJ data (`ogr2ogr`, `gdalwarp` and `gdal_translate` on PATH), the restored research files, the partner exercises, national pedestrian mobility (M2) and Journey Costs. Run from the checkout root. Choose unused output paths.
 
 ```sh
 node --test maps/explore/*.test.mjs
@@ -48,20 +48,22 @@ node maps/explore/build.mjs ../Solmara-Maps.html
 
 The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a web host or a compact checkout.
 
-The second build makes a single HTML file with the same map data and two stories, suitable for a presentation without the companion applications.
+The second build makes a single HTML file with the same map data, capital guide and two stories, suitable for a presentation without the companion applications.
 
 Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PLAYWRIGHT` to an installed Playwright ES module path if needed. Run these after installing the generated files. Use `full` in place of `site` for a research installation.
 
 ```sh
 node tests/maps_entry.mjs
 node tests/maps_layers.mjs index.html
+node tests/maps_navaro.mjs index.html
+node tests/maps_navaro.mjs ../Solmara-Maps.html
 node tests/maps_demos.mjs index.html site
 node tests/maps_companions.mjs index.html site
 node maps/explore/offline.mjs index.html
 node maps/explore/offline.mjs ../Solmara-Maps.html
 ```
 
-The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs`, `maps_layers.mjs` or `offline.mjs`.
+The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs`, `maps_layers.mjs`, `maps_navaro.mjs` or `offline.mjs`.
 
 ## Run a demonstration
 
@@ -72,6 +74,23 @@ The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted Z
 - Select a service layer. Each number counts directory entries in a district, commune or settlement. A double ring groups nearby locations. At street scale, select a location to see which entries share it. A listing may represent a proposal, a scenario or a visiting service.
 
 Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
+
+## Inside Navaro
+
+Start with [the capital](../../index.html#navaro/1). Switch from **City** to **Commune** to **District**. All three are called Navaro. The city has 247,200 residents. Five more settlements bring the commune to 262,200. The district has 307,800. The registration share uses resident children under five. The city count is a [P2 estimate](../../CIVIL-RECONCILED.md) within its commune. These figures cannot tell you how many people used a particular counter.
+
+Select a neighbourhood on the map or step through the guide.
+
+- In [Port centre](../../index.html#navaro/2), select **50 Old Myrtle Grove**. One door serves 25 flats. Switch between raised roofs and the street plan, then select a nearby building.
+- In the [civic quarter](../../index.html#navaro/3), find the right counter for a birth, an ID or a benefits enquiry. Select an entrance to see its service record.
+- [Play Delmira’s walk](../../index.html#navaro/4) from 2 Market footway to the bank. The dry-weather M2 model follows 206 links over 1.23 km, about 16 minutes 40 seconds. Playback follows distance. The journey is illustrative.
+- From the [referral hospital](../../index.html#navaro/5), open the rainy-day access layer. The regional hour threshold comes from a different model than the walk.
+- In [North east](../../index.html#navaro/6), compare the four stages of the H3 housing exercise. In [South west](../../index.html#navaro/7), compare storeys with the number of flats.
+- In the [western hills](../../index.html#navaro/8), try to deliver something to **7 Customs Lane**. Two doors share that alternative name. Ask which current street the sender meant.
+
+For another address, search for **4 Finch Road, Navaro** and choose **See this block**. A city bookmark records the A4 door ID. The guide uses the selected base map and supports the same direct links on the single-file edition.
+
+Neighbourhood colours follow registered addresses. Only the commune and district views draw administrative outlines. The detailed city tile carries A4 footprints, lots, floors, roof forms, parks and access paths. Façade heights, windows, colours and trees illustrate the street. The browser draws raised buildings on the map without a 3D engine. The H3 exercise is separate from the resident totals.
 
 ## Reading the colours
 

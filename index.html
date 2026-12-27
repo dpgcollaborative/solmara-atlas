@@ -2462,6 +2462,339 @@ pre {
   }
 }
 
+.cityEntry {
+  width: 100%;
+  padding: 11px 12px;
+  margin: 14px 0 2px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 11px;
+  color: #fcf9eb;
+  font-size: 15px;
+  font-weight: 650;
+  background: linear-gradient(112deg, #10544f, #087769);
+}
+.cityEntry:hover {
+  background: #104b48;
+}
+.cityEntry small {
+  display: block;
+  color: #dbf4eb;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 450;
+  margin-top: 1px;
+}
+.capitalSky {
+  display: block;
+  width: calc(100% + 46px);
+  margin: 4px -23px 15px;
+}
+.cityGuide h1 {
+  font-size: 32px;
+  text-wrap: balance;
+}
+.cityGuide h3 {
+  margin: 12px 0 5px;
+}
+.cityGuide .cityFine {
+  font-size: 12.5px;
+  line-height: 1.47;
+  color: #516970;
+  margin: 8px 0;
+}
+.citySection,
+.shelterKey,
+.cityLegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.citySection {
+  margin: 12px 0 3px;
+  padding-right: 24px;
+}
+.citySection h3 {
+  margin: 0;
+}
+.citySection span,
+.cityLegend {
+  font-size: 12px;
+  color: #577177;
+}
+.cityArea {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  justify-content: flex-start;
+  padding: 6px 3px;
+  gap: 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 540;
+  border-bottom: 1px solid #e4e9e7;
+}
+.cityArea:last-of-type {
+  border-bottom: 0;
+}
+.cityArea strong {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cityArea i,
+.cityLegend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: none;
+}
+.cityArea svg {
+  width: 15px;
+  color: #6b8387;
+}
+.cityArea:hover {
+  background: #f1f7f5;
+}
+.cityLegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cityFacts {
+  display: flex;
+  margin: 14px 0 10px;
+  background: #edf5f1;
+  border-radius: 11px;
+  padding: 12px 0;
+}
+.cityFacts span {
+  flex: 1;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.24;
+  color: #465f61;
+  padding: 0 6px;
+}
+.cityFacts span + span {
+  border-left: 1px solid #c7dcd4;
+}
+.cityFacts b {
+  display: block;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.4px;
+  color: #104b48;
+  margin-bottom: 3px;
+}
+.cityBack {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 31px;
+  gap: 5px;
+  margin: -4px 0 6px -2px;
+  padding: 0 4px 0 0;
+}
+.cityBack svg {
+  width: 16px;
+}
+.cityEntry svg:first-child {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #ffcf80;
+}
+.cityEntry svg:last-child {
+  margin-left: auto;
+  width: 17px;
+}
+.cityGuide .line {
+  padding: 9px 3px;
+}
+.cityGuide .switch button {
+  min-width: 0;
+  padding: 5px;
+  gap: 5px;
+}
+.cityRate {
+  color: #174f4d;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid #d5e5de;
+  margin: 6px 0;
+}
+.cityRate div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cityRate div span {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.cityRate b {
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+.cityGuide .cityRate p {
+  font-size: 13px;
+  margin: 2px 0 0;
+  color: #253f48;
+  line-height: 1.45;
+}
+.cityRate small {
+  font-size: 12px;
+  color: #516970;
+  line-height: 1.4;
+}
+.walkControl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+}
+#walkPlay {
+  background: var(--green);
+  color: white;
+  min-width: 82px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  font-size: 13px;
+  gap: 5px;
+}
+#walkPlay svg {
+  width: 16px;
+}
+#walkScrub {
+  flex: 1;
+  min-width: 40px;
+  width: 40px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+#walkDistance {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--green);
+  min-width: 55px;
+  text-align: right;
+}
+.shelterKey {
+  font-size: 14px;
+  margin: 9px 2px;
+}
+.shelterKey strong {
+  color: #925016;
+}
+.cityLegend {
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 9px 0 12px;
+}
+.cityLegend i {
+  background: #c7662f;
+}
+.cityLegend span:nth-child(2) i {
+  background: #1674a9;
+}
+.cityLegend span:nth-child(3) i {
+  background: #5963a3;
+}
+body[data-city="true"] #foot {
+  gap: 6px;
+}
+body[data-city="true"] .progress {
+  gap: 4px;
+}
+body[data-city="true"] #next {
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+@media (max-width: 980px), (max-height: 840px) {
+  .cityArea {
+    min-height: 34px;
+  }
+  .cityGuide h1 {
+    font-size: 28px;
+  }
+  .cityGuide .top {
+    margin-bottom: 6px;
+  }
+  .cityGuide .cityFine {
+    font-size: 12px;
+  }
+  .cityFacts b {
+    font-size: 16px;
+  }
+  .cityFacts {
+    padding: 10px 0;
+    margin: 10px 0;
+  }
+  .capitalSky {
+    width: calc(100% + 40px);
+    margin: 3px -20px 11px;
+  }
+}
+@media (max-height: 715px), (max-width: 740px) {
+  .capitalSky {
+    display: none;
+  }
+  .cityGuide h1 {
+    font-size: 25px;
+  }
+  .cityGuide .top {
+    margin-bottom: 3px;
+  }
+  .cityBack {
+    min-height: 25px;
+    margin: -2px 0 4px -2px;
+  }
+  .cityFacts {
+    padding: 9px 0;
+  }
+  .cityArea {
+    min-height: 37px;
+  }
+  .cityEntry {
+    margin-top: 11px;
+  }
+  .citySection {
+    margin-top: 8px;
+  }
+  .cityGuide .line {
+    padding: 7px 3px;
+  }
+}
+@media (max-width: 369px), (max-height: 520px) and (orientation: landscape) {
+  body[data-city="true"] #foot {
+    padding: 8px 11px;
+  }
+  body[data-city="true"] .progress {
+    gap: 1px;
+  }
+  body[data-city="true"] #next {
+    gap: 4px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  body[data-city="true"] #back {
+    width: 32px;
+  }
+  .cityFacts b {
+    font-size: 15px;
+  }
+  .cityFacts span {
+    font-size: 11px;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -2568,9 +2901,9 @@ pre {
       </p>
       <h3>Which map should I use?</h3>
       <p>
-        Start here for the current country and these two stories. The G2 field atlas shows physical geography.
-        P2 uses the same geography for population and service planning. The original 2026.5 service map and
-        earlier simulations preserve their own dated assumptions.
+        Start here for the current country, the capital and the two personal stories. The G2 field atlas shows
+        physical geography. P2 uses the same geography for population and service planning. The original
+        2026.5 service map and earlier simulations preserve their own dated assumptions.
       </p>
       <h3>What the map knows</h3>
       <p id="edition"></p>
@@ -2578,6 +2911,14 @@ pre {
         The drawn shoreline and the 100 m ground model are illustrative. Aerial view combines modelled relief,
         illustrated ground cover and mapped roof colours. It contains no satellite photographs. Service points
         without a mapped door cannot establish a walk to an entrance.
+      </p>
+      <h3>Inside Navaro</h3>
+      <p>
+        The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
+        map uses registered H3 footprints, storeys and roof forms. Wall heights, windows, trees and the
+        skyline illustration are artistic details. The dry walk uses M2 baseline paths from the Tellen home to
+        the bank. It models one possible journey. The dated H3 shelter exercise keeps its temporary units
+        separate from registered homes.
       </p>
       <h3>Halvi · Journey costs K1</h3>
       <p>
@@ -2919,6 +3260,12 @@ function demoLinks(scope) {
   group("Explore the country", [
     ["#explore/1", "Solmara Maps", "Find a settlement, a service or a front door.", "compass"],
     [
+      "#navaro/1",
+      "Inside Navaro",
+      "Explore five neighbourhoods and trace a walk to work in the capital.",
+      "city",
+    ],
+    [
       "#explore/1?layer=older",
       "Age 65+",
       "Compare the share and number of older residents as you zoom in.",
@@ -3052,7 +3399,7 @@ function workshopLink(scope, story) {
 }
 
         const scope = "site";
-        const tileEdition = "e9592cea6de0dc3d";
+        const tileEdition = "05dff2da6d392aa0";
         function leaveForStories() {
           const destination = scope !== "portable" && legacyTarget(location.href);
           if (destination) location.replace(destination);
@@ -3128,11 +3475,26 @@ function storyState(url) {
   function choice(key, options) {
     return options.includes(q.get(key)) ? q.get(key) : options[0];
   }
-  const mode = ["nela", "halvi"].includes(raw) ? raw : "explore";
+  const mode = ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
+  if (mode === "navaro") {
+    for (const k of ["layer", "view", "measure", "retry", "check", "delay", "weather"]) q.delete(k);
+  } else {
+    q.delete("phase");
+    q.delete("buildings");
+  }
   const access = mode === "explore" && q.get("layer") === "access";
+  const step =
+    Math.max(
+      0,
+      Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0, (Number(num) || 1) - 1)
+    ) | 0;
   return {
     mode,
-    step: Math.max(0, Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : 0, (Number(num) || 1) - 1)) | 0,
+    step,
+    extent:
+      mode === "navaro" && step === 0 && !q.get("pick")
+        ? choice("extent", ["city", "commune", "district"])
+        : "city",
     base: choice("base", ["map", "terrain", "aerial"]),
     weather: choice("weather", access ? ["rain", "dry"] : ["dry", "rain"]),
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
@@ -3141,6 +3503,8 @@ function storyState(url) {
     measure: choice("measure", ["share", "people"]),
     view: choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
+    buildings: choice("buildings", ["raised", "flat"]),
+    phase: choice("phase", ["initial", "recovery", "closed", "baseline"]),
     pick: q.get("pick") || "",
   };
 }
@@ -3148,7 +3512,20 @@ function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
   if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
-  for (const key of ["weather", "base", "check", "retry", "layer", "measure", "view", "delay", "pick"]) {
+  for (const key of [
+    "weather",
+    "base",
+    "check",
+    "retry",
+    "layer",
+    "measure",
+    "view",
+    "delay",
+    "buildings",
+    "phase",
+    "extent",
+    "pick",
+  ]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }
   return "#" + s.mode + "/" + (s.step + 1) + (q.size ? "?" + q : "");
@@ -3194,6 +3571,80 @@ function serviceLabel(site) {
   const kind = site.kind.replaceAll("-", " ");
   if (status) return status + " " + kind + (site.door ? "" : " · settlement proxy");
   return kind + (site.service?.includes("outreach") ? " · visiting" : "");
+}
+
+// The guide follows places in the address register. Neighbourhood names
+// belong to doors, and do not define new administrative boundaries.
+const cityChapter = [
+  { title: "Navaro", stops: [], next: "Visit the port" },
+  { title: "Port centre", stops: ["myrtle", "office", "station", "bank"], next: "Civic quarter" },
+  { title: "Civic quarter", stops: ["registry", "identity", "welfare"], next: "Walk to work" },
+  { title: "Delmira’s walk", stops: ["home", "bank"], next: "Hospital" },
+  { title: "North west", stops: ["hospital", "university"], next: "North east" },
+  { title: "Old Falcon Avenue", stops: ["falcon"], next: "South west" },
+  { title: "South west", stops: ["coast", "moor"], next: "West hills" },
+  { title: "Western extension", stops: ["garden", "elm", "shop"], next: "City view" },
+];
+const neighbourhoods = [
+  ["Port centre", 1, "#b85026"],
+  ["North west", 4, "#237569"],
+  ["North east", 5, "#385f98"],
+  ["South west", 6, "#9c4865"],
+  ["Western extension", 7, "#7d641e"],
+];
+
+function shelterPhase(shelter, phase) {
+  // A pad can change use. In April, the emergency kit is replaced by a
+  // transitional shelter in place, or removed, following the H3 exercise.
+  const items = shelter.pads
+    .map(([first, next, ring]) => [
+      phase === "initial" ? first : phase === "recovery" ? next : "removed",
+      ring,
+    ])
+    .filter(([kind]) => kind !== "removed");
+  return {
+    date: shelter.phases[phase],
+    items,
+    shelters: items.filter(([kind]) => kind !== "wash" && kind !== "water").length,
+  };
+}
+
+// Fractions are distance along the plan, not elapsed minutes or observations.
+function routePoint(xy, fraction) {
+  if (fraction <= 0) return xy[0];
+  if (fraction >= 1) return xy.at(-1);
+  const sizes = xy.map(([x, y], i) => (i ? Math.hypot(x - xy[i - 1][0], y - xy[i - 1][1]) : 0));
+  let remaining = sizes.reduce((n, length) => n + length, 0) * fraction;
+  for (let i = 1; i < xy.length; i++) {
+    const len = sizes[i];
+    if (len && remaining <= len) return xy[i - 1].map((p, j) => p + ((xy[i][j] - p) * remaining) / len);
+    remaining -= len;
+  }
+  return xy.at(-1);
+}
+
+// A4 includes concave buildings and both winding directions. Orient each
+// exposed edge consistently in screen coordinates before painting facades.
+function facingWalls(points, [dx, dy]) {
+  const area = points.reduce((sum, [x, y], i) => {
+    const [u, v] = points[(i + 1) % points.length];
+    return sum + x * v - y * u;
+  }, 0);
+  const walls = [];
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i],
+      q = points[(i + 1) % points.length];
+    const [a, b] = area > 0 ? [p, q] : [q, p];
+    if ((b[0] - a[0]) * dy - (b[1] - a[1]) * dx > 0) walls.push([a, b]);
+  }
+  return walls;
+}
+
+// Reserve the rotated street label's envelope, including its halo.
+function labelExtent(w, h, angle) {
+  const c = Math.abs(Math.cos(angle)),
+    s = Math.abs(Math.sin(angle));
+  return [c * w + s * h, s * w + c * h];
 }
 
 // A level is relative to the space left by the panel. Street geometry has
@@ -3583,6 +4034,7 @@ function locationFrame(whole = false) {
       [278000, 8787000],
       [415000, 8914000],
     ]);
+  if (state.mode === "navaro") return cityFrame();
   if (selected) {
     if (selected.level === "district") {
       const home = locationFrame(true)[2];
@@ -4062,6 +4514,7 @@ function journey() {
   }
 }
 function storyPins() {
+  if (state.mode === "navaro") return cityPins();
   if (state.mode === "halvi") journey();
   else if (state.mode === "nela") {
     const chapter = [
@@ -4109,6 +4562,7 @@ function storyPins() {
     );
 }
 function labels() {
+  const region = cityRegion();
   const active = state.mode === "explore";
   const tint = night ? "#fffbe6" : "#223f42";
   if (active && theme !== "base") layerLabels();
@@ -4118,10 +4572,12 @@ function labels() {
       if (
         !onScreen([x, y]) ||
         p === selected ||
+        (region && p[region.level + "Id"] !== region.id) ||
+        (state.mode === "navaro" && p === navaro && (region || scale >= 0.013)) ||
         (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
       )
         continue;
-      if (scale < 0.008 && p.residents < 1500) continue;
+      if (!region && scale < 0.008 && p.residents < 1500) continue;
       if (scale > 0.46) continue;
       const city = p.residents >= 13000,
         major = p.residents >= 4500;
@@ -4135,7 +4591,8 @@ function labels() {
       hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
     }
   for (const { x, y, name, angle } of streets) {
-    if (!reserve(x, y, name.length * 6.3, 25)) continue;
+    const [w, h] = labelExtent(name.length * 6.3 + 6, 19, angle);
+    if (!reserve(x, y, w, h)) continue;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
@@ -4169,17 +4626,22 @@ function draw() {
   reservations = [];
   hits = [];
   markers = [];
+  blockTargets = [];
   streets = [];
   numbers = [];
   syncTheme();
   geography();
   const showing = new Set();
-  if (scale > streetScale)
+  const showCity = cityContext() && scale >= 0.013;
+  if (scale > streetScale || showCity)
     for (const p of atlas.places)
-      if (visible(p.bounds)) {
+      if (visible(p.bounds) && (scale > streetScale || p === navaro)) {
         showing.add(p.id);
-        if (localCache.has(p.id)) localLayer(localCache.get(p.id));
-        else if (!pending.has(p.id))
+        if (localCache.has(p.id)) {
+          const d = localCache.get(p.id);
+          if (p === navaro && showCity) cityBlocks(d);
+          else localLayer(d);
+        } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));
       }
   if (localCache.size > 12)
@@ -4202,18 +4664,21 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent = night
-    ? "Synthetic aerial · G2"
-    : state.base === "terrain"
-      ? "Modelled relief · 100 m · G2"
-      : small
-        ? "G2 / P2 · Fictional"
-        : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
+  $("#caption").textContent =
+    state.mode === "navaro"
+      ? cityCaption()
+      : night
+        ? "Synthetic aerial · G2"
+        : state.base === "terrain"
+          ? "Modelled relief · 100 m · G2"
+          : small
+            ? "G2 / P2 · Fictional"
+            : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
   document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }
 function hit(point) {
-  return bestHit(hits, point) || areaHit(point);
+  return bestHit(hits, point) || blockHit(point) || areaHit(point);
 }
 
 // The same zoom levels drive geography, its hit targets, and the panel key.
@@ -4338,6 +4803,19 @@ function focusGroup(index) {
 // Clip administrative joins and the occupied grid to the cartographic coast.
 // Inland water is drawn after this pass. Aggregate fills leave relief visible.
 function areaPaint() {
+  const capitalArea = cityRegion();
+  if (capitalArea) {
+    const outline = areaPaths.get(capitalArea.id);
+    ctx.save();
+    const outside = new Path2D(outline);
+    outside.rect(east - originX, originY - north, width / scale, height / scale);
+    ctx.fillStyle = night ? "#192d38a8" : "#fffef2ac";
+    ctx.fill(outside, "evenodd");
+    ctx.fillStyle = night ? "#00988627" : "#00a98c22";
+    ctx.fill(outline, "evenodd");
+    ctx.restore();
+    return;
+  }
   if (theme === "base") return;
   ctx.save();
   if (!regionalFill()) {
@@ -4628,13 +5106,17 @@ function pointerDetail(item, point) {
     item &&
     item.kind === "pick" &&
     (areas.get(item.value) || places.get(item.value) || stopPoints.get(item.value) || sites.get(item.value));
-  if (!point || theme === "base" || (!p && !expanding)) {
+  if (!point || (!item?.block && (theme === "base" || (!p && !expanding)))) {
     highlightArea("");
     return;
   }
   let title = "",
     line = "";
-  if (expanding) {
+  if (item.block) {
+    const { label, type, floors } = item.block;
+    title = label;
+    line = floors + (floors === 1 ? " storey" : " storeys") + " · " + type;
+  } else if (expanding) {
     const c = clusters[item.value];
     title = count(c.total) + " directory entries";
     line = "Zoom to " + c.members.length + " locations";
@@ -5036,7 +5518,1435 @@ function placeTheme(s) {
   return '<div class="themePanel">' + summary + detail + optionsForTheme() + keySlot() + "</div>";
 }
 
+const capital = bundle.capital;
+const navaro = places.get(capital.id);
+const cityStops = {
+  office: ["Companies Office", "file"],
+  myrtle: ["50 Old Myrtle Grove", "city"],
+  station: ["Bus station ATM", "bank"],
+  bank: ["National Bank", "bank"],
+  registry: ["Civil registration", "file"],
+  identity: ["National ID", "file"],
+  welfare: ["Social welfare", "people"],
+  home: ["2 Market footway", "home"],
+  school: ["Navaro Secondary", "school"],
+  university: ["Navaro University", "school"],
+  hospital: ["Referral Hospital", "hospital"],
+  falcon: ["19 Old Falcon Avenue", "home"],
+  coast: ["2 Kite Court", "city"],
+  moor: ["12 Moor Place", "city"],
+  garden: ["2 Garden Lane", "home"],
+  elm: ["2 Elm Lane", "home"],
+  shop: ["16 Nutmeg Drive", "market"],
+};
+const cityEntry = (door) =>
+  '<button class="cityEntry" ' +
+  (door ? 'data-door="' + esc(door) + '"' : 'data-mode="navaro"') +
+  ">" +
+  icon("city") +
+  (door
+    ? "<span>See this block<small>Inspect the building and its approach in Navaro</small></span>"
+    : "<span>Inside Navaro<small>Explore the capital’s five neighbourhoods</small></span>") +
+  icon("next") +
+  "</button>";
+let buildingVisit = null;
+function cityFacts(rows) {
+  return (
+    '<div class="cityFacts">' +
+    rows.map(([n, s]) => "<span><b>" + esc(n) + "</b>" + esc(s) + "</span>").join("") +
+    "</div>"
+  );
+}
+function cityLink(key, description) {
+  const [name, svg] = cityStops[key];
+  const a = capital.anchors[key];
+  return row(svg, esc(name), esc(description || a.label), 'data-door="' + a.id + '"');
+}
+function cityTitle() {
+  return '<button class="cityBack" data-city="0">' + icon("back") + "Navaro</button>";
+}
+function cityBlockToggle() {
+  return tabs("buildings", [
+    ["raised", "Raised roofs", "city"],
+    ["flat", "Street plan", "grid"],
+  ]);
+}
+function cityRegistration(extent) {
+  const { registered, under5 } = capital.registration[extent];
+  return (
+    '<div class="cityRate"><div><b>' +
+    percent(registered / under5) +
+    "</b><span>Birth registration under five</span></div><p>" +
+    count(registered) +
+    " of " +
+    count(under5) +
+    " children · " +
+    count(under5 - registered) +
+    " unregistered</p><small>" +
+    (extent === "city" ? "Estimated city share" : "Navaro " + extent + " total") +
+    " · P2, January 2026</small></div>"
+  );
+}
+function citySurroundings(extent) {
+  const district = extent === "district";
+  const record = capital.registration[extent];
+  const communes = levels.commune.filter((r) => r.parent === capital.registration.district.id);
+  const rows = bySize.filter((p) => p[district ? "districtId" : "communeId"] === record.id);
+  return (
+    "<h1>Navaro " +
+    extent +
+    "</h1><p>" +
+    (district
+      ? "The district includes Navaro commune and " +
+        count(communes.length - 1) +
+        " others with a further " +
+        count(record.people - capital.registration.commune.people) +
+        " residents."
+      : "The commune includes Navaro city and " +
+        count(rows.length - 1) +
+        " settlements with a further " +
+        count(record.people - navaro.residents) +
+        " residents.") +
+    "</p>" +
+    cityFacts([
+      [count(record.people), "residents"],
+      [record.places, "settlements"],
+      [percent(navaro.residents / record.people), "live in the city"],
+    ]) +
+    cityRegistration(extent) +
+    '<div class="citySection"><h3>Settlements</h3><span>Residents</span></div>' +
+    rows
+      .map(
+        (p) =>
+          '<button class="cityArea" ' +
+          (p === navaro ? 'data-city="0"' : 'data-pick="' + esc(p.id) + '"') +
+          ">" +
+          esc(p === navaro ? "Navaro city" : p.name) +
+          "<strong>" +
+          count(p.residents) +
+          "</strong>" +
+          icon("chevron") +
+          "</button>"
+      )
+      .join("")
+  );
+}
+function cityOverview() {
+  const scaleTabs = tabs("extent", [
+    ["city", "City"],
+    ["commune", "Commune"],
+    ["district", "District"],
+  ]);
+  if (state.extent !== "city") return citySkyline() + scaleTabs + citySurroundings(state.extent);
+  return (
+    citySkyline() +
+    scaleTabs +
+    "<h1>Navaro</h1><p>Solmara’s capital and main port. The city climbs west from the coast into the hills of Corvala.</p>" +
+    cityFacts([
+      [count(navaro.residents), "residents"],
+      [count(navaro.households), "households"],
+      [count(capital.areas.reduce((n, a) => n + a.doors, 0)), "doors"],
+    ]) +
+    cityRegistration("city") +
+    '<div class="citySection"><h3>Neighbourhoods</h3><span>Residents</span></div>' +
+    capital.areas
+      .map(({ name, people }, i) => {
+        const [, step, tone] = neighbourhoods[i];
+        return (
+          '<button class="cityArea" data-neighbourhood="' +
+          i +
+          '" data-city="' +
+          step +
+          '"><i style="background:' +
+          tone +
+          '"></i>' +
+          esc(name) +
+          "<strong>" +
+          count(people) +
+          "</strong>" +
+          icon("chevron") +
+          "</button>"
+        );
+      })
+      .join("") +
+    '<p class="cityFine">Colours follow registered entrances. These names describe neighbourhoods without drawing official boundaries.</p>' +
+    "<h3>Try a city story</h3>" +
+    row("walk", "Delmira’s walk to work", "Follow a route from home to the bank", 'data-city="3"') +
+    row("file", "Three public counters", "Find the right door in the civic quarter", 'data-city="2"') +
+    row("pin", "One name, two doors", "Resolve a street name in the western hills", 'data-city="7"')
+  );
+}
+function cityDoorPanel(v) {
+  const { name, door, area, profile, floors, material, roof, site, anchor } = v;
+  const a = capital.areas[area];
+  const unitInfo = anchor?.flats
+    ? fact(
+        "Address units",
+        [anchor.shops ? anchor.shops + " shop" : "", anchor.flats + " flats"].filter(Boolean).join(" · ")
+      )
+    : "";
+  const currently = site && sites.get(site);
+  return (
+    '<button class="cityBack" id="cityReturn">' +
+    icon("back") +
+    esc(cityChapter[state.step].title) +
+    "</button>" +
+    "<h1>" +
+    esc(name) +
+    "</h1><p>" +
+    esc(a.name) +
+    " · Navaro</p>" +
+    cityBlockToggle() +
+    cityFacts([
+      [floors, floors === 1 ? "storey" : "storeys"],
+      [profile[3], "built"],
+      [roof, "roof form"],
+    ]) +
+    fact("Building", esc(profile[1])) +
+    fact("Roof", esc(material)) +
+    unitInfo +
+    fact("Entrance", esc(door)) +
+    (currently
+      ? row(
+          "pin",
+          "Open service record",
+          currently.id + " · " + esc(currently.name),
+          'data-pick="' + currently.id + '"'
+        )
+      : "") +
+    (capital.claims.some((k) => capital.anchors[k].id === door)
+      ? note(
+          "Shared street name",
+          "This door also answers to " +
+            esc(capital.alias) +
+            ". Confirm the current street before making a delivery.",
+          true
+        )
+      : "") +
+    '<p class="cityFine">The footprint, floors and roof come from the register. Wall heights, windows and colours are illustrative. Select a neighbouring building to compare.</p>' +
+    row(
+      "compass",
+      "View in Explore",
+      "See the address on the country map",
+      'data-pick="' + capital.id + "." + v.index + '"'
+    )
+  );
+}
+function cityTour() {
+  const A = capital.anchors;
+  const [port, nw, ne, sw, west] = capital.areas;
+  switch (state.step) {
+    case 0:
+      return cityOverview();
+    case 1:
+      return (
+        "<h1>Port centre</h1><p>At 50 Old Myrtle Grove, one entrance serves " +
+        A.myrtle.flats +
+        " flats. The Companies Office is a short distance south on Port Avenue.</p>" +
+        cityFacts([
+          [count(port.people), "residents"],
+          [port.apartments, "apartment blocks"],
+          [port.offices, "offices"],
+        ]) +
+        cityLink("myrtle", A.myrtle.floors + " storeys · " + A.myrtle.flats + " flats") +
+        cityLink("office", "2 Port Avenue · " + A.office.floors + " storeys") +
+        cityLink("station", "Inside the concourse") +
+        cityLink("bank", "Solmara National Bank") +
+        '<p class="cityFine">Pick a building to see its roof and registered entrance. The coastline is modelled. No ferry terminal is mapped here.</p>'
+      );
+    case 2:
+      return (
+        "<h1>Civic quarter</h1><p>Registering a birth, getting an ID and asking about benefits take you to three different counters. Which door would you send someone to?</p>" +
+        cityLink("registry", "Civil Registration Office · Port centre") +
+        cityLink("identity", "National ID Centre · North west") +
+        cityLink("welfare", "District Social Welfare Office · North west") +
+        row(
+          "people",
+          "Birth registration in the commune",
+          count(capital.registration.commune.registered) +
+            " of " +
+            count(capital.registration.commune.under5) +
+            " children under five registered",
+          "data-show-commune"
+        ) +
+        '<p class="cityFine">This count covers children who live in the commune. They may have been registered at any office.</p>'
+      );
+    case 3: {
+      const t = capital.walk,
+        secs = Math.round(t.seconds);
+      return (
+        "<h1>Delmira’s walk</h1><p>Delmira Tellen lives in North west and works at the bank in Port centre. Follow one possible walk between her two doors.</p>" +
+        cityFacts([
+          [(t.metres / 1000).toFixed(2) + " km", "on foot"],
+          [Math.floor(secs / 60) + " min " + (secs % 60) + " s", "dry weather"],
+        ]) +
+        '<div class="walkControl"><button id="walkPlay" aria-label="Play route">' +
+        icon("play") +
+        '<span>Play</span></button><input id="walkScrub" type="range" min="0" max="100" step="1" value="' +
+        Math.round(100 * walkProgress) +
+        '" aria-label="Distance along the walk"><output id="walkDistance" for="walkScrub">' +
+        km(walkProgress * t.metres) +
+        "</output></div>" +
+        cityLink("home", "Start in North west") +
+        cityLink("bank", "Finish in Port centre") +
+        '<p class="cityFine">M2 models this walk along paths, streets and a bridge. The time is an estimate, and playback follows distance. We have no record of her actual trip.</p>'
+      );
+    }
+    case 4:
+      return (
+        "<h1>North west</h1><p>The largest neighbourhood has " +
+        count(nw.people) +
+        " residents. The national referral hospital sits on the Island Road approach, east of the university.</p>" +
+        cityLink("hospital", "Navaro National Referral Hospital") +
+        cityLink("university", "Higher education") +
+        '<h3>Within an hour of a hospital stop</h3><p class="cityFine">All Navaro residents · P2 model</p>' +
+        fact("Dry day", count(navaro.dry)) +
+        fact("Rainy day", count(navaro.rain)) +
+        row(
+          "clock",
+          "Explore hospital access",
+          "Compare all hospital stops in rain",
+          'data-city-access="rain"'
+        ) +
+        '<p class="cityFine">The nearest stop may serve a different hospital. Two city hospitals use a single proxy for the last part of the trip.</p>'
+      );
+    case 5: {
+      const f = shelterPhase(capital.shelter, state.phase);
+      return (
+        "<h1>Old Falcon Avenue</h1><p>North east is home to " +
+        count(ne.people) +
+        " people. In this housing exercise, a temporary site opens beside the permanent homes.</p>" +
+        '<div class="cityPhases">' +
+        tabs("phase", [
+          ["baseline", "Jan"],
+          ["initial", "Feb"],
+          ["recovery", "Apr"],
+          ["closed", "Oct"],
+        ]) +
+        "</div>" +
+        '<div class="shelterKey"><b>' +
+        f.date +
+        "</b><strong>" +
+        f.shelters +
+        " shelters</strong></div>" +
+        (f.shelters
+          ? '<div class="cityLegend"><span><i></i>' +
+            (state.phase === "initial" ? "Tent or tarp" : "Transitional shelter") +
+            "</span><span><i></i>Water</span><span><i></i>Wash</span></div>" +
+            (state.phase === "recovery"
+              ? '<p class="cityFine">Timber frames with sheet-metal roofs replace six emergency shelters. The other pads have been cleared.</p>'
+              : "")
+          : '<p class="cityFine">' +
+            (state.phase === "baseline"
+              ? "The site is open ground before the storm."
+              : "The site has closed. The dashed line marks its former extent.") +
+            "</p>") +
+        cityLink("falcon", "Permanent entrance beside the site") +
+        '<p class="cityFine">Changing the date affects the training site only. Temporary units have no permanent addresses or assigned residents.</p>'
+      );
+    }
+    case 6:
+      return (
+        "<h1>South west</h1><p>The coast curves around a neighbourhood of " +
+        count(sw.people) +
+        " people. Compare two apartment blocks near the shore.</p>" +
+        cityLink("coast", A.coast.flats + " flats · " + A.coast.floors + " storeys") +
+        cityLink("moor", A.moor.flats + " flats · " + A.moor.floors + " storeys") +
+        note(
+          "More floors, fewer flats",
+          "The shorter block at Kite Court has " +
+            (A.coast.flats - A.moor.flats) +
+            " more flats than the taller one on Moor Place. Roof height alone tells you little about how many homes share an entrance."
+        )
+      );
+    case 7:
+      return (
+        "<h1>Western extension</h1><p>In the hills, " +
+        count(west.people) +
+        " people share a network of small streets. Two different doors have the same alternative address.</p>" +
+        "<h3>" +
+        esc(capital.alias) +
+        "</h3>" +
+        capital.claims
+          .map((key, i) => cityLink(key, String.fromCharCode(65 + i) + " · " + A[key].id))
+          .join("") +
+        note(
+          "Which door?",
+          "Both match. Ask for the current street or an entrance ID before choosing a destination.",
+          true
+        ) +
+        "<h3>A shop with homes above</h3>" +
+        cityLink("shop", A.shop.floors + " storeys · 1 shop and " + A.shop.flats + " flats")
+      );
+  }
+}
+function cityPanel() {
+  const top =
+    state.step || buildingVisit
+      ? "Navaro · City guide"
+      : state.extent === "city"
+        ? "Corvala · Capital city"
+        : "Corvala · Navaro " + state.extent;
+  return (
+    '<div class="cityGuide" data-city-page="' +
+    (state.step + 1) +
+    '">' +
+    topLine(top) +
+    (buildingVisit ? cityDoorPanel(buildingVisit) : (state.step ? cityTitle() : "") + cityTour()) +
+    "</div>"
+  );
+}
+
+// A building selection belongs to its chapter. Keep that context when
+// zooming to a door, even when the ordinary Explore links use local indexes.
+async function visitBuilding(id, instant = false) {
+  const seq = ++selectionNumber;
+  let d;
+  try {
+    d = await details(capital.id);
+  } catch (error) {
+    if (seq === selectionNumber) {
+      toast("City detail unavailable. " + error.message);
+      state.pick = "";
+      buildingVisit = null;
+      render(true, instant);
+    }
+    return;
+  }
+  if (seq !== selectionNumber) return;
+  if (state.mode !== "navaro") state = { ...storyState("#navaro/1"), base: state.base };
+  state.extent = "city";
+  const index = d.doors.findIndex((r) => r[4] === id);
+  if (index < 0) {
+    state.pick = "";
+    buildingVisit = null;
+    toast("This entrance is unavailable in Navaro.");
+  } else {
+    const door = d.doors[index],
+      b = door[1],
+      [, , floors, material, , roof] = d.buildings[b];
+    const profile = d.fabric.profiles[b];
+    buildingVisit = {
+      index,
+      door: id,
+      b,
+      name: door[0],
+      xy: entrance(d, door),
+      area: profile[0],
+      profile,
+      floors,
+      roof,
+      material,
+      site: door[3],
+      anchor: Object.values(capital.anchors).find((a) => a.id === id),
+    };
+    state.pick = id;
+  }
+  selected = null;
+  collapsed = false;
+  stopWalk(true);
+  render(true, instant);
+}
+let walkProgress = 0,
+  walkFrame = 0;
+function walkControls() {
+  const button = $("#walkPlay");
+  if (!button) return;
+  const play = walkFrame ? "Pause" : walkProgress >= 1 ? "Replay" : "Play";
+  button.innerHTML =
+    icon(walkFrame ? "pause" : walkProgress >= 1 ? "replay" : "play") + "<span>" + play + "</span>";
+  button.setAttribute("aria-label", play + " route");
+}
+function scrubWalk(fraction) {
+  walkProgress = fraction;
+  const input = $("#walkScrub");
+  if (input) {
+    input.value = Math.round(fraction * 100);
+    const distance = km(capital.walk.metres * fraction);
+    input.setAttribute("aria-valuetext", distance);
+    $("#walkDistance").textContent = distance;
+  }
+  drawSoon();
+}
+function stopWalk(reset = false) {
+  cancelAnimationFrame(walkFrame);
+  walkFrame = 0;
+  if (reset) walkProgress = 0;
+  walkControls();
+}
+function playWalk() {
+  if (walkFrame) return stopWalk();
+  if (walkProgress >= 1) scrubWalk(0);
+  const from = performance.now() - walkProgress * 14500;
+  function tick(now) {
+    scrubWalk(clamp((now - from) / 14500, 0, 1));
+    if (walkProgress >= 1) return stopWalk();
+    walkFrame = requestAnimationFrame(tick);
+  }
+  walkFrame = requestAnimationFrame(tick);
+  walkControls();
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "walkScrub") return;
+  stopWalk();
+  scrubWalk(+e.target.value / 100);
+  walkControls();
+});
+
+// A small editorial illustration for the guide. The map uses only the
+// surveyed-style model geometry, never these silhouettes or the drawn crane.
+function citySkyline() {
+  function facade(x, y, w, h, tone, roof, dark, storeys) {
+    let windows = "";
+    const columns = Math.max(2, Math.floor(w / 6));
+    for (let i = 0; i < storeys; i++)
+      for (let j = 0; j < columns; j++) {
+        const left = x + 1.6 + (j * (w - 2)) / columns;
+        windows +=
+          '<rect x="' +
+          left +
+          '" y="' +
+          (y + 2 + (i * h) / storeys) +
+          '" width="' +
+          (w / columns) * 0.52 +
+          '" height="' +
+          Math.max(1.3, (h / storeys) * 0.45) +
+          '" rx=".35" fill="' +
+          ((i + j) % 5 ? dark : "#fcdb89") +
+          '"/>';
+      }
+    return (
+      '<path fill="' +
+      tone +
+      '" d="M' +
+      x +
+      " " +
+      y +
+      "h" +
+      w +
+      "v" +
+      h +
+      "h-" +
+      w +
+      'Z"/><path fill="' +
+      roof +
+      '" d="M' +
+      (x - 1.6) +
+      " " +
+      y +
+      "l1 -2h" +
+      (w + 2) +
+      'v2Z"/><path opacity=".2" fill="#403f3c" d="M' +
+      (x + w * 0.75) +
+      " " +
+      y +
+      "h" +
+      w * 0.25 +
+      "v" +
+      h +
+      "h-" +
+      w * 0.25 +
+      'Z"/>' +
+      windows
+    );
+  }
+  const buildings = [
+    [2, 51, 13, 28, 4],
+    [12, 47, 19, 32, 5],
+    [29, 55, 18, 24, 4],
+    [43, 61, 24, 18, 3],
+    [61, 54, 18, 27, 4],
+    [74, 47, 23, 35, 5],
+    [94, 61, 20, 20, 3],
+    [112, 33, 23, 48, 7],
+    [135, 49, 22, 32, 5],
+    [155, 42, 18, 41, 6],
+    [171, 56, 28, 27, 4],
+    [191, 31, 20, 51, 7],
+    [209, 48, 26, 34, 5],
+    [234, 60, 25, 22, 3],
+    [256, 66, 34, 16, 2],
+  ];
+  const palette = ["#f7dda4", "#db8761", "#f2c276", "#f4e3bf", "#86b6a8"];
+  const detail = buildings
+    .map(([x, y, w, h, n], i) =>
+      facade(x, y, w, h, palette[i % 5], i % 3 ? "#9c5541" : "#3f7070", "#37555b", n)
+    )
+    .join("");
+  return `<svg class="capitalSky" viewBox="0 0 364 107" aria-hidden="true">
+  <defs><linearGradient id="navaroSky" x2="0" y2="1"><stop stop-color="#98d2d7"/><stop offset="1" stop-color="#fff3cd"/></linearGradient></defs>
+  <rect width="364" height="107" fill="url(#navaroSky)"/>
+  <circle cx="266" cy="31" r="20" fill="#ffe4a3"/>
+  <path fill="#fffdf3" opacity=".77" d="M0 21h89q-6-4-12-3-7-11-18-3-9-3-14 3H0M228 28h53q-10-4-15-2-10-6-13 0Z"/>
+  <path fill="#6ba6a2" d="M0 9L40 31 64 25 86 36 102 32 155 43 202 39 230 51 252 46 307 64 364 53V88H0Z"/>
+  <path fill="#3c8582" d="M0 33l20-4 38 18 42-5 40 14 29-8 71 20 85-1 39-2v18H0Z"/>
+  <path fill="#1d7780" d="M0 70H364V107H0Z"/>
+  <path fill="#35716d" d="M0 50l38-10 50 22 44-14 62 30H0Z"/>
+  <path d="M270 79H349M286 80V52l18-6 28-8M304 78V31l-15 17 45-5M288 78l16-25 16 26M328 43v18" stroke="#374e52" fill="none" stroke-width="1.6"/>
+  <path fill="#35525a" d="M300 49h10v6h-10zm-13 7h6v5h-6zM0 79H348V85H0Z"/>
+  ${detail}
+  <g fill="#205251"><path d="M0 60q15-9 24 6 8-8 14 3 6-14 17-11 13-1 13 12 13-6 17 6l30 1v6H0ZM103 79q-4-11 7-11 8 0 7 11 15-6 15 2h-29ZM155 83q-2-16 13-14 7-6 12 3 8-6 15 7v4ZM230 83q-1-8 8-9 15-2 14 9z"/></g>
+  <path fill="#ecbd6c" d="M290 72h17v6h-17zm33 0h12v6h-12z"/><path fill="#c36b4c" d="M307 71h16v7h-16zm-8-7h14v6h-14z"/>
+  <path d="M63 87H265m-229 4h71m71 1h38m-117 4h31m35-6h7m97 4h37m26-3h30m-119 9h49m-80 3h16" fill="none" stroke="#aed5bd" stroke-width="1.4"/>
+  <path d="M280 88h38l-8 6h-26z" fill="#1a3e4b"/><path d="M288 88v-6h11l3 6" fill="#f3e7c9"/>
+  <path d="M0 78q34 4 41 16t56 13H0Z" fill="#194b46"/>
+  <g stroke="#1c4a43" fill="none"><path d="M25 105Q29 88 20 67" stroke-width="3"/><path d="M21 68q-7-10-16-3 10-1 15 4-6-1-10 9 10-1 11-8 5-4 15 0-5-8-13-5 1-7 6-10-9 1-9 11-4-10-12-11 3 6 13 13Z" fill="#1c4a43"/></g>
+  <path stroke="#3b6467" fill="none" d="M217 18q3-1 5 2 2-3 5-2m4-6q2 0 4 2 1-2 4-2m-30 12q2 0 3 2 2-2 4-2"/>
+  </svg>`;
+}
+
+// The camera uses address bounds, not the longer country roads in the tile.
+// Bounding paths are in the same east/north metres as the base map.
+function cityFrame() {
+  const region = cityRegion();
+  if (region) {
+    const [l, b, r, t] = region.bounds;
+    const m = Math.max(r - l, t - b) * 0.065;
+    return target([
+      [l - m, b - m],
+      [r + m, t + m],
+    ]);
+  }
+  if (buildingVisit) {
+    const d = localCache.get(capital.id);
+    const ring = d?.buildings[buildingVisit.b][0];
+    const xy = ring ? cityMetres(d, ring) : [buildingVisit.xy];
+    xy.push(buildingVisit.xy);
+    const [l, b, r, t] = boundsOf(xy);
+    return target(
+      [
+        [l - 7, b - 9],
+        [r + 8, t + buildingVisit.floors * 2.7 + 6],
+      ],
+      small ? 68 : 104,
+      -9.6,
+      4.2
+    );
+  }
+  const a = capital.anchors,
+    points = (...keys) => keys.map((k) => a[k].xy);
+  const buffer = (xy, m, minimum) => {
+    const [l, b, r, t] = boundsOf(xy);
+    return target(
+      [
+        [l - m, b - m],
+        [r + m, t + m],
+      ],
+      minimum
+    );
+  };
+  switch (state.step) {
+    case 1:
+      return buffer(points("station", "myrtle", "office", "bank"), small ? 45 : 62, 465);
+    case 2:
+      return buffer(points("registry", "identity", "welfare"), small ? 42 : 70, 530);
+    case 3:
+      return buffer(capital.walk.xy, small ? 57 : 94, 920);
+    case 4:
+      return buffer(points("hospital", "university"), small ? 118 : 160, 1640);
+    case 5:
+      return buffer(cityPairs(capital.shelter.outline), small ? 9 : 17, small ? 95 : 138);
+    case 6:
+      return buffer(points("coast", "moor"), small ? 21 : 40, 250);
+    case 7:
+      return buffer(points("garden", "elm"), small ? 21 : 45, 240);
+    default: {
+      const [l, b, r, t] = capital.bounds;
+      return target([
+        [l - 285, b - 280],
+        [r + 310, t + 240],
+      ]);
+    }
+  }
+}
+function cityPairs(flat) {
+  const points = [];
+  for (let i = 0; i < flat.length; i += 2) points.push([flat[i], flat[i + 1]]);
+  return points;
+}
+function cityMetres(d, flat) {
+  return cityPairs(flat).map(([x, y]) => [d.origin[0] + x / 100, d.origin[1] + y / 100]);
+}
+function cityClose() {
+  return state.mode === "navaro" && (state.step || buildingVisit);
+}
+function cityContext() {
+  return (
+    state.mode === "navaro" || (state.mode === "explore" && state.layer === "places" && selected === navaro)
+  );
+}
+
+function cityRoute() {
+  const walk = capital.walk;
+  const route = path(walk.xy);
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  ink(route, "#13423970", 10);
+  ink(route, "#fffdf5", 8);
+  ink(route, "#056e69", 5);
+  ctx.restore();
+  // Arrows on the route show the direction even before starting playback.
+  const length = walk.metres * scale;
+  const spacing = Math.max(0.028, 79 / length);
+  for (let f = spacing; f < 0.995; f += spacing) {
+    const [x, y] = pixel(routePoint(walk.xy, f));
+    if (!onScreen([x, y])) continue;
+    const [u, v] = pixel(routePoint(walk.xy, Math.min(f + 6 / length, 1)));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(v - y, u - x));
+    ctx.beginPath();
+    ctx.moveTo(-2, -3);
+    ctx.lineTo(1, 0);
+    ctx.lineTo(-2, 3);
+    ctx.strokeStyle = "#fffbe4";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (walkProgress > 0 && walkProgress < 1) {
+    const [x, y] = pixel(routePoint(walk.xy, walkProgress));
+    circle(x, y, 14, "#d2672344");
+    circle(x, y, 8, "#cb541a", "#fffefa", 3);
+  }
+}
+
+function cityShelter() {
+  const s = capital.shelter;
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  const edge = path(cityPairs(s.outline));
+  edge.closePath();
+  paint(edge, "#fff8dd8a");
+  ink(edge, "#8a6537", 1.6, [5, 3]);
+  const { items } = shelterPhase(s, state.phase);
+  if (items.length) ink(path(cityPairs(s.path)), "#f7f2de", Math.max(1.3, 1.1 * scale));
+  for (const [kind, flat] of items) {
+    const points = cityPairs(flat);
+    const pad = path(points);
+    pad.closePath();
+    const tone = kind === "water" ? "#1674a9" : kind === "wash" ? "#5963a3" : "#c7662f";
+    paint(pad, kind === "core" ? "#738b8e" : tone);
+    ink(pad, kind === "core" ? tone : "#fffdf4", kind === "core" ? 2.4 : 1.5);
+    ctx.beginPath();
+    if (kind === "core" || kind === "tent" || kind === "tarp") {
+      const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+      const m = mid(points[0], points[1]),
+        n = mid(points[2], points[3]);
+      paint(
+        path([m, points[1], points[2], n]),
+        kind === "core" ? "#adbebc" : kind === "tent" ? "#f4bd6f" : "#ec8e49"
+      );
+      ink(path([m, n]), "#fce7bf", 1.15);
+    }
+  }
+  ctx.restore();
+}
+
+// Collision boxes, pointer hits and keyboard targets stay on the same centre.
+function cityLabel(point, text, sub, tone, kind, value, prefer = [0, 0], priority = false) {
+  const [x, y] = pixel(point);
+  if (!onScreen([x, y], -3)) return;
+  const [left, top, right, bottom] = range();
+  const tiny = small || width < 960;
+  const desktop = !tiny;
+  const font = tiny ? 11.5 : 14;
+  ctx.save();
+  ctx.font = "650 " + font + "px Arial";
+  const w = Math.ceil(ctx.measureText(text).width) + (tiny ? 23 : 32);
+  const h = sub && desktop ? 47 : tiny ? 26 : 33;
+  const pad = tiny ? 4 : 9;
+  const l = left - (small ? 14 : 22),
+    r = right + (small ? -7 : 12),
+    t = top - (small ? 8 : 28),
+    b = bottom + (small ? 14 : 10);
+  // A label can move around its dot, but cannot cross the panel or run off screen.
+  const fallback = [
+    [0, -1],
+    [0, 1],
+    [1, 0],
+    [-1, 0],
+  ];
+  if (!priority && (x < l || x > r + 22 || y < t - 5 || y > b + 9)) {
+    ctx.restore();
+    return;
+  }
+  const put = ([dx, dy]) => {
+    const u = clamp(x + dx * (w * 0.5 + pad + 4), l + w * 0.5, r - w * 0.5);
+    const v = clamp(y + dy * (h * 0.5 + pad + 4), t + h * 0.5, b - h * 0.5);
+    // Do not clamp a pin's label back over its own dot on a narrow phone.
+    if (kind === "door" && Math.abs(x - u) < w * 0.5 + 6 && Math.abs(y - v) < h * 0.5 + 6) return false;
+    if (w > r - l || h > b - t || Math.hypot(u - x, v - y) > w / 2 + 57 || !reserve(u, v, w, h)) return false;
+    const tx = u - w / 2,
+      ty = v - h / 2,
+      offset = Math.hypot(u - x, v - y);
+    ctx.save();
+    if (offset > h * 0.55) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(u, v);
+      ctx.strokeStyle = "#fffef9";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.strokeStyle = tone;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    ctx.shadowColor = "#102d3540";
+    ctx.shadowOffsetY = 3;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, w, h, h > 35 ? 11 : 8);
+    ctx.fillStyle = "#fffffcf7";
+    ctx.fill();
+    ctx.restore();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#15333d";
+    ctx.fillText(text, tx + (tiny ? 15 : 21), v + (sub && desktop ? -7 : 0.6));
+    if (sub && desktop) {
+      ctx.fillStyle = "#4a646c";
+      ctx.font = "500 11.5px Arial";
+      ctx.fillText(sub, tx + 21, v + 9, w - 25);
+    }
+    circle(tx + (tiny ? 7 : 10.5), v, tiny ? 3 : 4, tone);
+    hits.push({ x: u, y: v, w: w / 2, h: h / 2, kind, value });
+    markers.push(
+      '<button aria-label="' +
+        esc(text + (sub ? " · " + sub : "")) +
+        '" data-' +
+        kind +
+        '="' +
+        esc(value) +
+        '" style="left:' +
+        Math.round(tx) +
+        "px;top:" +
+        Math.round(ty) +
+        "px;width:" +
+        w +
+        "px;height:" +
+        h +
+        'px"></button>'
+    );
+    return true;
+  };
+  const ok = [prefer, ...fallback].some(put);
+  if (kind === "door" || !ok) {
+    if (reserve(x, y, 9, 9, priority)) {
+      circle(x, y, tiny ? 4.6 : 6, tone, "#fffdf3", 2);
+      hits.push({ x, y, w: 10, h: 10, kind, value });
+    }
+  }
+  ctx.restore();
+}
+
+function cityRegion() {
+  if (state.mode !== "navaro" || state.extent === "city" || state.step || buildingVisit) return null;
+  return areas.get(capital.registration[state.extent].id);
+}
+function cityBoundary(region) {
+  const edge = areaPaths.get(region.id);
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  if (region.level === "district") {
+    for (const c of levels.commune)
+      if (c.parent === region.id) ink(areaPaths.get(c.id), night ? "#dcebd4b0" : "#16565590", 1.3, [5, 4]);
+  }
+  ink(edge, "#fffdf3", 5);
+  ink(edge, night ? "#00615d" : "#007566", 2.4);
+  ctx.restore();
+  cityLabel(navaro.xy, "Navaro city", count(navaro.residents), "#006c62", "city", 0, [0, 0], true);
+}
+function cityPins() {
+  const region = cityRegion();
+  if (region) return cityBoundary(region);
+  if (scale < 0.013) return;
+  // A short phone can fit the full walk below the usual street scale.
+  if (!cityClose() || scale < Math.min(0.163, 2 ** cityFrame()[2] * 0.76)) {
+    const offsets =
+      small && width < 445
+        ? [
+            [0.62, 0.12],
+            [-0.65, -0.95],
+            [0.42, -0.95],
+            [-0.18, 0.54],
+            [-0.38, 0.05],
+          ]
+        : null;
+    for (const i of [0, 1, 2, 3, 4]) {
+      const a = capital.areas[i];
+      const [, step, tone] = neighbourhoods[i];
+      cityLabel(a.xy, a.name, count(a.people), tone, "city", step, offsets?.[i] || [0, 0]);
+    }
+    return;
+  }
+  if (buildingVisit) {
+    cityLabel(buildingVisit.xy, "Entrance", "", "#9d4418", "door", buildingVisit.door, [0, 1], true);
+    return;
+  }
+  if (state.step === 3) cityRoute();
+  const a = capital.anchors;
+  for (const [i, key] of cityChapter[state.step].stops.entries()) {
+    if (state.step === 5) continue;
+    const d = a[key];
+    const direction = {
+      office: [-1, 0],
+      myrtle: [1, 0],
+      station: [-1, 0],
+      bank: state.step === 3 ? [1, 0] : [-1, 0],
+      identity: [0, -1],
+      home: [-1, 0],
+      hospital: [1, 0],
+      university: [-1, 0],
+      coast: [1, 0],
+      moor: [1, 0],
+      garden: [-1, 0],
+      elm: [1, 0],
+    };
+    const sub =
+      key === "myrtle" || key === "coast" || key === "moor"
+        ? d.flats + " flats"
+        : state.step === 7 && capital.claims.includes(key)
+          ? "Door " + String.fromCharCode(65 + i)
+          : "";
+    cityLabel(
+      d.xy,
+      (small &&
+        {
+          home: "Home",
+          bank: "Bank",
+          hospital: "Referral hospital",
+          university: "University",
+          myrtle: "50 Old Myrtle Grove",
+        }[key]) ||
+        cityStops[key][0],
+      sub,
+      i === 0 ? "#a84e1d" : "#04685e",
+      "door",
+      d.id,
+      direction[key] || [0, 1],
+      i === 0
+    );
+  }
+}
+
+// Cache geometry by the lifetime of the loaded settlement tile. Ranges,
+// bins and eaves use metres so zooming does not build another city model.
+const cityGeometry = new WeakMap();
+let blockTargets = [];
+function cityCaption() {
+  if (cityRegion())
+    return (
+      (small ? "Navaro " : night ? "Illustrated aerial · Navaro " : "Navaro ") +
+      state.extent +
+      " · G2 / P2 · Fictional"
+    );
+  if (small)
+    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
+  return (
+    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
+    (state.step === 3
+      ? " · M2 walk"
+      : state.step === 5
+        ? " · H3 shelter exercise"
+        : scale > 0.62 && state.buildings === "raised"
+          ? " · Illustrative heights"
+          : " · A4 / H3") +
+    " · Fictional"
+  );
+}
+function cacheCity(d) {
+  const roads = new Map(),
+    greens = new Path2D(),
+    smallRoofs = capital.areas.map(() => new Path2D());
+  const cells = new Map();
+  const doors = new Map(d.doors.map((v, index) => [v[1], { v, index }]));
+  for (const area of d.fabric.parks) {
+    const p = path(cityPairs(area));
+    p.closePath();
+    greens.addPath(p);
+  }
+  for (const [kind, , flat] of d.lines) {
+    const type = kind === "road" || kind === "lane" ? kind : "path";
+    if (!roads.has(type)) roads.set(type, new Path2D());
+    roads.get(type).addPath(path(cityMetres(d, flat)));
+  }
+  for (const [i, [ring]] of d.buildings.entries()) {
+    const points = cityMetres(d, ring);
+    const [l, b, r, t] = boundsOf(points);
+    const x = (l + r) / 2,
+      y = (b + t) / 2;
+    const k = Math.floor(x / 220) + "," + Math.floor(y / 220);
+    if (!cells.has(k)) cells.set(k, []);
+    const z = d.fabric.profiles[i][0];
+    const door = doors.get(i)?.v,
+      doorIndex = doors.get(i)?.index;
+    cells.get(k).push({ i, x, y, door, doorIndex });
+    if (z < 0) continue;
+    const p = smallRoofs[z];
+    p.moveTo(points[0][0] - originX, originY - points[0][1]);
+    for (let j = 1; j < points.length; j++) p.lineTo(points[j][0] - originX, originY - points[j][1]);
+    p.closePath();
+  }
+  const geo = { roads, greens, smallRoofs, cells };
+  cityGeometry.set(d, geo);
+  return geo;
+}
+function cityGround(d, geo, distant) {
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  paint(geo.greens, night ? "#365f41" : "#92c289");
+  ink(geo.greens, night ? "#708966" : "#73a775", 0.8);
+  const roadTypes = scale < 0.21 ? ["lane", "road"] : ["path", "lane", "road"];
+  for (const layer of ["edge", "paving", "centre"]) {
+    for (const kind of roadTypes) {
+      const road = geo.roads.get(kind);
+      if (!road) continue;
+      const arterial = kind === "road",
+        minor = kind === "path";
+      const w = arterial ? 7.2 : minor ? 1.6 : 4.2;
+      if (layer === "edge") {
+        if (scale < 0.15 && !arterial) continue;
+        ink(
+          road,
+          night ? "#554e3e" : "#beb89f",
+          Math.max(arterial ? 2.75 : 1, scale * (w + (minor ? 0.4 : 1.75))) + 0.9
+        );
+      } else if (layer === "paving") {
+        const c = night
+          ? arterial
+            ? "#bba991"
+            : "#b9b29e"
+          : arterial
+            ? "#ffdea2"
+            : minor
+              ? "#f7ecce"
+              : "#fffef7";
+        if (scale > 1 && !minor) ink(road, night ? "#dac8a8" : "#fbf5df", scale * (w + 1.55));
+        ink(road, c, Math.max(arterial ? 1.55 : distant ? 0.52 : 1, scale * w));
+      } else if (arterial && scale > 1.3)
+        ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
+    }
+  }
+  if (distant) {
+    for (const [i, p] of geo.smallRoofs.entries()) {
+      const tone = cityRegion() ? "#18726b" : neighbourhoods[i][2];
+      if (state.mode === "navaro" && !cityClose()) {
+        ink(p, tone + "48", clamp(scale * 7, 0.38, 1.3));
+        paint(p, tone);
+      } else paint(p, night ? "#d6c1a8" : "#ac896c");
+    }
+  }
+  ctx.restore();
+  if (scale < 0.38) return;
+  // Only one legible street label per name, biased toward the visible centre.
+  const [left, top, right, bottom] = range();
+  const names = new Map();
+  const [ox, oy] = pixel(d.origin),
+    u = scale / 100;
+  for (const [kind, name, line] of d.lines) {
+    if (!name || !["road", "lane"].includes(kind)) continue;
+    for (let j = 2; j < line.length; j += 2) {
+      const dx = u * (line[j] - line[j - 2]),
+        dy = u * (line[j - 1] - line[j + 1]);
+      const len = Math.hypot(dx, dy);
+      if (len < Math.max(51, 5.6 * name.length)) continue;
+      const x = ox + u * line[j] - dx / 2,
+        y = oy - u * line[j + 1] - dy / 2;
+      if (x < left - 10 || x > right + 16 || y < top - 22 || y > bottom + 32) continue;
+      const score =
+        Math.min(len, 300) - Math.hypot(x - (left + right) * 0.5, y - (top + bottom) * 0.5) * 0.24;
+      if (!names.has(name) || names.get(name).score < score)
+        names.set(name, { x, y, name, angle: Math.atan2(dy, dx) + (dx < 0 ? Math.PI : 0), score });
+    }
+  }
+  streets.push(...names.values());
+}
+
+function visibleBlocks(geo) {
+  const [l, b, r, t] = box;
+  const list = [];
+  for (let i = Math.floor((l - 55) / 220); i <= Math.floor((r + 55) / 220); i++)
+    for (let j = Math.floor((b - 55) / 220); j <= Math.floor((t + 55) / 220); j++) {
+      const cell = geo.cells.get(i + "," + j);
+      if (cell)
+        for (const entry of cell)
+          if (entry.x >= l - 55 && entry.x <= r + 55 && entry.y >= b - 55 && entry.y <= t + 55)
+            list.push(entry);
+    }
+  return list.sort((a, b) => b.y - a.y + 0.2 * (a.x - b.x));
+}
+function blockHit(point) {
+  if (!blockTargets.length) return;
+  ctx.save();
+  ctx.resetTransform();
+  try {
+    for (let i = blockTargets.length - 1; i >= 0; i--) {
+      const { x, y, w, h, body, door } = blockTargets[i];
+      if (Math.abs(x - point.x) > w || Math.abs(y - point.y) > h) continue;
+      if (ctx.isPointInPath(body, point.x, point.y))
+        return { kind: "door", value: door, block: blockTargets[i] };
+    }
+  } finally {
+    ctx.restore();
+  }
+}
+function polygon(points) {
+  const p = new Path2D();
+  for (const [x, y] of points) p.lineTo(x, y);
+  p.closePath();
+  return p;
+}
+
+function cityBlocks(d) {
+  const geo = cityGeometry.get(d) || cacheCity(d);
+  const distant = scale < 0.29;
+  const list = distant ? [] : visibleBlocks(geo);
+  if (!distant && scale > 0.81) cityParcels(d, geo, list);
+  cityGround(d, geo, distant);
+  if (distant) return;
+  const active = state.mode === "navaro";
+  const lift = active && state.buildings === "raised" ? clamp((scale - 0.53) * 0.94, 0, 1) * 2.34 * scale : 0;
+  const keyDoors = new Set(
+    active && !buildingVisit ? cityChapter[state.step].stops.map((k) => capital.anchors[k].id) : []
+  );
+  const selectedDoor = buildingVisit?.door;
+  const [ox, oy] = pixel(d.origin),
+    unit = scale / 100;
+  const pt = (x, y) => [ox + x * unit, oy - y * unit];
+  const stroke = (p, c, w) => {
+    ctx.lineWidth = w;
+    ctx.strokeStyle = c;
+    ctx.stroke(p);
+  };
+  const targets = [];
+  ctx.save();
+  for (const { i, x, y, door, doorIndex } of list) {
+    const [ring, use, floors, , colour, form] = d.buildings[i];
+    const points = cityPairs(ring).map(([x, y]) => pt(x, y));
+    const base = polygon(points);
+    const lit = door && (keyDoors.has(door[4]) || door[4] === selectedDoor);
+    const profile = d.fabric.profiles[i];
+    // Shadows and access paths belong on the ground, behind every wall.
+    if (scale > 0.73) buildingShadow(points, floors, lift);
+    if (door && (lit || scale > 2)) {
+      const flat = door[2];
+      const p = new Path2D();
+      for (let j = 0; j < flat.length; j += 2) p.lineTo(...pt(flat[j], flat[j + 1]));
+      if (door[4] === selectedDoor) {
+        let j = door[5];
+        while (j !== null) {
+          const [e, n, k] = d.nodes[j];
+          p.lineTo(...pt(e, n));
+          j = k;
+        }
+      }
+      stroke(p, lit ? "#af5726" : night ? "#e0cba5" : "#bcad93", lit ? 3.5 : Math.max(1.3, scale * 0.73));
+    }
+    const [sx, sy] = pixel([x, y]);
+    targets.push({ points, base, i, sx, sy, door, doorIndex, lit, profile, use, floors, colour, form });
+  }
+  cityCanopy(d);
+  if (active && state.step === 5) cityShelter();
+  for (const item of targets) {
+    const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
+    const up = [-0.2 * lift * floors, -lift * floors];
+    const body = new Path2D();
+    const roof = lift ? polygon(points.map(([x, y]) => [x + up[0], y + up[1]])) : base;
+    if (lift > 0.18) {
+      for (const [a, b] of facingWalls(points, up)) cityWall(body, a, b, up, lift, item);
+    }
+    const tone = lit
+      ? "#df864b"
+      : night
+        ? colour
+        : use === "service"
+          ? "#80b7b2"
+          : use === "mixed"
+            ? "#d89d74"
+            : use === "office"
+              ? "#d39869"
+              : scale > 1.35
+                ? colour
+                : "#d9c0a3";
+    paint(roof, tone);
+    if (scale > 0.57 || lit)
+      stroke(
+        roof,
+        lit ? "#993c13" : night ? "#535844" : "#826d5890",
+        lit ? 2.1 : Math.min(1.5, 0.65 + scale * 0.085)
+      );
+    if (scale > 1.2) cityRoof(item, roof, up);
+    if (!door) continue;
+    if (active && scale > 0.45) {
+      body.addPath(roof);
+      const extents = boundsOf(points);
+      blockTargets.push({
+        x: sx,
+        y: sy,
+        w: (extents[2] - extents[0]) / 2 + Math.abs(up[0]) + 2,
+        h: (extents[3] - extents[1]) / 2 + Math.abs(up[1]) + 2,
+        body,
+        door: door[4],
+        label: door[0],
+        floors,
+        type: profile[1],
+      });
+    }
+    const number = door[0].match(/^\d+[A-Z]?\b/)?.[0];
+    if (!lift && number && scale > 4 && !lit) numbers.push([number, pt(door[2][0], door[2][1])]);
+    if (!lift && selectedDoor === door[4]) stroke(base, "#a84e27", 1.3);
+    if (!active && scale > 0.72) {
+      const [x, y] = pt(door[2][0], door[2][1]);
+      hits.push({ x, y, w: 8, h: 8, kind: "pick", value: d.id + "." + doorIndex, address: true });
+    }
+  }
+  ctx.restore();
+}
+// Parallel projection keeps ground coordinates fixed. Three metres per
+// storey is illustrative here, not a measured floor-to-floor height.
+function cityWall(body, a, b, up, lift, item) {
+  const { floors, lit, i, use, profile } = item;
+  const wall = polygon([a, b, [b[0] + up[0], b[1] + up[1]], [a[0] + up[0], a[1] + up[1]]]);
+  body.addPath(wall);
+  const x = b[0] - a[0],
+    y = b[1] - a[1],
+    size = Math.hypot(x, y);
+  const paintwork = ["#ead5b2", "#f2debc", "#c0cdc4", "#d7ac8e", "#ecd3bc", "#e1bb85"];
+  const sun = (0.9 * x + 0.44 * y) / size;
+  const tone = lit
+    ? "#f5c286"
+    : use === "office"
+      ? "#cba985"
+      : use === "service"
+        ? "#b6d2c8"
+        : paintwork[i % paintwork.length];
+  paint(wall, tone);
+  ctx.save();
+  ctx.globalAlpha = clamp(0.17 + sun * 0.21, 0.02, 0.4);
+  paint(wall, "#253634");
+  ctx.restore();
+  if (lift < 2.9 || size < 5) return;
+  // Face-local coordinates are in horizontal metres and storeys above ground.
+  // The window grid follows each wall, including recessed corners.
+  const length = size / scale,
+    bays = Math.max(1, Math.floor(length / 2.95)),
+    bay = length / bays;
+  if (length < 1.6) return;
+  ctx.save();
+  ctx.clip(wall);
+  ctx.transform(x / length, y / length, up[0] / floors, up[1] / floors, a[0], a[1]);
+  const glass = lit ? "#435454" : "#374b4c";
+  ctx.fillStyle = "#3c423f55";
+  ctx.fillRect(0, 0, length, 0.11);
+  for (let level = 0; level < floors; level++) {
+    const shop = level === 0 && profile[1] === "shop-house";
+    const commercial = shop || use === "office";
+    ctx.fillStyle = "#57433552";
+    ctx.fillRect(0, level + 0.89, length, 0.1);
+    ctx.fillStyle = "#fff6da9c";
+    ctx.fillRect(0, level + 0.94, length, 0.055);
+    for (let n = 0; n < bays; n++) {
+      const origin = n * bay;
+      const pos = origin + (commercial ? 0.08 : 0.24) * bay;
+      const w = bay * (commercial ? 0.84 : 0.52);
+      const h = shop ? 0.72 : commercial ? 0.57 : 0.44;
+      const sill = level + (shop ? 0.015 : 0.27);
+      ctx.fillStyle = glass;
+      ctx.fillRect(pos, sill, w, h);
+      if (lift < 6) continue;
+      ctx.fillStyle = (n + level + i) % 6 === 1 ? "#d3a76a" : "#729293";
+      ctx.fillRect(pos + 0.04, sill + 0.04, w * 0.78, h * 0.64);
+      ctx.fillStyle = "#efe1c4b8";
+      ctx.fillRect(pos + w * 0.5 - 0.035, sill, 0.069, h);
+      ctx.fillRect(pos - 0.12, sill - 0.05, w + 0.24, 0.058);
+      if (profile[2] === "veranda" && level) {
+        ctx.fillStyle = "#f3dcc3";
+        ctx.fillRect(origin, level + 0.21, bay, 0.05);
+        ctx.fillStyle = "#3d5857";
+        ctx.fillRect(origin, level + 0.51, bay, 0.04);
+      }
+    }
+    if (shop) {
+      for (let j = 0; j < length; j += 0.55) {
+        ctx.fillStyle = j % 1.1 < 0.55 ? "#b94925" : "#fff0c7";
+        ctx.fillRect(j, 0.61, 0.56, 0.14);
+      }
+    }
+  }
+  ctx.restore();
+}
+function cityRoof(item, roof, [dx, dy]) {
+  const { form, points, profile, lit } = item;
+  const p = points.map(([x, y]) => [x + dx, y + dy]);
+  ctx.save();
+  ctx.clip(roof);
+  if (form !== "flat" && p.length >= 4) {
+    const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+    const m = mid(p[0], p[1]),
+      n = mid(p[2], p[3]);
+    paint(polygon([p[1], p[2], n, m]), "#32413e33");
+    paint(polygon([p[0], m, n, p[3]]), "#fff0ce2e");
+    if (form === "hip") {
+      const c = mid(m, n);
+      paint(polygon([p[0], p[1], mid(m, c)]), "#fff7db5e");
+      paint(polygon([p[2], p[3], mid(n, c)]), "#30383637");
+    }
+  } else if (scale > 1.8) {
+    ctx.lineWidth = Math.max(1, scale * 0.54);
+    ctx.strokeStyle = "#fff5daaa";
+    ctx.stroke(roof);
+    ctx.save();
+    ctx.translate(scale * 0.36, scale * 0.37);
+    ctx.strokeStyle = "#52463830";
+    ctx.stroke(roof);
+    ctx.restore();
+  }
+  if (scale > 3.1 && profile[2] !== "plain") {
+    const [x, y] = p[0],
+      [u, v] = p[1];
+    const edge = Math.hypot(u - x, v - y);
+    const [cx, cy] = p.reduce(([a, b], [x, y]) => [a + x / p.length, b + y / p.length], [0, 0]);
+    const size = Math.min(scale, edge * 0.18);
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.atan2(v - y, u - x));
+    ctx.scale(size, size);
+    if (profile[2] === "solar") {
+      ctx.fillStyle = "#53493465";
+      ctx.fillRect(-1.6, -0.6, 4.2, 2);
+      ctx.fillStyle = "#345965";
+      ctx.fillRect(-2, -1, 4, 2);
+      ctx.fillStyle = "#c1d9d4";
+      ctx.fillRect(-2, -0.04, 4, 0.08);
+      for (const x of [-1, 0, 1]) ctx.fillRect(x - 0.04, -1, 0.08, 2);
+    } else if (profile[2] === "tank") {
+      circle(0.45, 0.5, 0.92, "#4d412a75");
+      circle(0, 0, 0.89, "#365c59");
+      circle(-0.1, -0.12, 0.73, "#5d8377", "#c4d5ac", 0.06);
+      circle(-0.12, -0.16, 0.19, "#355451");
+    } else if (profile[2] === "vent") {
+      ctx.fillStyle = "#6a5a47";
+      ctx.fillRect(-0.44, -0.34, 1, 1);
+      ctx.fillStyle = lit ? "#edd4a1" : "#dacfbb";
+      ctx.fillRect(-0.62, -0.54, 0.9, 0.9);
+    }
+  }
+  ctx.restore();
+}
+
+// The same gates can share most of their approach. Store each link once,
+// and only paint the bins in view. This is a path network, not more roads.
+function blockPaths(d) {
+  const links = new Map();
+  function add(x, y, a, b) {
+    const east = d.origin[0] + x / 100,
+      north = d.origin[1] + y / 100;
+    const k = Math.floor(east / 220) + "," + Math.floor(north / 220);
+    if (!links.has(k)) links.set(k, new Path2D());
+    const p = links.get(k);
+    p.moveTo(east - originX, originY - north);
+    p.lineTo(d.origin[0] + a / 100 - originX, originY - d.origin[1] - b / 100);
+  }
+  for (const [x, y, next] of d.nodes)
+    if (next !== null) {
+      const [a, b] = d.nodes[next];
+      add(x, y, a, b);
+    }
+  for (const [, , flat, , , tail] of d.doors)
+    if (tail !== null) {
+      const [a, b] = d.nodes[tail];
+      add(flat.at(-2), flat.at(-1), a, b);
+    }
+  return links;
+}
+
+function cityParcels(d, geo, list) {
+  const [ox, oy] = pixel(d.origin),
+    u = scale / 100;
+  const tone = night
+    ? ["#6d895e3d", "#a48b6a48", "#9eab6740", "#bdaf7940"]
+    : ["#e1e3bd99", "#e2d3b970", "#b2cfa560", "#ebe5cbb0"];
+  const outlines = new Path2D(),
+    grounds = tone.map(() => new Path2D());
+  for (const { i, door } of list) {
+    if (!door) continue;
+    const ring = d.fabric.lots[i];
+    const p = new Path2D();
+    for (let j = 0; j < ring.length; j += 2) p.lineTo(ox + ring[j] * u, oy - ring[j + 1] * u);
+    p.closePath();
+    grounds[d.buildings[i][1] === "housing" ? (i * 47) % tone.length : 1].addPath(p);
+    outlines.addPath(p);
+  }
+  for (let i = 0; i < tone.length; i++) paint(grounds[i], tone[i]);
+  if (scale > 1.82) {
+    ctx.strokeStyle = night ? "#dbe6ca52" : "#888d6970";
+    ctx.lineWidth = clamp(scale * 0.11, 0.48, 1.3);
+    ctx.stroke(outlines);
+  }
+  if (scale < 1.46) return;
+  geo.links ??= blockPaths(d);
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  const [l, b, r, t] = box;
+  for (let i = Math.floor((l - 220) / 220); i <= Math.floor((r + 220) / 220); i++)
+    for (let j = Math.floor((b - 220) / 220); j <= Math.floor((t + 220) / 220); j++) {
+      const p = geo.links.get(i + "," + j);
+      if (!p) continue;
+      ink(p, night ? "#e9d8b484" : "#b3a78a8c", clamp(0.65 * scale, 1.05, 9));
+      if (scale > 2.5) ink(p, night ? "#d5c4a4b8" : "#fff7ddbd", clamp(0.51 * scale, 0.9, 7.2));
+    }
+  ctx.restore();
+}
+
+function cityCanopy(d) {
+  if (scale < 0.32) return;
+  const leaf = night
+    ? ["#507447", "#34644b", "#609454", "#3e6e45"]
+    : ["#76a866", "#55966a", "#91b861", "#628e52"];
+  const [l, b, r, t] = box;
+  const crowns = d.fabric.trees;
+  for (let i = 0; i < crowns.length; i++) {
+    const [e, n, metres] = crowns[i];
+    if (e < l - 5 || n < b - 5 || e > r + 5 || n > t + 5) continue;
+    const [x, y] = pixel([e, n]);
+    const size = Math.max(0.65, metres * scale);
+    if (size < 2.8) {
+      ctx.fillStyle = leaf[i % 4];
+      ctx.fillRect(x - size, y - size, size * 2, size * 2);
+      continue;
+    }
+    circle(x + size * 0.54, y + size * 0.69, size * 1.03, "#29423542");
+    circle(x, y, size, "#437556");
+    circle(x - size * 0.13, y - size * 0.17, size * 0.93, leaf[i % 4]);
+    if (size > 4.5) {
+      for (let j = 0; j < 5; j++) {
+        const angle = i + j * 1.256;
+        const u = x + Math.sin(angle) * size * 0.48,
+          v = y - Math.cos(angle) * size * 0.48;
+        circle(u - size * 0.15, v - size * 0.17, size * (0.37 + (j % 3) * 0.07), leaf[i % 4]);
+        circle(u - size * 0.23, v - size * 0.26, size * 0.26, "#e4f49540");
+      }
+    }
+  }
+}
+
+function buildingShadow(points, floors, lift) {
+  const distance = scale * (0.44 + floors * 0.58) + lift * 0.34 * floors;
+  const dx = distance * 1.05,
+    dy = distance * 0.7;
+  const shadow = polygon(points.map(([x, y]) => [x + dx, y + dy]));
+  // Connect the eaves to the foot of the wall even for very narrow towers.
+  const sides = facingWalls(points, [dx, dy]);
+  for (const [a, b] of sides) {
+    shadow.addPath(polygon([a, b, [b[0] + dx, b[1] + dy], [a[0] + dx, a[1] + dy]]));
+  }
+  paint(shadow, night ? "#102e2687" : "#24373238");
+}
+
 const shapes = {
+  city: "M2 21H22 M4 21V10H10V21M10 15H20V21M9 10V3H17V15M12 6H14M12 9H14M12 12H14M7 13V14M7 17V18M14 18H16",
+  play: "M7 4L20 12 7 20Z",
+  pause: "M8 5V19M16 5V19",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   home: "M3 11 12 3 21 11 M5 10v11h5v-7h4v7h5V10",
   ferry: "M2 14l10-4 10 4-3 5M5 19l-3-5M6 12V6h12v6M10 6V3h4v3M12 11v6M2 21q2 2 5-1 5 3 10 0 3 3 5 1",
@@ -5528,6 +7438,7 @@ function explorePanel() {
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
       "</p>" +
       placeTheme(s);
+    if (p === navaro) out += cityEntry(s.door);
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -5614,6 +7525,7 @@ function explorePanel() {
         " settlements, from island communities to individual doorsteps.</p>"
       : "") +
     bar +
+    cityEntry() +
     detail
   );
 }
@@ -5636,15 +7548,18 @@ function footer() {
           "</button></div>"
       : "";
   }
-  const count = state.mode === "halvi" ? 5 : 7;
+  const count = state.mode === "navaro" ? cityChapter.length : state.mode === "halvi" ? 5 : 7;
   const last = state.step === count - 1;
-  const label = last
-    ? "Replay"
-    : state.mode === "nela"
-      ? state.step === 0
-        ? "Begin story"
-        : "Next date"
-      : ["Start journey", "To the jetty", "At the bank", "Compare costs"][state.step];
+  const label =
+    state.mode === "navaro"
+      ? cityChapter[state.step].next
+      : last
+        ? "Replay"
+        : state.mode === "nela"
+          ? state.step === 0
+            ? "Begin story"
+            : "Next date"
+          : ["Start journey", "To the jetty", "At the bank", "Compare costs"][state.step];
   return (
     '<div id="foot">' +
     (state.step ? '<button id="back" aria-label="Previous step">' + icon("back") + "</button>" : "") +
@@ -5814,29 +7729,44 @@ function followUp() {
 function render(move = true, instant = false, scroll = false) {
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
+  const city = state.mode === "navaro";
+  document.body.dataset.city = city ? "true" : "false";
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
-  $("#reopen").innerHTML = icon("panel") + (state.mode === "explore" ? "Explore" : "Show story");
+  $("#reopen").innerHTML =
+    icon("panel") + (city ? "Navaro" : state.mode === "explore" ? "Explore" : "Show story");
   $("#panel").innerHTML =
     '<div id="body">' +
-    (state.mode === "halvi" ? halviPanel() : state.mode === "nela" ? nelaPanel() : explorePanel()) +
+    (city
+      ? cityPanel()
+      : state.mode === "halvi"
+        ? halviPanel()
+        : state.mode === "nela"
+          ? nelaPanel()
+          : explorePanel()) +
     followUp() +
     "</div>" +
     footer();
+  if (city) walkControls();
   theme = styleFor(state, currentLevel);
   syncKey();
   $("#body").scrollTop = old;
-  for (const el of $$("nav button")) el.setAttribute("aria-pressed", el.dataset.mode === state.mode);
+  for (const el of $$("nav button"))
+    el.setAttribute("aria-pressed", el.dataset.mode === (city ? "explore" : state.mode));
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
   document.documentElement.style.setProperty("--sheet", $("#panel").offsetHeight + "px");
   document.body.dataset.ready = "false";
   document.body.dataset.detail = "false";
   document.title =
-    (state.mode === "halvi"
-      ? "Halvi’s journey"
-      : state.mode === "nela"
-        ? "Nela’s registration"
-        : selected?.name || "Explore") + " · Solmara Maps";
+    (city
+      ? (buildingVisit?.name ||
+          (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
+        (state.step || buildingVisit ? " · Navaro" : "")
+      : state.mode === "halvi"
+        ? "Halvi’s journey"
+        : state.mode === "nela"
+          ? "Nela’s registration"
+          : selected?.name || "Explore") + " · Solmara Maps";
   save();
   if (move) {
     map.invalidateSize({ animate: false });
@@ -5844,20 +7774,33 @@ function render(move = true, instant = false, scroll = false) {
   }
   drawSoon();
 }
-function go(mode, step = 0) {
+function go(mode, step = 0, extent = "city") {
   selectionNumber++;
+  $("#toast").hidden = true;
+  stopWalk(true);
+  buildingVisit = null;
+  if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
+  else if (state.mode === "navaro" && mode !== "navaro")
+    state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
-  state = { ...state, mode, step, pick: "" };
+  state = { ...state, mode, step, extent, pick: "" };
   render();
 }
 function change(i) {
   if (state.mode === "explore") return;
-  const max = state.mode === "nela" ? 6 : 4;
+  const max = state.mode === "navaro" ? cityChapter.length - 1 : state.mode === "nela" ? 6 : 4;
   go(state.mode, i > max ? 0 : Math.max(i, 0));
 }
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
+  stopWalk(true);
+  buildingVisit = null;
+  if (state.mode === "navaro") {
+    state.extent = "city";
+    state.phase = "initial";
+    state.buildings = "raised";
+  }
   let p = places.get(id) || sites.get(id);
   if (state.layer !== "places") p ||= areas.get(id);
   if (state.layer === "access") p ||= stopPoints.get(id);
@@ -5928,6 +7871,7 @@ function hideResults() {
   $("#search").value = "";
 }
 const examples = [
+  ["mode", "navaro", "city", "Inside Navaro", "Visit the capital · five neighbourhoods"],
   ["mode", "halvi", "ferry", "Halvi’s pension journey", "Pyr Village · ferry · banking · rain"],
   ["mode", "nela", "heart", "Nela’s registration", "Marindi · birth · Elvessa · welfare"],
   ["layer", "access", "clock", "Hospital access in rain", "Compare travel time and coverage"],
@@ -5935,7 +7879,12 @@ const examples = [
   ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Pension collection"],
 ];
 const searchItems = [
-  ...examples.slice(0, 3),
+  ...examples.slice(0, 4),
+  ["city", 3, "walk", "Delmira’s walk to work", "Navaro · Bank · 2 Market footway"],
+  ["city", 7, "pin", capital.alias, "Navaro · Two matching entrances"],
+  ["city", 2, "file", "Civic quarter", "Navaro · Registration, ID and welfare"],
+  ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
+  ...neighbourhoods.map(([name, step]) => ["city", step, "city", name, "Navaro · City guide"]),
   ...bySize.map((p) => ["pick", p.id, "compass", p.name, p.district + " district · " + p.type]),
   ...atlas.sites.map((s) => [
     "pick",
@@ -6057,6 +8006,26 @@ document.addEventListener("click", async (e) => {
   if (b.closest("#results")) hideResults();
   const o = b.dataset;
   if (o.expand != null) return focusGroup(+o.expand);
+  if (o.extent || o.showCommune != null) {
+    go("navaro", 0, o.extent || "commune");
+    $("[data-extent][aria-pressed=true]")?.focus({ preventScroll: true });
+    return;
+  }
+  if (o.city != null) return go("navaro", +o.city);
+  if (o.door) return visitBuilding(o.door);
+  if (o.cityAccess) {
+    state.layer = "access";
+    state.weather = o.cityAccess;
+    return pick(capital.id);
+  }
+  if (o.phase || o.buildings) {
+    if (o.phase) state.phase = o.phase;
+    if (o.buildings) state.buildings = o.buildings;
+    render(false, false, true);
+    const key = o.phase ? "phase" : "buildings";
+    $("[data-" + key + '="' + state[key] + '"]')?.focus({ preventScroll: true });
+    return;
+  }
   if (o.measure || o.view) {
     if (o.measure) state.measure = o.measure;
     if (o.view) state.view = o.view;
@@ -6083,11 +8052,16 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.id) {
+    case "walkPlay":
+      return playWalk();
+    case "cityReturn":
+      return go("navaro", state.step);
     case "frame":
     case "at":
       focus();
       break;
     case "country":
+      if (state.mode === "navaro") return go("explore");
       if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
       else focus(true);
       break;
@@ -6161,6 +8135,7 @@ document.addEventListener("keydown", (e) => {
   if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
+    else if (buildingVisit) go("navaro", state.step);
     else if (selected) go("explore");
     else if (collapsed) {
       collapsed = false;
@@ -6196,6 +8171,8 @@ map.on("mousemove", (e) => {
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
+  else if (item?.kind === "door") visitBuilding(item.value);
+  else if (item?.kind === "city") go("navaro", item.value);
   else if (item) item.kind === "step" ? change(item.value) : pick(item.value);
 });
 for (const type of ["wheel", "pointerdown"])
@@ -6215,10 +8192,14 @@ async function restore() {
   if (leaveForStories()) return;
   if (location.hash === "#demos") showDemos();
   else if (directory.open) directory.close();
+  stopWalk(true);
+  buildingVisit = null;
+  $("#toast").hidden = true;
   state = storyState(location.hash);
   collapsed = false;
   selected = null;
-  if (state.mode === "explore" && state.pick) await pick(state.pick, true);
+  if (state.mode === "navaro" && state.pick) await visitBuilding(state.pick, true);
+  else if (state.mode === "explore" && state.pick) await pick(state.pick, true);
   else render(true, true);
 }
 window.addEventListener("hashchange", restore);

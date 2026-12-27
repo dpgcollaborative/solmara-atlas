@@ -1,4 +1,7 @@
 const shapes = {
+  city: "M2 21H22 M4 21V10H10V21M10 15H20V21M9 10V3H17V15M12 6H14M12 9H14M12 12H14M7 13V14M7 17V18M14 18H16",
+  play: "M7 4L20 12 7 20Z",
+  pause: "M8 5V19M16 5V19",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   home: "M3 11 12 3 21 11 M5 10v11h5v-7h4v7h5V10",
   ferry: "M2 14l10-4 10 4-3 5M5 19l-3-5M6 12V6h12v6M10 6V3h4v3M12 11v6M2 21q2 2 5-1 5 3 10 0 3 3 5 1",
@@ -490,6 +493,7 @@ function explorePanel() {
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
       "</p>" +
       placeTheme(s);
+    if (p === navaro) out += cityEntry(s.door);
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -576,6 +580,7 @@ function explorePanel() {
         " settlements, from island communities to individual doorsteps.</p>"
       : "") +
     bar +
+    cityEntry() +
     detail
   );
 }
@@ -598,15 +603,18 @@ function footer() {
           "</button></div>"
       : "";
   }
-  const count = state.mode === "halvi" ? 5 : 7;
+  const count = state.mode === "navaro" ? cityChapter.length : state.mode === "halvi" ? 5 : 7;
   const last = state.step === count - 1;
-  const label = last
-    ? "Replay"
-    : state.mode === "nela"
-      ? state.step === 0
-        ? "Begin story"
-        : "Next date"
-      : ["Start journey", "To the jetty", "At the bank", "Compare costs"][state.step];
+  const label =
+    state.mode === "navaro"
+      ? cityChapter[state.step].next
+      : last
+        ? "Replay"
+        : state.mode === "nela"
+          ? state.step === 0
+            ? "Begin story"
+            : "Next date"
+          : ["Start journey", "To the jetty", "At the bank", "Compare costs"][state.step];
   return (
     '<div id="foot">' +
     (state.step ? '<button id="back" aria-label="Previous step">' + icon("back") + "</button>" : "") +
@@ -776,29 +784,44 @@ function followUp() {
 function render(move = true, instant = false, scroll = false) {
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
+  const city = state.mode === "navaro";
+  document.body.dataset.city = city ? "true" : "false";
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
-  $("#reopen").innerHTML = icon("panel") + (state.mode === "explore" ? "Explore" : "Show story");
+  $("#reopen").innerHTML =
+    icon("panel") + (city ? "Navaro" : state.mode === "explore" ? "Explore" : "Show story");
   $("#panel").innerHTML =
     '<div id="body">' +
-    (state.mode === "halvi" ? halviPanel() : state.mode === "nela" ? nelaPanel() : explorePanel()) +
+    (city
+      ? cityPanel()
+      : state.mode === "halvi"
+        ? halviPanel()
+        : state.mode === "nela"
+          ? nelaPanel()
+          : explorePanel()) +
     followUp() +
     "</div>" +
     footer();
+  if (city) walkControls();
   theme = styleFor(state, currentLevel);
   syncKey();
   $("#body").scrollTop = old;
-  for (const el of $$("nav button")) el.setAttribute("aria-pressed", el.dataset.mode === state.mode);
+  for (const el of $$("nav button"))
+    el.setAttribute("aria-pressed", el.dataset.mode === (city ? "explore" : state.mode));
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
   document.documentElement.style.setProperty("--sheet", $("#panel").offsetHeight + "px");
   document.body.dataset.ready = "false";
   document.body.dataset.detail = "false";
   document.title =
-    (state.mode === "halvi"
-      ? "Halvi’s journey"
-      : state.mode === "nela"
-        ? "Nela’s registration"
-        : selected?.name || "Explore") + " · Solmara Maps";
+    (city
+      ? (buildingVisit?.name ||
+          (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
+        (state.step || buildingVisit ? " · Navaro" : "")
+      : state.mode === "halvi"
+        ? "Halvi’s journey"
+        : state.mode === "nela"
+          ? "Nela’s registration"
+          : selected?.name || "Explore") + " · Solmara Maps";
   save();
   if (move) {
     map.invalidateSize({ animate: false });
@@ -806,20 +829,33 @@ function render(move = true, instant = false, scroll = false) {
   }
   drawSoon();
 }
-function go(mode, step = 0) {
+function go(mode, step = 0, extent = "city") {
   selectionNumber++;
+  $("#toast").hidden = true;
+  stopWalk(true);
+  buildingVisit = null;
+  if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
+  else if (state.mode === "navaro" && mode !== "navaro")
+    state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
-  state = { ...state, mode, step, pick: "" };
+  state = { ...state, mode, step, extent, pick: "" };
   render();
 }
 function change(i) {
   if (state.mode === "explore") return;
-  const max = state.mode === "nela" ? 6 : 4;
+  const max = state.mode === "navaro" ? cityChapter.length - 1 : state.mode === "nela" ? 6 : 4;
   go(state.mode, i > max ? 0 : Math.max(i, 0));
 }
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
+  stopWalk(true);
+  buildingVisit = null;
+  if (state.mode === "navaro") {
+    state.extent = "city";
+    state.phase = "initial";
+    state.buildings = "raised";
+  }
   let p = places.get(id) || sites.get(id);
   if (state.layer !== "places") p ||= areas.get(id);
   if (state.layer === "access") p ||= stopPoints.get(id);
@@ -890,6 +926,7 @@ function hideResults() {
   $("#search").value = "";
 }
 const examples = [
+  ["mode", "navaro", "city", "Inside Navaro", "Visit the capital · five neighbourhoods"],
   ["mode", "halvi", "ferry", "Halvi’s pension journey", "Pyr Village · ferry · banking · rain"],
   ["mode", "nela", "heart", "Nela’s registration", "Marindi · birth · Elvessa · welfare"],
   ["layer", "access", "clock", "Hospital access in rain", "Compare travel time and coverage"],
@@ -897,7 +934,12 @@ const examples = [
   ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Pension collection"],
 ];
 const searchItems = [
-  ...examples.slice(0, 3),
+  ...examples.slice(0, 4),
+  ["city", 3, "walk", "Delmira’s walk to work", "Navaro · Bank · 2 Market footway"],
+  ["city", 7, "pin", capital.alias, "Navaro · Two matching entrances"],
+  ["city", 2, "file", "Civic quarter", "Navaro · Registration, ID and welfare"],
+  ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
+  ...neighbourhoods.map(([name, step]) => ["city", step, "city", name, "Navaro · City guide"]),
   ...bySize.map((p) => ["pick", p.id, "compass", p.name, p.district + " district · " + p.type]),
   ...atlas.sites.map((s) => [
     "pick",
@@ -1019,6 +1061,26 @@ document.addEventListener("click", async (e) => {
   if (b.closest("#results")) hideResults();
   const o = b.dataset;
   if (o.expand != null) return focusGroup(+o.expand);
+  if (o.extent || o.showCommune != null) {
+    go("navaro", 0, o.extent || "commune");
+    $("[data-extent][aria-pressed=true]")?.focus({ preventScroll: true });
+    return;
+  }
+  if (o.city != null) return go("navaro", +o.city);
+  if (o.door) return visitBuilding(o.door);
+  if (o.cityAccess) {
+    state.layer = "access";
+    state.weather = o.cityAccess;
+    return pick(capital.id);
+  }
+  if (o.phase || o.buildings) {
+    if (o.phase) state.phase = o.phase;
+    if (o.buildings) state.buildings = o.buildings;
+    render(false, false, true);
+    const key = o.phase ? "phase" : "buildings";
+    $("[data-" + key + '="' + state[key] + '"]')?.focus({ preventScroll: true });
+    return;
+  }
   if (o.measure || o.view) {
     if (o.measure) state.measure = o.measure;
     if (o.view) state.view = o.view;
@@ -1045,11 +1107,16 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.id) {
+    case "walkPlay":
+      return playWalk();
+    case "cityReturn":
+      return go("navaro", state.step);
     case "frame":
     case "at":
       focus();
       break;
     case "country":
+      if (state.mode === "navaro") return go("explore");
       if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
       else focus(true);
       break;
@@ -1123,6 +1190,7 @@ document.addEventListener("keydown", (e) => {
   if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
+    else if (buildingVisit) go("navaro", state.step);
     else if (selected) go("explore");
     else if (collapsed) {
       collapsed = false;
@@ -1158,6 +1226,8 @@ map.on("mousemove", (e) => {
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
+  else if (item?.kind === "door") visitBuilding(item.value);
+  else if (item?.kind === "city") go("navaro", item.value);
   else if (item) item.kind === "step" ? change(item.value) : pick(item.value);
 });
 for (const type of ["wheel", "pointerdown"])
@@ -1177,10 +1247,14 @@ async function restore() {
   if (leaveForStories()) return;
   if (location.hash === "#demos") showDemos();
   else if (directory.open) directory.close();
+  stopWalk(true);
+  buildingVisit = null;
+  $("#toast").hidden = true;
   state = storyState(location.hash);
   collapsed = false;
   selected = null;
-  if (state.mode === "explore" && state.pick) await pick(state.pick, true);
+  if (state.mode === "navaro" && state.pick) await visitBuilding(state.pick, true);
+  else if (state.mode === "explore" && state.pick) await pick(state.pick, true);
   else render(true, true);
 }
 window.addEventListener("hashchange", restore);

@@ -67,6 +67,8 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
     "directory/combined.csv",
     "directory/sites.csv",
     "population/areas.csv",
+    "population/registration/areas.csv",
+    "population/registration/places.csv",
     "directory/access/places.csv",
     "population/places.csv",
     "published/published.json",

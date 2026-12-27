@@ -120,6 +120,19 @@ function focusGroup(index) {
 // Clip administrative joins and the occupied grid to the cartographic coast.
 // Inland water is drawn after this pass. Aggregate fills leave relief visible.
 function areaPaint() {
+  const capitalArea = cityRegion();
+  if (capitalArea) {
+    const outline = areaPaths.get(capitalArea.id);
+    ctx.save();
+    const outside = new Path2D(outline);
+    outside.rect(east - originX, originY - north, width / scale, height / scale);
+    ctx.fillStyle = night ? "#192d38a8" : "#fffef2ac";
+    ctx.fill(outside, "evenodd");
+    ctx.fillStyle = night ? "#00988627" : "#00a98c22";
+    ctx.fill(outline, "evenodd");
+    ctx.restore();
+    return;
+  }
   if (theme === "base") return;
   ctx.save();
   if (!regionalFill()) {
@@ -410,13 +423,17 @@ function pointerDetail(item, point) {
     item &&
     item.kind === "pick" &&
     (areas.get(item.value) || places.get(item.value) || stopPoints.get(item.value) || sites.get(item.value));
-  if (!point || theme === "base" || (!p && !expanding)) {
+  if (!point || (!item?.block && (theme === "base" || (!p && !expanding)))) {
     highlightArea("");
     return;
   }
   let title = "",
     line = "";
-  if (expanding) {
+  if (item.block) {
+    const { label, type, floors } = item.block;
+    title = label;
+    line = floors + (floors === 1 ? " storey" : " storeys") + " · " + type;
+  } else if (expanding) {
     const c = clusters[item.value];
     title = count(c.total) + " directory entries";
     line = "Zoom to " + c.members.length + " locations";

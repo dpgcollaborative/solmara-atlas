@@ -35,11 +35,26 @@ export function storyState(url) {
   function choice(key, options) {
     return options.includes(q.get(key)) ? q.get(key) : options[0];
   }
-  const mode = ["nela", "halvi"].includes(raw) ? raw : "explore";
+  const mode = ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
+  if (mode === "navaro") {
+    for (const k of ["layer", "view", "measure", "retry", "check", "delay", "weather"]) q.delete(k);
+  } else {
+    q.delete("phase");
+    q.delete("buildings");
+  }
   const access = mode === "explore" && q.get("layer") === "access";
+  const step =
+    Math.max(
+      0,
+      Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0, (Number(num) || 1) - 1)
+    ) | 0;
   return {
     mode,
-    step: Math.max(0, Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : 0, (Number(num) || 1) - 1)) | 0,
+    step,
+    extent:
+      mode === "navaro" && step === 0 && !q.get("pick")
+        ? choice("extent", ["city", "commune", "district"])
+        : "city",
     base: choice("base", ["map", "terrain", "aerial"]),
     weather: choice("weather", access ? ["rain", "dry"] : ["dry", "rain"]),
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
@@ -48,6 +63,8 @@ export function storyState(url) {
     measure: choice("measure", ["share", "people"]),
     view: choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
+    buildings: choice("buildings", ["raised", "flat"]),
+    phase: choice("phase", ["initial", "recovery", "closed", "baseline"]),
     pick: q.get("pick") || "",
   };
 }
@@ -55,7 +72,20 @@ export function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
   if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
-  for (const key of ["weather", "base", "check", "retry", "layer", "measure", "view", "delay", "pick"]) {
+  for (const key of [
+    "weather",
+    "base",
+    "check",
+    "retry",
+    "layer",
+    "measure",
+    "view",
+    "delay",
+    "buildings",
+    "phase",
+    "extent",
+    "pick",
+  ]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }
   return "#" + s.mode + "/" + (s.step + 1) + (q.size ? "?" + q : "");

@@ -7,6 +7,55 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
   const unpack = (data) => JSON.parse(gunzipSync(Buffer.from(data, "base64")));
   const data = JSON.parse(await collect());
   const atlas = unpack(data.overview);
+  const guide = data.capital;
+  assert.equal(guide?.id, "ST-0649");
+  assert.equal(guide.areas.length, 5);
+  assert.deepEqual(
+    Object.values(guide.registration || {}).map(({ id, places, people, under5, registered }) => [
+      id,
+      places,
+      people,
+      under5,
+      registered,
+    ]),
+    [
+      ["ST-0649", 1, 247200, 18766, 18242],
+      ["XS-040204", 6, 262200, 19884, 19329],
+      ["XS-0402", 24, 307800, 23732, 22939],
+    ]
+  );
+  assert.equal(data.versions.m2, "dfb0c21503c4706165e51fc5d9d6fd954fe9ffe7e586c1055bc0e5b74756cf43");
+  const city = unpack(data.chunks[guide.id]);
+  assert.equal(city.fabric.profiles.length, city.buildings.length);
+  assert.equal(city.fabric.lots?.length, city.buildings.length);
+  assert.ok(city.fabric.trees?.length > 12000, "Missing tree canopy on city blocks");
+  assert.ok(
+    city.fabric.trees.every(
+      ([x, y, r]) =>
+        x > city.bounds[0] &&
+        x < city.bounds[2] &&
+        y > city.bounds[1] &&
+        y < city.bounds[3] &&
+        r > 0 &&
+        r <= 4
+    )
+  );
+  const myrtle = city.doors[guide.anchors.myrtle.index][1];
+  assert.deepEqual(
+    city.fabric.lots[myrtle],
+    [9001, 18783, 6529, 19008, 6348, 19226, 6416, 19961, 6633, 20142, 9104, 19916, 9285, 19699, 9218, 18964]
+  );
+  assert.ok(
+    city.fabric.lots.every((l) => l.length >= 6 && l.length % 2 === 0 && l.every(Number.isSafeInteger))
+  );
+  for (const a of Object.values(guide.anchors)) {
+    const door = city.doors[a.index];
+    assert.equal(door[4], a.id);
+    assert.equal(door[0], a.label);
+    assert.equal(city.buildings[door[1]][2], a.floors);
+    if (a.site) assert.deepEqual(atlas.sites.find((s) => s.id === a.site).xy, a.xy);
+  }
+  assert.equal(unpack(data.chunks["ST-0516"]).fabric, undefined);
   assert.equal(atlas.regions.length, 78);
   assert.equal(atlas.reach?.roads.length, 1278);
   assert.equal(atlas.reach.stops.length, 13);

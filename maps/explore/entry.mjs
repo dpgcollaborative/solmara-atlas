@@ -35,6 +35,12 @@ export function demoLinks(scope) {
   group("Explore the country", [
     ["#explore/1", "Solmara Maps", "Find a settlement, a service or a front door.", "compass"],
     [
+      "#navaro/1",
+      "Inside Navaro",
+      "Explore five neighbourhoods and trace a walk to work in the capital.",
+      "city",
+    ],
+    [
       "#explore/1?layer=older",
       "Age 65+",
       "Compare the share and number of older residents as you zoom in.",

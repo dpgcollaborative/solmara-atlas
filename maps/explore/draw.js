@@ -272,6 +272,7 @@ function locationFrame(whole = false) {
       [278000, 8787000],
       [415000, 8914000],
     ]);
+  if (state.mode === "navaro") return cityFrame();
   if (selected) {
     if (selected.level === "district") {
       const home = locationFrame(true)[2];
@@ -751,6 +752,7 @@ function journey() {
   }
 }
 function storyPins() {
+  if (state.mode === "navaro") return cityPins();
   if (state.mode === "halvi") journey();
   else if (state.mode === "nela") {
     const chapter = [
@@ -798,6 +800,7 @@ function storyPins() {
     );
 }
 function labels() {
+  const region = cityRegion();
   const active = state.mode === "explore";
   const tint = night ? "#fffbe6" : "#223f42";
   if (active && theme !== "base") layerLabels();
@@ -807,10 +810,12 @@ function labels() {
       if (
         !onScreen([x, y]) ||
         p === selected ||
+        (region && p[region.level + "Id"] !== region.id) ||
+        (state.mode === "navaro" && p === navaro && (region || scale >= 0.013)) ||
         (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
       )
         continue;
-      if (scale < 0.008 && p.residents < 1500) continue;
+      if (!region && scale < 0.008 && p.residents < 1500) continue;
       if (scale > 0.46) continue;
       const city = p.residents >= 13000,
         major = p.residents >= 4500;
@@ -824,7 +829,8 @@ function labels() {
       hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
     }
   for (const { x, y, name, angle } of streets) {
-    if (!reserve(x, y, name.length * 6.3, 25)) continue;
+    const [w, h] = labelExtent(name.length * 6.3 + 6, 19, angle);
+    if (!reserve(x, y, w, h)) continue;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
@@ -858,17 +864,22 @@ function draw() {
   reservations = [];
   hits = [];
   markers = [];
+  blockTargets = [];
   streets = [];
   numbers = [];
   syncTheme();
   geography();
   const showing = new Set();
-  if (scale > streetScale)
+  const showCity = cityContext() && scale >= 0.013;
+  if (scale > streetScale || showCity)
     for (const p of atlas.places)
-      if (visible(p.bounds)) {
+      if (visible(p.bounds) && (scale > streetScale || p === navaro)) {
         showing.add(p.id);
-        if (localCache.has(p.id)) localLayer(localCache.get(p.id));
-        else if (!pending.has(p.id))
+        if (localCache.has(p.id)) {
+          const d = localCache.get(p.id);
+          if (p === navaro && showCity) cityBlocks(d);
+          else localLayer(d);
+        } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));
       }
   if (localCache.size > 12)
@@ -891,16 +902,19 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent = night
-    ? "Synthetic aerial · G2"
-    : state.base === "terrain"
-      ? "Modelled relief · 100 m · G2"
-      : small
-        ? "G2 / P2 · Fictional"
-        : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
+  $("#caption").textContent =
+    state.mode === "navaro"
+      ? cityCaption()
+      : night
+        ? "Synthetic aerial · G2"
+        : state.base === "terrain"
+          ? "Modelled relief · 100 m · G2"
+          : small
+            ? "G2 / P2 · Fictional"
+            : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
   document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }
 function hit(point) {
-  return bestHit(hits, point) || areaHit(point);
+  return bestHit(hits, point) || blockHit(point) || areaHit(point);
 }

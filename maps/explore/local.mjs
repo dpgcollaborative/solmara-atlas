@@ -13,15 +13,20 @@ function payload(file, callback) {
   return JSON.parse(`[${text.slice(start + marker.length, -2)}]`);
 }
 
+export function readAddressPlace(id) {
+  const [key, body] = payload(`places/${id}.js`, "inflatePlace");
+  const data = JSON.parse(gunzipSync(Buffer.from(body, "base64")));
+  if (key !== id || data.id !== id) throw Error(`Unexpected address chunk at ${id}`);
+  return data;
+}
+
 // EPSG:32744 metres for the origin and bounds. Paths and rings store alternating
 // east/north centimetres from that origin, retaining A4's published precision.
 export function* readLocal() {
   const [index] = payload("index.js", "addressIndex");
   for (const { id, name, x, y, version, housing } of index) {
     if (version !== "2026.8-A4" || housing !== "2026.8-H3") throw Error(`Unexpected edition at ${id}`);
-    const [key, body] = payload(`places/${id}.js`, "inflatePlace");
-    const data = JSON.parse(gunzipSync(Buffer.from(body, "base64")));
-    if (key !== id || data.id !== id) throw Error(`Unexpected address chunk at ${id}`);
+    const data = readAddressPlace(id);
 
     const origin = [x, y];
     const bounds = [x, y, x, y];

@@ -10,6 +10,8 @@ import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
 import { partitionBlocks } from "./regions.mjs";
 import { readLocal } from "./local.mjs";
+import { readCapital, readRegistration } from "./capital-data.mjs";
+import { mobilityDigest } from "./capital-walk.mjs";
 import { readNela } from "./nela.mjs";
 import { normalize, entrance } from "./core.mjs";
 
@@ -20,6 +22,9 @@ export async function collect() {
   const versions = checkInputs();
   const { readHalvi } = await import("./halvi.mjs");
   const overview = readOverview();
+  const { guide: capital, fabric } = readCapital(overview);
+  capital.registration = readRegistration(features, overview, capital.id);
+  versions.m2 = mobilityDigest;
   const { roads, stops, doors: times } = hospitalReach(features);
   overview.reach = { roads, stops };
   const { grid, ...dem } = relief();
@@ -50,6 +55,28 @@ export async function collect() {
       return minutes.map(timeBand);
     });
     footprints.set(id, occupied);
+    if (id === capital.id) {
+      assert.equal(
+        place.residents,
+        capital.areas.reduce((n, a) => n + a.people, 0)
+      );
+      assert.equal(
+        place.households,
+        capital.areas.reduce((n, a) => n + a.homes, 0)
+      );
+      assert.equal(fabric.profiles.length, local.buildings.length);
+      for (const a of Object.values(capital.anchors)) {
+        const d = local.doors[a.index];
+        assert.equal(d[4], a.id);
+        assert.deepEqual(entrance(local, d), a.xy);
+        if (a.site) assert.equal(overview.sites.find((s) => s.id === a.site && s.place === id)?.door, a.id);
+      }
+      // Like eaves, lot vertices are centimetres from the same A4 origin.
+      local.fabric = {
+        ...fabric,
+        lots: fabric.lots.map((ring) => ring.map((v, i) => Math.round(100 * (v - local.origin[i % 2])))),
+      };
+    }
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -76,6 +103,7 @@ export async function collect() {
     doors,
     halvi,
     nela,
+    capital,
     dem,
     grid: pack(Buffer.from(grid.buffer)),
     overview: pack(overview),
@@ -92,7 +120,18 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .join("\n\n")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;");
-  const app = ["core.mjs", "thematic.mjs", "draw.js", "thematic-draw.js", "thematic-panel.js", "ui.js"]
+  const app = [
+    "core.mjs",
+    "capital.mjs",
+    "thematic.mjs",
+    "draw.js",
+    "thematic-draw.js",
+    "thematic-panel.js",
+    "capital-panel.js",
+    "capital-draw.js",
+    "capital-blocks.js",
+    "ui.js",
+  ]
     .map((f) => source(f).replace(/^export /gm, ""))
     .join("\n");
   return source("shell.html")
@@ -102,7 +141,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
         ? "Send the HTML file along with a saved link when changing devices."
         : "For offline presentations, share the complete extracted folder. Open index.html and append the saved fragment on the other device."
     )
-    .replace("/*style*/", () => css + "\n" + source("screen.css"))
+    .replace("/*style*/", () => css + "\n" + source("screen.css") + "\n" + source("capital.css"))
     .replace("<!--licenses-->", () => credits)
     .replace("/*leaflet*/", () => leaflet)
     .replace("/*entry*/", () => source("entry.mjs").replace(/^export /gm, ""))

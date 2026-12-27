@@ -215,6 +215,21 @@ try {
   await text("17:57");
   await hit('[data-mode="nela"]');
   await text("4 Orchard Lane");
+  // Finishing a dismissal later can replace the next #demos navigation.
+  // Read the URL in the same event as the close, before navigating again.
+  await page.goto(url + "#demos");
+  await page.locator("#demos").waitFor();
+  const dismissed = await page.locator("#demos form button").evaluate((button) => {
+    button.click();
+    return [button.closest("dialog").open, location.hash];
+  });
+  assert.deepEqual(dismissed, [false, "#explore/1"]);
+  await page.goto(url + "#demos");
+  await page.locator("#demos").waitFor();
+  if (await page.locator("#filters").isVisible()) await hit('#filters [aria-controls="group-0"]');
+  await hit('#demos a[href="#explore/1?layer=older"]');
+  await check("district", "older");
+  await text("91,283");
   for (const [width, height] of [
     [689, 989],
     [390, 844],
@@ -224,9 +239,14 @@ try {
     await page.setViewportSize({ width, height });
     await open("older");
     await check("district", "older");
-    await page.waitForFunction(
-      () => document.querySelector("#panel").getBoundingClientRect().width >= innerWidth - 2
-    );
+    // CSS reflows before the map has invalidated its previous viewport.
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector("#surface");
+      return (
+        canvas.width === Math.round(innerWidth * Math.min(devicePixelRatio, 2)) &&
+        document.querySelector("#panel").getBoundingClientRect().width >= innerWidth - 2
+      );
+    });
     await shot("Age-" + width);
     const key = await page.locator("#mapKey").boundingBox();
     assert.ok(key && key.y + key.height <= height, "Key out of view");

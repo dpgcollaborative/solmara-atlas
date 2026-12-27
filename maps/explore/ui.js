@@ -737,9 +737,13 @@ function showDemos() {
   if (!directory.open) directory.showModal();
   directory.scrollTop = 0;
 }
-directory.addEventListener("close", () => {
-  if (location.hash === "#demos") save();
-});
+// The native close event is queued. A new #demos link can arrive before it
+// fires, so finish explicit dismissals with the Escape or Submit action.
+function dismissDirectory() {
+  if (location.hash === "#demos") history.replaceState(null, "", linkFor(state));
+}
+directory.addEventListener("cancel", dismissDirectory);
+directory.addEventListener("submit", dismissDirectory);
 directory.addEventListener("click", (event) => {
   const anchor = event.target.closest('a[href^="#"]');
   if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

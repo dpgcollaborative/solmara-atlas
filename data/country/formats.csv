@@ -1,0 +1,9 @@
+id,name,issuer,pattern,example,secondExample,invalidExample,note
+mobile-phone,Mobile phone,STEL,^\+286[78][0-9]{7}$,+28672041836,+28681150297,+28652041836,Stored with the calling code and no spaces. Shown as +286 7204 1836
+landline,Landline,STEL,^\+286[2-5][0-9]{6}$,+2865314420,+2863206118,+2869314420,The first digit after the calling code is the province: 2 Anvela. 3 Tolara. 4 Mendira. 5 Corvala
+national-id,National ID card number,NIA,^[0-9]{10}$,4820175936,7093518264,482017593,Ten digits printed on the ID card. Issued at enrolment and separate from the population number
+population-number,Population number,CRPD,"^XSO-[0-9]{6,}$",XSO-000202,XSO-1204417,XSO-202,Assigned when a person enters the population register. Pad to six digits. Longer above 999999
+birth-registration-number,Birth registration number,CRPD,^BR-XS-[0-9]{4}-[0-9]{4}-[0-9]{6}$,BR-XS-0202-2026-004173,BR-XS-0303-2025-000912,BR-0202-2026-4173,District and year of registration then a sequence for that district and year. Issued only when a birth is registered
+civil-record-reference,Civil record reference,CRPD,"^SOLMARA-CIVIL-[0-9]{6,}$",SOLMARA-CIVIL-000202,SOLMARA-CIVIL-000203,CIVIL-000202,Names the civil record behind an entry in the population register
+postcode,Postcode,POST,^[0-9]{6}$,040204,020205,40204,The six digits of the commune code. Keep the leading zero
+email,Email address,,^[^@\s]+@([^@\s.]+\.)*solmara\.example$,registry@crpd.solmara.example,info@health.solmara.example,info@solmara.com,Use only addresses under this reserved domain

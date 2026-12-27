@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+  <title id="t">Proposed flag of Solmara</title>
+  <desc id="d">Proposed design for a fictional country. Three gold peaks for the islands of Nor, Solmara and Pyr stand on a plum field above a sea-green wave with a white crest.</desc>
+  <rect width="900" height="600" fill="#53285f"/>
+  <path d="M0 418C150 358 300 358 450 418S750 478 900 418V600H0Z" fill="#fff"/>
+  <path d="M0 446C150 386 300 386 450 446S750 506 900 446V600H0Z" fill="#1f8a84"/>
+  <g fill="none" stroke="#f2b43c" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="8">
+    <path d="M110 290L175 205L240 290"/>
+    <path d="M290 290L420 110L550 290"/>
+    <path d="M600 290L645 230L690 290"/>
+  </g>
+</svg>

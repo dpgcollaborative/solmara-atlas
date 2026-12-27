@@ -1,0 +1,10 @@
+id,name,role,facilityId,reportsTo,responsibility
+STF-201,Divella Lovaris,Head of health information,,,Publish the national health figures and choose which reports need a second look
+STF-202,Corvan Davesse,"District health manager, Marindi",HF-002,STF-201,Review monthly reports from the district and follow up unusual figures
+STF-203,Verenna Ostrevan,Midwife,HF-002,STF-202,Attend births and record the newborn
+STF-204,Tolva Brak,Nurse in charge,HF-096,STF-202,Treat patients in Talmera and send the weekly disease report
+STF-205,Nevisa Estravel,Records clerk,HF-085,STF-202,Enter the monthly report for Odrena
+STF-206,Ruvi Skarr,Vaccination nurse,HF-012,STF-207,Vaccinate children on Pyr and plan visits when the ferry returns
+STF-207,Dimaro Quessane,"District health manager, Carrowen",HF-004,STF-201,Plan ferry supplies and outreach
+STF-208,Dyvo Telgren,Nurse in charge,HF-055,STF-209,Run the nursing station in Fenyr and order its vaccines
+STF-209,Peravia Gessaro,"District health manager, Brenholm",HF-010,STF-201,Supervise the stations of a district with no hospital

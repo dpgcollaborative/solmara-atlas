@@ -1,0 +1,10 @@
+id,value,description
+formal-name,Republic of Solmara,Formal English name
+formal-name-fr,République de Solmara,Formal French name
+alpha2,XS,Two-letter demo code and the prefix of every area code
+alpha3,XSM,Three-letter demo code from the range that ISO 3166 leaves for private use
+calling-code,+286,Demo prefix. No country is assigned this code
+currency,XSL,Solmaran stelo. One stelo is 100 cendoj
+time-zone,Etc/GMT-5,Software name for UTC+05:00 all year
+internet-domain,solmara.example,Reserved for demonstrations. Mail and links under it go nowhere
+date-format,YYYY-MM-DD,Stored form. English screens show 8 December 2026

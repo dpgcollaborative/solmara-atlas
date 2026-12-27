@@ -5,7 +5,10 @@ import { isSettlementKey } from "./entry.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
-import { readOverview, checkInputs, relief } from "./atlas.mjs";
+import { readOverview, checkInputs, relief, features } from "./atlas.mjs";
+import { hospitalReach } from "./reach.mjs";
+import { timeBand } from "./thematic.mjs";
+import { partitionBlocks } from "./regions.mjs";
 import { readLocal } from "./local.mjs";
 import { readNela } from "./nela.mjs";
 import { normalize, entrance } from "./core.mjs";
@@ -17,6 +20,8 @@ export async function collect() {
   const versions = checkInputs();
   const { readHalvi } = await import("./halvi.mjs");
   const overview = readOverview();
+  const { roads, stops, doors: times } = hospitalReach(features);
+  overview.reach = { roads, stops };
   const { grid, ...dem } = relief();
   const halvi = readHalvi(),
     nela = readNela();
@@ -25,6 +30,7 @@ export async function collect() {
     known = new Map(),
     wanted = new Set(overview.sites.map((s) => s.door).filter(Boolean));
   const places = new Map(overview.places.map((p) => [p.id, p]));
+  const footprints = new Map();
   let buildings = 0,
     doors = 0;
   for (const local of readLocal()) {
@@ -33,6 +39,17 @@ export async function collect() {
     assert.ok(place && !place.bounds, "Missing or duplicate district " + id);
     place.bounds = bounds;
     buildings += local.buildings.length;
+    // Each address retains only its travel bands. The coarser settlement
+    // footprint needs no demographics, street names or household identifiers.
+    const occupied = [];
+    local.bands = local.doors.map((d) => {
+      const minutes = times.get(d[4]);
+      if (!minutes) return null;
+      occupied.push(entrance(local, d));
+      times.delete(d[4]);
+      return minutes.map(timeBand);
+    });
+    footprints.set(id, occupied);
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -42,6 +59,8 @@ export async function collect() {
     });
     addresses.push([id, normalize(place.name), labels]);
   }
+  for (const [id, cells] of partitionBlocks(footprints)) places.get(id).blocks = cells;
+  assert.equal(times.size, 0, "Missing A4 entrance for a hospital walk");
   assert.equal(places.size, Object.keys(chunks).length);
   for (const s of overview.sites) {
     assert.ok(places.has(s.place), s.id);
@@ -73,7 +92,9 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .join("\n\n")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;");
-  const app = ["core.mjs", "draw.js", "ui.js"].map((f) => source(f).replace(/^export /gm, "")).join("\n");
+  const app = ["core.mjs", "thematic.mjs", "draw.js", "thematic-draw.js", "thematic-panel.js", "ui.js"]
+    .map((f) => source(f).replace(/^export /gm, ""))
+    .join("\n");
   return source("shell.html")
     .replace(
       "<!--share-->",

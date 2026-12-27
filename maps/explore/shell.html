@@ -57,6 +57,7 @@
       <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
         <canvas id="surface"></canvas>
       </div>
+      <div id="mapTip" hidden></div>
       <div id="markers" role="group" aria-label="Map markers"></div>
       <section id="panel" aria-label="Story or place"></section>
       <button id="reopen" data-icon="panel" hidden>Show story</button>
@@ -137,11 +138,21 @@
         DHIS2, OpenCRVS and OpenSPP are independent exercises. The check is an authorised example, with no
         live integration.
       </p>
+      <h3>Explore · Age 65+ and services</h3>
+      <p>
+        Each district and commune uses its total residents as the denominator. The age key stays fixed at all
+        zoom levels. Light and dark ends include every value outside the labelled range. Up close, occupied
+        blocks up to 150 m wide carry the settlement share. No ages are assigned to individual homes. In
+        People view, circle area represents the number aged 65 and over. Service counts include directory
+        entries that share a location. Proposals and visiting services remain in the directory.
+      </p>
       <h3>Explore · Hospital access</h3>
       <p>
-        Each dot represents a settlement. The P2 comparison counts residents whose modelled journey from an
-        occupied door reaches a hospital stop within 60 minutes. The sensitivity test adds 15 minutes only at
-        settlement proxies. This does not measure waiting, admission or treatment.
+        P2 counts residents whose modelled trip from an occupied door reaches a hospital stop within 60
+        minutes. The sensitivity test adds 15 minutes at settlement proxies only. The journey may change
+        destination. Road and trail colours show remaining travel time. Home colours include the walk to the
+        road. The model includes ferry journeys and ends at 13 stops for 14 hospitals. Eight stops are
+        settlement proxies. Waiting for care, admission and treatment are outside this model.
       </p>
       <details>
         <summary>Sources, editions &amp; licences</summary>

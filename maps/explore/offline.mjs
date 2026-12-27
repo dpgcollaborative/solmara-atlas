@@ -96,7 +96,7 @@ try {
   await page.keyboard.press("Enter");
   await expectText("62,800");
   await click("#all");
-  await click('[data-layer="civil"]');
+  await page.selectOption("#layerSelect", "civil");
   await page.fill("#search", "Pyr Village");
   await page.keyboard.press("Enter");
   await expectText("Pyr National ID Outreach");
@@ -157,7 +157,7 @@ try {
   );
   await capture("Street");
   await page.mouse.move(900, 400);
-  const former = await page.locator("#scale").innerText();
+  const former = await page.locator("#scale").textContent();
   await page.mouse.wheel(0, -150);
   await page.waitForFunction((value) => document.querySelector("#scale").textContent !== value, former);
   await page.mouse.move(900, 420);

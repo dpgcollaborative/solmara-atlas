@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
+import { readRegions } from "./regions.mjs";
 
 const file = (name) => fileURLToPath(new URL("../../data/" + name, import.meta.url));
 const json = (name) => JSON.parse(readFileSync(file(name), "utf8"));
@@ -57,12 +58,15 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
     "cartography/chart.gpkg",
     "basemaps/elevation_100m.tif",
     "addresses/index.js",
+    "walks/effective.csv.gz",
     "solmara.gpkg",
     "reference.json",
   ];
   const services = [
     "index.html",
     "directory/combined.csv",
+    "directory/sites.csv",
+    "population/areas.csv",
     "directory/access/places.csv",
     "population/places.csv",
     "published/published.json",
@@ -105,7 +109,7 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
 function gdal(bin, args, input) {
   return execFileSync(bin, args, { input, maxBuffer: 80 * 1024 * 1024, encoding: "utf8" });
 }
-function features(source, ...args) {
+export function features(source, ...args) {
   return JSON.parse(
     gdal("ogr2ogr", ["-f", "GeoJSON", "/vsistdout/", file(source), "-lco", "COORDINATE_PRECISION=2", ...args])
   ).features;
@@ -139,6 +143,8 @@ export function readOverview() {
     Object.assign(target, {
       zone: p.zone,
       type: p.place_type,
+      districtId: p.district_code,
+      communeId: p.commune_code,
       district: p.district_name,
       commune: p.commune_name,
       province: p.province_name,
@@ -198,7 +204,8 @@ export function readOverview() {
     "-t_srs",
     "EPSG:32744"
   ).map(({ properties: p, geometry: g }) => ({ xy: g.coordinates[0], tone: p.tone }));
-  return { places, sites, counts, fields, ...Object.fromEntries(layers.map((k) => [k, chart(k)])) };
+  const regions = readRegions(features, places);
+  return { places, sites, counts, fields, regions, ...Object.fromEntries(layers.map((k) => [k, chart(k)])) };
 }
 
 export function relief() {

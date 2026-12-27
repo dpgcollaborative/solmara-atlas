@@ -33,7 +33,7 @@ With a compact checkout, run the following checks before sharing a new demo. The
 
 ```sh
 python3 -B -m unittest discover -s tests -p 'test_*.py'
-node --test tests/*.js tests/test_river_names.mjs world/*.test.mjs maps/explore/{core,entry}.test.mjs
+node --test tests/*.js tests/test_river_names.mjs world/*.test.mjs maps/explore/{core,entry,thematic}.test.mjs
 ```
 
 ## Build the map
@@ -54,21 +54,32 @@ Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PL
 
 ```sh
 node tests/maps_entry.mjs
+node tests/maps_layers.mjs index.html
 node tests/maps_demos.mjs index.html site
 node tests/maps_companions.mjs index.html site
 node maps/explore/offline.mjs index.html
 node maps/explore/offline.mjs ../Solmara-Maps.html
 ```
 
-The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs` or `offline.mjs`.
+The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs`, `maps_layers.mjs` or `offline.mjs`.
 
 ## Run a demonstration
 
 - Start with Halvi. Compare dry and rainy days. Look at the 13:45 check-in, then the cash required before collection. The final choice compares a single successful collection with a return trip a week later.
 - Switch to Nela. Pause on 16 March and ask which organisation has evidence of receipt. Advance to 24 March and vary the authorised civil response. Neither the notification nor any check awards a grant.
-- In Explore, select Hospital access. Compare a rainy journey with an extra 15 minutes after a settlement stop. Select any settlement for the local counts. Use the search field for a place, service, story or address such as 4 Orchard Lane, Marindi.
+- Open [Age 65+](../../index.html#explore/1?layer=older). Compare **Share** and **People**, then select Marindi district, Marindi commune and Marindi town in turn. Use the layer menu to compare the same place with hospital access. Use the globe for a national comparison.
+- Open [Hospital access](../../index.html#explore/1?layer=access). Compare dry and rainy journeys, then add 15 minutes at settlement proxies. Follow **Show travel times on roads and trails** or zoom into a commune. Search for **4 Orchard Lane, Marindi** for a journey that includes the walk to the network.
+- Select a service layer. Each number counts directory entries in a district, commune or settlement. A double ring groups nearby locations. At street scale, select a location to see which entries share it. A listing may represent a proposal, a scenario or a visiting service.
 
 Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
+
+## Reading the colours
+
+Districts and communes use their own population totals. The Age 65+ key spans 5.5% to 8% at every scale. The end colours include lower and higher values. Read the actual share and counts on the label or in the list. A small settlement can have a high share with few people aged 65 or older. In **People**, circle area follows the count, with a size key for the current zoom.
+
+The age layer marks occupied blocks with the **settlement** share. Starting at 150 metres, the builder divides blocks with entrances from multiple settlements until each block has one settlement. These are display footprints. They provide no information on the ages of individuals or households.
+
+The hospital layer maps the share of residents who can reach a stop within 60 minutes. At close range the colours switch to travel time bands. Every threshold includes its upper limit. Time on a road or trail uses the faster direction along its length. Ferry journeys count in the model and the dashed sailing lines stay neutral. A coloured home includes the initial walk. Pale buildings have no resident time. The 14 hospitals use 13 stops, including eight settlement proxies. The optional delay applies only to those proxies and can change which destination is fastest. Reaching a stop does not establish admission or treatment.
 
 ## Refreshing the map
 

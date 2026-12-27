@@ -45,6 +45,8 @@ export function storyState(url) {
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
     retry: q.get("retry") === "1",
     layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
+    measure: choice("measure", ["share", "people"]),
+    view: choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
     pick: q.get("pick") || "",
   };
@@ -53,7 +55,7 @@ export function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
   if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
-  for (const key of ["weather", "base", "check", "retry", "layer", "delay", "pick"]) {
+  for (const key of ["weather", "base", "check", "retry", "layer", "measure", "view", "delay", "pick"]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }
   return "#" + s.mode + "/" + (s.step + 1) + (q.size ? "?" + q : "");

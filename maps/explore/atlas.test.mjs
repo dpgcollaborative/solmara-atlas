@@ -89,3 +89,20 @@ test("The directory distinguishes a proposal from an established market and pres
   assert.match(serviceLabel(places.find((s) => s.id === "I1-AT-0101-001")), /^Candidate/);
   assert.equal(serviceLabel({ kind: "Street address" }), "Street address");
 });
+
+test("thematic layers can drill from the named district to a settlement without averaging rates", () => {
+  const overview = readOverview();
+  const village = overview.places.find((p) => p.name === "Falem");
+  assert.equal(village.districtId, "XS-0101");
+  assert.equal(village.communeId, "XS-010101");
+  assert.equal(overview.regions.length, 78);
+  const district = overview.regions.find((a) => a.id === village.districtId);
+  assert.equal(district.name, "Ketterin");
+  assert.equal(district.older, 1413);
+  assert.equal(district.residents, 21900);
+  assert.equal(district.rain, 0);
+  assert.equal(
+    overview.places.reduce((total, p) => total + p.older, 0),
+    91283
+  );
+});

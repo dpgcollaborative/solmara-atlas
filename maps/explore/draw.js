@@ -32,15 +32,6 @@ const categories = {
   markets: /^markets$/,
   schools: /Schools|technical-college|university/,
 };
-const palettes = {
-  access: ["#b95331", "#e99a46", "#e8c259", "#98be86", "#338c83", "#155561"],
-  older: ["#dceac9", "#bacc9d", "#8fb7a4", "#559996", "#397489", "#273c68"],
-};
-function metric(p) {
-  const values = palettes[state.layer];
-  const val = state.layer === "access" ? p[accessKey()] / p.residents : (p.older / p.residents) * 4;
-  return values[clamp(Math.floor(val * values.length), 0, values.length - 1)];
-}
 function accessKey() {
   return state.weather === "dry" ? "dry" : state.delay ? "delay" : "rain";
 }
@@ -259,15 +250,15 @@ function range() {
   if (left > width - 200) left = 18;
   return [left, top, width - (small ? 44 : 80), Math.max(top + 84, height - bottom)];
 }
-function target(points, minimum = 100) {
+function target(points, minimum = 100, floor = -9.6, ceiling = 4.6) {
   const [a, b, c, d] = boundsOf(points);
   const [left, top, right, bottom] = range();
   const w = Math.max(120, right - left),
     h = Math.max(80, bottom - top);
   const zoom = clamp(
     Math.log2(Math.min(w / Math.max(minimum, c - a), h / Math.max(minimum * 0.65, d - b))),
-    -9.6,
-    4.6
+    Math.min(4.6, floor),
+    Math.min(4.6, ceiling)
   );
   return [
     (a + c) / 2 - (left + right - width) / 2 / 2 ** zoom,
@@ -282,6 +273,10 @@ function locationFrame(whole = false) {
       [415000, 8914000],
     ]);
   if (selected) {
+    if (selected.level === "district") {
+      const home = locationFrame(true)[2];
+      return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400, home + 0.76, home + 2.18);
+    }
     if (selected.residents) return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400);
     return target([selected.xy], selected.position === "point" ? 1500 : Math.min(390, width * 0.36));
   }
@@ -397,10 +392,11 @@ function geography() {
         ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
       }
     }
+    areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
   }
-  if (scale > 0.011)
+  if (!regionalFill() && theme !== "times" && theme !== "older" && scale > 0.011)
     for (const f of atlas.fields)
       if (visible(f.bounds)) {
         const field = night
@@ -409,36 +405,37 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if (shade && scale > 0.008)
+  if (shade && !regionalFill() && scale > 0.008)
     for (const f of atlas.contours)
       if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
   for (const f of atlas.rivers)
-    if (visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
+    if (!regionalFill() && visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
       const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
       ink(at(f), night ? "#438c9f" : "#68b7cc", Math.max(w, Math.min(28, scale * (w * 3 + 2.5))));
     }
   for (const f of atlas.lakes) if (visible(f.bounds)) paint(at(f), water);
-  if (!night && scale < 0.55)
+  if (!night && (!broad() || theme === "base") && scale < 0.55)
     for (const f of atlas.boundaries)
       if (f.level <= (scale < 0.018 ? 1 : 2) && visible(f.bounds)) ink(at(f), "#65527169", 1, [4, 4]);
   const roads = atlas.roads.filter((f) => visible(f.bounds));
   for (const f of roads) {
     if (f.type === "ferry") ink(at(f), night ? "#dbefefa6" : "#448faa", 1.3, [5, 6]);
-    if (f.type === "trail" && scale > 0.012)
+    if (!regionalFill() && theme !== "times" && f.type === "trail" && scale > 0.012)
       ink(at(f), night ? "#e1cf9c9c" : "#906b468f", scale > 0.043 ? 1.5 : 1, [3, 3]);
   }
-  for (const main of [false, true])
-    for (const edge of [true, false])
-      for (const f of roads) {
-        if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
-        const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
-        const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
-        ink(
-          at(f),
-          edge ? (main ? "#ba925dde" : "#a4998177") : color,
-          Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
-        );
-      }
+  if (theme !== "times" && !regionalFill())
+    for (const main of [false, true])
+      for (const edge of [true, false])
+        for (const f of roads) {
+          if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
+          const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
+          const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
+          ink(
+            at(f),
+            edge ? (main ? "#ba925dde" : "#a4998177") : color,
+            Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
+          );
+        }
   ctx.restore();
 }
 let streets = [],
@@ -501,10 +498,12 @@ function localLayer(d) {
     }
   streets.push(...names.values());
   let active = -1;
+  const timeByBuilding = theme === "times" ? new Map() : null;
   for (let i = 0; i < d.doors.length; i++) {
     const door = d.doors[i],
       [label, b, flat, , id, tail] = door;
     if (id === selectedDoor) active = b;
+    if (timeByBuilding && d.bands[i]) timeByBuilding.set(b, d.bands[i][runsByKey[accessKey()]]);
     if (!near(flat, 70 * scale)) continue;
     const lit = id === selectedDoor;
     if (lit || scale > 1.8) {
@@ -522,9 +521,9 @@ function localLayer(d) {
       ctx.stroke();
     }
     const p = [ox + unit * flat[0], oy - unit * flat[1]];
-    if (scale > 0.72) {
+    if (scale > 0.72 || (timeByBuilding && scale > 0.34)) {
       const r = clamp(5 * scale, 8, 36);
-      hits.push({ x: p[0], y: p[1], w: r, h: r, kind: "pick", value: d.id + "." + i });
+      hits.push({ x: p[0], y: p[1], w: r, h: r, kind: "pick", value: d.id + "." + i, address: true });
     }
     const number = label.match(/^\d+[A-Z]?\b/)?.[0];
     if (number && scale > 2.65) numbers.push([number, p]);
@@ -541,19 +540,21 @@ function localLayer(d) {
     trace(ring);
     ctx.closePath();
     const lit = active === i;
-    ctx.fillStyle = lit
-      ? "#e4914c"
-      : night
-        ? colour
-        : use === "housing"
-          ? state.base === "terrain"
-            ? "#dbc5ab"
-            : "#e6d2b8"
-          : use === "market"
-            ? "#e7aa65"
-            : use === "service"
-              ? "#98c4bd"
-              : "#d6b7a3";
+    ctx.fillStyle = timeByBuilding
+      ? bandColors[timeByBuilding.get(i)] || "#e0dfd7"
+      : lit
+        ? "#e4914c"
+        : night
+          ? colour
+          : use === "housing"
+            ? state.base === "terrain"
+              ? "#dbc5ab"
+              : "#e6d2b8"
+            : use === "market"
+              ? "#e7aa65"
+              : use === "service"
+                ? "#98c4bd"
+                : "#d6b7a3";
     ctx.fill();
     if (scale > 0.64 || lit) {
       ctx.lineWidth = lit ? 2.5 : 0.85;
@@ -777,17 +778,19 @@ function storyPins() {
       );
     }
   }
-  if (selected)
+  if (selected && !selected.level)
     pin(
       selected.xy,
       selected.name.length > 26 ? selected.name.slice(0, 24) + "…" : selected.name,
-      selected.source === "scenario"
-        ? serviceStatus(selected) + (selected.door ? "" : " · proxy")
-        : selected.door
-          ? "Entrance"
-          : selected.residents
-            ? "Settlement"
-            : "Service point",
+      selected.sites
+        ? places.get(selected.place).name
+        : selected.source === "scenario"
+          ? serviceStatus(selected) + (selected.door ? "" : " · proxy")
+          : selected.door
+            ? "Entrance"
+            : selected.residents
+              ? "Settlement"
+              : "Service point",
       "pin",
       "#b15c26",
       "pick",
@@ -797,60 +800,29 @@ function storyPins() {
 function labels() {
   const active = state.mode === "explore";
   const tint = night ? "#fffbe6" : "#223f42";
-  if (active && categories[state.layer]) {
-    const match = categories[state.layer];
-    for (const s of atlas.sites) {
-      if (!match.test(s.service) || s === selected) continue;
-      const [x, y] = pixel(s.xy);
-      if (!onScreen([x, y])) continue;
-      const title = [serviceStatus(s), s.name.replace(places.get(s.place).name + " ", "")]
-        .filter(Boolean)
-        .join(" · ");
-      const size = scale > 0.2 ? 8 : 5;
-      if (!reserve(x, y, size * 1.6, size * 1.6)) continue;
-      const color = {
-        health: "#bf5243",
-        civil: "#655591",
-        cash: "#08716a",
-        markets: "#c86825",
-        schools: "#25679a",
-      }[state.layer];
-      circle(x, y, size, color, "white", 1.75);
-      hits.push({ x, y, w: 11, h: 11, kind: "pick", value: s.id });
-      if (scale > 0.22 && reserve(x, y - 21, title.length * 6, 15)) label(title, x, y - 21, 12, 600, tint);
-    }
-  }
-  const thematic = active && !!palettes[state.layer];
-  if (thematic) {
-    for (const p of [...bySize].reverse()) {
+  if (active && theme !== "base") layerLabels();
+  if (theme === "base" || theme === "times")
+    for (const p of bySize) {
       const [x, y] = pixel(p.xy);
-      if (!onScreen([x, y])) continue;
-      const r = clamp(3 + Math.sqrt(p.residents) / 16, 4, 12);
-      circle(x, y, r, metric(p), "#fffff8", 1.2);
-      hits.push({ x, y, w: r + 4, h: r + 4, kind: "pick", value: p.id });
+      if (
+        !onScreen([x, y]) ||
+        p === selected ||
+        (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
+      )
+        continue;
+      if (scale < 0.008 && p.residents < 1500) continue;
+      if (scale > 0.46) continue;
+      const city = p.residents >= 13000,
+        major = p.residents >= 4500;
+      const size = city ? (scale > 0.025 ? 18 : 15) : major ? 13 : scale > 0.04 ? 12 : 11;
+      const r = city ? 4 : major ? 3.2 : 2.4;
+      const w = p.name.length * size * 0.57;
+      const above = y - (r + 9);
+      if (!reserve(x, above, w + (scale < 0.03 ? 20 : 5), size + 9)) continue;
+      circle(x, y, r, night ? "#fbe09b" : "#47665e", "#fbfcf1", 1.5);
+      label(p.name, x, above, size, city ? 700 : major ? 600 : 500, tint);
+      hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
     }
-  }
-  for (const p of bySize) {
-    const [x, y] = pixel(p.xy);
-    if (
-      !onScreen([x, y]) ||
-      p === selected ||
-      (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
-    )
-      continue;
-    if (scale < 0.008 && p.residents < 1500 && !thematic) continue;
-    if (scale > 0.46 && !thematic) continue;
-    const city = p.residents >= 13000,
-      major = p.residents >= 4500;
-    const size = city ? (scale > 0.025 ? 18 : 15) : major ? 13 : scale > 0.04 ? 12 : 11;
-    const r = city ? 4 : major ? 3.2 : 2.4;
-    const w = p.name.length * size * 0.57;
-    const above = y - (thematic ? 17 : r + 9);
-    if (!reserve(x, above, w + (scale < 0.03 ? 20 : 5), size + 9)) continue;
-    if (!thematic) circle(x, y, r, night ? "#fbe09b" : "#47665e", "#fbfcf1", 1.5);
-    label(p.name, x, above, size, city ? 700 : major ? 600 : 500, tint);
-    hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
-  }
   for (const { x, y, name, angle } of streets) {
     if (!reserve(x, y, name.length * 6.3, 25)) continue;
     ctx.save();
@@ -888,9 +860,10 @@ function draw() {
   markers = [];
   streets = [];
   numbers = [];
+  syncTheme();
   geography();
   const showing = new Set();
-  if (scale > 0.115)
+  if (scale > streetScale)
     for (const p of atlas.places)
       if (visible(p.bounds)) {
         showing.add(p.id);
@@ -900,6 +873,14 @@ function draw() {
       }
   if (localCache.size > 12)
     for (const key of localCache.keys()) if (!showing.has(key)) localCache.delete(key);
+  if (theme === "times") {
+    // The local streets share many G2 segments. Their opaque line fill must
+    // sit behind the regional travel bands, even at building scale.
+    ctx.save();
+    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+    networkPaint();
+    ctx.restore();
+  }
   storyPins();
   labels();
   const markerHTML = markers.join("");
@@ -921,11 +902,5 @@ function draw() {
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }
 function hit(point) {
-  return hits
-    .filter((h) => Math.abs(h.x - point.x) <= h.w && Math.abs(h.y - point.y) <= h.h)
-    .sort(
-      (a, b) =>
-        (b.kind === "step") - (a.kind === "step") ||
-        Math.hypot(a.x - point.x, a.y - point.y) - Math.hypot(b.x - point.x, b.y - point.y)
-    )[0];
+  return bestHit(hits, point) || areaHit(point);
 }

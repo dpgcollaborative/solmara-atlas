@@ -459,6 +459,8 @@ function keyName(key) {
 }
 function explorePanel() {
   const layer = state.layer;
+  if (selected?.sites) return stopPanel(selected);
+  if (layer !== "places" && (!selected || selected.level)) return themePanel();
   const bar =
     '<div class="choice">' +
     layers
@@ -479,12 +481,15 @@ function explorePanel() {
     const s = selected,
       p = s.residents ? s : places.get(s.place);
     let out =
-      topLine(esc(s.residents ? s.type.replaceAll("-", " ") : serviceLabel(s))) +
+      (layer === "places"
+        ? topLine(esc(s.residents ? s.type.replaceAll("-", " ") : serviceLabel(s)))
+        : layerBar()) +
       "<h2>" +
       esc(s.name) +
       "</h2><p>" +
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
-      "</p>";
+      "</p>" +
+      placeTheme(s);
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -536,6 +541,10 @@ function explorePanel() {
           count(p.residents) + " residents",
           'data-pick="' + p.id + '"'
         );
+      if (!s.door && categories[layer]) {
+        const shared = (registrations(layer, "street").get(s.xy.join()) || []).filter((v) => v.id !== s.id);
+        if (shared.length) out += "<h3>Also at this point</h3>" + shared.map(lineFor).join("");
+      }
       if (s.door) {
         const neighbours = (townServices.get(p.id) || []).filter((v) => v.door === s.door && v.id !== s.id);
         if (neighbours.length)
@@ -544,104 +553,21 @@ function explorePanel() {
     }
     return out;
   }
-  let detail = "";
-  if (layer === "access") {
-    const k = accessKey(),
-      num = atlas.counts[k];
-    const questions = [...atlas.places]
-      .sort((a, b) => b.dry - b[k] - (a.dry - a[k]) || b.residents - a.residents)
-      .slice(0, 4);
-    detail =
-      "<h2>Within an hour?</h2><p>Residents who can reach a hospital stop within 60 minutes in the model.</p>" +
-      weatherSwitch() +
-      '<div class="big">' +
-      count(num) +
-      '</div><span class="muted">of ' +
-      count(population) +
-      " residents · " +
-      ((num / population) * 100).toFixed(1) +
-      "%</span>" +
-      '<div class="legend">0% <i style="background:linear-gradient(90deg,' +
-      palettes.access.join(",") +
-      ')"></i> 100%</div>' +
-      (state.weather === "rain"
-        ? '<label class="row"><input type="checkbox" id="delay" ' +
-          (state.delay ? "checked" : "") +
-          ">Add 15 min at settlement proxies</label>"
-        : "") +
-      '<p class="detail">Dot colour shows the share of residents in reach. Larger dots indicate larger settlements. The estimate ends at a stop, before care.</p>' +
-      "<h3>" +
-      (k === "dry" ? "Largest settlements" : "Most residents losing the hour") +
-      "</h3>" +
-      questions
-        .map((p) =>
-          row(
-            "pin",
-            p.name,
-            k === "dry" ? count(p.dry) + " within an hour" : count(p.dry - p[k]) + " fewer than on a dry day",
-            'data-pick="' + p.id + '"'
-          )
-        )
-        .join("");
-  } else if (layer === "older") {
-    detail =
-      "<h2>Where do older people live?</h2><p>Share of people aged 65 and over, by settlement. Larger dots indicate larger populations.</p>" +
-      '<div class="legend">0% <i style="background:linear-gradient(90deg,' +
-      palettes.older.join(",") +
-      ')"></i> 25%+</div><h3>Highest shares</h3>' +
-      [...bySize]
-        .sort((a, b) => b.older / b.residents - a.older / a.residents)
-        .slice(0, 6)
-        .map((p) =>
-          row(
-            "people",
-            p.name,
-            ((100 * p.older) / p.residents).toFixed(1) + "% · " + count(p.older) + " people",
-            'data-pick="' + p.id + '"'
-          )
-        )
-        .join("");
-  } else if (categories[layer]) {
-    const items = atlas.sites.filter((s) => categories[layer].test(s.service));
-    const different = new Set(items.map((s) => s.door).filter(Boolean)).size;
-    const planned = items.filter((s) => s.source === "scenario").length;
-    detail =
-      "<h2>" +
-      keyName(layer) +
-      "</h2><p>" +
-      count(items.length) +
-      " directory entries · " +
-      count(different) +
-      " distinct mapped entrances. " +
-      (planned ? count(planned) + " are scenario entries. " : "Includes visiting teams. ") +
-      "Select a settlement for entries sharing a point.</p>" +
-      '<div class="block">' +
-      items
-        .sort(
-          (a, b) =>
-            Number(b.place === "ST-0516") - Number(a.place === "ST-0516") || a.name.localeCompare(b.name)
-        )
-        .slice(0, 8)
-        .map(lineFor)
-        .join("") +
-      "</div>";
-  } else {
-    detail =
-      "<h3>Questions to explore</h3>" +
-      row(
-        "clock",
-        "Where does rain change access?",
-        "Compare journeys to hospital stops",
-        'data-layer="access"'
-      ) +
-      row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
-      row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"') +
-      '<div class="block">' +
-      fact("Residents", count(population)) +
-      fact("Service directory entries", count(atlas.sites.length)) +
-      fact("Mapped doors", count(bundle.doors)) +
-      "</div>";
-  }
+  const detail =
+    "<h3>Questions to explore</h3>" +
+    row(
+      "clock",
+      "Where does rain change access?",
+      "Compare journeys to hospital stops",
+      'data-layer="access"'
+    ) +
+    row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
+    row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"') +
+    '<div class="block">' +
+    fact("Residents", count(population)) +
+    fact("Service directory entries", count(atlas.sites.length)) +
+    fact("Mapped doors", count(bundle.doors)) +
+    "</div>";
   return (
     topLine("Country atlas · 2026") +
     (layer === "places"
@@ -654,17 +580,24 @@ function explorePanel() {
   );
 }
 const population = atlas.places.reduce((a, b) => a + b.residents, 0);
+function parentArea() {
+  if (!selected || state.layer === "places") return;
+  if (selected.level === "commune") return areas.get(selected.parent);
+  if (selected.communeId) return areas.get(selected.communeId);
+  if (selected.place) return places.get(selected.place);
+}
 function footer() {
-  if (state.mode === "explore")
+  if (state.mode === "explore") {
+    const parent = parentArea();
     return selected
       ? '<div id="foot"><button id="all">' +
           icon("back") +
-          " Back to " +
-          keyName(state.layer).toLowerCase() +
+          (parent ? esc(areaName(parent)) : "Back to " + keyName(state.layer).toLowerCase()) +
           '</button><button id="at" class="cta">Locate ' +
           icon("fit") +
           "</button></div>"
       : "";
+  }
   const count = state.mode === "halvi" ? 5 : 7;
   const last = state.step === count - 1;
   const label = last
@@ -837,6 +770,7 @@ function followUp() {
   );
 }
 function render(move = true, instant = false, scroll = false) {
+  pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
@@ -847,6 +781,8 @@ function render(move = true, instant = false, scroll = false) {
     followUp() +
     "</div>" +
     footer();
+  theme = styleFor(state, currentLevel);
+  syncKey();
   $("#body").scrollTop = old;
   for (const el of $$("nav button")) el.setAttribute("aria-pressed", el.dataset.mode === state.mode);
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
@@ -881,6 +817,8 @@ function change(i) {
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
   let p = places.get(id) || sites.get(id);
+  if (state.layer !== "places") p ||= areas.get(id);
+  if (state.layer === "access") p ||= stopPoints.get(id);
   if (!p) {
     const [key, index] = id.split(".");
     if (places.has(key) && /^\d+$/.test(index)) {
@@ -898,7 +836,16 @@ async function pick(id, instant = false) {
       }
       const d = area.doors[+index];
       if (seq !== selectionNumber) return;
-      if (d) p = { id, name: d[0], door: d[4], xy: entrance(area, d), kind: "Street address", place: key };
+      if (d)
+        p = {
+          id,
+          name: d[0],
+          door: d[4],
+          xy: entrance(area, d),
+          kind: "Street address",
+          place: key,
+          bands: area.bands[+index],
+        };
     }
   }
   if (!p) {
@@ -911,13 +858,24 @@ async function pick(id, instant = false) {
   state.step = 0;
   render(true, instant);
 }
-function selectLayer(layer) {
+function selectLayer(layer, compare = false) {
   state.layer = layer;
+  state.view = "auto";
+  state.measure = "share";
   if (layer === "access") {
     state.weather = "rain";
     state.delay = false;
   }
-  go("explore");
+  if (!compare || layer === "places") return go("explore");
+  // A presenter comparing two measures keeps the current camera and place.
+  // A destination stop belongs only to its network layer.
+  selectionNumber++;
+  if (selected?.sites) {
+    selected = places.get(selected.place);
+    state.pick = selected.id;
+  }
+  render(false);
+  $("#layerSelect").focus({ preventScroll: true });
 }
 function hideResults() {
   searchNumber++;
@@ -1056,6 +1014,13 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   if (b.closest("#results")) hideResults();
   const o = b.dataset;
+  if (o.expand != null) return focusGroup(+o.expand);
+  if (o.measure || o.view) {
+    if (o.measure) state.measure = o.measure;
+    if (o.view) state.view = o.view;
+    render(false, false, true);
+    return;
+  }
   if (o.pick) return pick(o.pick);
   if (o.mode) return go(o.mode);
   if (o.step != null) return change(+o.step);
@@ -1081,14 +1046,15 @@ document.addEventListener("click", async (e) => {
       focus();
       break;
     case "country":
-      focus(true);
+      if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
+      else focus(true);
       break;
     case "plus":
     case "minus":
-      cancelAnimationFrame(motion);
-      map.setZoom(map.getZoom() + (b.id === "plus" ? 0.85 : -0.85));
+      zoomVisible(b.id === "plus" ? 0.85 : -0.85);
       break;
     case "all":
+      if (parentArea()) return pick(parentArea().id);
       go("explore");
       break;
     case "next":
@@ -1142,6 +1108,7 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("change", (e) => {
+  if (e.target.id === "layerSelect") return selectLayer(e.target.value, true);
   if (e.target.id === "check") state.check = e.target.value;
   else if (e.target.id === "delay") state.delay = e.target.checked;
   else return;
@@ -1169,16 +1136,25 @@ document.addEventListener("keydown", (e) => {
     if (state.mode === "explore") map.panBy([sign * 100, 0], { animate: false });
     else change(state.step + sign);
   }
-  if (e.key === "+" || e.key === "=" || e.key === "-")
-    map.setZoom(map.getZoom() + (e.key === "-" ? -0.75 : 0.75));
+  if (e.key === "+" || e.key === "=" || e.key === "-") zoomVisible(e.key === "-" ? -0.85 : 0.85);
 });
-map.on("move zoom resize", drawSoon);
+map.on("move zoom resize", () => {
+  pointerDetail();
+  drawSoon();
+});
+map.on("mouseout", () => pointerDetail());
+for (const type of ["pointerover", "focusin"])
+  $("#panel").addEventListener(type, (e) => highlightArea(e.target.closest(".areaRow")?.dataset.pick || ""));
+for (const type of ["pointerleave", "focusout"]) $("#panel").addEventListener(type, () => highlightArea(""));
 map.on("mousemove", (e) => {
-  $("#map").style.cursor = hit(e.containerPoint) ? "pointer" : "";
+  const item = hit(e.containerPoint);
+  $("#map").style.cursor = item ? "pointer" : "";
+  pointerDetail(item, e.containerPoint);
 });
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
-  if (item) item.kind === "step" ? change(item.value) : pick(item.value);
+  if (item?.kind === "expand") focusGroup(item.value);
+  else if (item) item.kind === "step" ? change(item.value) : pick(item.value);
 });
 for (const type of ["wheel", "pointerdown"])
   $("#map").addEventListener(type, () => cancelAnimationFrame(motion), { passive: true });

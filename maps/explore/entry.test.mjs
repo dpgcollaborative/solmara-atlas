@@ -49,6 +49,9 @@ test("a portable map has no missing companions and the full atlas exposes its sp
     site = links("site"),
     full = links("full");
   assert.ok(local.length >= 3 && local.every((h) => h.startsWith("#")));
+  for (const links of [local, site, full]) {
+    for (const layer of ["older", "access"]) assert.ok(links.includes("#explore/1?layer=" + layer), layer);
+  }
   for (const href of [
     "stories.html#map",
     "data/partner-demos/index.html",

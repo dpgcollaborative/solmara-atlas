@@ -35,9 +35,15 @@ export function demoLinks(scope) {
   group("Explore the country", [
     ["#explore/1", "Solmara Maps", "Find a settlement, a service or a front door.", "compass"],
     [
+      "#explore/1?layer=older",
+      "Age 65+",
+      "Compare the share and number of older residents as you zoom in.",
+      "people",
+    ],
+    [
       "#explore/1?layer=access",
       "Hospital access",
-      "Compare dry and rainy journeys to a hospital stop.",
+      "Compare one-hour coverage, then follow travel times down to a door.",
       "hospital",
     ],
   ]);

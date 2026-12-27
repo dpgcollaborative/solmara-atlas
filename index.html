@@ -2106,6 +2106,362 @@ pre {
   line-height: 1.35;
 }
 
+/* Thematic layers keep the measure, denominator and key above the rankings. */
+.layerBar {
+  margin-bottom: 13px;
+}
+.layerBar label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--green);
+}
+.layerBar label svg {
+  position: absolute;
+  left: 9px;
+  width: 17px;
+  pointer-events: none;
+}
+.layerBar label svg:last-child {
+  left: auto;
+  right: 9px;
+  transform: rotate(90deg);
+  width: 14px;
+}
+.layerBar select {
+  background: var(--pale);
+  border: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 7px 28px 7px 33px;
+  appearance: none;
+}
+.layerBar .layersBack {
+  margin-left: auto;
+  border-radius: 8px;
+  width: auto;
+  gap: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.themePanel .switch {
+  margin: 10px 0 7px;
+}
+.themePanel .switch button {
+  min-height: 31px;
+}
+.summaryStat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 13px 0 6px;
+}
+.summaryStat strong {
+  font:
+    500 38px/1.1 Georgia,
+    serif;
+  color: #006658;
+  letter-spacing: -1.3px;
+}
+.summaryStat span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #435e65;
+}
+.summaryStat b {
+  color: #163941;
+}
+.directoryNote {
+  color: #7b4915;
+  font-size: 13px;
+}
+.sensitivity {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #455e65;
+  font-size: 12.5px;
+  cursor: pointer;
+  min-height: 27px;
+}
+.sensitivity input {
+  margin: 0 2px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+#mapKey {
+  margin: 14px 0 9px;
+}
+.legendTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #193e46;
+  font-size: 14px;
+  font-weight: 650;
+  gap: 6px;
+}
+.legendTitle span {
+  color: #4d656c;
+  font-weight: 500;
+  font-size: 12px;
+}
+#mapKey .ramp {
+  height: 11px;
+  width: 100%;
+  margin: 7px 0 4px;
+  box-shadow: inset 0 0 0 1px #0f474f12;
+  border-radius: 4px;
+}
+#mapKey .ticks,
+.circleKey,
+.bands,
+.stopKey {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: #405960;
+  gap: 3px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.circleKey {
+  margin-top: 7px;
+}
+.circleKey span {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.circleKey i {
+  background: #0d666fd6;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.bands {
+  font-size: 10.7px;
+  margin: 6px 0 8px;
+  gap: 2px;
+}
+.bands span {
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+  letter-spacing: -0.35px;
+}
+.bands span:before {
+  content: "";
+  display: block;
+  width: 100%;
+  background: var(--swatch);
+  height: 9px;
+  margin-bottom: 4px;
+}
+.stopKey {
+  justify-content: flex-start;
+  gap: 5px;
+  margin: 9px 0;
+}
+.stopKey i {
+  display: inline-grid;
+  place-items: center;
+  background: #153c58;
+  border-radius: 50%;
+  font: 700 15px/1 Arial;
+  width: 16px;
+  height: 16px;
+  color: white;
+}
+.stopKey i + i {
+  margin-left: 7px;
+  color: #693870;
+  border: 1px solid #693870;
+  background: white;
+}
+.viewLink {
+  font-size: 12.5px;
+  color: var(--green);
+  font-weight: 620;
+  gap: 6px;
+  border-radius: 6px;
+  margin-top: 3px;
+  min-height: 30px;
+}
+.viewLink svg {
+  width: 16px;
+  height: 16px;
+}
+.themePanel p.explain {
+  color: #496169;
+  font-size: 12.5px;
+  margin: 9px 0;
+}
+#areaList {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 14px;
+}
+#areaList .legendTitle {
+  margin-bottom: 6px;
+}
+.areaRow {
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 12px 1fr auto 13px;
+  width: 100%;
+  gap: 11px;
+  text-align: left;
+  align-items: center;
+  font-size: 13.6px;
+  font-weight: 600;
+  padding: 8px 3px;
+  line-height: 1.3;
+}
+.areaRow i {
+  width: 12px;
+  height: 24px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #123b4417;
+}
+.areaRow small {
+  display: block;
+  color: #546a72;
+  font-size: 11.7px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.areaRow b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.areaRow svg {
+  width: 13px;
+  color: #547174;
+}
+#mapTip {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+  z-index: 3;
+  max-width: min(275px, 80vw);
+  padding: 10px 13px;
+  pointer-events: none;
+  line-height: 1.35;
+  font-size: 14px;
+}
+#mapTip span {
+  display: block;
+  font-size: 12px;
+  color: #4a6369;
+  margin-top: 3px;
+}
+@media (max-width: 740px), (max-height: 740px) {
+  .layerBar {
+    margin-bottom: 7px;
+  }
+  .layerBar select {
+    font-size: 12.5px;
+  }
+  .themePanel h2 {
+    font-size: 23px;
+  }
+  .themePanel p {
+    font-size: 12.5px;
+    margin: 4px 0;
+  }
+  .summaryStat {
+    margin: 6px 0 4px;
+  }
+  .summaryStat strong {
+    font-size: 30px;
+  }
+  .summaryStat span {
+    font-size: 12px;
+    line-height: 1.28;
+  }
+  .themePanel .switch {
+    margin: 7px 0 4px;
+  }
+  .themePanel .switch button {
+    min-height: 29px;
+  }
+  #mapKey {
+    margin: 7px 0;
+  }
+  #areaList {
+    margin-top: 8px;
+    padding-top: 9px;
+  }
+}
+@media (max-width: 365px), (max-height: 520px) and (orientation: landscape) {
+  .layerBar {
+    gap: 4px;
+  }
+  .layerBar .layersBack svg {
+    display: none;
+  }
+  .layerBar .layersBack {
+    padding: 0 3px;
+  }
+  .bands {
+    font-size: 10px;
+  }
+}
+
+#scale {
+  white-space: nowrap;
+}
+.circleKey {
+  align-items: end;
+}
+#mapKey .ticks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 0;
+  gap: 0;
+}
+#mapKey .ticks span {
+  width: max-content;
+  transform: translateX(-50%);
+}
+#mapKey .ticks span:first-child {
+  transform: none;
+}
+#mapKey .ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+/* On short displays keep the time or coverage scale above the fold. The
+   selected layer and one-hour figure already identify the country question. */
+@media (max-height: 650px) {
+  #panel .themePanel .accessIntro {
+    display: none;
+  }
+  #panel .themePanel .switch {
+    margin: 4px 0;
+  }
+  #mapKey {
+    margin-top: 4px;
+  }
+  #mapKey .legendTitle {
+    font-size: 13px;
+  }
+  .sensitivity {
+    min-height: 24px;
+  }
+  .layerBar {
+    margin-bottom: 4px;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -2156,6 +2512,7 @@ pre {
       <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
         <canvas id="surface"></canvas>
       </div>
+      <div id="mapTip" hidden></div>
       <div id="markers" role="group" aria-label="Map markers"></div>
       <section id="panel" aria-label="Story or place"></section>
       <button id="reopen" data-icon="panel" hidden>Show story</button>
@@ -2236,11 +2593,21 @@ pre {
         DHIS2, OpenCRVS and OpenSPP are independent exercises. The check is an authorised example, with no
         live integration.
       </p>
+      <h3>Explore · Age 65+ and services</h3>
+      <p>
+        Each district and commune uses its total residents as the denominator. The age key stays fixed at all
+        zoom levels. Light and dark ends include every value outside the labelled range. Up close, occupied
+        blocks up to 150 m wide carry the settlement share. No ages are assigned to individual homes. In
+        People view, circle area represents the number aged 65 and over. Service counts include directory
+        entries that share a location. Proposals and visiting services remain in the directory.
+      </p>
       <h3>Explore · Hospital access</h3>
       <p>
-        Each dot represents a settlement. The P2 comparison counts residents whose modelled journey from an
-        occupied door reaches a hospital stop within 60 minutes. The sensitivity test adds 15 minutes only at
-        settlement proxies. This does not measure waiting, admission or treatment.
+        P2 counts residents whose modelled trip from an occupied door reaches a hospital stop within 60
+        minutes. The sensitivity test adds 15 minutes at settlement proxies only. The journey may change
+        destination. Road and trail colours show remaining travel time. Home colours include the walk to the
+        road. The model includes ferry journeys and ends at 13 stops for 14 hospitals. Eight stops are
+        settlement proxies. Waiting for care, admission and treatment are outside this model.
       </p>
       <details>
         <summary>Sources, editions &amp; licences</summary>
@@ -2552,9 +2919,15 @@ function demoLinks(scope) {
   group("Explore the country", [
     ["#explore/1", "Solmara Maps", "Find a settlement, a service or a front door.", "compass"],
     [
+      "#explore/1?layer=older",
+      "Age 65+",
+      "Compare the share and number of older residents as you zoom in.",
+      "people",
+    ],
+    [
       "#explore/1?layer=access",
       "Hospital access",
-      "Compare dry and rainy journeys to a hospital stop.",
+      "Compare one-hour coverage, then follow travel times down to a door.",
       "hospital",
     ],
   ]);
@@ -2679,7 +3052,7 @@ function workshopLink(scope, story) {
 }
 
         const scope = "site";
-        const tileEdition = "7a77c100f3ecd6b7";
+        const tileEdition = "e9592cea6de0dc3d";
         function leaveForStories() {
           const destination = scope !== "portable" && legacyTarget(location.href);
           if (destination) location.replace(destination);
@@ -2765,6 +3138,8 @@ function storyState(url) {
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
     retry: q.get("retry") === "1",
     layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
+    measure: choice("measure", ["share", "people"]),
+    view: choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
     pick: q.get("pick") || "",
   };
@@ -2773,7 +3148,7 @@ function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
   if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
-  for (const key of ["weather", "base", "check", "retry", "layer", "delay", "pick"]) {
+  for (const key of ["weather", "base", "check", "retry", "layer", "measure", "view", "delay", "pick"]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }
   return "#" + s.mode + "/" + (s.step + 1) + (q.size ? "?" + q : "");
@@ -2821,6 +3196,119 @@ function serviceLabel(site) {
   return kind + (site.service?.includes("outreach") ? " · visiting" : "");
 }
 
+// A level is relative to the space left by the panel. Street geometry has
+// its own absolute threshold, shared with the building loader.
+const streetScale = 0.115;
+function mapLevel(zoomFromHome, scale) {
+  if (scale > streetScale) return "street";
+  if (zoomFromHome >= 2.25) return "settlement";
+  return zoomFromHome >= 0.72 ? "commune" : "district";
+}
+function styleFor(s, level) {
+  if (s.mode !== "explore" || s.layer === "places") return "base";
+  if (s.layer === "access")
+    return s.view === "times" || level === "settlement" || level === "street" ? "times" : "access";
+  if (s.layer === "older") return s.measure === "people" ? "people" : "older";
+  return "directory";
+}
+
+// Use fixed, equally spaced stops across geographies. The two tails of
+// the age scale are explicitly open in the key. Labels show actual values.
+const scales = {
+  older: {
+    stops: [5.5, 6, 6.5, 7, 7.5, 8],
+    colors: ["#fff1c1", "#c9e6a3", "#71c9ac", "#289e9b", "#126586", "#20365e"],
+  },
+  access: {
+    stops: [0, 20, 40, 60, 80, 100],
+    colors: ["#9b3949", "#d87247", "#f6b95e", "#f4e3a1", "#65b7a3", "#04696c"],
+  },
+};
+function rateColor(layer, fraction) {
+  const { stops, colors } = scales[layer];
+  const n = colors.length - 1;
+  const scalePosition = Math.max(0, Math.min(n, ((fraction * 100 - stops[0]) * n) / (stops[n] - stops[0])));
+  const a = Math.min(n - 1, Math.floor(scalePosition));
+  const channels = [1, 3, 5].map((i) => {
+    const v = (j) => Number.parseInt(colors[j].slice(i, i + 2), 16);
+    return Math.round(v(a) + (v(a + 1) - v(a)) * (scalePosition - a));
+  });
+  return "rgb(" + channels.join(",") + ")";
+}
+function radiusFor(people) {
+  return Math.sqrt(people) / 5;
+}
+
+const bandEdges = [15, 30, 60, 120];
+const bandNames = ["≤15", "15–30", "30–60", "60–120", ">120", "No route"];
+const bandColors = ["#006463", "#2aa993", "#b2cf68", "#f6ae45", "#b93d37", "#787d8b"];
+function timeBand(t) {
+  if (t == null) return 5;
+  const i = bandEdges.findIndex((limit) => t <= limit);
+  return i < 0 ? 4 : i;
+}
+
+// A road may approach two different hospitals. Split on both sets of time
+// thresholds and test the faster direction inside each interval. Fractions
+// follow the length of the polyline, including each bend, in projected metres.
+function travelBands(xy, [a, b, cost]) {
+  if (a == null || b == null || cost == null) return [{ band: 5, xy }];
+  if (cost === 0) return [{ band: timeBand(Math.min(a, b)), xy }];
+  const distances = [0];
+  for (let i = 1; i < xy.length; i++) {
+    distances.push(distances[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
+  }
+  const total = distances.at(-1);
+  if (!total) return [];
+  const cuts = bandEdges
+    .flatMap((limit) => [(limit - a) / cost, 1 - (limit - b) / cost])
+    .filter((f) => f > 0 && f < 1)
+    .sort((x, y) => x - y);
+  cuts.push(1);
+  const parts = [];
+  let start = 0,
+    previous = xy[0],
+    vertex = 1;
+  for (const end of cuts) {
+    if (end <= start) continue;
+    const f = (start + end) / 2;
+    const band = timeBand(Math.min(a + f * cost, b + (1 - f) * cost));
+    if (parts.at(-1)?.band !== band) parts.push({ band, xy: [previous] });
+    const line = parts.at(-1).xy;
+    const distance = end * total;
+    while (distances[vertex] < distance) {
+      if (distances[vertex] > start * total) line.push(xy[vertex]);
+      vertex++;
+    }
+    const t = (distance - distances[vertex - 1]) / (distances[vertex] - distances[vertex - 1]);
+    previous = xy[vertex].map((v, i) => xy[vertex - 1][i] + t * (v - xy[vertex - 1][i]));
+    line.push(previous);
+    start = end;
+  }
+  return parts;
+}
+// A visible marker must beat a street address at the exact same entrance.
+function bestHit(hits, point) {
+  return hits
+    .filter((h) => Math.abs(h.x - point.x) <= h.w && Math.abs(h.y - point.y) <= h.h)
+    .sort(
+      (a, b) =>
+        (b.kind === "step") - (a.kind === "step") ||
+        Number(!!a.address) - Number(!!b.address) ||
+        Math.hypot(a.x - point.x, a.y - point.y) - Math.hypot(b.x - point.x, b.y - point.y)
+    )[0];
+}
+function listings(directory, towns, level) {
+  const groups = new Map();
+  for (const s of directory) {
+    const key =
+      level === "street" ? s.xy.join() : level === "settlement" ? s.place : towns.get(s.place)[level + "Id"];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  }
+  return groups;
+}
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const { halvi: H, nela: N, dem } = bundle;
@@ -2855,15 +3343,6 @@ const categories = {
   markets: /^markets$/,
   schools: /Schools|technical-college|university/,
 };
-const palettes = {
-  access: ["#b95331", "#e99a46", "#e8c259", "#98be86", "#338c83", "#155561"],
-  older: ["#dceac9", "#bacc9d", "#8fb7a4", "#559996", "#397489", "#273c68"],
-};
-function metric(p) {
-  const values = palettes[state.layer];
-  const val = state.layer === "access" ? p[accessKey()] / p.residents : (p.older / p.residents) * 4;
-  return values[clamp(Math.floor(val * values.length), 0, values.length - 1)];
-}
 function accessKey() {
   return state.weather === "dry" ? "dry" : state.delay ? "delay" : "rain";
 }
@@ -3082,15 +3561,15 @@ function range() {
   if (left > width - 200) left = 18;
   return [left, top, width - (small ? 44 : 80), Math.max(top + 84, height - bottom)];
 }
-function target(points, minimum = 100) {
+function target(points, minimum = 100, floor = -9.6, ceiling = 4.6) {
   const [a, b, c, d] = boundsOf(points);
   const [left, top, right, bottom] = range();
   const w = Math.max(120, right - left),
     h = Math.max(80, bottom - top);
   const zoom = clamp(
     Math.log2(Math.min(w / Math.max(minimum, c - a), h / Math.max(minimum * 0.65, d - b))),
-    -9.6,
-    4.6
+    Math.min(4.6, floor),
+    Math.min(4.6, ceiling)
   );
   return [
     (a + c) / 2 - (left + right - width) / 2 / 2 ** zoom,
@@ -3105,6 +3584,10 @@ function locationFrame(whole = false) {
       [415000, 8914000],
     ]);
   if (selected) {
+    if (selected.level === "district") {
+      const home = locationFrame(true)[2];
+      return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400, home + 0.76, home + 2.18);
+    }
     if (selected.residents) return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400);
     return target([selected.xy], selected.position === "point" ? 1500 : Math.min(390, width * 0.36));
   }
@@ -3220,10 +3703,11 @@ function geography() {
         ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
       }
     }
+    areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
   }
-  if (scale > 0.011)
+  if (!regionalFill() && theme !== "times" && theme !== "older" && scale > 0.011)
     for (const f of atlas.fields)
       if (visible(f.bounds)) {
         const field = night
@@ -3232,36 +3716,37 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if (shade && scale > 0.008)
+  if (shade && !regionalFill() && scale > 0.008)
     for (const f of atlas.contours)
       if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
   for (const f of atlas.rivers)
-    if (visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
+    if (!regionalFill() && visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
       const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
       ink(at(f), night ? "#438c9f" : "#68b7cc", Math.max(w, Math.min(28, scale * (w * 3 + 2.5))));
     }
   for (const f of atlas.lakes) if (visible(f.bounds)) paint(at(f), water);
-  if (!night && scale < 0.55)
+  if (!night && (!broad() || theme === "base") && scale < 0.55)
     for (const f of atlas.boundaries)
       if (f.level <= (scale < 0.018 ? 1 : 2) && visible(f.bounds)) ink(at(f), "#65527169", 1, [4, 4]);
   const roads = atlas.roads.filter((f) => visible(f.bounds));
   for (const f of roads) {
     if (f.type === "ferry") ink(at(f), night ? "#dbefefa6" : "#448faa", 1.3, [5, 6]);
-    if (f.type === "trail" && scale > 0.012)
+    if (!regionalFill() && theme !== "times" && f.type === "trail" && scale > 0.012)
       ink(at(f), night ? "#e1cf9c9c" : "#906b468f", scale > 0.043 ? 1.5 : 1, [3, 3]);
   }
-  for (const main of [false, true])
-    for (const edge of [true, false])
-      for (const f of roads) {
-        if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
-        const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
-        const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
-        ink(
-          at(f),
-          edge ? (main ? "#ba925dde" : "#a4998177") : color,
-          Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
-        );
-      }
+  if (theme !== "times" && !regionalFill())
+    for (const main of [false, true])
+      for (const edge of [true, false])
+        for (const f of roads) {
+          if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
+          const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
+          const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
+          ink(
+            at(f),
+            edge ? (main ? "#ba925dde" : "#a4998177") : color,
+            Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
+          );
+        }
   ctx.restore();
 }
 let streets = [],
@@ -3324,10 +3809,12 @@ function localLayer(d) {
     }
   streets.push(...names.values());
   let active = -1;
+  const timeByBuilding = theme === "times" ? new Map() : null;
   for (let i = 0; i < d.doors.length; i++) {
     const door = d.doors[i],
       [label, b, flat, , id, tail] = door;
     if (id === selectedDoor) active = b;
+    if (timeByBuilding && d.bands[i]) timeByBuilding.set(b, d.bands[i][runsByKey[accessKey()]]);
     if (!near(flat, 70 * scale)) continue;
     const lit = id === selectedDoor;
     if (lit || scale > 1.8) {
@@ -3345,9 +3832,9 @@ function localLayer(d) {
       ctx.stroke();
     }
     const p = [ox + unit * flat[0], oy - unit * flat[1]];
-    if (scale > 0.72) {
+    if (scale > 0.72 || (timeByBuilding && scale > 0.34)) {
       const r = clamp(5 * scale, 8, 36);
-      hits.push({ x: p[0], y: p[1], w: r, h: r, kind: "pick", value: d.id + "." + i });
+      hits.push({ x: p[0], y: p[1], w: r, h: r, kind: "pick", value: d.id + "." + i, address: true });
     }
     const number = label.match(/^\d+[A-Z]?\b/)?.[0];
     if (number && scale > 2.65) numbers.push([number, p]);
@@ -3364,19 +3851,21 @@ function localLayer(d) {
     trace(ring);
     ctx.closePath();
     const lit = active === i;
-    ctx.fillStyle = lit
-      ? "#e4914c"
-      : night
-        ? colour
-        : use === "housing"
-          ? state.base === "terrain"
-            ? "#dbc5ab"
-            : "#e6d2b8"
-          : use === "market"
-            ? "#e7aa65"
-            : use === "service"
-              ? "#98c4bd"
-              : "#d6b7a3";
+    ctx.fillStyle = timeByBuilding
+      ? bandColors[timeByBuilding.get(i)] || "#e0dfd7"
+      : lit
+        ? "#e4914c"
+        : night
+          ? colour
+          : use === "housing"
+            ? state.base === "terrain"
+              ? "#dbc5ab"
+              : "#e6d2b8"
+            : use === "market"
+              ? "#e7aa65"
+              : use === "service"
+                ? "#98c4bd"
+                : "#d6b7a3";
     ctx.fill();
     if (scale > 0.64 || lit) {
       ctx.lineWidth = lit ? 2.5 : 0.85;
@@ -3600,17 +4089,19 @@ function storyPins() {
       );
     }
   }
-  if (selected)
+  if (selected && !selected.level)
     pin(
       selected.xy,
       selected.name.length > 26 ? selected.name.slice(0, 24) + "…" : selected.name,
-      selected.source === "scenario"
-        ? serviceStatus(selected) + (selected.door ? "" : " · proxy")
-        : selected.door
-          ? "Entrance"
-          : selected.residents
-            ? "Settlement"
-            : "Service point",
+      selected.sites
+        ? places.get(selected.place).name
+        : selected.source === "scenario"
+          ? serviceStatus(selected) + (selected.door ? "" : " · proxy")
+          : selected.door
+            ? "Entrance"
+            : selected.residents
+              ? "Settlement"
+              : "Service point",
       "pin",
       "#b15c26",
       "pick",
@@ -3620,60 +4111,29 @@ function storyPins() {
 function labels() {
   const active = state.mode === "explore";
   const tint = night ? "#fffbe6" : "#223f42";
-  if (active && categories[state.layer]) {
-    const match = categories[state.layer];
-    for (const s of atlas.sites) {
-      if (!match.test(s.service) || s === selected) continue;
-      const [x, y] = pixel(s.xy);
-      if (!onScreen([x, y])) continue;
-      const title = [serviceStatus(s), s.name.replace(places.get(s.place).name + " ", "")]
-        .filter(Boolean)
-        .join(" · ");
-      const size = scale > 0.2 ? 8 : 5;
-      if (!reserve(x, y, size * 1.6, size * 1.6)) continue;
-      const color = {
-        health: "#bf5243",
-        civil: "#655591",
-        cash: "#08716a",
-        markets: "#c86825",
-        schools: "#25679a",
-      }[state.layer];
-      circle(x, y, size, color, "white", 1.75);
-      hits.push({ x, y, w: 11, h: 11, kind: "pick", value: s.id });
-      if (scale > 0.22 && reserve(x, y - 21, title.length * 6, 15)) label(title, x, y - 21, 12, 600, tint);
-    }
-  }
-  const thematic = active && !!palettes[state.layer];
-  if (thematic) {
-    for (const p of [...bySize].reverse()) {
+  if (active && theme !== "base") layerLabels();
+  if (theme === "base" || theme === "times")
+    for (const p of bySize) {
       const [x, y] = pixel(p.xy);
-      if (!onScreen([x, y])) continue;
-      const r = clamp(3 + Math.sqrt(p.residents) / 16, 4, 12);
-      circle(x, y, r, metric(p), "#fffff8", 1.2);
-      hits.push({ x, y, w: r + 4, h: r + 4, kind: "pick", value: p.id });
+      if (
+        !onScreen([x, y]) ||
+        p === selected ||
+        (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
+      )
+        continue;
+      if (scale < 0.008 && p.residents < 1500) continue;
+      if (scale > 0.46) continue;
+      const city = p.residents >= 13000,
+        major = p.residents >= 4500;
+      const size = city ? (scale > 0.025 ? 18 : 15) : major ? 13 : scale > 0.04 ? 12 : 11;
+      const r = city ? 4 : major ? 3.2 : 2.4;
+      const w = p.name.length * size * 0.57;
+      const above = y - (r + 9);
+      if (!reserve(x, above, w + (scale < 0.03 ? 20 : 5), size + 9)) continue;
+      circle(x, y, r, night ? "#fbe09b" : "#47665e", "#fbfcf1", 1.5);
+      label(p.name, x, above, size, city ? 700 : major ? 600 : 500, tint);
+      hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
     }
-  }
-  for (const p of bySize) {
-    const [x, y] = pixel(p.xy);
-    if (
-      !onScreen([x, y]) ||
-      p === selected ||
-      (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
-    )
-      continue;
-    if (scale < 0.008 && p.residents < 1500 && !thematic) continue;
-    if (scale > 0.46 && !thematic) continue;
-    const city = p.residents >= 13000,
-      major = p.residents >= 4500;
-    const size = city ? (scale > 0.025 ? 18 : 15) : major ? 13 : scale > 0.04 ? 12 : 11;
-    const r = city ? 4 : major ? 3.2 : 2.4;
-    const w = p.name.length * size * 0.57;
-    const above = y - (thematic ? 17 : r + 9);
-    if (!reserve(x, above, w + (scale < 0.03 ? 20 : 5), size + 9)) continue;
-    if (!thematic) circle(x, y, r, night ? "#fbe09b" : "#47665e", "#fbfcf1", 1.5);
-    label(p.name, x, above, size, city ? 700 : major ? 600 : 500, tint);
-    hits.push({ x, y: above + 6, w: w / 2 + 6, h: 16, kind: "pick", value: p.id });
-  }
   for (const { x, y, name, angle } of streets) {
     if (!reserve(x, y, name.length * 6.3, 25)) continue;
     ctx.save();
@@ -3711,9 +4171,10 @@ function draw() {
   markers = [];
   streets = [];
   numbers = [];
+  syncTheme();
   geography();
   const showing = new Set();
-  if (scale > 0.115)
+  if (scale > streetScale)
     for (const p of atlas.places)
       if (visible(p.bounds)) {
         showing.add(p.id);
@@ -3723,6 +4184,14 @@ function draw() {
       }
   if (localCache.size > 12)
     for (const key of localCache.keys()) if (!showing.has(key)) localCache.delete(key);
+  if (theme === "times") {
+    // The local streets share many G2 segments. Their opaque line fill must
+    // sit behind the regional travel bands, even at building scale.
+    ctx.save();
+    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+    networkPaint();
+    ctx.restore();
+  }
   storyPins();
   labels();
   const markerHTML = markers.join("");
@@ -3744,13 +4213,827 @@ function draw() {
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }
 function hit(point) {
-  return hits
-    .filter((h) => Math.abs(h.x - point.x) <= h.w && Math.abs(h.y - point.y) <= h.h)
-    .sort(
-      (a, b) =>
-        (b.kind === "step") - (a.kind === "step") ||
-        Math.hypot(a.x - point.x, a.y - point.y) - Math.hypot(b.x - point.x, b.y - point.y)
-    )[0];
+  return bestHit(hits, point) || areaHit(point);
+}
+
+// The same zoom levels drive geography, its hit targets, and the panel key.
+const areas = new Map(atlas.regions.map((r) => [r.id, r]));
+const levels = {
+  district: atlas.regions.filter((r) => r.level === "district"),
+  commune: atlas.regions.filter((r) => r.level === "commune"),
+  settlement: bySize,
+  street: bySize,
+};
+const areaPaths = new Map();
+for (const area of atlas.regions) {
+  const shape = new Path2D();
+  for (const ring of area.rings) {
+    shape.addPath(path(ring));
+  }
+  areaPaths.set(area.id, shape);
+}
+const blocks = new Map();
+function inhabited(p) {
+  if (!blocks.has(p.id)) {
+    const shape = new Path2D();
+    for (const [x, y, size] of p.blocks) {
+      shape.rect(x - originX, originY - y - size, size, size);
+    }
+    blocks.set(p.id, shape);
+  }
+  return blocks.get(p.id);
+}
+const stopPoints = new Map(
+  atlas.reach.stops.map((stop) => {
+    const id = "stop." + stop.sites[0];
+    return [
+      id,
+      {
+        ...stop,
+        id,
+        name: stop.proxy ? "Settlement proxy" : "Hospital stop",
+        place: sites.get(stop.sites[0]).place,
+      },
+    ];
+  })
+);
+const runsByKey = { dry: 0, rain: 1, delay: 2 };
+const timePaths = new Map();
+function roadStrips() {
+  const run = runsByKey[accessKey()];
+  if (!timePaths.has(run)) {
+    timePaths.set(
+      run,
+      atlas.reach.roads.map((road) => ({
+        bounds: boundsOf(road.xy),
+        pieces: travelBands(road.xy, road.times[run]).map((strip) => ({
+          band: strip.band,
+          path: path(strip.xy),
+        })),
+      }))
+    );
+  }
+  return timePaths.get(run);
+}
+const directoryColors = {
+  health: "#b44135",
+  civil: "#654b8e",
+  cash: "#006d65",
+  markets: "#a84d14",
+  schools: "#1b6290",
+};
+const directoryGroups = new Map();
+function registrations(layer, level) {
+  const key = layer + "/" + level;
+  if (!directoryGroups.has(key)) {
+    const items = atlas.sites.filter((s) => categories[layer].test(s.service));
+    directoryGroups.set(key, listings(items, places, level));
+  }
+  return directoryGroups.get(key);
+}
+let currentLevel = "district",
+  theme = "base",
+  highlight = "",
+  clusters = [];
+const broad = () => currentLevel === "district" || currentLevel === "commune";
+const regionalFill = () => broad() && (theme === "access" || theme === "older");
+const rateOf = (p) => (state.layer === "access" ? p[accessKey()] : p.older) / p.residents;
+const percent = (n) => (100 * n).toFixed(1) + "%";
+const gainFor = (level) => (level === "district" ? (small ? 0.7 : 1) : level === "commune" ? 1.2 : 1.75);
+const peopleInk = "#0d666f";
+function syncTheme() {
+  const delta = map.getZoom() - locationFrame(true)[2];
+  currentLevel = mapLevel(delta, scale);
+  // A particularly large commune can fill the frame before the nominal
+  // transition. Show its settlements when framed, keeping the whole area in view.
+  if (
+    selected?.level === "commune" &&
+    currentLevel === "commune" &&
+    map.getZoom() >= locationFrame()[2] - 0.05
+  )
+    currentLevel = "settlement";
+  theme = styleFor(state, currentLevel);
+  document.body.dataset.level = currentLevel;
+  document.body.dataset.theme = theme;
+  clusters = [];
+  syncKey();
+}
+function zoomVisible(step) {
+  cancelAnimationFrame(motion);
+  const [l, t, r, b] = range();
+  map.setZoomAround(L.point((l + r) / 2, (t + b) / 2), map.getZoom() + step, { animate: false });
+}
+function focusGroup(index) {
+  const members = clusters[index]?.members;
+  if (!members?.length) return;
+  const [x, y, z] = target(
+    members.map((p) => p.xy),
+    75,
+    map.getZoom() + 0.85
+  );
+  cancelAnimationFrame(motion);
+  map.setView([y, x], z, { animate: false });
+}
+
+// Clip administrative joins and the occupied grid to the cartographic coast.
+// Inland water is drawn after this pass. Aggregate fills leave relief visible.
+function areaPaint() {
+  if (theme === "base") return;
+  ctx.save();
+  if (!regionalFill()) {
+    // Tone down base colours where they compete with a quantitative layer.
+    ctx.globalAlpha = theme === "older" ? (night ? 0.36 : 0.61) : theme === "times" ? 0.24 : 0.12;
+    ctx.fillStyle = night ? "#273639" : "#fbfaf0";
+    ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
+  }
+  if (regionalFill()) {
+    for (const r of levels[currentLevel]) {
+      if (!visible(r.bounds)) continue;
+      ctx.globalAlpha = state.base === "terrain" ? 0.78 : 0.9;
+      ctx.fillStyle = rateColor(state.layer, rateOf(r));
+      ctx.fill(areaPaths.get(r.id), "evenodd");
+    }
+  }
+  if (theme === "older" && !broad()) {
+    for (const p of bySize) {
+      if (!visible(p.bounds)) continue;
+      ctx.globalAlpha = currentLevel === "street" ? 0.37 : highlight && highlight !== p.id ? 0.7 : 0.94;
+      paint(inhabited(p), rateColor("older", rateOf(p)));
+    }
+  }
+  if (broad() && theme !== "times") {
+    ctx.globalAlpha = 1;
+    for (const r of levels[currentLevel]) {
+      if (!visible(r.bounds)) continue;
+      const weight = currentLevel === "district" ? 1.5 : 0.95;
+      ink(areaPaths.get(r.id), regionalFill() ? "#fffffbee" : night ? "#fffff2b0" : "#3f596763", weight);
+    }
+    if (currentLevel === "commune")
+      for (const r of levels.district)
+        if (visible(r.bounds)) ink(areaPaths.get(r.id), regionalFill() ? "#fffefa" : "#38435177", 2);
+  }
+  for (const id of [selected?.id, highlight]) {
+    if (!id) continue;
+    const edge = areaPaths.get(id);
+    if (edge) {
+      ctx.globalAlpha = 1;
+      ink(edge, "#fffdf4", 4);
+      ink(edge, "#143f52", 2.3);
+    }
+  }
+  ctx.restore();
+}
+function networkPaint() {
+  const roads = roadStrips().filter((f) => visible(f.bounds));
+  const size = clamp(2 + scale * 46, small ? 1.95 : 2.55, 5.8);
+  for (const edge of [true, false]) {
+    for (const road of roads)
+      for (const part of road.pieces) {
+        ink(part.path, edge ? "#fffdf2e8" : bandColors[part.band], size + (edge ? 1.8 : 0));
+      }
+  }
+}
+function markerButton(p, x, y, title, action = "pick") {
+  markers.push(
+    '<button aria-label="' +
+      esc(title) +
+      '" data-' +
+      action +
+      '="' +
+      esc(String(p.id)) +
+      '" style="left:' +
+      Math.round(x - 19) +
+      "px;top:" +
+      Math.round(y - 19) +
+      'px"></button>'
+  );
+}
+function areaName(p) {
+  return p.level ? p.name + " " + p.level : p.name;
+}
+function layerLabels() {
+  if (theme === "directory") return serviceGroups();
+  if (theme === "times") return stopLabels();
+  if (currentLevel === "street") return;
+  const people = theme === "people",
+    district = currentLevel === "district";
+  const values = levels[currentLevel]
+    .filter((p) => onScreen(pixel(p.xy), 8))
+    .sort((a, b) => b.residents - a.residents);
+  if (people) {
+    // Draw by magnitude, then label in a second pass so smaller neighbours
+    // are not hidden by larger symbols.
+    for (const p of [...values].sort((a, b) => b.older - a.older)) {
+      const [x, y] = pixel(p.xy),
+        radius = radiusFor(p.older) * gainFor(currentLevel);
+      if (!radius) continue;
+      circle(x, y, radius, peopleInk + "d6", "#fffffc", radius > 6 ? 1.55 : 0.75);
+      if (highlight === p.id) circle(x, y, radius + 2, "transparent", "#d17d2a", 2);
+      hits.push({ x, y, w: radius + 3, h: radius + 3, kind: "pick", value: p.id });
+    }
+  }
+  for (const p of values) {
+    const [x, y] = pixel(p.xy);
+    if (p === selected && !p.level) continue;
+    const size = district
+      ? scale < 0.0019
+        ? 10
+        : small || scale < 0.0033
+          ? 11
+          : 13
+      : broad()
+        ? small
+          ? 10.5
+          : 12
+        : p.residents > 8000
+          ? 14
+          : 11.5;
+    const r = people ? radiusFor(p.older) * gainFor(currentLevel) : 0;
+    const content = people ? count(p.older) : percent(rateOf(p));
+    const labelY = people ? y - r - 15 : broad() ? y : y - 15;
+    ctx.font = "650 " + size + "px Arial";
+    const textWidth = Math.max(ctx.measureText(p.name).width, ctx.measureText(content).width);
+    const pos = labelPosition(x, labelY, textWidth, size, district);
+    if (!pos) continue;
+    const [tx, ty, compact] = pos;
+    if (Math.hypot(x - tx, labelY - ty) > 13) leader(x, labelY, tx, ty);
+    if (!compact) label(p.name, tx, ty - size * 0.56, size, 650, "#183c42", "#fffef4fa");
+    label(
+      content,
+      tx,
+      ty + (compact ? 0 : size * 0.58),
+      size + 0.25,
+      700,
+      people ? "#034d58" : "#0e3341",
+      "#fffff7"
+    );
+    hits.push({ x: tx, y: ty, w: textWidth / 2 + 3, h: size + 4, kind: "pick", value: p.id });
+    markerButton(p, tx, ty, areaName(p) + " · " + content);
+  }
+}
+function leader(x, y, u, v) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(u, v);
+  ctx.strokeStyle = "#fffef4";
+  ctx.lineWidth = 2.8;
+  ctx.stroke();
+  ctx.strokeStyle = "#3b6373";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  circle(x, y, 1.9, "#254f60", "#fffef4", 0.9);
+  ctx.restore();
+}
+function labelPosition(x, y, w, size, district) {
+  // Tiny coastal districts can borrow label space over the sea.
+  const positions = [[0, 0]];
+  if (district)
+    positions.push(
+      [-10, 0],
+      [10, 0],
+      [0, -10],
+      [0, 10],
+      [-21, 0],
+      [21, 0],
+      [0, -25],
+      [0, 25],
+      [-25, -22],
+      [25, -22],
+      [-25, 22],
+      [25, 22]
+    );
+  for (const [dx, dy] of positions) {
+    const u = x + dx,
+      v = y + dy;
+    if (u < w / 2 + 2 || u > width - w / 2 - 2 || v < size + 3 || v > height - size - 3) continue;
+    if (reserve(u, v, w + 1, size * 2 + 2)) return [u, v, false];
+  }
+  if (district && reserve(x, y, size * 2.7, size + 2)) return [x, y, true];
+}
+function stopLabels() {
+  const placed = [];
+  const r = broad() ? (small ? 6.5 : 8.5) : 11;
+  for (const p of stopPoints.values()) {
+    const [u, v] = pixel(p.xy);
+    if (!onScreen([u, v]) || p === selected) continue;
+    let x = u,
+      y = v;
+    // Keep distinct travel stops clickable in a dense harbour. Only the
+    // display symbol moves and its leader points back to the mapped stop.
+    for (const prev of placed) {
+      const dx = x - prev.x,
+        dy = y - prev.y,
+        d = Math.hypot(dx, dy);
+      if (d < 2 * r + 7) {
+        const dist = 2 * r + 8;
+        x = prev.x + (d ? dx / d : 1) * dist;
+        y = prev.y + (d ? dy / d : 0) * dist;
+      }
+    }
+    placed.push({ x, y });
+    if (x !== u || y !== v) leader(u, v, x, y);
+    const color = p.proxy ? "#693870" : "#153c58";
+    circle(x, y, r + 2, "#fffffc", color, 1.1);
+    circle(x, y, r, p.proxy ? "#fffafd" : color, p.proxy ? color : "transparent", 1.3);
+    ctx.fillStyle = p.proxy ? color : "#ffffff";
+    ctx.fillRect(x - 1.3, y - r * 0.64, 2.6, r * 1.28);
+    ctx.fillRect(x - r * 0.64, y - 1.3, r * 1.28, 2.6);
+    reserve(x, y, 2 * r + 5, 2 * r + 5, true);
+    hits.push({ x, y, w: r + 5, h: r + 5, kind: "pick", value: p.id });
+    markerButton(p, x, y, p.name + " · " + places.get(p.place).name);
+  }
+}
+
+// Preserve totals as points crowd together. A cluster of distinct positions
+// zooms in, a shared position opens the directory entries at that position.
+function serviceGroups() {
+  const groups = registrations(state.layer, currentLevel);
+  const color = directoryColors[state.layer];
+  const street = currentLevel === "street";
+  const spacing = small ? 29 : 34;
+  for (const [id, items] of groups) {
+    const p = street ? items[0] : areas.get(id) || places.get(id);
+    const [x, y] = pixel(p.xy);
+    if (!onScreen([x, y]) || (p === selected && !p.level)) continue;
+    const near = clusters.find((g) => Math.hypot(g.x - x, g.y - y) < spacing);
+    if (near) {
+      near.members.push(p);
+      near.total += items.length;
+    } else clusters.push({ x, y, total: items.length, members: [p] });
+  }
+  for (const [index, g] of clusters.entries()) {
+    const { x, y, total, members } = g;
+    const p = members[0],
+      multiple = members.length > 1;
+    const combine = multiple && map.getZoom() < map.getMaxZoom() - 0.05;
+    const id = combine ? index : p.id,
+      kind = combine ? "expand" : "pick";
+    const text = String(total);
+    const r = street && total === 1 ? 7 : (small ? 11.8 : 13.9) + (text.length > 2 ? 2 : 0);
+    if (multiple) circle(x, y, r + 3.4, "#fffdf9", color, 1.3);
+    circle(x, y, r, color, "#fffdf9", 1.9);
+    if (r > 7) {
+      ctx.font = "700 " + (small ? 10.6 : 12) + "px Arial";
+      ctx.fillStyle = "white";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x, y + 0.5);
+    }
+    reserve(x, y, r * 2 + 2, r * 2 + 1, true);
+    hits.push({ x, y, w: r + 4, h: r + 4, kind, value: id });
+    const name = combine ? members.length + " nearby locations" : areaName(p);
+    markerButton({ id }, x, y, name + " · " + total + " " + keyName(state.layer), kind);
+  }
+  for (const { x, y, members, total } of clusters) {
+    if (members.length > 1) continue;
+    const p = members[0];
+    const title = street
+      ? [serviceStatus(p), p.name.replace(places.get(p.place).name + " ", "")].filter(Boolean).join(" · ")
+      : p.name;
+    const yText = y - (street && total === 1 ? 22 : 30);
+    if (reserve(x, yText, title.length * 6.6, 15))
+      label(title, x, yText, small ? 11 : 12, 600, night ? "white" : "#213e44");
+  }
+}
+function areaHit(point) {
+  if (theme === "base" || theme === "times" || (!broad() && theme !== "older")) return;
+  const x = (point.x - offsetX) / scale,
+    y = (point.y - offsetY) / scale;
+  const contains = (p) => ctx.isPointInPath(p, x, y, "evenodd");
+  ctx.save();
+  ctx.resetTransform();
+  try {
+    const shore = (f) => visible(f.bounds) && contains(scale < 0.039 ? f.far : f.near);
+    if (!atlas.islands.some(shore) || atlas.lakes.some(shore)) return;
+    const p = levels[currentLevel].find(
+      (p) => visible(p.bounds) && contains(p.level ? areaPaths.get(p.id) : inhabited(p))
+    );
+    if (!p || (theme === "directory" && !registrations(state.layer, currentLevel).has(p.id))) return;
+    return { kind: "pick", value: p.id };
+  } finally {
+    ctx.restore();
+  }
+}
+function highlightArea(id) {
+  if (highlight === id) return;
+  highlight = id;
+  drawSoon();
+}
+function pointerDetail(item, point) {
+  const tip = $("#mapTip");
+  tip.hidden = true;
+  const expanding = item?.kind === "expand";
+  const p =
+    item &&
+    item.kind === "pick" &&
+    (areas.get(item.value) || places.get(item.value) || stopPoints.get(item.value) || sites.get(item.value));
+  if (!point || theme === "base" || (!p && !expanding)) {
+    highlightArea("");
+    return;
+  }
+  let title = "",
+    line = "";
+  if (expanding) {
+    const c = clusters[item.value];
+    title = count(c.total) + " directory entries";
+    line = "Zoom to " + c.members.length + " locations";
+  } else if (p.sites) {
+    title = p.name + " · " + places.get(p.place).name;
+    line = p.sites.map((id) => sites.get(id).name).join(" · ");
+  } else if (p.residents) {
+    title = areaName(p);
+    if (theme === "directory") {
+      const n = registrations(state.layer, p.level || "settlement").get(p.id)?.length || 0;
+      line = count(n) + " " + keyName(state.layer).toLowerCase() + " " + (n === 1 ? "entry" : "entries");
+    } else {
+      line =
+        percent(rateOf(p)) +
+        " · " +
+        count(state.layer === "older" ? p.older : p[accessKey()]) +
+        " of " +
+        count(p.residents) +
+        (state.layer === "older" ? " aged 65+" : " within 60 min");
+    }
+  } else {
+    title = p.name;
+    line = serviceLabel(p);
+  }
+  highlightArea(p?.residents ? p.id : "");
+  tip.innerHTML = "<b>" + esc(title) + "</b><span>" + esc(line) + "</span>";
+  tip.hidden = false;
+  tip.style.left = clamp(point.x + 15, 6, width - tip.offsetWidth - 8) + "px";
+  tip.style.top = (point.y < tip.offsetHeight + 17 ? point.y + 18 : point.y - tip.offsetHeight - 10) + "px";
+}
+
+const countryStats = {
+  ...atlas.counts,
+  older: atlas.places.reduce((n, p) => n + p.older, 0),
+  residents: atlas.places.reduce((n, p) => n + p.residents, 0),
+};
+const levelNames = {
+  district: "Districts",
+  commune: "Communes",
+  settlement: "Settlements",
+  street: "Streets",
+};
+function layerBar() {
+  const choice = layers.find((a) => a[0] === state.layer);
+  return (
+    '<div class="top layerBar"><label>' +
+    icon(choice[2]) +
+    '<select id="layerSelect" aria-label="Map layer">' +
+    layers
+      .map(
+        ([k, name]) =>
+          '<option value="' + k + '" ' + (state.layer === k ? "selected" : "") + ">" + name + "</option>"
+      )
+      .join("") +
+    "</select>" +
+    icon("chevron") +
+    '</label><button data-layer="places" class="layersBack" title="All layers">' +
+    icon("grid") +
+    'Layers</button><button id="collapse" aria-label="Hide panel" title="Hide panel">' +
+    icon("panel") +
+    "</button></div>"
+  );
+}
+function optionsForTheme() {
+  if (state.layer === "older")
+    return tabs("measure", [
+      ["share", "Share"],
+      ["people", "People"],
+    ]);
+  if (state.layer !== "access") return "";
+  return (
+    weatherSwitch() +
+    (state.weather === "rain"
+      ? '<label class="sensitivity"><input type="checkbox" id="delay" ' +
+        (state.delay ? "checked" : "") +
+        ">Add 15 min at settlement proxies</label>"
+      : "")
+  );
+}
+function areaSummary(p) {
+  const age = state.layer === "older",
+    people = age && state.measure === "people";
+  const n = age ? p.older : p[accessKey()],
+    fraction = percent(n / p.residents);
+  const label = age ? "aged 65+" : "at a stop within 60 min";
+  return (
+    '<div class="summaryStat"><strong>' +
+    (people ? count(n) : fraction) +
+    "</strong><span><b>" +
+    (people ? fraction : count(n)) +
+    "</b> of " +
+    count(p.residents) +
+    " residents<br>" +
+    label +
+    "</span></div>"
+  );
+}
+function directorySummary(area) {
+  const items = area
+    ? registrations(state.layer, area.level).get(area.id) || []
+    : atlas.sites.filter((s) => categories[state.layer].test(s.service));
+  const distinct = new Set(items.map((s) => s.door).filter(Boolean)).size;
+  const planned = items.filter((s) => s.source === "scenario").length;
+  const visits = items.filter((s) => s.service.includes("outreach")).length;
+  const facts = [];
+  if (state.layer === "markets") {
+    facts.push(items.length - planned + " established", planned + " proposed");
+  } else {
+    if (planned) facts.push(count(planned) + (planned === 1 ? " scenario entry" : " scenario entries"));
+    if (visits) facts.push(count(visits) + (visits === 1 ? " visiting service" : " visiting services"));
+  }
+  return (
+    '<div class="summaryStat"><strong>' +
+    count(items.length) +
+    "</strong><span>directory entries<br>" +
+    count(distinct) +
+    (distinct === 1 ? " distinct mapped entrance" : " distinct mapped entrances") +
+    "</span></div>" +
+    (facts.length ? '<p class="directoryNote">' + facts.join(" · ") + "</p>" : "")
+  );
+}
+function keySlot() {
+  return '<div id="mapKey" aria-live="polite"></div>';
+}
+function streetTown() {
+  if (!box || currentLevel !== "street" || state.layer !== "older") return;
+  const [l, t, r, b] = range();
+  const town = selected?.place
+    ? places.get(selected.place)
+    : selected?.residents && !selected.level
+      ? selected
+      : null;
+  if (town) {
+    const [x, y] = pixel(selected.xy);
+    if (x >= l && x <= r && y >= t && y <= b) return town;
+  }
+  let best = Infinity,
+    closest;
+  for (const p of bySize) {
+    if (!visible(p.bounds)) continue;
+    for (const [w, s, size] of p.blocks) {
+      const [x, y] = pixel([w + size / 2, s + size / 2]);
+      const margin = (size * scale) / 2;
+      if (x < l - margin || x > r + margin || y < t - margin || y > b + margin) continue;
+      const distance = Math.hypot(x - (l + r) / 2, y - (t + b) / 2);
+      if (distance < best) {
+        best = distance;
+        closest = p;
+      }
+    }
+  }
+  return closest;
+}
+function mapLegend(town) {
+  const zoom = levelNames[currentLevel];
+  if (theme === "directory") {
+    return (
+      '<div class="legendTitle">' +
+      zoom +
+      '<span>Directory entries</span></div><p class="detail">Select a marker to see what’s there. A double ring groups nearby locations.</p>'
+    );
+  }
+  if (theme === "times") {
+    return (
+      '<div class="legendTitle">' +
+      (currentLevel === "street" ? "Network and homes" : "Roads and trails") +
+      "<span>Minutes</span></div>" +
+      '<div class="bands">' +
+      bandColors.map((c, i) => '<span style="--swatch:' + c + '">' + bandNames[i] + "</span>").join("") +
+      "</div>" +
+      '<div class="stopKey"><i>+</i> Hospital stop <i>+</i> Settlement proxy</div>' +
+      '<p class="detail">' +
+      (currentLevel === "street"
+        ? "Home times include the walk to the road. Pale roofs have no resident time."
+        : "Times follow roads and trails. The model includes ferry journeys.") +
+      "</p>" +
+      (broad()
+        ? '<button class="viewLink" data-view="auto">' +
+          icon("globe") +
+          "Show coverage by " +
+          currentLevel +
+          "</button>"
+        : "")
+    );
+  }
+  const area = broad() ? zoom : "Settlements";
+  if (currentLevel === "street" && state.layer === "older") {
+    const label = town
+      ? '<div class="legendTitle">' +
+        esc(town.name) +
+        '<span>Settlement total</span></div><p class="detail"><b>' +
+        count(town.older) +
+        "</b> of " +
+        count(town.residents) +
+        " residents aged 65+ (" +
+        percent(rateOf(town)) +
+        ").</p>"
+      : '<p class="detail">No inhabited blocks in view.</p>';
+    return (
+      label +
+      '<p class="detail">' +
+      (theme === "people" ? "Zoom out to compare settlement totals." : "Blocks share one settlement value.") +
+      " Individual ages are never mapped.</p>"
+    );
+  }
+  if (theme === "people") {
+    const sizes =
+      currentLevel === "district"
+        ? [1000, 5000, 20000]
+        : currentLevel === "commune"
+          ? [500, 2000, 8000]
+          : [100, 1000, 4000];
+    return (
+      '<div class="legendTitle">' +
+      area +
+      '<span>People aged 65+</span></div><div class="circleKey">' +
+      sizes
+        .map(
+          (n) =>
+            '<span><i style="width:' +
+            2 * radiusFor(n) * gainFor(currentLevel) +
+            'px"></i>' +
+            count(n) +
+            "</span>"
+        )
+        .join("") +
+      "</div>"
+    );
+  }
+  const { stops, colors } = scales[state.layer],
+    age = state.layer === "older";
+  return (
+    '<div class="legendTitle">' +
+    area +
+    "<span>" +
+    (age ? "Share aged 65+" : "Share within 60 min") +
+    "</span></div>" +
+    '<div class="ramp" style="background:linear-gradient(90deg,' +
+    colors.join(",") +
+    ')"></div><div class="ticks">' +
+    stops
+      .map(
+        (v, i) =>
+          "<span>" + (age && i === 0 ? "≤" : age && i === stops.length - 1 ? "≥" : "") + v + "%</span>"
+      )
+      .join("") +
+    "</div>" +
+    (age
+      ? !broad()
+        ? '<p class="detail">Shading shows the settlement share on occupied blocks. Individual ages are never mapped.</p>'
+        : ""
+      : '<button class="viewLink" data-view="times">' +
+        icon("clock") +
+        "Show travel times on roads and trails</button>")
+  );
+}
+function rankedList() {
+  const parent = selected?.level ? selected : null;
+  const level =
+    parent?.level === "commune"
+      ? "settlement"
+      : parent?.level === "district"
+        ? "commune"
+        : broad()
+          ? currentLevel
+          : "settlement";
+  const groups = theme === "directory" ? registrations(state.layer, level) : null;
+  const score = (p) => (groups ? groups.get(p.id)?.length || 0 : theme === "people" ? p.older : rateOf(p));
+  const access = state.layer === "access";
+  const rows = levels[level]
+    .filter((p) => (!parent || (p.parent || p.communeId) === parent.id) && (!groups || groups.has(p.id)))
+    .sort((a, b) => (access ? 1 : -1) * (score(a) - score(b)) || b.residents - a.residents);
+  const title = groups
+    ? "Most entries"
+    : access
+      ? "Lowest coverage"
+      : theme === "people"
+        ? "Most people"
+        : "Highest share";
+  const list = rows
+    .map((p) => {
+      const value = groups ? count(score(p)) : theme === "people" ? count(p.older) : percent(rateOf(p));
+      const swatch = groups
+        ? directoryColors[state.layer]
+        : theme === "people"
+          ? peopleInk
+          : rateColor(state.layer, rateOf(p));
+      const n = access ? p[accessKey()] : p.older;
+      const desc = groups
+        ? count(p.residents) + " residents"
+        : theme === "people"
+          ? percent(rateOf(p)) + " of " + count(p.residents)
+          : count(n) + " of " + count(p.residents);
+      return (
+        '<button class="areaRow" data-pick="' +
+        p.id +
+        '"><i style="background:' +
+        swatch +
+        '"></i><span>' +
+        esc(p.name) +
+        "<small>" +
+        desc +
+        "</small></span><b>" +
+        value +
+        "</b>" +
+        icon("chevron") +
+        "</button>"
+      );
+    })
+    .join("");
+  return '<div class="legendTitle">' + levelNames[level] + "<span>" + title + "</span></div>" + list;
+}
+function syncKey() {
+  const slot = $("#mapKey");
+  if (!slot) return;
+  const town = streetTown();
+  const signature = [currentLevel, theme, small, town?.id].join("-");
+  if (slot.dataset.key === signature) return;
+  slot.dataset.key = signature;
+  slot.innerHTML = mapLegend(town);
+  const list = $("#areaList");
+  if (list && list.dataset.level !== currentLevel) {
+    list.dataset.level = currentLevel;
+    list.innerHTML = rankedList();
+  }
+  document.documentElement.style.setProperty("--sheet", $("#panel").offsetHeight + "px");
+}
+function themePanel() {
+  const region = selected?.level ? selected : null;
+  const age = state.layer === "older",
+    access = state.layer === "access";
+  const heading = region
+    ? esc(areaName(region))
+    : age
+      ? "Where do older people live?"
+      : access
+        ? "Within an hour?"
+        : keyName(state.layer);
+  const subtitle = access ? "Modelled journeys from home to a hospital stop." : "";
+  const n = region || countryStats;
+  const help = access
+    ? (state.weather === "rain"
+        ? n.dry === n[accessKey()]
+          ? "Coverage is the same as on a dry day. "
+          : count(n.dry - n[accessKey()]) + " fewer residents within an hour than on a dry day. "
+        : "") + "The model ends at the stop, before admission or care."
+    : age && !region
+      ? state.measure === "people"
+        ? "Circle area shows the count at each zoom level."
+        : "Zoom in from districts to communes, then to inhabited blocks in each settlement."
+      : "";
+  return (
+    layerBar() +
+    '<section class="themePanel">' +
+    (access && !region ? '<div class="accessIntro">' : "") +
+    "<h2>" +
+    heading +
+    "</h2>" +
+    (subtitle ? "<p>" + subtitle + "</p>" : "") +
+    (access && !region ? "</div>" : "") +
+    (access || age ? areaSummary(n) : directorySummary(region)) +
+    optionsForTheme() +
+    keySlot() +
+    (help ? '<p class="explain">' + help + "</p>" : "") +
+    '<div id="areaList"></div></section>'
+  );
+}
+function stopPanel(s) {
+  const p = places.get(s.place);
+  return (
+    layerBar() +
+    "<h2>" +
+    esc(s.name) +
+    "</h2><p>" +
+    esc(p.name) +
+    " · " +
+    esc(p.district) +
+    " district</p>" +
+    "<p>" +
+    (s.proxy
+      ? "The model ends at the settlement centre. The final trip to the service is unknown."
+      : "The model ends at this travel stop. The entrance may be elsewhere.") +
+    "</p>" +
+    optionsForTheme() +
+    keySlot() +
+    "<h3>Hospitals using this stop</h3>" +
+    s.sites.map((id) => lineFor(sites.get(id))).join("")
+  );
+}
+function placeTheme(s) {
+  if (state.layer === "places") return "";
+  const summary = s.residents && (state.layer === "older" || state.layer === "access") ? areaSummary(s) : "";
+  let detail = "";
+  if (state.layer === "access" && s.bands !== undefined) {
+    const band = s.bands?.[runsByKey[accessKey()]];
+    const duration = band == null ? "No resident time" : bandNames[band] + (band === 5 ? "" : " min");
+    detail = fact("Home to hospital stop", duration);
+  }
+  return '<div class="themePanel">' + summary + detail + optionsForTheme() + keySlot() + "</div>";
 }
 
 const shapes = {
@@ -4214,6 +5497,8 @@ function keyName(key) {
 }
 function explorePanel() {
   const layer = state.layer;
+  if (selected?.sites) return stopPanel(selected);
+  if (layer !== "places" && (!selected || selected.level)) return themePanel();
   const bar =
     '<div class="choice">' +
     layers
@@ -4234,12 +5519,15 @@ function explorePanel() {
     const s = selected,
       p = s.residents ? s : places.get(s.place);
     let out =
-      topLine(esc(s.residents ? s.type.replaceAll("-", " ") : serviceLabel(s))) +
+      (layer === "places"
+        ? topLine(esc(s.residents ? s.type.replaceAll("-", " ") : serviceLabel(s)))
+        : layerBar()) +
       "<h2>" +
       esc(s.name) +
       "</h2><p>" +
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
-      "</p>";
+      "</p>" +
+      placeTheme(s);
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -4291,6 +5579,10 @@ function explorePanel() {
           count(p.residents) + " residents",
           'data-pick="' + p.id + '"'
         );
+      if (!s.door && categories[layer]) {
+        const shared = (registrations(layer, "street").get(s.xy.join()) || []).filter((v) => v.id !== s.id);
+        if (shared.length) out += "<h3>Also at this point</h3>" + shared.map(lineFor).join("");
+      }
       if (s.door) {
         const neighbours = (townServices.get(p.id) || []).filter((v) => v.door === s.door && v.id !== s.id);
         if (neighbours.length)
@@ -4299,104 +5591,21 @@ function explorePanel() {
     }
     return out;
   }
-  let detail = "";
-  if (layer === "access") {
-    const k = accessKey(),
-      num = atlas.counts[k];
-    const questions = [...atlas.places]
-      .sort((a, b) => b.dry - b[k] - (a.dry - a[k]) || b.residents - a.residents)
-      .slice(0, 4);
-    detail =
-      "<h2>Within an hour?</h2><p>Residents who can reach a hospital stop within 60 minutes in the model.</p>" +
-      weatherSwitch() +
-      '<div class="big">' +
-      count(num) +
-      '</div><span class="muted">of ' +
-      count(population) +
-      " residents · " +
-      ((num / population) * 100).toFixed(1) +
-      "%</span>" +
-      '<div class="legend">0% <i style="background:linear-gradient(90deg,' +
-      palettes.access.join(",") +
-      ')"></i> 100%</div>' +
-      (state.weather === "rain"
-        ? '<label class="row"><input type="checkbox" id="delay" ' +
-          (state.delay ? "checked" : "") +
-          ">Add 15 min at settlement proxies</label>"
-        : "") +
-      '<p class="detail">Dot colour shows the share of residents in reach. Larger dots indicate larger settlements. The estimate ends at a stop, before care.</p>' +
-      "<h3>" +
-      (k === "dry" ? "Largest settlements" : "Most residents losing the hour") +
-      "</h3>" +
-      questions
-        .map((p) =>
-          row(
-            "pin",
-            p.name,
-            k === "dry" ? count(p.dry) + " within an hour" : count(p.dry - p[k]) + " fewer than on a dry day",
-            'data-pick="' + p.id + '"'
-          )
-        )
-        .join("");
-  } else if (layer === "older") {
-    detail =
-      "<h2>Where do older people live?</h2><p>Share of people aged 65 and over, by settlement. Larger dots indicate larger populations.</p>" +
-      '<div class="legend">0% <i style="background:linear-gradient(90deg,' +
-      palettes.older.join(",") +
-      ')"></i> 25%+</div><h3>Highest shares</h3>' +
-      [...bySize]
-        .sort((a, b) => b.older / b.residents - a.older / a.residents)
-        .slice(0, 6)
-        .map((p) =>
-          row(
-            "people",
-            p.name,
-            ((100 * p.older) / p.residents).toFixed(1) + "% · " + count(p.older) + " people",
-            'data-pick="' + p.id + '"'
-          )
-        )
-        .join("");
-  } else if (categories[layer]) {
-    const items = atlas.sites.filter((s) => categories[layer].test(s.service));
-    const different = new Set(items.map((s) => s.door).filter(Boolean)).size;
-    const planned = items.filter((s) => s.source === "scenario").length;
-    detail =
-      "<h2>" +
-      keyName(layer) +
-      "</h2><p>" +
-      count(items.length) +
-      " directory entries · " +
-      count(different) +
-      " distinct mapped entrances. " +
-      (planned ? count(planned) + " are scenario entries. " : "Includes visiting teams. ") +
-      "Select a settlement for entries sharing a point.</p>" +
-      '<div class="block">' +
-      items
-        .sort(
-          (a, b) =>
-            Number(b.place === "ST-0516") - Number(a.place === "ST-0516") || a.name.localeCompare(b.name)
-        )
-        .slice(0, 8)
-        .map(lineFor)
-        .join("") +
-      "</div>";
-  } else {
-    detail =
-      "<h3>Questions to explore</h3>" +
-      row(
-        "clock",
-        "Where does rain change access?",
-        "Compare journeys to hospital stops",
-        'data-layer="access"'
-      ) +
-      row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
-      row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"') +
-      '<div class="block">' +
-      fact("Residents", count(population)) +
-      fact("Service directory entries", count(atlas.sites.length)) +
-      fact("Mapped doors", count(bundle.doors)) +
-      "</div>";
-  }
+  const detail =
+    "<h3>Questions to explore</h3>" +
+    row(
+      "clock",
+      "Where does rain change access?",
+      "Compare journeys to hospital stops",
+      'data-layer="access"'
+    ) +
+    row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
+    row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"') +
+    '<div class="block">' +
+    fact("Residents", count(population)) +
+    fact("Service directory entries", count(atlas.sites.length)) +
+    fact("Mapped doors", count(bundle.doors)) +
+    "</div>";
   return (
     topLine("Country atlas · 2026") +
     (layer === "places"
@@ -4409,17 +5618,24 @@ function explorePanel() {
   );
 }
 const population = atlas.places.reduce((a, b) => a + b.residents, 0);
+function parentArea() {
+  if (!selected || state.layer === "places") return;
+  if (selected.level === "commune") return areas.get(selected.parent);
+  if (selected.communeId) return areas.get(selected.communeId);
+  if (selected.place) return places.get(selected.place);
+}
 function footer() {
-  if (state.mode === "explore")
+  if (state.mode === "explore") {
+    const parent = parentArea();
     return selected
       ? '<div id="foot"><button id="all">' +
           icon("back") +
-          " Back to " +
-          keyName(state.layer).toLowerCase() +
+          (parent ? esc(areaName(parent)) : "Back to " + keyName(state.layer).toLowerCase()) +
           '</button><button id="at" class="cta">Locate ' +
           icon("fit") +
           "</button></div>"
       : "";
+  }
   const count = state.mode === "halvi" ? 5 : 7;
   const last = state.step === count - 1;
   const label = last
@@ -4592,6 +5808,7 @@ function followUp() {
   );
 }
 function render(move = true, instant = false, scroll = false) {
+  pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
@@ -4602,6 +5819,8 @@ function render(move = true, instant = false, scroll = false) {
     followUp() +
     "</div>" +
     footer();
+  theme = styleFor(state, currentLevel);
+  syncKey();
   $("#body").scrollTop = old;
   for (const el of $$("nav button")) el.setAttribute("aria-pressed", el.dataset.mode === state.mode);
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
@@ -4636,6 +5855,8 @@ function change(i) {
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
   let p = places.get(id) || sites.get(id);
+  if (state.layer !== "places") p ||= areas.get(id);
+  if (state.layer === "access") p ||= stopPoints.get(id);
   if (!p) {
     const [key, index] = id.split(".");
     if (places.has(key) && /^\d+$/.test(index)) {
@@ -4653,7 +5874,16 @@ async function pick(id, instant = false) {
       }
       const d = area.doors[+index];
       if (seq !== selectionNumber) return;
-      if (d) p = { id, name: d[0], door: d[4], xy: entrance(area, d), kind: "Street address", place: key };
+      if (d)
+        p = {
+          id,
+          name: d[0],
+          door: d[4],
+          xy: entrance(area, d),
+          kind: "Street address",
+          place: key,
+          bands: area.bands[+index],
+        };
     }
   }
   if (!p) {
@@ -4666,13 +5896,24 @@ async function pick(id, instant = false) {
   state.step = 0;
   render(true, instant);
 }
-function selectLayer(layer) {
+function selectLayer(layer, compare = false) {
   state.layer = layer;
+  state.view = "auto";
+  state.measure = "share";
   if (layer === "access") {
     state.weather = "rain";
     state.delay = false;
   }
-  go("explore");
+  if (!compare || layer === "places") return go("explore");
+  // A presenter comparing two measures keeps the current camera and place.
+  // A destination stop belongs only to its network layer.
+  selectionNumber++;
+  if (selected?.sites) {
+    selected = places.get(selected.place);
+    state.pick = selected.id;
+  }
+  render(false);
+  $("#layerSelect").focus({ preventScroll: true });
 }
 function hideResults() {
   searchNumber++;
@@ -4811,6 +6052,13 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   if (b.closest("#results")) hideResults();
   const o = b.dataset;
+  if (o.expand != null) return focusGroup(+o.expand);
+  if (o.measure || o.view) {
+    if (o.measure) state.measure = o.measure;
+    if (o.view) state.view = o.view;
+    render(false, false, true);
+    return;
+  }
   if (o.pick) return pick(o.pick);
   if (o.mode) return go(o.mode);
   if (o.step != null) return change(+o.step);
@@ -4836,14 +6084,15 @@ document.addEventListener("click", async (e) => {
       focus();
       break;
     case "country":
-      focus(true);
+      if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
+      else focus(true);
       break;
     case "plus":
     case "minus":
-      cancelAnimationFrame(motion);
-      map.setZoom(map.getZoom() + (b.id === "plus" ? 0.85 : -0.85));
+      zoomVisible(b.id === "plus" ? 0.85 : -0.85);
       break;
     case "all":
+      if (parentArea()) return pick(parentArea().id);
       go("explore");
       break;
     case "next":
@@ -4897,6 +6146,7 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("change", (e) => {
+  if (e.target.id === "layerSelect") return selectLayer(e.target.value, true);
   if (e.target.id === "check") state.check = e.target.value;
   else if (e.target.id === "delay") state.delay = e.target.checked;
   else return;
@@ -4924,16 +6174,25 @@ document.addEventListener("keydown", (e) => {
     if (state.mode === "explore") map.panBy([sign * 100, 0], { animate: false });
     else change(state.step + sign);
   }
-  if (e.key === "+" || e.key === "=" || e.key === "-")
-    map.setZoom(map.getZoom() + (e.key === "-" ? -0.75 : 0.75));
+  if (e.key === "+" || e.key === "=" || e.key === "-") zoomVisible(e.key === "-" ? -0.85 : 0.85);
 });
-map.on("move zoom resize", drawSoon);
+map.on("move zoom resize", () => {
+  pointerDetail();
+  drawSoon();
+});
+map.on("mouseout", () => pointerDetail());
+for (const type of ["pointerover", "focusin"])
+  $("#panel").addEventListener(type, (e) => highlightArea(e.target.closest(".areaRow")?.dataset.pick || ""));
+for (const type of ["pointerleave", "focusout"]) $("#panel").addEventListener(type, () => highlightArea(""));
 map.on("mousemove", (e) => {
-  $("#map").style.cursor = hit(e.containerPoint) ? "pointer" : "";
+  const item = hit(e.containerPoint);
+  $("#map").style.cursor = item ? "pointer" : "";
+  pointerDetail(item, e.containerPoint);
 });
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
-  if (item) item.kind === "step" ? change(item.value) : pick(item.value);
+  if (item?.kind === "expand") focusGroup(item.value);
+  else if (item) item.kind === "step" ? change(item.value) : pick(item.value);
 });
 for (const type of ["wheel", "pointerdown"])
   $("#map").addEventListener(type, () => cancelAnimationFrame(motion), { passive: true });

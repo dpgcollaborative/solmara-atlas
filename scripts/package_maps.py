@@ -4,6 +4,11 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+if __package__:
+    from .rebuild_geography import service_files
+else:
+    from rebuild_geography import service_files
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 README = """Solmara Atlas, 1 January 2026 fictional baseline
@@ -32,6 +37,21 @@ and Marindi valley have keys for the base geography.
 https://github.com/dpgcollaborative/solmara-atlas
 """
 
+WEB_GUIDE = """# Solmara service stories
+
+Extract the entire folder and open [the original service map](index.html).
+Choose a language, a person and a season. Compare a journey in dry weather
+and rain. The map uses the 2026.5 geography of fictional Solmara.
+
+- [Follow Nela, Halvi or Orra](journeys/index.html) and use the [case guide](JOURNEYS.md) to discuss a decision.
+- [Explore two hospital journeys in 3D](miniature/index.html). This view requires WebGL 2.
+- [Download the QGIS projects](data/solmara-qgis.zip) and follow the instructions in the extracted folder.
+- [Read the sources and licences](PROVENANCE.md).
+
+This archive preserves the earlier map. For a new presentation, start with
+Solmara Maps in the full Atlas or the separate demo download.
+"""
+
 
 def put(archive, name, contents):
     # Keep the same bytes when only a checkout's modification times change.
@@ -41,6 +61,7 @@ def put(archive, name, contents):
 
 
 def package():
+    service_files(DATA)
     current = DATA / "reconciled"
     portal = current / "index.html"
     with ZipFile(DATA / "solmara-qgis.zip", "w") as qgis:
@@ -77,12 +98,17 @@ def package():
             )
         put(qgis, "README.txt", guide)
 
-    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    # This download retains the original service map and its relative links.
+    index = (ROOT / "stories.html").read_text(encoding="utf-8")
+    index = re.sub(r'<a href="index.html" data-maps-home[^>]*>[^<]*</a>', "", index)
+    index = index.replace(
+        'href="maps/coverage.html"', 'href="data/reconciled/index.html"'
+    )
     index, replaced = re.subn(
         r'<a href="data/solmara-web-map\.zip"[^>]*>[^<]*</a>', "", index
     )
     if replaced != 1:
-        raise ValueError("Expected one offline bundle link in index.html")
+        raise ValueError("Expected one offline bundle link in stories.html")
     with ZipFile(DATA / "solmara-web-map.zip", "w") as web:
         if portal.is_file():
             # The lightweight map bundle remains usable without the J2 door shards.
@@ -103,8 +129,11 @@ def package():
         for name in ("journeys/index.html", "JOURNEYS.md"):
             if (ROOT / name).is_file():
                 put(web, name, (ROOT / name).read_bytes())
+        web_guide = WEB_GUIDE
+        if portal.is_file():
+            web_guide += "\nUse [population and services](data/reconciled/index.html) for current P2 coverage.\n"
+        put(web, "README.md", web_guide)
         for name in (
-            "README.md",
             "DATA.md",
             "COUNTRY.md",
             "HOUSEHOLD-ECONOMY.md",
@@ -120,10 +149,13 @@ def package():
             "LICENSE",
             "data/solmara-qgis.zip",
         ):
-            contents = (ROOT / name).read_bytes()
-            if name == "README.md":
-                contents = contents.replace(b"data/solmara-web-map.zip", b"index.html")
-            put(web, name, contents)
+            content = (ROOT / name).read_bytes()
+            if name in {"HEALTH.md", "COUNTRY.md"}:
+                # The older download keeps its original path for the same P2 view.
+                content = content.replace(
+                    b"maps/coverage.html", b"data/reconciled/index.html"
+                )
+            put(web, name, content)
         for directory in (
             "assets",
             "miniature",
@@ -136,7 +168,13 @@ def package():
             "data/health",
             "data/source/services",
         ):
-            for path in sorted((ROOT / directory).rglob("*")):
+            # Keep the new Maps runtime and its street data out of this archive.
+            files = (
+                (ROOT / directory).glob("*.png")
+                if directory == "maps"
+                else (ROOT / directory).rglob("*")
+            )
+            for path in sorted(files):
                 if (
                     path.is_file()
                     and not path.name.startswith(".")

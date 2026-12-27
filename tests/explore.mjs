@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 
 const {chromium} = await import(process.env.SOLMARA_PLAYWRIGHT || "playwright");
-const url = process.argv[2] || new URL("../index.html", import.meta.url).href;
+const url = process.argv[2] || new URL("../stories.html", import.meta.url).href;
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({viewport:{width:1400,height:950}});

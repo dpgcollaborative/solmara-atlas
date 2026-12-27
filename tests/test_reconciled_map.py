@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -17,6 +18,24 @@ def rows(path, key="id"):
 
 
 class PublicIntegration(unittest.TestCase):
+    def test_legacy_web_guide_links(self):
+        from zipfile import ZipFile
+
+        with ZipFile(DATA / "solmara-web-map.zip") as web:
+            links = re.findall(r"\]\(([^)#]+)", web.read("README.md").decode())
+            self.assertIn("index.html", links)
+            self.assertIn("journeys/index.html", links)
+            missing = {p for p in links if "://" not in p and p not in web.namelist()}
+            self.assertFalse(missing, f"{len(missing)} guide targets absent from ZIP")
+
+    def test_compact_coverage_links(self):
+        # The geography builder stages a smaller working copy for the legacy ZIP.
+        if (ROOT / "maps/coverage.html").is_file():
+            for name in ("README.md", "COUNTRY.md", "HEALTH.md"):
+                guide = (ROOT / name).read_text()
+                self.assertNotIn("](data/reconciled/index.html", guide, name)
+                self.assertIn("](maps/coverage.html#mode=access&area=XS)", guide, name)
+
     def test_packaged_overlay(self):
         from zipfile import ZipFile
 
@@ -28,19 +47,36 @@ class PublicIntegration(unittest.TestCase):
             for name in ("JOURNEYS.md", "journeys/index.html"):
                 if (ROOT / name).is_file():
                     self.assertEqual(web.read(name), (ROOT / name).read_bytes())
+            self.assertNotIn(b'href="maps/coverage.html"', html)
+            self.assertNotIn(b"data-maps-home", html)
+            self.assertFalse(
+                any(
+                    f.startswith(("maps/explore/", "maps/tiles/"))
+                    for f in web.namelist()
+                )
+            )
             dest = "data/reconciled/index.html"
-            self.assertEqual(dest.encode() in html, (DATA.parent / dest).is_file())
-            if (DATA.parent / dest).is_file():
+            self.assertEqual(dest.encode() in html, dest in web.namelist())
+            # A compact checkout carries the original ZIP without its research inputs.
+            if (ROOT / dest).is_file() or (ROOT / "maps/coverage.html").is_file():
                 self.assertIn(dest, web.namelist())
+            if dest in web.namelist():
+                for name in ("COUNTRY.md", "HEALTH.md"):
+                    self.assertIn(
+                        b"](data/reconciled/index.html#mode=access&area=XS)",
+                        web.read(name),
+                    )
                 content = web.read(dest)
                 self.assertIn(b"2026.8-P2", content)
                 self.assertIn(b'href="../../journeys/index.html"', content)
                 self.assertNotIn(b'href="journeys/index.html"', content)
                 for pair in ("Services.gpkg", "Services.qgz"):
-                    self.assertTrue(
-                        qgis.read("reconciled/" + pair)
-                        == (DATA / "reconciled" / pair).read_bytes()
-                    )
+                    self.assertIn("reconciled/" + pair, qgis.namelist())
+                    if (ROOT / dest).is_file():
+                        self.assertTrue(
+                            qgis.read("reconciled/" + pair)
+                            == (DATA / "reconciled" / pair).read_bytes()
+                        )
             self.assertEqual(
                 web.read("data/source/services/placements.csv"),
                 (SRC / "placements.csv").read_bytes(),

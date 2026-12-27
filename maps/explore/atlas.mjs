@@ -61,6 +61,7 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
     "reference.json",
   ];
   const services = [
+    "index.html",
     "directory/combined.csv",
     "directory/access/places.csv",
     "population/places.csv",

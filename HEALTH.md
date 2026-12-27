@@ -4,7 +4,7 @@ On 3 February 2026 Elvessa Corgan walks into Marindi Community Health Centre. Mi
 
 This page describes the health network and the figures behind such stories. **Everything here is invented.** The rates are planning assumptions for demonstrations. They need review by a health specialist before anyone uses them for training or for advice on care.
 
-For the 415-settlement model, start with [access in rain](data/reconciled/index.html#mode=access&area=XS) or [the full register and its routing stops](SITES-RECONCILED.md). The current map keeps the names, types, assignments and referrals from the published health tables. The [placement log](data/source/services/placements.csv) lists 19 illustrative points adjusted to fit revised settlement outlines.
+For the 415-settlement model, start with [access in rain](maps/coverage.html#mode=access&area=XS) or [the full register and its routing stops](SITES-RECONCILED.md). The current map keeps the names, types, assignments and referrals from the published health tables. The [placement log](data/source/services/placements.csv) lists 19 illustrative points adjusted to fit revised settlement outlines.
 
 ## The network
 

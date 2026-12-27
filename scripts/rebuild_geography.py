@@ -69,8 +69,25 @@ def run(folder, script, *args, stdout=None):
     )
 
 
+def service_files(data):
+    """Keep the P2 web and QGIS views together when that edition is selected."""
+    paths = [
+        data / "reconciled" / name
+        for name in ("index.html", "Services.gpkg", "Services.qgz")
+    ]
+    if not (data / "services.json").is_file() and not any(p.exists() for p in paths):
+        return []
+    for path in paths:
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Restore the Atlas research files before rebuilding downloads. Missing {path.name}"
+            )
+    return paths
+
+
 def copy_inputs(folder):
     """Stage the map inputs, leaving separate national studies in place."""
+    views = service_files(ROOT / "data")
     for directory in (
         "assets",
         "licenses",
@@ -98,25 +115,23 @@ def copy_inputs(folder):
                 "solmara-qgis.zip",
             ),
         )
-    for source in [ROOT / "index.html", ROOT / "LICENSE", *ROOT.glob("*.md")]:
+    for source in [ROOT / "stories.html", ROOT / "LICENSE", *ROOT.glob("*.md")]:
         shutil.copyfile(source, folder / source.name)
-    stories = Path("journeys/index.html")
-    if (ROOT / stories).is_file():
-        (folder / stories).parent.mkdir()
-        shutil.copyfile(ROOT / stories, folder / stories)
-    view = Path("data/reconciled/index.html")
-    if (ROOT / view).is_file():
-        (folder / view).parent.mkdir()
-        for name in ("index.html", "Services.gpkg", "Services.qgz"):
-            asset = view.parent / name
-            if asset.suffix == ".gpkg":
-                check_closed(ROOT / asset)
-            shutil.copyfile(ROOT / asset, folder / asset)
+    for viewer in (Path("journeys/index.html"), Path("maps/coverage.html")):
+        if (ROOT / viewer).is_file():
+            (folder / viewer).parent.mkdir()
+            shutil.copyfile(ROOT / viewer, folder / viewer)
+    for asset in views:
+        if asset.suffix == ".gpkg":
+            check_closed(asset)
+        target = folder / asset.relative_to(ROOT)
+        target.parent.mkdir(exist_ok=True)
+        shutil.copyfile(asset, target)
 
 
 def stage(folder):
     copy_inputs(folder)
-    (folder / "maps").mkdir()
+    (folder / "maps").mkdir(exist_ok=True)
     first = folder / "base"
     current = folder / "physical"
     run(folder, "scripts/export_heights.py")

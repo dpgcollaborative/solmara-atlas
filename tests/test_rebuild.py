@@ -7,17 +7,42 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from scripts import package_maps
 from scripts import rebuild_geography as rebuild
 from scripts.rebuild_geography import check_graph, check_closed
 
 
 class RebuildTests(unittest.TestCase):
+    def test_rebuilding_a_compact_checkout_preserves_downloads(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            data = folder / "data"
+            data.mkdir()
+            (data / "services.json").write_text('{"current":"2026.8-P2"}')
+            original = data / "solmara-qgis.zip"
+            original.write_bytes(b"existing project")
+            with (
+                patch.object(rebuild, "ROOT", folder),
+                patch.object(package_maps, "ROOT", folder),
+                patch.object(package_maps, "DATA", data),
+            ):
+                for partial in (False, True):
+                    if partial:
+                        (data / "reconciled").mkdir()
+                        (data / "reconciled/index.html").touch()
+                    with self.assertRaisesRegex(FileNotFoundError, "Restore"):
+                        rebuild.copy_inputs(folder / "output")
+                    with self.assertRaisesRegex(FileNotFoundError, "Restore"):
+                        package_maps.package()
+                    self.assertEqual(original.read_bytes(), b"existing project")
+
     def test_only_map_inputs_are_staged(self):
         with TemporaryDirectory() as work:
             source = Path(work) / "source"
             staged = Path(work) / "staged"
             files = [
-                "index.html",
+                "stories.html",
+                "maps/coverage.html",
                 "LICENSE",
                 "HEALTH.md",
                 "licenses/example.txt",
@@ -34,6 +59,8 @@ class RebuildTests(unittest.TestCase):
                 "data/qgis/solmara.gpkg",
             ]
             for path in files + [
+                "index.html",
+                "maps/tiles/overview.js",
                 "data/reference/solmara.gpkg",
                 "data/reconciled/population/people.sqlite",
                 "data/studies/grid.tif",

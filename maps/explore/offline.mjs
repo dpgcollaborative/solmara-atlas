@@ -39,6 +39,8 @@ try {
   };
   await page.goto(url);
   await page.waitForSelector("body[data-ready=true]", { timeout: 8000 });
+  await expectText("Explore Solmara");
+  await click('nav [data-mode="halvi"]');
   await expectText("17:57");
   await capture("Solmara-Maps");
   await click('[data-weather="rain"]');

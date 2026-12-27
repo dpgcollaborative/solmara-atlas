@@ -1,17 +1,29 @@
 # Solmara Atlas
 
+**[Open Solmara Maps](index.html)** · [Choose a demo](index.html#demos) · [Halvi’s ferry](index.html#halvi/1) · [Nela’s registration](index.html#nela/1)
+
+Start here for a presentation. Find a place, search for **4 Orchard Lane, Marindi**, or [compare hospital access in the rain](index.html#explore/1?layer=access). Choose **Demos** to run a workshop or open another map. The two stories end with a link to a separate decision exercise. No records change and no payments move.
+
+The map uses G2 geography and P2 services. Halvi’s travel and January budget follow the K1 exercise. Nela’s seven dates show what each office recorded. The [original multilingual map](stories.html#map) and the [3D hospital journeys](miniature/index.html) keep the earlier 2026.5 assumptions.
+
+Open `index.html` directly from a checkout or extract the entire demo ZIP first. The large research files for the specialist studies and rebuilds are distributed separately. [Prepare a demo or restore the data](maps/explore/README.md).
+
+## Geography, services and research files
+
 Solmara is a fictional island country for public-service demonstrations. The DPG Collaborative atlas gives partner teams one geography for a civil-registration event, a patient referral, a household enrolment, a business opening or an emergency response. The baseline is 1 January 2026. Navaro is the capital and main port.
 
 **For new simulations**, use G2 geography with the P2 opening population. [Q1](BASELINE-OPTIONS.md) adds comparisons without changing the selected editions. Use its [walking review](data/baseline-options/index.html#walk) for the cyclone cases. Six original R1 timings conflict with local barriers. Four have no through wheelchair trip, and two have revised walking routes. Keep the earlier population estimates separate from individual histories.
 
-[Explore the population and services](data/reconciled/index.html) · [Open the country atlas](data/reference/index.html) · [Get the G2 data guide](REFERENCE.md) · [Explore service stories](index.html) · [See the terrain in 3D](miniature/index.html#highlands) · [Read the import guide](DATA.md) · [See the sources and licences](PROVENANCE.md)
+[Explore the population and services](maps/coverage.html) · [Explore the country](index.html#explore/1) · [Get the G2 data guide](REFERENCE.md) · [Explore service stories](stories.html) · [See the terrain in 3D](miniature/index.html#highlands) · [Read the import guide](DATA.md) · [See the sources and licences](PROVENANCE.md)
+
+The table includes specialist downloads. Links into the reference atlas, reconciled data, travel studies and earlier editions require the [research archive](maps/explore/README.md#restore-the-research-files). For presentations without those files, use the [demo menu](index.html#demos).
 
 | What you want to do | Download |
 | --- | --- |
 | Test a decision and see who still loses out | [Six group exercises](data/baseline-options/index.html#demo) · [Interactive field studies](data/baseline-options/index.html#storm) · [Methods and limitations](BASELINE-OPTIONS.md) |
 | Compare what changed with what the office knew | [Infrastructure history](data/infrastructure-history/index.html) · [Cases and data guide](INFRASTRUCTURE-HISTORY.md) · [Pyr scheduling exercise](data/infrastructure-history/index.html#counter) · [QGIS project](data/infrastructure-history/gis/History.qgz) · [GeoPackage](data/infrastructure-history/gis/History.gpkg) |
 | Rehearse one birth across three services | [One birth in Marindi](data/partner-demos/index.html) · [DHIS2](data/partner-demos/index.html#dhis2) · [OpenCRVS](data/partner-demos/index.html#opencrvs) · [OpenSPP](data/partner-demos/index.html#openspp) · [Setup and verification](PARTNER-DEMOS.md) |
-| Plan services for the fictional population | [Current map](data/reconciled/index.html) · [People and services guide](RECONCILED.md) · [QGIS project](data/reconciled/Services.qgz) · [GeoPackage](data/reconciled/Services.gpkg) · [Country priorities](COUNTRY-PRIORITIES.md) |
+| Plan services for the fictional population | [Current map](maps/coverage.html) · [People and services guide](RECONCILED.md) · [QGIS project](data/reconciled/Services.qgz) · [GeoPackage](data/reconciled/Services.gpkg) · [Country priorities](COUNTRY-PRIORITIES.md) |
 | Follow Nela, Halvi and Orra across agencies | [Interactive cases](journeys/index.html) · [Case guide](JOURNEYS.md) · [Health stories](HEALTH.md) · [Birth notification](COUNTERS-RECONCILED.md) |
 | Compare the cost of the trip with the household budget | [Halvi on Pyr](data/journey-costs/index.html#halvi) · [Journey costs](JOURNEY-COSTS.md) · [Emergency costs](emergency/index.html#ash/costs) |
 | Find a counter or health site | [Permanent directory](data/reconciled/directory/sites.csv) · [GeoJSON](data/reconciled/directory/sites.geojson) · [Combined inventory](data/reconciled/directory/combined.csv) · [Service definitions](SITES-RECONCILED.md) |
@@ -40,9 +52,9 @@ Solmara is a fictional island country for public-service demonstrations. The DPG
 | Build scenarios around facilities, connectivity or travel | [Context datasets](data/context) and [field notes](DATA.md#service-and-access-scenarios). |
 | Add a map to a presentation | [Country map](maps/country.png) or [Marindi Valley map](maps/marindi-valley.png). |
 
-Use **2026.8-G2** for geography and **2026.8-P2** for population, current health sites and civil registration. The [services pointer](data/services.json) ties the [service tables](data/reconciled/reconciled.json) to G2. For example, [Navaro commune](data/reconciled/index.html#mode=civil&area=XS-040204) has 19,329 registered births among 19,884 children under five. Using the earlier local age allocation would put coverage above 100%.
+Use **2026.8-G2** for geography and **2026.8-P2** for population, current health sites and civil registration. The [services pointer](data/services.json) ties the [service tables](data/reconciled/reconciled.json) to G2. For example, [Navaro commune](maps/coverage.html#mode=civil&area=XS-040204) has 19,329 registered births among 19,884 children under five. Using the earlier local age allocation would put coverage above 100%.
 
-For new hospital work start with [access in rain](data/reconciled/index.html#mode=access&area=XS) and the [bed exercise](CAPACITY-RECONCILED.md). The maps distinguish 26 permanent sites with linked entrances from 257 served by a settlement stop. Keep the [earlier population model](POPULATION.md), [site scenarios](INFRASTRUCTURE.md), [walking pilots](MOBILITY.md) and [original journey exercises](SERVICE-JOURNEYS.md) with their own assumptions.
+For new hospital work start with [access in rain](maps/coverage.html#mode=access&area=XS) and the [bed exercise](CAPACITY-RECONCILED.md). The maps distinguish 26 permanent sites with linked entrances from 257 served by a settlement stop. Keep the [earlier population model](POPULATION.md), [site scenarios](INFRASTRUCTURE.md), [walking pilots](MOBILITY.md) and [original journey exercises](SERVICE-JOURNEYS.md) with their own assumptions.
 
 Use the country package for physical geography. The [atlas pointer](data/atlas.json) selects one [verified package](data/reference/reference.json). Its [country inventory](data/reference/country.json) connects the national GeoPackage, addresses A4, housing H3, climate C3 and the S1 hillside survey. Start with `index.html` in the extracted folder and keep the files together.
 
@@ -56,15 +68,15 @@ For a return journey, start from the same home on Pyr on Tuesday at 05:30. The [
 
 ## Try the reference atlas
 
-Find **Orvan** in the [country overview](data/reference/index.html). Compare the number within an hour of one of five named hospitals in each season. Use [the P2 view](data/reconciled/index.html#mode=access&area=ST-0904) for all 14 hospitals. Follow the links to the register and the settlement history for the same place. In [Onvera](data/reference/Field.html#terraces/19) choose **Stair section** to see how one roof fits two floor levels.
+Find **Orvan** in the [country overview](data/reference/index.html). Compare the number within an hour of one of five named hospitals in each season. Use [the P2 view](maps/coverage.html#mode=access&area=ST-0904) for all 14 hospitals. Follow the links to the register and the settlement history for the same place. In [Onvera](data/reference/Field.html#terraces/19) choose **Stair section** to see how one roof fits two floor levels.
 
 Open [Market Square](data/reference/Field.html) and turn on **Show old lines** to see how roads used to cross the hall. Choose **Full route** to compare Elvessa Corgan’s walk with a drive and a final walk. The G2 walking route follows the same streets in both seasons. Rain adds about four minutes. **Hillside homes** and **Landmarks** link each correction to the matching door in the address register.
 
 ## Try the original service story map
 
-Open [Marindi Valley](index.html?view=marindi#map) to see the town between Lake Indara and the fields. A numbered marker groups nearby places. Select it to zoom in. The **Built-up areas** and **Farmland** controls let you inspect town blocks, parks and roofs separately from fields.
+Open [Marindi Valley](stories.html?view=marindi#map) to see the town between Lake Indara and the fields. A numbered marker groups nearby places. Select it to zoom in. The **Built-up areas** and **Farmland** controls let you inspect town blocks, parks and roofs separately from fields.
 
-Choose **Explore a service story** in [the local viewer](index.html). Follow Marindi Santos from her company registration to her first premises permit. Compare the company registrar’s question with the answer and the final entry. The map also works offline. To open a particular case, append `?scenario=SCN-04#map` to the address of `index.html`.
+Choose **Explore a service story** in [the local viewer](stories.html). Follow Marindi Santos from her company registration to her first premises permit. Compare the company registrar’s question with the answer and the final entry. The map also works offline. To open a particular case, append `?scenario=SCN-04#map` to the address of `index.html`.
 
 To compare travel times, choose Elvessa Corgan for the walk to Marindi District Hospital or Lina Corgan for the walk to school. Select a season to draw its route in blue. Try Marindi Market Hall to see how the route itself changes in the rain. Choose **Show all story links** to see the family’s other stops. English, Esperanto, French and Arabic are available. The language menu keeps the current trip.
 

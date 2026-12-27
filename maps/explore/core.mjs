@@ -35,12 +35,13 @@ export function storyState(url) {
   function choice(key, options) {
     return options.includes(q.get(key)) ? q.get(key) : options[0];
   }
-  const mode = ["nela", "explore"].includes(raw) ? raw : "halvi";
+  const mode = ["nela", "halvi"].includes(raw) ? raw : "explore";
+  const access = mode === "explore" && q.get("layer") === "access";
   return {
     mode,
     step: Math.max(0, Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : 0, (Number(num) || 1) - 1)) | 0,
     base: choice("base", ["map", "terrain", "aerial"]),
-    weather: choice("weather", ["dry", "rain"]),
+    weather: choice("weather", access ? ["rain", "dry"] : ["dry", "rain"]),
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
     retry: q.get("retry") === "1",
     layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
@@ -51,6 +52,7 @@ export function storyState(url) {
 export function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
+  if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
   for (const key of ["weather", "base", "check", "retry", "layer", "delay", "pick"]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }
@@ -83,4 +85,18 @@ export function outline(xy, tolerance) {
     if (split) stack.push([a, split], [split, b]);
   }
   return xy.filter((_, i) => keep[i]);
+}
+
+// A building can be mapped even when the offer at its door is hypothetical.
+export function serviceStatus(site) {
+  if (site.source !== "scenario") return "";
+  if (site.door) return "Candidate";
+  return site.service === "markets" ? "Proposed" : "Scenario";
+}
+
+export function serviceLabel(site) {
+  const status = serviceStatus(site);
+  const kind = site.kind.replaceAll("-", " ");
+  if (status) return status + " " + kind + (site.door ? "" : " · settlement proxy");
+  return kind + (site.service?.includes("outreach") ? " · visiting" : "");
 }

@@ -3,7 +3,7 @@ const { readFileSync } = require("node:fs");
 const { test } = require("node:test");
 require("../assets/atlas-data.js");
 require("../assets/locale.js");
-const html = readFileSync(require.resolve("../index.html"), "utf8");
+const html = readFileSync(require.resolve("../stories.html"), "utf8");
 const script = readFileSync(require.resolve("../assets/atlas.js"), "utf8");
 const { atlas, context, gazetteer, travel } = globalThis.solmara;
 
@@ -102,7 +102,8 @@ test("intermittent internet and seasonal rivers are different concepts", () => {
 
 test("the current population viewer is linked above the four-language story map", () => {
   const intro = html.split('<div class="explorer">')[0];
-  assert.ok(intro.includes('<a href="data/reconciled/index.html" hreflang="en" data-i18n="currentViewer">'));
+  assert.ok(intro.includes('<a href="index.html" data-maps-home'));
+  assert.ok(intro.includes('<a href="maps/coverage.html" hreflang="en" data-i18n="currentViewer">'));
   for (const [code, language] of Object.entries({en:/English/, fr:/anglais/, eo:/angla/, ar:/الإنجليزية/})) {
     const label = globalThis.atlasLocale(code).t("currentViewer");
     for (const word of [/G2/, /P2/, /415/, language]) assert.match(label, word);

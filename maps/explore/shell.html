@@ -1,87 +1,207 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>Solmara Maps</title>
-<style>/*style*/</style>
-</head>
-<body>
-<header>
-  <div class="brand"><svg width="37" height="38" viewBox="0 0 42 42" aria-hidden="true">
-    <path d="M2 32V10l12-6v23z" fill="#087768"/><path d="M14 4l13 6v23l-13-6z" fill="#409786"/>
-    <path d="M27 33V10l12-6v23z" fill="#105b56"/><path d="M2 33l12-7 13 6 12-6v4l-12 6-13-6-12 7z" fill="#194453"/>
-    <path d="M2 25l12-12 13 11 12-9v5l-12 9-13-11L2 30z" fill="#fffdf4"/><circle cx="23" cy="14" r="4" fill="#ffcd69"/>
-  </svg><span>Solmara <b>Maps</b></span></div>
-  <nav aria-label="Map and stories">
-    <button data-mode="explore" data-icon="compass">Explore</button>
-    <button data-mode="halvi" data-icon="ferry">Halvi<span>’s journey</span></button>
-    <button data-mode="nela" data-icon="heart">Nela<span>’s registration</span></button>
-  </nav>
-  <div id="find">
-    <form role="search"><button id="findIcon" aria-label="Search" data-icon="search" type="button"></button>
-    <input id="search" type="search" autocomplete="off" placeholder="Search Solmara" aria-label="Search places, stories, services and addresses" aria-controls="results">
-    <kbd>/</kbd></form>
-    <div id="results" hidden></div>
-  </div>
-  <button id="info" data-icon="info" aria-label="About and sources" title="About and sources"></button>
-</header>
-<main>
-  <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
-    <canvas id="surface"></canvas>
-  </div>
-  <div id="markers" role="group" aria-label="Map markers"></div>
-  <section id="panel" aria-label="Story or place"></section>
-  <button id="reopen" data-icon="panel" hidden>Show story</button>
-  <aside class="tools" aria-label="Map controls">
-    <button id="frame" data-icon="fit" title="Fit current view" aria-label="Fit current view"></button>
-    <button id="country" data-icon="globe" title="Whole country" aria-label="Whole country"></button>
-    <hr>
-    <button id="plus" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
-    <button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
-  </aside>
-  <div class="presentation">
-    <button id="share" data-icon="link" aria-label="Copy link to step or place" title="Copy link to step or place"></button>
-    <button id="present" data-icon="expand" aria-label="Full screen" title="Full screen"></button>
-  </div>
-  <div id="layers" aria-label="Base map">
-    <button data-base="map"><canvas></canvas>Map</button>
-    <button data-base="terrain"><canvas></canvas>Terrain</button>
-    <button data-base="aerial" title="Illustrated aerial view"><canvas></canvas>Aerial</button>
-  </div>
-  <div id="mapCaption"><span id="scale"></span><span id="caption"></span></div>
-  <div id="toast" role="status" hidden></div>
-  <div id="loading" role="status">Opening Solmara…</div>
-</main>
-<dialog id="about">
-  <form method="dialog"><button aria-label="Close" data-icon="close"></button></form>
-  <div class="eyebrow">CURRENT EDITION · 2026.8-G2 / P2</div>
-  <h1>Solmara Maps</h1>
-  <p>Solmara is a fictional country for public service demonstrations. These are offline exercises. No service is contacted, no payments move and no records change.</p>
-  <h3>Present a story</h3>
-  <p>Use the left and right arrow keys to step through a story. Click a map label to inspect a stop. Press <kbd>/</kbd> to search and <kbd>Esc</kbd> to dismiss. The address bar keeps the current step and choices. Send the HTML file along with a saved link when changing devices.</p>
-  <h3>Which map should I use?</h3>
-  <p>Start here for the current country and these two stories. The G2 field atlas shows physical geography. P2 uses the same geography for population and service planning. The original 2026.5 service map and earlier simulations preserve their own dated assumptions.</p>
-  <h3>What the map knows</h3>
-  <p id="edition"></p>
-  <p>The drawn shoreline and the 100 m ground model are illustrative. Aerial view combines modelled relief, illustrated ground cover and mapped roof colours. It contains no satellite photographs. Service points without a mapped door cannot establish a walk to an entrance.</p>
-  <h3>Halvi · Journey costs K1</h3>
-  <p>The original R1 route, assumed schedule and January budget compare a single collection with a second attempt a week later. A missed check-in can mean a night with hosts. No overnight detour is mapped. Treat inter-town access and sailing times as unverified. A modelled collection does not confirm a payment.</p>
-  <h3>Nela · Partner exercises</h3>
-  <p>The seven checkpoints follow one birth across health, civil registration and social protection. Locations identify relevant premises. They establish neither a travel route nor a visit on every date. DHIS2, OpenCRVS and OpenSPP are independent exercises. The check is an authorised example, with no live integration.</p>
-  <h3>Explore · Hospital access</h3>
-  <p>Each dot represents a settlement. The P2 comparison counts residents whose modelled journey from an occupied door reaches a hospital stop within 60 minutes. The sensitivity test adds 15 minutes only at settlement proxies. This does not measure waiting, admission or treatment.</p>
-  <details><summary>Sources, editions &amp; licences</summary><pre id="sources"></pre><pre><!--licenses--></pre></details>
-</dialog>
-<script>/*leaflet*/</script>
-<script>
-"use strict";
-(async function(){
-const bundle = /*data*/;
-/*viewer*/
-})().catch(error=>{
-  document.querySelector("#loading").hidden=false;
-  document.querySelector("#loading").textContent="Unable to open the map. "+error.message;
-  console.error(error);
-});
-</script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>Solmara Maps</title>
+    <style>
+      /*style*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="37" height="38" viewBox="0 0 42 42" aria-hidden="true">
+          <path d="M2 32V10l12-6v23z" fill="#087768" />
+          <path d="M14 4l13 6v23l-13-6z" fill="#409786" />
+          <path d="M27 33V10l12-6v23z" fill="#105b56" />
+          <path d="M2 33l12-7 13 6 12-6v4l-12 6-13-6-12 7z" fill="#194453" />
+          <path d="M2 25l12-12 13 11 12-9v5l-12 9-13-11L2 30z" fill="#fffdf4" />
+          <circle cx="23" cy="14" r="4" fill="#ffcd69" /></svg
+        ><span>Solmara <b>Maps</b></span>
+      </div>
+      <nav aria-label="Map and stories">
+        <button data-mode="explore" data-icon="compass">Explore</button>
+        <button data-mode="halvi" data-icon="ferry">Halvi<span>’s journey</span></button>
+        <button data-mode="nela" data-icon="heart">Nela<span>’s registration</span></button>
+      </nav>
+      <div id="find">
+        <form role="search">
+          <button id="findIcon" aria-label="Search" data-icon="search" type="button"></button>
+          <input
+            id="search"
+            type="search"
+            autocomplete="off"
+            placeholder="Search Solmara"
+            aria-label="Search places, stories, services and addresses"
+            aria-controls="results"
+          />
+          <kbd>/</kbd>
+        </form>
+        <div id="results" hidden></div>
+      </div>
+      <button
+        id="openDemos"
+        data-icon="grid"
+        aria-label="Demos"
+        title="Demos"
+        aria-haspopup="dialog"
+        aria-controls="demos"
+      >
+        <span>Demos</span>
+      </button>
+      <button id="info" data-icon="info" aria-label="About and sources" title="About and sources"></button>
+    </header>
+    <main>
+      <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
+        <canvas id="surface"></canvas>
+      </div>
+      <div id="markers" role="group" aria-label="Map markers"></div>
+      <section id="panel" aria-label="Story or place"></section>
+      <button id="reopen" data-icon="panel" hidden>Show story</button>
+      <aside class="tools" aria-label="Map controls">
+        <button id="frame" data-icon="fit" title="Fit current view" aria-label="Fit current view"></button>
+        <button id="country" data-icon="globe" title="Whole country" aria-label="Whole country"></button>
+        <hr />
+        <button id="plus" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+        <button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+      </aside>
+      <div class="presentation">
+        <button
+          id="share"
+          data-icon="link"
+          aria-label="Copy link to step or place"
+          title="Copy link to step or place"
+        ></button>
+        <button id="present" data-icon="expand" aria-label="Full screen" title="Full screen"></button>
+      </div>
+      <div id="layers" aria-label="Base map">
+        <button data-base="map"><canvas></canvas>Map</button>
+        <button data-base="terrain"><canvas></canvas>Terrain</button>
+        <button data-base="aerial" title="Illustrated aerial view"><canvas></canvas>Aerial</button>
+      </div>
+      <div id="mapCaption"><span id="scale"></span><span id="caption"></span></div>
+      <div id="toast" role="status" hidden></div>
+      <div id="loading" role="status">Opening Solmara…</div>
+    </main>
+    <dialog id="demos" aria-labelledby="demoTitle">
+      <div class="demoHeader">
+        <form method="dialog"><button aria-label="Close demos" data-icon="close" autofocus></button></form>
+        <div class="eyebrow"><i></i>Solmara Maps</div>
+        <h1 id="demoTitle">Choose a demo</h1>
+      </div>
+      <div id="featured"></div>
+      <div id="filters" role="group" aria-label="Browse demos"></div>
+      <div id="listings"></div>
+    </dialog>
+    <dialog id="about">
+      <form method="dialog"><button aria-label="Close" data-icon="close"></button></form>
+      <div class="eyebrow">CURRENT EDITION · 2026.8-G2 / P2</div>
+      <h1>Solmara Maps</h1>
+      <p>
+        Solmara is a fictional country for public service demonstrations. These are offline exercises. No
+        service is contacted, no payments move and no records change.
+      </p>
+      <h3>Present a story</h3>
+      <p>
+        Use the left and right arrow keys to step through a story. Click a map label to inspect a stop. Press
+        <kbd>/</kbd> to search and <kbd>Esc</kbd> to dismiss. The address bar keeps the current step and
+        choices.
+        <!--share-->
+      </p>
+      <h3>Which map should I use?</h3>
+      <p>
+        Start here for the current country and these two stories. The G2 field atlas shows physical geography.
+        P2 uses the same geography for population and service planning. The original 2026.5 service map and
+        earlier simulations preserve their own dated assumptions.
+      </p>
+      <h3>What the map knows</h3>
+      <p id="edition"></p>
+      <p>
+        The drawn shoreline and the 100 m ground model are illustrative. Aerial view combines modelled relief,
+        illustrated ground cover and mapped roof colours. It contains no satellite photographs. Service points
+        without a mapped door cannot establish a walk to an entrance.
+      </p>
+      <h3>Halvi · Journey costs K1</h3>
+      <p>
+        The original R1 route, assumed schedule and January budget compare a single collection with a second
+        attempt a week later. A missed check-in can mean a night with hosts. No overnight detour is mapped.
+        Treat inter-town access and sailing times as unverified. A modelled collection does not confirm a
+        payment.
+      </p>
+      <h3>Nela · Partner exercises</h3>
+      <p>
+        The seven checkpoints follow one birth across health, civil registration and social protection.
+        Locations identify relevant premises. They establish neither a travel route nor a visit on every date.
+        DHIS2, OpenCRVS and OpenSPP are independent exercises. The check is an authorised example, with no
+        live integration.
+      </p>
+      <h3>Explore · Hospital access</h3>
+      <p>
+        Each dot represents a settlement. The P2 comparison counts residents whose modelled journey from an
+        occupied door reaches a hospital stop within 60 minutes. The sensitivity test adds 15 minutes only at
+        settlement proxies. This does not measure waiting, admission or treatment.
+      </p>
+      <details>
+        <summary>Sources, editions &amp; licences</summary>
+        <pre id="sources"></pre>
+        <pre><!--licenses--></pre>
+      </details>
+    </dialog>
+    <script>
+      /*leaflet*/
+    </script>
+    <script>
+      "use strict";
+      (async () => {
+        /*entry*/
+        const scope = MAP_SCOPE;
+        const tileEdition = MAP_EDITION;
+        function leaveForStories() {
+          const destination = scope !== "portable" && legacyTarget(location.href);
+          if (destination) location.replace(destination);
+          return Boolean(destination);
+        }
+        if (leaveForStories()) return;
+
+        // Classic script files also load from a folder opened directly from disk.
+        // Only the overview is needed until a search or a street view requests more.
+        const waiting = new Map();
+        window.solmaraTile = (id, value, edition) => {
+          const request = waiting.get(id);
+          if (!request) return;
+          if (edition !== tileEdition)
+            request.reject(new Error("Mixed map editions. Reopen the complete demo folder."));
+          else request.resolve(value);
+        };
+        function readTile(id) {
+          if (!isSettlementKey(id) && id !== "overview" && id !== "addresses")
+            throw Error("Invalid settlement identifier");
+          if (waiting.has(id)) return waiting.get(id).promise;
+          const script = document.createElement("script");
+          script.src = "maps/tiles/" + id + ".js?v=" + tileEdition;
+          const request = {};
+          request.promise = new Promise((resolve, reject) => {
+            request.resolve = resolve;
+            request.reject = reject;
+            script.onerror = script.onload = () =>
+              reject(new Error("Cannot read " + id + ". Extract the whole demo folder and try again."));
+          }).finally(() => {
+            waiting.delete(id);
+            script.remove();
+          });
+          waiting.set(id, request);
+          document.head.appendChild(script);
+          return request.promise;
+        }
+        const bundle = MAP_PAYLOAD;
+        /*viewer*/
+      })().catch((error) => {
+        document.querySelector("#loading").hidden = false;
+        document.querySelector("#loading").textContent = "Unable to open the map. " + error.message;
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>

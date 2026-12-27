@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import { isSettlementKey } from "./entry.mjs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { readOverview, checkInputs, relief } from "./atlas.mjs";
@@ -62,7 +65,7 @@ export async function collect() {
   }).replaceAll("<", "\\u003c");
 }
 
-export function assemble(data) {
+export function assemble(data, scope = "portable", edition = "embedded") {
   const css = source("../../assets/vendor/leaflet.css").replace(/url\([^)]+\)/g, "none");
   const leaflet = source("../../assets/vendor/leaflet.js").split("//# sourceMappingURL")[0];
   const credits = ["LICENSE", "licenses/Leaflet-BSD-2-Clause.txt", "licenses/Azgaar-MIT.txt"]
@@ -72,16 +75,58 @@ export function assemble(data) {
     .replaceAll("<", "&lt;");
   const app = ["core.mjs", "draw.js", "ui.js"].map((f) => source(f).replace(/^export /gm, "")).join("\n");
   return source("shell.html")
+    .replace(
+      "<!--share-->",
+      scope === "portable"
+        ? "Send the HTML file along with a saved link when changing devices."
+        : "For offline presentations, share the complete extracted folder. Open index.html and append the saved fragment on the other device."
+    )
     .replace("/*style*/", () => css + "\n" + source("screen.css"))
     .replace("<!--licenses-->", () => credits)
     .replace("/*leaflet*/", () => leaflet)
-    .replace("/*data*/", () => data)
+    .replace("/*entry*/", () => source("entry.mjs").replace(/^export /gm, ""))
+    .replace("MAP_SCOPE", () => JSON.stringify(scope))
+    .replace("MAP_EDITION", () => JSON.stringify(edition))
+    .replace("MAP_PAYLOAD", () => data)
     .replace("/*viewer*/", () => app);
 }
 
+// This display-only copy keeps the sealed directory intact. The compact demo
+// carries the workshop but not the national journey database beside that file.
+export function coveragePage(sourceHtml) {
+  const door = '<a href="journeys/index.html">Door journeys ↗</a>';
+  const cases = 'href="cases/index.html"';
+  if ([door, cases].some((token) => sourceHtml.split(token).length !== 2))
+    throw Error("Check service coverage links before building");
+  return sourceHtml.replace(door, "").replace(cases, 'href="../journeys/index.html"');
+}
+
+// Publish into a fresh directory so an interrupted build cannot mix releases.
+export function writeSite(target, packed, scope = "site", portal) {
+  if (!["site", "full"].includes(scope)) throw Error("Invalid site scope");
+  const { chunks, addresses, ...overview } = JSON.parse(packed);
+  if (!Object.keys(chunks).every(isSettlementKey)) throw Error("Invalid settlement identifier");
+  const edition = createHash("sha256").update(packed).digest("hex").slice(0, 16);
+  const html = assemble('await readTile("overview")', scope, edition);
+  const coverage = coveragePage(portal ?? source("../../data/reconciled/index.html"));
+  mkdirSync(target);
+  const tiles = join(target, "maps/tiles");
+  mkdirSync(tiles, { recursive: true });
+  writeFileSync(join(target, "maps/coverage.html"), coverage, { flag: "wx" });
+  for (const [id, value] of Object.entries({ overview, addresses, ...chunks })) {
+    const content = [id, value, edition].map((x) => JSON.stringify(x)).join(",");
+    writeFileSync(join(tiles, id + ".js"), "solmaraTile(" + content + ");\n", { flag: "wx" });
+  }
+  writeFileSync(join(target, "index.html"), html, { flag: "wx" });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const file = process.argv[2];
-  if (!file?.endsWith(".html")) throw Error("Supply a new output file ending in .html");
-  writeFileSync(file, assemble(await collect()), { flag: "wx" });
-  console.log("Created " + file);
+  const [file, target, scope, ...rest] = process.argv.slice(2);
+  if (file === "--site" && target && (!scope || scope === "--full") && !rest.length) {
+    writeSite(target, await collect(), scope === "--full" ? "full" : "site");
+    console.log("Created " + join(target, "index.html"));
+  } else if (file?.endsWith(".html") && !target) {
+    writeFileSync(file, assemble(await collect()), { flag: "wx" });
+    console.log("Created " + file);
+  } else throw Error("Supply a new .html file or --site <new directory> [--full]");
 }

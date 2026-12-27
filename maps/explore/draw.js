@@ -7,7 +7,8 @@ const narrow = () =>
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (x, l, h) => Math.max(l, Math.min(x, h));
 const count = (n) => n.toLocaleString("en-US");
-const unpack = async (str, raw = false) => {
+const unpack = async (source, raw = false) => {
+  const str = await source;
   const bin = Uint8Array.fromBase64
     ? Uint8Array.fromBase64(str)
     : Uint8Array.from(atob(str), (ch) => ch.charCodeAt(0));
@@ -143,7 +144,10 @@ function makeGround() {
   tile.width = tile.height = 768;
   const g = tile.getContext("2d");
   let seed = 814;
-  const rand = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
+  const rand = () => {
+    seed = (1664525 * seed + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
   for (let i = 0; i < 320; i++) {
     const x = rand() * 768,
       y = rand() * 768,
@@ -196,6 +200,8 @@ function thumbnails() {
 
 const map = L.map("map", {
   crs: L.CRS.Simple,
+  // The layout handler reframes after the panel settles on rotation.
+  trackResize: false,
   zoomControl: false,
   attributionControl: false,
   zoomAnimation: false,
@@ -221,11 +227,15 @@ async function details(id) {
   if (!pending.has(id))
     pending.set(
       id,
-      unpack(bundle.chunks[id]).then((d) => {
-        localCache.set(id, d);
-        pending.delete(id);
-        return d;
-      })
+      unpack(bundle.chunks?.[id] ?? readTile(id))
+        .then((d) => {
+          if (d.id !== id) throw Error("Wrong street data for " + id);
+          localCache.set(id, d);
+          // A new story may need the same district as a discarded address lookup.
+          drawSoon();
+          return d;
+        })
+        .finally(() => pending.delete(id))
     );
   return pending.get(id);
 }
@@ -772,9 +782,7 @@ function storyPins() {
       selected.xy,
       selected.name.length > 26 ? selected.name.slice(0, 24) + "…" : selected.name,
       selected.source === "scenario"
-        ? selected.door
-          ? "Candidate"
-          : "Proxy"
+        ? serviceStatus(selected) + (selected.door ? "" : " · proxy")
         : selected.door
           ? "Entrance"
           : selected.residents
@@ -795,7 +803,9 @@ function labels() {
       if (!match.test(s.service) || s === selected) continue;
       const [x, y] = pixel(s.xy);
       if (!onScreen([x, y])) continue;
-      const title = s.name.replace(places.get(s.place).name + " ", "");
+      const title = [serviceStatus(s), s.name.replace(places.get(s.place).name + " ", "")]
+        .filter(Boolean)
+        .join(" · ");
       const size = scale > 0.2 ? 8 : 5;
       if (!reserve(x, y, size * 1.6, size * 1.6)) continue;
       const color = {
@@ -854,6 +864,7 @@ function labels() {
 }
 function draw() {
   frame = 0;
+  if (resizing) return;
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   small = narrow();
@@ -885,9 +896,7 @@ function draw() {
         showing.add(p.id);
         if (localCache.has(p.id)) localLayer(localCache.get(p.id));
         else if (!pending.has(p.id))
-          details(p.id)
-            .then(drawSoon)
-            .catch((error) => toast("Street data failed. " + error.message));
+          details(p.id).catch((error) => toast("Street data failed. " + error.message));
       }
   if (localCache.size > 12)
     for (const key of localCache.keys()) if (!showing.has(key)) localCache.delete(key);

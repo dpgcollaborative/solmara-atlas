@@ -1,4 +1,5 @@
 const shapes = {
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   home: "M3 11 12 3 21 11 M5 10v11h5v-7h4v7h5V10",
   ferry: "M2 14l10-4 10 4-3 5M5 19l-3-5M6 12V6h12v6M10 6V3h4v3M12 11v6M2 21q2 2 5-1 5 3 10 0 3 3 5 1",
   bank: "M2 9 12 3 22 9H2M5 12v6m5 0v-6m4 0v6m5 0v-6M3 21h18",
@@ -452,20 +453,7 @@ const layers = [
   ["access", "Hospital access", "clock"],
   ["older", "Age 65+", "people"],
 ];
-const lineFor = (s) =>
-  row(
-    "pin",
-    esc(s.name),
-    esc(s.kind.replaceAll("-", " ")) +
-      (s.source === "scenario"
-        ? s.door
-          ? " · candidate"
-          : " · settlement proxy"
-        : s.service.includes("outreach")
-          ? " · visiting"
-          : ""),
-    'data-pick="' + s.id + '"'
-  );
+const lineFor = (s) => row("pin", esc(s.name), esc(serviceLabel(s)), 'data-pick="' + s.id + '"');
 function keyName(key) {
   return layers.find((a) => a[0] === key)[1];
 }
@@ -491,7 +479,7 @@ function explorePanel() {
     const s = selected,
       p = s.residents ? s : places.get(s.place);
     let out =
-      topLine(s.residents ? s.type.replaceAll("-", " ") : s.kind.replaceAll("-", " ")) +
+      topLine(esc(s.residents ? s.type.replaceAll("-", " ") : serviceLabel(s))) +
       "<h2>" +
       esc(s.name) +
       "</h2><p>" +
@@ -719,11 +707,134 @@ function toast(message) {
   $("#toast").textContent = message;
   $("#toast").hidden = false;
   clearTimeout(messageTimer);
-  messageTimer = setTimeout(() => ($("#toast").hidden = true), 3500);
+  messageTimer = setTimeout(() => {
+    $("#toast").hidden = true;
+  }, 3500);
 }
+const directory = $("#demos");
+function prepareDemos() {
+  const sections = new Map();
+  for (const item of demoLinks(scope)) {
+    if (!sections.has(item.group)) sections.set(item.group, []);
+    sections.get(item.group).push(item);
+  }
+  const [stories, ...groups] = [...sections];
+  const features = stories[1]
+    .map(({ href, title, description }, i) => {
+      const art = scene(i ? "town" : "boat")
+        .replaceAll("sky", "card-sky-" + i)
+        .replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
+      return (
+        '<a href="' +
+        esc(href) +
+        '">' +
+        art +
+        "<span><b>" +
+        esc(title) +
+        "</b><small>" +
+        esc(description) +
+        "</small></span>" +
+        icon("next") +
+        "</a>"
+      );
+    })
+    .join("");
+  const labels = ["Map views", "Workshops", "Studies", "Archive"];
+  if (scope === "site") labels.splice(2, 1);
+  const selected = scope === "portable" ? 0 : 1;
+  $("#featured").innerHTML = features;
+  const filters = $("#filters");
+  filters.hidden = groups.length === 1;
+  filters.innerHTML = groups
+    .map(
+      (_, i) =>
+        '<button data-section="' +
+        i +
+        '" aria-pressed="' +
+        (i === selected) +
+        '" aria-controls="group-' +
+        i +
+        '">' +
+        labels[i] +
+        "</button>"
+    )
+    .join("");
+  $("#listings").innerHTML = groups
+    .map(([group, items], i) => {
+      const rows = items
+        .map(
+          ({ href, title, description, symbol }) =>
+            '<a href="' +
+            esc(href) +
+            '"><i>' +
+            icon(symbol) +
+            "</i><span><b>" +
+            esc(title) +
+            "</b><small>" +
+            esc(description) +
+            "</small></span>" +
+            icon("chevron") +
+            "</a>"
+        )
+        .join("");
+      return (
+        '<section id="group-' +
+        i +
+        '" aria-label="' +
+        esc(group) +
+        '" ' +
+        (i === selected ? "" : "hidden") +
+        ">" +
+        (group.includes("2026.") ? '<div class="archive-note">' + esc(group) + "</div>" : "") +
+        rows +
+        "</section>"
+      );
+    })
+    .join("");
+  filters.onclick = (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    for (const item of filters.children) item.setAttribute("aria-pressed", item === button);
+    for (const tab of $("#listings").children) tab.hidden = tab.id !== button.getAttribute("aria-controls");
+  };
+}
+prepareDemos();
+function showDemos() {
+  hideResults();
+  if (!directory.open) directory.showModal();
+  directory.scrollTop = 0;
+}
+directory.addEventListener("close", () => {
+  if (location.hash === "#demos") save();
+});
+directory.addEventListener("click", (event) => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  directory.close();
+  collapsed = false;
+  if (location.hash === anchor.hash) restore();
+});
 function save() {
+  if (directory.open && location.hash === "#demos") return;
   const next = linkFor(state);
   if (location.hash !== next) history.replaceState(null, "", next);
+}
+function followUp() {
+  const url = workshopLink(scope, state.mode);
+  const last = state.mode === "halvi" ? 4 : 6;
+  if (!url || state.step !== last) return "";
+  const who = state.mode === "halvi" ? "Halvi" : "Nela";
+  return (
+    '<a class="workshop" href="' +
+    url +
+    '">' +
+    icon("people") +
+    "<span>Continue to " +
+    who +
+    "’s workshop<small>Try a new decision in a separate exercise.</small></span>" +
+    icon("next") +
+    "</a>"
+  );
 }
 function render(move = true, instant = false, scroll = false) {
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
@@ -733,6 +844,7 @@ function render(move = true, instant = false, scroll = false) {
   $("#panel").innerHTML =
     '<div id="body">' +
     (state.mode === "halvi" ? halviPanel() : state.mode === "nela" ? nelaPanel() : explorePanel()) +
+    followUp() +
     "</div>" +
     footer();
   $("#body").scrollTop = old;
@@ -772,8 +884,19 @@ async function pick(id, instant = false) {
   if (!p) {
     const [key, index] = id.split(".");
     if (places.has(key) && /^\d+$/.test(index)) {
-      const area = await details(key),
-        d = area.doors[+index];
+      let area;
+      try {
+        area = await details(key);
+      } catch (error) {
+        if (seq === selectionNumber) {
+          toast(error.message);
+          state.pick = "";
+          selected = null;
+          render(true, instant);
+        }
+        return;
+      }
+      const d = area.doors[+index];
       if (seq !== selectionNumber) return;
       if (d) p = { id, name: d[0], door: d[4], xy: entrance(area, d), kind: "Street address", place: key };
     }
@@ -819,7 +942,7 @@ const searchItems = [
     s.id,
     "pin",
     s.name,
-    places.get(s.place).name + " · " + s.kind.replaceAll("-", " "),
+    places.get(s.place).name + " · " + serviceLabel(s),
   ]),
 ];
 const index = searchItems.map((r) => r[3] + " " + r[4] + " " + r[1]);
@@ -863,7 +986,7 @@ async function search() {
     return;
   }
   displayResults(options, "Searching street addresses…");
-  addressList ??= unpack(bundle.addresses).then((groups) =>
+  addressList ??= unpack(bundle.addresses ?? readTile("addresses")).then((groups) =>
     groups.map(([id, place, labels]) => ({
       id,
       place,
@@ -871,7 +994,15 @@ async function search() {
       words: labels.map(normalize),
     }))
   );
-  const groups = await addressList;
+  let groups;
+  const searchAttempt = addressList;
+  try {
+    groups = await searchAttempt;
+  } catch (error) {
+    if (searchAttempt === addressList) addressList = undefined;
+    if (seq === searchNumber) displayResults(options, error.message);
+    return;
+  }
   if (seq !== searchNumber) return;
   const tokens = normalize(input).split(" ");
   for (const g of groups) {
@@ -912,7 +1043,9 @@ $("#search").onkeydown = (e) => {
   const buttons = $$("#results button");
   if (!buttons.length) return;
   currentResult = (currentResult + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
-  buttons.forEach((b, i) => b.setAttribute("aria-selected", currentResult === i));
+  buttons.forEach((b, i) => {
+    b.setAttribute("aria-selected", currentResult === i);
+  });
   buttons[currentResult].scrollIntoView({ block: "nearest" });
 };
 document.addEventListener("pointerdown", (e) => {
@@ -964,6 +1097,9 @@ document.addEventListener("click", async (e) => {
     case "back":
       change(state.step - 1);
       break;
+    case "openDemos":
+      showDemos();
+      break;
     case "info":
       $("#about").showModal();
       break;
@@ -984,7 +1120,13 @@ document.addEventListener("click", async (e) => {
     case "share":
       try {
         await navigator.clipboard.writeText(location.href);
-        toast("Link copied. Share the file with the link.");
+        toast(
+          scope === "portable"
+            ? "Link copied. Share the file with the link."
+            : location.protocol === "file:"
+              ? "Link copied. It opens on this device."
+              : "Link copied."
+        );
       } catch {
         toast("Copy the current address from your browser.");
       }
@@ -1007,7 +1149,7 @@ document.addEventListener("change", (e) => {
   $("#" + e.target.id)?.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", (e) => {
-  if ($("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
     else if (selected) go("explore");
@@ -1031,7 +1173,9 @@ document.addEventListener("keydown", (e) => {
     map.setZoom(map.getZoom() + (e.key === "-" ? -0.75 : 0.75));
 });
 map.on("move zoom resize", drawSoon);
-map.on("mousemove", (e) => ($("#map").style.cursor = hit(e.containerPoint) ? "pointer" : ""));
+map.on("mousemove", (e) => {
+  $("#map").style.cursor = hit(e.containerPoint) ? "pointer" : "";
+});
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item) item.kind === "step" ? change(item.value) : pick(item.value);
@@ -1042,12 +1186,19 @@ let resizing;
 window.addEventListener("resize", () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
+    resizing = 0;
     map.invalidateSize({ animate: false });
     render(true, true, true);
   }, 80);
 });
 async function restore() {
+  // Discard any address still loading for the previous URL.
+  selectionNumber++;
+  if (leaveForStories()) return;
+  if (location.hash === "#demos") showDemos();
+  else if (directory.open) directory.close();
   state = storyState(location.hash);
+  collapsed = false;
   selected = null;
   if (state.mode === "explore" && state.pick) await pick(state.pick, true);
   else render(true, true);

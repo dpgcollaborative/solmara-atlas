@@ -1,16 +1,66 @@
 # Solmara Maps
 
-Build a single offline map from the Atlas checkout. The build needs Node 24, GDAL with PROJ data (`ogr2ogr`, `gdalwarp` and `gdal_translate` on PATH), the unpacked current geography and services, the partner exercises and Journey Costs. The browser only needs the resulting HTML and support for gzip via DecompressionStream.
+[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
 
-Run from the root of the Atlas checkout. Pick an unused output path.
+## Present offline
+
+Open `index.html` in a recent browser with JavaScript and gzip support through DecompressionStream. The opening map reads only the overview. It loads street geometry by settlement and the address index on demand. Keep the folder together. The 3D views require WebGL 2.
+
+Use **Demos** to move between guided stories, workshops, maps and the archive. The back button returns from a companion page. Bookmarks such as `index.html?view=marindi#map` retain the original interactive service map and language. Open [the story page](../../stories.html) directly for its original downloads.
+
+To take all the presentation views to another computer, run the following command at the checkout root with Python 3.11 or later. Pick a new output file. This works from a compact checkout and omits the specialist studies.
+
+```sh
+python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip
+```
+
+Extract the entire archive and open its `index.html`. The two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
+
+## Restore the research files
+
+The [data manifest](../../data/atlas-pack.json) records the relative path, size and SHA-256 digest of each large input. Use the matching **Solmara-Atlas-Data.zip** with a trusted checkout. Leave the ZIP outside the checkout. Allow at least 8 GB of free space on a filesystem that supports hard links. From the checkout root, run the following commands.
+
+```sh
+python3 -B scripts/atlas_data_pack.py restore --manifest data/atlas-pack.json --archive ../Solmara-Atlas-Data.zip
+python3 -B scripts/atlas_data_pack.py check --manifest data/atlas-pack.json
+python3 -B scripts/reference_release.py current
+python3 -B scripts/reconcile_release.py current
+```
+
+The installer stages missing files and checks every archive entry before it installs them. Matching files stay in place. If it reports a conflict, keep the current file and compare the editions in separate folders. The data manifest covers the additional research files. The checkout includes the Marindi scene, the G2 checksum list and the earlier district with its two version files. These let the street tests compare both editions. The archive verifies the same four inputs during a restore. The presence of a checksum list alone does not mean every research file is installed.
+
+With a compact checkout, run the following checks before sharing a new demo. The full map build and the complete geography checks require the restored data.
+
+```sh
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+node --test tests/*.js tests/test_river_names.mjs world/*.test.mjs maps/explore/{core,entry}.test.mjs
+```
+
+## Build the map
+
+Use Node 24, GDAL with matching PROJ data (`ogr2ogr`, `gdalwarp` and `gdal_translate` on PATH), the restored research files, the partner exercises and Journey Costs. Run from the checkout root. Choose unused output paths.
 
 ```sh
 node --test maps/explore/*.test.mjs
-node maps/explore/build.mjs /path/to/Solmara-Maps.html
-node maps/explore/offline.mjs /path/to/Solmara-Maps.html
+node maps/explore/build.mjs --site ../map-output
+node maps/explore/build.mjs ../Solmara-Maps.html
 ```
 
-The last command uses Playwright with its Chromium channel. Supply a Playwright ES module path in `SOLMARA_PLAYWRIGHT` if installed elsewhere. An optional second argument names an existing directory for screenshots.
+The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a web host or a compact checkout.
+
+The second build makes a single HTML file with the same map data and two stories, suitable for a presentation without the companion applications.
+
+Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PLAYWRIGHT` to an installed Playwright ES module path if needed. Run these after installing the generated files. Use `full` in place of `site` for a research installation.
+
+```sh
+node tests/maps_entry.mjs
+node tests/maps_demos.mjs index.html site
+node tests/maps_companions.mjs index.html site
+node maps/explore/offline.mjs index.html
+node maps/explore/offline.mjs ../Solmara-Maps.html
+```
+
+The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs` or `offline.mjs`.
 
 ## Run a demonstration
 

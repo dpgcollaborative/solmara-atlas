@@ -29,3 +29,11 @@ __pycache__/
 /data/growth/national/*
 !/data/growth/national/.gitignore
 !/data/reference/explorer/
+
+# The Marindi export checks the selected G2 seal and compares both district bakes.
+!/data/reference/SHA256SUMS
+!/data/field/SHA256SUMS
+!/data/field/release.json
+!/data/field/explorer/
+/data/field/explorer/*
+!/data/field/explorer/district.js

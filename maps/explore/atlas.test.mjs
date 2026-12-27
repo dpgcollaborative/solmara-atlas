@@ -1,3 +1,4 @@
+import { serviceLabel } from "./core.mjs";
 import test from "node:test";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -69,4 +70,22 @@ test("verify the published inputs and both explicit edition selectors", async ()
   assert.equal(versions.housing, "2026.8-H3");
   assert.equal(versions.published, 29);
   assert.throws(() => checkInputs(undefined, { current: "2026.8-P1" }), /service edition/);
+});
+
+test("The directory distinguishes a proposal from an established market and preserves the location evidence", () => {
+  const places = readOverview().sites;
+  const proxies = places.filter((s) => s.source === "scenario" && !s.door);
+  assert.equal(proxies.length, 930);
+  assert.equal(proxies.filter((s) => s.service === "markets").length, 43);
+  for (const site of proxies) {
+    assert.match(serviceLabel(site), /^(Proposed|Scenario) /);
+    assert.match(serviceLabel(site), /settlement proxy/);
+  }
+  assert.equal(
+    serviceLabel(places.find((s) => s.id === "I1-MK-ST-0012")),
+    "Proposed market · settlement proxy"
+  );
+  assert.equal(serviceLabel(places.find((s) => s.id === "MK-001")), "market");
+  assert.match(serviceLabel(places.find((s) => s.id === "I1-AT-0101-001")), /^Candidate/);
+  assert.equal(serviceLabel({ kind: "Street address" }), "Street address");
 });

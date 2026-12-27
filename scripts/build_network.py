@@ -152,16 +152,16 @@ def context_trips(edges, nodes, communities):
     return times, routes
 
 
-def export_context(times, routes):
+def export_context(times, routes, output=CONTEXT):
     for name, features in [("times", times), ("routes", routes)]:
         header = f'{{\n"type": "FeatureCollection",\n"name": "demo_travel_{name}",\n"features": [\n'
         rows = (
             json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features
         )
-        (CONTEXT / f"travel-{name}.geojson").write_text(
+        (output / f"travel-{name}.geojson").write_text(
             header + ",\n".join(rows) + "\n]}\n", encoding="utf-8"
         )
-    with (CONTEXT / "travel-times.csv").open(
+    with (output / "travel-times.csv").open(
         "w", newline="", encoding="utf-8"
     ) as stream:
         writer = csv.DictWriter(
@@ -357,6 +357,13 @@ def facility_network(db, edges, nodes):
     return dict(points=points, offNetwork=off, edges=result)
 
 
+def open_network(package):
+    catalog = json.loads(package.with_name("catalog.json").read_text())
+    if catalog["travel"] != TRAVEL:
+        raise ValueError("Rebuild geography to match the current travel settings")
+    return ogr.Open(str(package), 0)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", type=Path, default=DATA / "geography/solmara.gpkg")
@@ -370,10 +377,7 @@ def main():
         "--network-only", action="store_true", help="Refresh just the facility graph"
     )
     args = parser.parse_args()
-    catalog = json.loads(args.package.with_name("catalog.json").read_text())
-    if catalog["travel"] != TRAVEL:
-        raise ValueError("Rebuild geography to match the current travel settings")
-    db = ogr.Open(str(args.package), 0)
+    db = open_network(args.package)
     edges, nodes, communities = regional(db)
     if not args.context_only:
         network = facility_network(db, edges, nodes)

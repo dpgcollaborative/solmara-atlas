@@ -142,9 +142,13 @@ These tables describe population, registration offices, staff, codes and formats
 
 **Symbols.** The [flag](assets/symbols/solmara-flag.svg) and [emblem](assets/symbols/solmara-emblem.svg) are proposed designs. The three peaks stand for the three islands.
 
-Check the published demographic controls with `python3 -B scripts/build_population.py --check`. Run `scripts/rebuild_geography.py --check` using QGIS Python to stage the story maps. `scripts/build_network.py --context-only` handles the town comparisons. See [the national service build](RECONCILED.md#rebuild-from-the-atlas-repository) for the current population and service package. Refresh the source inventory deliberately when adopting a new published edition.
+Check the published demographic controls with `python3 -B scripts/build_population.py --check`. Run `scripts/rebuild_geography.py --check` using QGIS Python to stage the story maps. `scripts/build_nearest_travel.py` refreshes the 396 town comparisons and the web map together using the same regional network as `scripts/build_network.py --context-only`. Run it with QGIS Python. Use the complete geography rebuild when the network or QGIS exports change. [Solmara Maps](maps/explore/README.md) reads the selected G2 and P2 packages separately. See [the national service build](RECONCILED.md#rebuild-from-the-atlas-repository) for the current population and service package. Refresh the source inventory deliberately when adopting a new published edition.
 
 ## Rebuild the downloads
+
+For the Maps presentation ZIP, run `python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip` from the checkout. The six optional research views stay in the full installation.
+
+For the original service map and QGIS downloads, restore the Atlas research files first. The web and QGIS projects both include the current P2 coverage view. The build stops if one of its files is missing.
 
 Close the GIS projects. From the source checkout use QGIS Python with PyQGIS, Shapely 2 and GDAL bindings. Put Node, SQLite, GDAL utilities and matching PROJ data on the path. Tested with QGIS 4.4. The build uses a temporary copy and updates local products only after verification. Use `--check` to validate a build without installing outputs.
 

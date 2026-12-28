@@ -213,12 +213,11 @@ export function readOverview() {
   return { places, sites, counts, fields, regions, ...Object.fromEntries(layers.map((k) => [k, chart(k)])) };
 }
 
-export function relief() {
+function projectedRaster(source, step, method) {
   const left = 280000,
     top = 8910000,
-    step = 100,
-    width = 1320,
-    height = 1200;
+    width = 132000 / step,
+    height = 120000 / step;
   const vrt = gdal(
     "gdalwarp",
     [
@@ -228,7 +227,7 @@ export function relief() {
       "-t_srs",
       "EPSG:32744",
       "-r",
-      "bilinear",
+      method,
       "-te",
       left,
       top - height * step,
@@ -237,7 +236,7 @@ export function relief() {
       "-tr",
       step,
       step,
-      file("reference/basemaps/elevation_100m.tif"),
+      file(source),
       "/vsistdout/",
     ].map(String)
   );
@@ -247,6 +246,29 @@ export function relief() {
   for (const match of rows.matchAll(/ (-?\d+)$/gm)) grid[i++] = Number(match[1]);
   assert.equal(i, grid.length, "Incomplete terrain");
   return { left, top, width, height, step, grid };
+}
+
+export function relief() {
+  return projectedRaster("reference/basemaps/elevation_100m.tif", 100, "bilinear");
+}
+
+// Cover is a categorical source. Reproject the labels once without creating
+// intermediate class codes, then generalise the individual masks for display.
+export function landCover() {
+  const source = "geography/landcover.tif";
+  assert.equal(hash(source), "72e0b7d33b3f6ad2d39859a1423ebd34b18875b341818c1abb76efb58328f42d");
+  const { grid, ...meta } = projectedRaster(source, 400, "near");
+  assert.ok(
+    grid.every((n) => n === -9999 || (n >= 0 && n <= 6)),
+    "Unknown land cover class"
+  );
+  return { ...meta, grid: grid.map((n) => Math.max(0, n)).join("") };
+}
+
+export function peaks() {
+  return features("reference/solmara.gpkg", "summits", "-t_srs", "EPSG:32744").map(
+    ({ properties, geometry }) => [...geometry.coordinates.slice(0, 2), properties.elevation_m]
+  );
 }
 
 // Preserve the north-up M2 grid at native resolution for short walks.

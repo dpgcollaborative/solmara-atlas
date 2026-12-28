@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="Explore Solmara, a fictional country with 415 settlements. Compare terrain, street maps, population and access to services."
+      content="Explore Solmara’s 415 settlements. Compare terrain, street maps, population and access to services."
     />
     <style>
       /* required styles */
@@ -1433,11 +1433,6 @@ hr {
   line-height: 11px;
   padding: 0 2px 3px;
 }
-#caption {
-  background: #ffffffe0;
-  padding: 3px 8px;
-  border-radius: 5px;
-}
 #toast,
 #loading {
   top: 20px;
@@ -1758,7 +1753,6 @@ pre {
     left: 320px;
     bottom: 9px;
   }
-  #caption,
   .presentation {
     display: none;
   }
@@ -2427,6 +2421,10 @@ pre {
 
 #scale {
   white-space: nowrap;
+  background: #ffffffad;
+}
+#mapCaption.dark #scale {
+  background: #142a368a;
 }
 .circleKey {
   align-items: end;
@@ -3213,7 +3211,7 @@ body[data-city="true"] #next {
       <button id="info" data-icon="info" aria-label="About and sources" title="About and sources"></button>
     </header>
     <main>
-      <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
+      <div id="map" aria-label="Map of Solmara" tabindex="0">
         <canvas id="surface"></canvas>
       </div>
       <div id="mapTip" hidden></div>
@@ -3267,9 +3265,9 @@ body[data-city="true"] #next {
       <div id="layers" aria-label="Base map">
         <button data-base="map"><canvas></canvas>Map</button>
         <button data-base="terrain"><canvas></canvas>Terrain</button>
-        <button data-base="aerial" title="Illustrated aerial view"><canvas></canvas>Aerial</button>
+        <button data-base="aerial" title="Aerial view"><canvas></canvas>Aerial</button>
       </div>
-      <div id="mapCaption"><span id="scale"></span><span id="caption"></span></div>
+      <div id="mapCaption"><span id="scale"></span></div>
       <div id="toast" role="status" hidden></div>
       <div id="loading" role="status">Opening Solmara…</div>
     </main>
@@ -3285,11 +3283,10 @@ body[data-city="true"] #next {
     </dialog>
     <dialog id="about">
       <form method="dialog"><button aria-label="Close" data-icon="close"></button></form>
-      <div class="eyebrow">CURRENT EDITION · 2026.8-G2 / P2</div>
       <h1>Solmara Maps</h1>
       <p>
-        Solmara is a fictional country for public service demonstrations. These are offline exercises. No
-        service is contacted, no payments move and no records change.
+        Explore the country, follow a journey or open a workshop. The exercises run offline and leave
+        records and payments unchanged.
       </p>
       <h3>Present a story</h3>
       <p>
@@ -3304,27 +3301,29 @@ body[data-city="true"] #next {
         physical geography. P2 uses the same geography for population and service planning. The original
         2026.5 service map and earlier simulations preserve their own dated assumptions.
       </p>
-      <h3>What the map knows</h3>
-      <p id="edition"></p>
-      <p>
-        The drawn shoreline and the 100 m ground model are illustrative. Aerial view combines modelled relief,
-        illustrated ground cover and mapped roof colours. It contains no satellite photographs. Service points
-        without a mapped door cannot establish a walk to an entrance.
-      </p>
       <h3>Streets and entrances</h3>
       <p>
-        In Explore, select a settlement and zoom to its streets. Try Eastmere’s port, Marindi’s market,
-        Odrena’s fields or Orvan’s terraces. The street design turns some homes towards the street and adds
-        lanes and paths. Select a home to see its approach and compare its registered position. Lengths
-        follow the displayed path in plan. Analysis layers and travel times use the register. Green spaces
-        show illustrative planting within mapped parks. Street widths, vehicles, people and crops are illustrative.
+        Try Eastmere’s port, Marindi’s market, Odrena’s fields or Orvan’s terraces. Select a building to
+        see the path from the street to its entrance. Where the design differs from the register, you
+        can compare the two. Travel times follow the registered routes.
       </p>
+      <details>
+        <summary>How the map is drawn</summary>
+        <p>
+          The landscape uses 100 m elevation samples and 400 m land cover. The aerial view combines
+          relief and drawn features. Field edges outside the Marindi plots, crops and planting
+          illustrate the landscape. They show no land ownership.
+        </p>
+        <p>
+          Zoom in for building outlines, floors and roof forms. Wall heights, windows and street widths
+          are approximate. Some homes face a new street or footpath. Service entrances stay fixed.
+          Path lengths are measured in plan. A service point alone gives no route to a door.
+        </p>
+      </details>
       <h3>Inside Navaro</h3>
       <p>
-        The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
-        Register view keeps A4 positions and H3 building details. The street proposal moves and rotates
-        buildings, adds short streets and footways, and keeps service entrances fixed. Select a building to
-        compare positions. Wall heights, windows, trees and the skyline are illustrations.
+        The five neighbourhoods make up the city. Navaro district also includes nearby settlements.
+        Choose a neighbourhood to see its streets or compare the proposed layout with the register.
         The dry walk uses M2 baseline paths from the Tellen home to the bank. It models one possible journey.
         The dated H3 shelter exercise keeps its temporary units separate from registered homes.
       </p>
@@ -3352,7 +3351,7 @@ body[data-city="true"] #next {
       </p>
       <h3>Explore · Hospital access</h3>
       <p>
-        P2 counts residents whose modelled trip from an occupied door reaches a hospital stop within 60
+        This layer counts residents whose estimated trip from an occupied door reaches a hospital stop within 60
         minutes. The sensitivity test adds 15 minutes at settlement proxies only. The journey may change
         destination. Road and trail colours show remaining travel time. Home colours include the walk to the
         road. The model includes ferry journeys and ends at 13 stops for 14 hospitals. Eight stops are
@@ -3360,6 +3359,7 @@ body[data-city="true"] #next {
       </p>
       <details>
         <summary>Sources, editions &amp; licences</summary>
+        <p id="edition"></p>
         <pre id="sources"></pre>
         <pre>                                 Apache License
                            Version 2.0, January 2004
@@ -3814,7 +3814,7 @@ function workshopLink(scope, story) {
 
         const scope = "site";
         const mapOnly = scope === "public";
-        const tileEdition = "df986c023efdb84d";
+        const tileEdition = "9f4c5bccd9665cef";
         function leaveForStories() {
           if (mapOnly) {
             // Preserve the published Marindi bookmark without leaving the map.
@@ -3861,7 +3861,94 @@ function workshopLink(scope, story) {
           return request.promise;
         }
         const bundle = await readTile("overview");
-        function dayLabel(s) {
+        function readTownPrint([bounds, centres, sizes, streets]) {
+  const kinds = ["road", "lane", "infill", "path", "trail", "link", "passage", "jetty"];
+  const roofs = [],
+    roads = [],
+    parks = [];
+  let x = bounds[0],
+    y = bounds[1],
+    i = 0;
+  function read(s) {
+    let c = s.charCodeAt(i++),
+      n = 0,
+      shift = 0;
+    while (c >= 100) {
+      n |= (c - 100) << shift;
+      shift += 4;
+      c = s.charCodeAt(i++);
+    }
+    return n | ((c - 35 - (c > 92)) << shift);
+  }
+  function compact(v) {
+    v &= 0x55555555;
+    v = (v | (v >>> 1)) & 0x33333333;
+    v = (v | (v >>> 2)) & 0x0f0f0f0f;
+    v = (v | (v >>> 4)) & 0x00ff00ff;
+    return (v | (v >>> 8)) & 0xffff;
+  }
+  let code = 0;
+  while (i < centres.length) {
+    code += read(centres);
+    roofs.push(x + 6 * compact(code), y + 6 * compact(code >>> 1), 0, 0);
+  }
+  i = 0;
+  for (let j = 0; j < roofs.length; j += 4) {
+    roofs[j + 2] = 5 * read(sizes) || 2;
+    roofs[j + 3] = 5 * read(sizes) || 2;
+  }
+  function delta() {
+    const n = read(streets);
+    return 6 * ((n >>> 1) ^ -(n & 1));
+  }
+  i = 0;
+  while (i < streets.length) {
+    const k = read(streets),
+      count = read(streets),
+      xy = [];
+    for (let j = 0; j < count; j++) {
+      x += delta();
+      y += delta();
+      xy.push(x, y);
+    }
+    if (k === kinds.length) parks.push(xy);
+    else roads.push([kinds[k], xy]);
+  }
+  return { bounds, roofs, roads, parks };
+}
+function decodeLines(overview) {
+  function points(text) {
+    let i = 0;
+    function delta() {
+      let n = 0;
+      let scale = 1;
+      while (i < text.length) {
+        const digit = text.charCodeAt(i++) - 63;
+        if (digit < 0 || digit > 63) break;
+        n += (digit % 32) * scale;
+        if (digit < 32) return n % 2 ? -(n + 1) / 2 : n / 2;
+        scale *= 32;
+      }
+      throw new Error("Invalid chart line");
+    }
+    const xy = [];
+    let x = 0;
+    let y = 0;
+    while (i < text.length) {
+      x += delta();
+      y += delta();
+      xy.push([x / 100, y / 100]);
+    }
+    return xy;
+  }
+  for (const layer of ["islands", "contours", "rivers", "roads", "lakes"]) {
+    for (const line of overview[layer] ?? []) {
+      if (typeof line.xy === "string") line.xy = points(line.xy);
+    }
+  }
+  return overview;
+}
+function dayLabel(s) {
   return new Date(s + "T12:00Z")
     .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
     .replace(/^0/, "");
@@ -4871,6 +4958,107 @@ function listings(directory, towns, level) {
   return groups;
 }
 
+// The same masks, illumination and parcel corners serve all three basemaps.
+// Coordinates in this module are north-up national grid metres.
+function printOpacity(scale, loaded, detailed) {
+  if (loaded && detailed) return 0;
+  return Math.min(1, Math.max(0, (scale - 0.003) / 0.01));
+}
+
+function patchNoise(x, y, k = 0) {
+  let n = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791);
+  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+
+function groundModel(dem, h, cover, settlements = []) {
+  const wood = new Uint8ClampedArray(h.length),
+    rock = new Uint8ClampedArray(h.length);
+  const light = new Int8Array(h.length);
+  const { width: w, height: rows } = dem;
+  const stride = dem.step / cover.step;
+  const kinds = Uint8Array.from(cover.grid, Number);
+  function weight(id, p, q, a, b, jitter) {
+    const top = (kinds[p] === id ? 1 - a : 0) + (kinds[p + 1] === id ? a : 0);
+    const bottom = (kinds[q] === id ? 1 - a : 0) + (kinds[q + 1] === id ? a : 0);
+    return (top * (1 - b) + bottom * b + jitter - 0.22) * 460;
+  }
+  function slope(i, a, b) {
+    return (h[i + a] >= 0 ? h[i + a] : h[i]) - (h[i - b] >= 0 ? h[i - b] : h[i]);
+  }
+  for (let i = 0; i < h.length; i++) {
+    if (h[i] < 0) continue;
+    const x = i % w,
+      y = (i - x) / w;
+    // Northwest sun at two scales. Ignore nodata on coastal slopes.
+    const short = slope(i, x < w - 1 ? 1 : 0, x ? 1 : 0) + slope(i, w, w);
+    const long = slope(i, x < w - 4 ? 4 : 0, x >= 4 ? 4 : 0) + slope(i, 4 * w, 4 * w);
+    light[i] = Math.round(95 * Math.tanh((short + long * 0.16) / 119));
+    // Interpolate binary class membership, never class numbers. Vary only
+    // the boundary of each patch so large woodland masses stay contiguous.
+    const u = Math.max(0, Math.min(cover.width - 1, (x + 0.5) * stride - 0.5)),
+      v = (y + 0.5) * stride - 0.5;
+    const col = Math.floor(u),
+      row = Math.floor(v),
+      a = u - col,
+      b = v - row;
+    const p = row * cover.width + col,
+      q = p + cover.width;
+    const jitter = (patchNoise(x, y, 5) - 0.5) * 0.26;
+    wood[i] = weight(5, p, q, a, b, jitter);
+    rock[i] = weight(6, p, q, a, b, jitter);
+  }
+  // Broad woodland predates the address edition. Soften its tint beneath
+  // inhabited blocks without painting a rectangular settlement boundary.
+  for (const p of settlements) {
+    for (const [x, y, size] of p.blocks) {
+      const l = Math.floor((x - dem.left) / dem.step),
+        r = Math.ceil((x + size - dem.left) / dem.step);
+      const t = Math.floor((dem.top - y - size) / dem.step),
+        b = Math.ceil((dem.top - y) / dem.step);
+      for (let j = Math.max(0, t); j < Math.min(rows, b); j++)
+        for (let i = Math.max(0, l); i < Math.min(w, r); i++) wood[j * w + i] = Math.min(wood[j * w + i], 32);
+    }
+  }
+  return { wood, rock, light };
+}
+
+// Shared corners let adjoining groups meet. Subdivide along the gentler
+// direction with a staggered headland, so fields follow the hillside.
+function fieldGroup(x, y, turn) {
+  const random = (k) => patchNoise(x, y, k);
+  const corner = (u, v) => [
+    400 * (u + 0.46 * (patchNoise(u, v, 1) - 0.5)),
+    400 * (v + 0.46 * (patchNoise(u, v, 2) - 0.5)),
+  ];
+  const a = corner(x, y),
+    c = corner(x + 1, y + 1);
+  let b = corner(x + 1, y),
+    d = corner(x, y + 1);
+  if (turn) [b, d] = [d, b];
+  function point(u, v) {
+    return a.map((n, i) => (n * (1 - u) + b[i] * u) * (1 - v) + (d[i] * (1 - u) + c[i] * u) * v);
+  }
+  const fields = [];
+  const bend = 0.27 + random(3) * 0.46,
+    tilt = (random(4) - 0.5) * 0.29;
+  for (let j = 0; j < 2; j++) {
+    const n = 2 + Math.floor(random(5 + j) * 4);
+    const edge = (t) => bend + (t - 0.5) * tilt;
+    let r = 0;
+    for (let i = 0; i < n; i++) {
+      const l = r;
+      r = i === n - 1 ? 1 : (i + 1 + (random(12 + i + j * 5) - 0.5) * 0.65) / n;
+      const p = point(edge(l), l),
+        q = point(edge(r), r);
+      const xy = j === 0 ? [point(0, l), p, q, point(0, r)] : [p, point(1, l), point(1, r), q];
+      fields.push({ xy, tone: Math.floor(random(23 + i + j * 5) * 6) });
+    }
+  }
+  return fields;
+}
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const { halvi: H, nela: N, dem } = bundle;
@@ -4889,6 +5077,7 @@ const unpack = async (source, raw = false) => {
   return raw ? new Int16Array(await new Response(stream).arrayBuffer()) : new Response(stream).json();
 };
 const [atlas, heights] = await Promise.all([unpack(bundle.overview), unpack(bundle.grid, true)]);
+decodeLines(atlas);
 const places = new Map(atlas.places.map((p) => [p.id, p]));
 const sites = new Map(atlas.sites.map((s) => [s.id, s]));
 const bySize = [...atlas.places].sort((a, b) => b.residents - a.residents);
@@ -4952,6 +5141,7 @@ for (const weather of H ? [H.dry, H.rain] : [])
 
 // One small texture for each style, hillshaded from the projected ground samples.
 // Ocean and land still use the vector coastline, including tiny headlands.
+const groundData = groundModel(dem, heights, atlas.cover, atlas.places);
 function terrain(style) {
   const { width: w, height: h } = dem;
   const c = document.createElement("canvas");
@@ -4967,7 +5157,9 @@ function terrain(style) {
           [187, 219, 176],
           [160, 203, 159],
           [145, 189, 160],
-          [234, 234, 203],
+          [191, 208, 173],
+          [216, 205, 176],
+          [243, 238, 222],
         ]
       : style === "terrain"
         ? [
@@ -4976,7 +5168,9 @@ function terrain(style) {
             [127, 187, 133],
             [161, 183, 116],
             [207, 183, 133],
-            [248, 244, 219],
+            [202, 166, 121],
+            [224, 202, 163],
+            [255, 250, 231],
           ]
         : [
             [156, 162, 100],
@@ -4984,23 +5178,29 @@ function terrain(style) {
             [71, 124, 80],
             [47, 103, 71],
             [70, 97, 76],
-            [147, 141, 117],
+            [95, 116, 83],
+            [134, 125, 105],
+            [184, 174, 157],
           ];
-  const stops = [0, 55, 180, 430, 850, 1470];
+  const stops = [0, 55, 180, 430, 850, 1470, 2160, 3000];
+  const forest = style === "map" ? [156, 204, 154] : style === "aerial" ? [44, 100, 66] : [110, 166, 112];
+  const stone = style === "map" ? [216, 210, 198] : style === "aerial" ? [149, 139, 130] : [202, 182, 156];
   let seed = 373;
   for (let i = 0; i < heights.length; i++) {
     const z = Math.max(0, heights[i]);
     let band = 0;
-    while (band < 4 && z > stops[band + 1]) band++;
+    while (band < stops.length - 2 && z > stops[band + 1]) band++;
     const t = Math.min(1, (z - stops[band]) / (stops[band + 1] - stops[band]));
-    const east = (heights[i + 1] < 0 ? z : heights[i + 1]) - (heights[i - 1] < 0 ? z : heights[i - 1]);
-    const south = (heights[i + w] < 0 ? z : heights[i + w]) - (heights[i - w] < 0 ? z : heights[i - w]);
+    const green = (groundData.wood[i] / 255) * (style === "terrain" ? 0.36 : 0.78);
+    const bare = (groundData.rock[i] / 255) * 0.65;
     seed = (1664525 * seed + 1013904223) >>> 0;
     const shade =
-      clamp((east + south) * 0.006, -0.78, 0.74) * (style === "map" ? 53 : 110) +
+      groundData.light[i] * (style === "map" ? 0.48 : 0.93) +
       (seed / 4294967296 - 0.5) * (style === "aerial" ? 32 : 6);
-    for (let k = 0; k < 3; k++)
-      image.data[4 * i + k] = ramp[band][k] * (1 - t) + ramp[band + 1][k] * t + shade;
+    for (let k = 0; k < 3; k++) {
+      const base = ramp[band][k] * (1 - t) + ramp[band + 1][k] * t;
+      image.data[4 * i + k] = base * (1 - green - bare) + green * forest[k] + bare * stone[k] + shade;
+    }
     image.data[4 * i + 3] = 255;
   }
   g.putImageData(image, 0, 0);
@@ -5241,7 +5441,7 @@ function circle(x, y, r, fill, border, line = 1) {
     ctx.stroke();
   }
 }
-function geography() {
+function geography(towns) {
   const style = state.base,
     shade = style === "terrain";
   const water = sea[style];
@@ -5255,8 +5455,10 @@ function geography() {
   ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
   const at = (f) => (scale < 0.039 ? f.far : f.near);
   $("#mapCaption").classList.toggle("dark", night);
-  for (const f of atlas.islands.filter((f) => visible(f.bounds))) {
-    const p = at(f);
+  const visibleLand = atlas.islands.filter((f) => visible(f.bounds));
+  if (visibleLand.length) {
+    const p = new Path2D();
+    for (const f of visibleLand) p.addPath(at(f));
     for (const [weight, color] of [
       [85, "#dcffff28"],
       [49, "#ccfff939"],
@@ -5285,7 +5487,10 @@ function geography() {
         ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
       }
     }
+    ctx.globalAlpha = 1;
+    ruralPaint();
     if (vicinity) groundWash(vicinity);
+    districtPaint(towns);
     areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
@@ -5299,9 +5504,16 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if ((shade || (state.mode === "fenyr" && !night && scale < 0.36)) && !regionalFill() && scale > 0.008)
-    for (const f of atlas.contours)
-      if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
+  if (!regionalFill() && scale > 0.008) {
+    const full = shade || (state.mode === "fenyr" && !night && scale < 0.36);
+    const relief = state.mode === "explore" && theme === "base" && !night;
+    for (const f of atlas.contours) {
+      if (!visible(f.bounds)) continue;
+      if (full) ink(at(f), f.height % 500 === 0 ? "#69542c85" : "#69542c4a", 0.85);
+      else if (relief && f.height >= 400 && (scale > 0.024 || f.height % 500 === 0))
+        ink(at(f), f.height % 500 === 0 ? "#6f593983" : "#79604132", f.height % 500 === 0 ? 0.97 : 0.68);
+    }
+  }
   for (const f of atlas.rivers)
     if (!regionalFill() && visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
       const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
@@ -5649,6 +5861,7 @@ function labels() {
     label(name, 0, 0, 11.5, 500, night ? "white" : "#526065", night ? "#323626" : "#fffff9");
     ctx.restore();
   }
+  summitLabels();
   for (const [str, [x, y]] of numbers)
     if (reserve(x, y, str.length * 6, 12)) label(str, x, y, 10, 500, night ? "#fff" : "#6c685b");
 }
@@ -5680,22 +5893,33 @@ function draw() {
   streets = [];
   numbers = [];
   syncTheme();
-  geography();
-  syncStreetControls();
   const showing = new Set();
   const browsing = state.mode === "explore" && state.layer === "places";
-  const showCity = cityContext() && scale >= 0.013;
+  const preview = browsing && state.layout === "proposed";
+  const towns = [];
+  if (preview && scale > 0.003) {
+    for (const place of atlas.places) {
+      if (!place.print || !visible(place.print[4])) continue;
+      const opacity = printOpacity(scale, localCache.has(place.id), scale > streetScale);
+      if (opacity) towns.push([place, opacity]);
+    }
+  }
+  document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
+  geography(towns);
+  syncStreetControls();
+  const showCity = cityContext() && !preview && scale >= 0.013;
   const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
-  // Keep the surrounding settlements in view when following an address
-  // out to the district. Country and analysis views stay lightweight.
-  const streetDetail =
-    scale > streetScale || (browsing && (selected?.residents || selected?.door) && scale > 0.052);
+  // A search and a free pan use the same district drawing. Load detailed
+  // neighbours only when street scale needs them. Keep register views separate.
+  const streetDetail = scale > streetScale || (browsing && !preview && selected?.door && scale > 0.052);
   if (streetDetail || showCity || village)
     for (const p of atlas.places)
       if (
-        (visible(p.bounds) || (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
+        (visible(p.bounds) ||
+          (preview && p.print && visible(p.print[4])) ||
+          (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
         (streetDetail || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
       ) {
         showing.add(p.id);
@@ -5728,26 +5952,193 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent = villageMode(state.mode)
-    ? villageCaption()
-    : state.mode === "navaro"
-      ? cityCaption()
-      : browsing && showing.size
-        ? (night ? "Synthetic aerial · " : "") +
-          (state.layout === "register" ? "Register" : "Street design") +
-          " · Fictional"
-        : night
-          ? "Synthetic aerial · G2"
-          : state.base === "terrain"
-            ? "Modelled relief · 100 m · G2"
-            : small
-              ? "G2 / P2 · Fictional"
-              : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
+  document.body.dataset.mapLayout = browsing ? state.layout : "";
   document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }
 function hit(point) {
   return bestHit(hits, point) || blockHit(point) || areaHit(point);
+}
+
+// The district is one small illustration per visible town. Reuse it while
+// moving the camera, including on slow connections, until full data is ready.
+const prints = new Map();
+function townSheet(p, unit) {
+  const copy = prints.get(p);
+  if (copy && copy.night === night && copy.unit === unit) return copy;
+  const { roofs, roads, parks } = readTownPrint(p.print);
+  const [x, b, r, y] = p.print[4],
+    w = r - x,
+    h = y - b;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(w * unit);
+  c.height = Math.ceil(h * unit);
+  const g = c.getContext("2d");
+  g.scale(unit, unit);
+  g.lineJoin = g.lineCap = "round";
+  function trace(xy) {
+    g.moveTo(xy[0] - x, y - xy[1]);
+    for (let i = 2; i < xy.length; i += 2) g.lineTo(xy[i] - x, y - xy[i + 1]);
+  }
+  // Soften the transition to open ground with individual plots, never a
+  // bounding box. Draw small roofs last to keep lanes legible.
+  function houses(plots) {
+    g.fillStyle = plots ? (night ? "#9c8b746e" : "#efddc785") : night ? "#e1cbb1" : "#996f56";
+    const pad = plots ? 15 : 0;
+    for (let i = 0; i < roofs.length; i += 4) {
+      const rw = roofs[i + 2] * 0.86 + pad,
+        rh = roofs[i + 3] * 0.86 + pad;
+      g.fillRect(roofs[i] - x - rw / 2, y - roofs[i + 1] - rh / 2, rw, rh);
+    }
+  }
+  houses(true);
+  for (const { lawn, groves } of previewParks(parks)) {
+    g.beginPath();
+    g.moveTo(lawn.at(-1)[4] - x, y - lawn.at(-1)[5]);
+    for (const [a, b, c, d, e, f] of lawn) g.bezierCurveTo(a - x, y - b, c - x, y - d, e - x, y - f);
+    g.fillStyle = night ? "#538251" : "#b3d499";
+    g.fill();
+    g.beginPath();
+    for (const [u, v, r] of groves) {
+      g.moveTo(u - x + r, y - v);
+      g.arc(u - x, y - v, r, 0, Math.PI * 2);
+    }
+    g.fillStyle = night ? "#336d46" : "#6daf77";
+    g.fill();
+  }
+  for (const main of [false, true]) {
+    g.beginPath();
+    for (const [kind, xy] of roads) if ((kind === "road") === main) trace(xy);
+    if (main) {
+      g.strokeStyle = night ? "#614f38" : "#c89e69";
+      g.lineWidth = 16;
+      g.stroke();
+    }
+    g.strokeStyle = night ? "#c5b593" : main ? "#ffdea2" : "#fffef9";
+    g.lineWidth = main ? 11 : 5;
+    g.stroke();
+  }
+  houses(false);
+  const sheet = { c, x, y, w: c.width / unit, h: c.height / unit, night, unit };
+  prints.set(p, sheet);
+  return sheet;
+}
+function districtPaint(towns) {
+  if (!towns.length) return;
+  // Budget all visible sheets together. A wider viewport or a lower zoom
+  // gets smaller sheets. Evict offscreen surfaces before any visible ones.
+  let area = 0;
+  const here = new Set();
+  for (const [p] of towns) {
+    const [l, b, r, t] = p.print[4];
+    area += (r - l) * (t - b);
+    here.add(p);
+  }
+  let unit = scale < 0.026 ? 0.0625 : scale < 0.06 ? 0.125 : 0.25;
+  while (unit * unit * area > 8200000) unit /= 2;
+  for (const [p, s] of prints)
+    if (!here.has(p) || s.unit !== unit || s.night !== night) {
+      s.c.width = 0;
+      prints.delete(p);
+    }
+  ctx.save();
+  for (const [place, alpha] of towns) {
+    const sheet = townSheet(place, unit);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sheet.c, sheet.x - originX, originY - sheet.y, sheet.w, sheet.h);
+  }
+  ctx.restore();
+}
+
+const fieldSketches = new Map();
+function ruralPaint() {
+  if (theme !== "base" || scale <= 0.005) return;
+  ctx.save();
+  const tones = night
+    ? ["#bb9652", "#a0914d", "#98aa5b", "#8f9c48", "#748b47", "#afaf65"]
+    : ["#e6d49e", "#efe1af", "#d1df99", "#c8db9d", "#b8d099", "#d9dfa9"];
+  const fade = clamp((scale - 0.005) * 92, 0, 1);
+  ctx.globalAlpha = fade * (night ? 0.84 : 0.78);
+  for (const site of atlas.meadows) {
+    const [i, j, turn, mask] = site,
+      x = i * 400,
+      y = j * 400;
+    if (x + 500 < box[0] || x - 100 > box[2] || y + 500 < box[1] || y - 100 > box[3]) continue;
+    if (!fieldSketches.has(site)) {
+      fieldSketches.set(
+        site,
+        fieldGroup(i, j, turn)
+          .filter((_, k) => mask & (1 << k))
+          .map((f) => {
+            const outline = path(f.xy);
+            outline.closePath();
+            return [outline, f.tone];
+          })
+      );
+    }
+    for (const [outline, tone] of fieldSketches.get(site)) {
+      paint(outline, tones[tone]);
+      ink(outline, night ? "#52653693" : "#8598465c", clamp(scale * 2.6, 0.47, 3));
+    }
+  }
+  // Groups of crowns break up the forest tint on the way down to a street.
+  // Positions stay anchored to the ground model during a pan or change of style.
+  if (scale > 0.028) {
+    const x0 = Math.max(0, Math.floor((box[0] - originX) / dem.step) - 1);
+    const x1 = Math.min(dem.width, Math.ceil((box[2] - originX) / dem.step) + 1);
+    const y0 = Math.max(0, Math.floor((originY - box[3]) / dem.step) - 1);
+    const y1 = Math.min(dem.height, Math.ceil((originY - box[1]) / dem.step) + 1);
+    for (let layer = 0; layer < 2; layer++) {
+      ctx.fillStyle = night ? (layer ? "#9ab452" : "#103f2c") : layer ? "#d1e6a8" : "#479769";
+      ctx.globalAlpha = clamp((scale - 0.028) * 7, 0, night ? 0.27 : 0.2);
+      let crowns = new Path2D(),
+        size = 0;
+      for (let y = y0; y < y1; y++)
+        for (let x = x0; x < x1; x++) {
+          const at = y * dem.width + x;
+          if (groundData.wood[at] < 96) continue;
+          const n = Math.floor((groundData.wood[at] / 17) * patchNoise(x, y, 7));
+          const cx = (x + 0.1 + 0.8 * patchNoise(x, y, 12)) * dem.step,
+            cy = (y + 0.1 + 0.8 * patchNoise(x, y, 13)) * dem.step;
+          for (let k = 0; k < n; k++) {
+            const a = cx + (patchNoise(x, y, 31 + k) - 0.5) * 79 - 3 * layer;
+            const b = cy + (patchNoise(x, y, 51 + k) - 0.5) * 79 - 4 * layer;
+            const r = 6 + patchNoise(x, y, 71 + k) * 12 - 3 * layer;
+            crowns.moveTo(a + r, b);
+            crowns.arc(a, b, r, 0, Math.PI * 2);
+            // Keep the paths small enough for the mobile canvas rasteriser.
+            if (++size === 256) {
+              ctx.fill(crowns);
+              crowns = new Path2D();
+              size = 0;
+            }
+          }
+        }
+      ctx.fill(crowns);
+    }
+  }
+  ctx.restore();
+}
+
+function summitLabels() {
+  if (state.mode !== "explore" || theme !== "base" || scale < 0.0055) return;
+  for (const [u, v, z] of atlas.peaks) {
+    const [x, y] = pixel([u, v]);
+    if (!onScreen([x, y]) || !reserve(x, y - 7, 65, 35)) continue;
+    const text = night ? "#fffbdd" : "#73533d";
+    const halo = night ? "#3e493a" : "#fffdf3";
+    ctx.beginPath();
+    ctx.moveTo(x, y - 6);
+    ctx.lineTo(x - 6, y + 4);
+    ctx.lineTo(x + 6, y + 4);
+    ctx.closePath();
+    ctx.strokeStyle = halo;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = text;
+    ctx.fill();
+    label(count(z) + " m", x, y - 15, 12, 700, text, halo);
+  }
 }
 
 // The same zoom levels drive geography, its hit targets, and the panel key.
@@ -6653,7 +7044,7 @@ function cityRegistration(extent) {
     count(under5 - registered) +
     " unregistered</p><small>" +
     (extent === "city" ? "Estimated city share" : "Navaro " + extent + " total") +
-    " · P2, January 2026</small></div>"
+    " · January 2026</small></div>"
   );
 }
 function citySurroundings(extent) {
@@ -6797,13 +7188,9 @@ function cityDoorPanel(v) {
           true
         )
       : "") +
-    '<p class="cityFine">' +
-    (cityPlanEnabled(state, mapOnly)
-      ? v.moved
-        ? "The proposal changes this building’s position. "
-        : "This building stays in place. "
-      : "This is the registered location. ") +
-    "The building shape, floors and roof come from the register. Wall heights, windows and colours are illustrative.</p>" +
+    (v.moved && cityPlanEnabled(state, mapOnly)
+      ? '<p class="cityFine">This building has a different registered position.</p>'
+      : "") +
     row(
       "compass",
       "View in Explore",
@@ -6832,7 +7219,7 @@ function cityTour() {
         cityLink("office", "2 Port Avenue · " + A.office.floors + " storeys") +
         cityLink("station", "Inside the concourse") +
         cityLink("bank", "Solmara National Bank") +
-        '<p class="cityFine">Pick a building to compare its proposed and registered location. The coastline is modelled. No ferry terminal is mapped here.</p>'
+        '<p class="cityFine">Pick a building to compare its proposed and registered location.</p>'
       );
     case 2:
       return (
@@ -6865,7 +7252,7 @@ function cityTour() {
         " residents. The national referral hospital sits on the Island Road approach, east of the university.</p>" +
         cityLink("hospital", "Navaro National Referral Hospital") +
         cityLink("university", "Higher education") +
-        '<h3>Within an hour of a hospital stop</h3><p class="cityFine">All Navaro residents · P2 model</p>' +
+        '<h3>Within an hour of a hospital stop</h3><p class="cityFine">All Navaro residents</p>' +
         fact("Dry day", count(navaro.dry)) +
         fact("Rainy day", count(navaro.rain)) +
         row(
@@ -8897,6 +9284,19 @@ function inspectEnd() {
   if (view?.detail?.showPath) focus(false, false, target([view.detail.route.at(-1)], small ? 62 : 118));
 }
 
+// A 6 m preview can collapse consecutive corners. Keep viable outlines
+// and reuse the detailed planting rule without choosing a street frontage.
+function previewParks(rings) {
+  const parks = [];
+  for (const xy of rings) {
+    const ring = [];
+    for (let i = 0; i < xy.length; i += 2)
+      if (xy.at(i - 2) !== xy[i] || xy.at(i - 1) !== xy[i + 1]) ring.push(xy[i], xy[i + 1]);
+    if (ring.length >= 6) parks.push(ring);
+  }
+  return parkPlanting({ lines: [], fabric: { parks } });
+}
+
 // The registered reserve stays intact. Only the planted ground is inset.
 // Rings and cubic controls use absolute metres, streets use local centimetres.
 function parkPlanting(d) {
@@ -9094,20 +9494,6 @@ function drawParks({ grass, shade, stands }) {
 // bins and eaves use metres so zooming does not build another city model.
 const cityGeometry = new WeakMap();
 let blockTargets = [];
-function cityCaption() {
-  if (cityRegion())
-    return (
-      (small ? "Navaro " : night ? "Illustrated aerial · Navaro " : "Navaro ") +
-      state.extent +
-      " · G2 / P2 · Fictional"
-    );
-  if (state.step !== 3 && state.step !== 5) {
-    const layer =
-      state.layout === "register" ? "Register" : state.layout === "compare" ? "Street design" : "Proposal";
-    return (night && !small ? "Illustrated aerial · " : "Navaro · ") + layer + " · Fictional";
-  }
-  return mapOnly ? "Navaro · Street design · Fictional" : scenarioCaption();
-}
 function cacheCity(d) {
   const roads = new Map(),
     greens = parkPaths(d),
@@ -10101,23 +10487,6 @@ function villageFrame() {
   }
 }
 
-function villageCaption() {
-  if (buildingVisit) return (state.layout === "register" ? "Register" : "Street design") + " · Fictional";
-  const guide = bundle.villages[state.mode];
-  if (guide.stops)
-    return places.get(guide.id).name + (night ? " · Synthetic aerial" : " · Illustrated") + " · Fictional";
-  const place = state.mode === "pyr" ? "Pyr" : "Fenyr";
-  const source =
-    state.view === "landing"
-      ? "Illustrated ferry"
-      : night
-        ? "Synthetic aerial"
-        : state.mode === "fenyr" && state.step === 4
-          ? "R1 scenario"
-          : "Street design";
-  return place + " · " + source + " · Fictional";
-}
-
 function villagePins() {
   const v = bundle.villages[state.mode],
     p = places.get(v.id);
@@ -10562,8 +10931,7 @@ function villageSelection(v, place) {
         "View in Explore",
         "Find this entrance on the country map",
         'data-pick="' + esc(v.id) + "." + index + '"'
-      ) +
-      '<p class="cityFine">The register supplies the building shape, floors and roof. The street design adjusts some positions and paths. Planting and windows are illustrative.</p>'
+      )
     );
   }
   const p = places.get(state.pick);
@@ -10647,9 +11015,7 @@ function pyrStop(v, place) {
             [distanceLabel(deck), "jetty"],
             [distanceLabel(sailing.metres), "by sea"],
           ]) +
-          (jetty.ferry
-            ? '<p class="cityFine">Boat and dock details are illustrative. Sailing times are not shown.</p>'
-            : sailingTimes(sailing)) +
+          (jetty.ferry ? '<p class="cityFine">Sailing times are unavailable.</p>' : sailingTimes(sailing)) +
           row("walk", "Show the whole walk", "From Pyr Village to the landing", 'id="landing"')
         );
       }
@@ -10677,7 +11043,7 @@ function pyrStop(v, place) {
         villageDoor(civil, "file", "Birth registration visits") +
         villageDoor(identity, "file") +
         villageDoor(nursing, "heart") +
-        '<p class="cityFine">Choose a building to see its entrance. The street design adjusts some homes and paths. The trees and gardens are illustrative.</p>'
+        '<p class="cityFine">Choose a building to see its entrance.</p>'
       );
     case 3:
       return (
@@ -10690,7 +11056,7 @@ function pyrStop(v, place) {
           [count(island.registeredByOne), "registered by age one"],
           [count(island.missedByOne), "still waiting at one"],
         ]) +
-        '<p class="cityFine">The P2 estimates cover all eight settlements, wherever families register a birth.</p>' +
+        '<p class="cityFine">Estimates cover all eight settlements, wherever families register a birth.</p>' +
         "<h3>What if the family travels instead?</h3>" +
         weatherSwitch() +
         fact("Village to mainland office", durationLabel(v.mainland[state.weather])) +
@@ -10759,8 +11125,7 @@ function fenyrStop(v) {
           "Where is the nursing station door?",
           "The directory gives a point, but no building or entrance. Ask locally for the last part of the walk.",
           true
-        ) +
-        '<p class="cityFine">Garden outlines and planting are illustrative.</p>'
+        )
       );
     case 2:
       return (
@@ -10787,7 +11152,7 @@ function fenyrStop(v) {
           [count(school.age6_11), "children aged 6 to 11"],
           [count(school.demand), "potential pupils"],
         ]) +
-        '<p class="cityFine">P2 estimates how many children in Fenyr may need a place. Enrolment and classroom capacity are unknown.</p>' +
+        '<p class="cityFine">These are estimates of school-age children. Enrolment and classroom capacity are unknown.</p>' +
         cityBlockToggle()
       );
     case 4:
@@ -11168,15 +11533,6 @@ function townPanel(v, place) {
   const details = doors
     .map((p) => row("pin", esc(p.name), "See the entrance", 'data-door="' + p.door + '"'))
     .join("");
-  const scene = {
-    eastmere: "Quay equipment, vessels and cargo",
-    marindi: "Market stalls",
-    odrena: "Fields and channels",
-    orvan: "Terraces",
-  }[mode];
-  const detail = mode === "orvan" ? "trees and walkers" : "trees, people and vehicles";
-  const info =
-    (step === 0 ? scene + ", " + detail : detail[0].toUpperCase() + detail.slice(1)) + " are illustrative.";
   return (
     '<div class="cityGuide" data-guide="' +
     mode +
@@ -11190,11 +11546,6 @@ function townPanel(v, place) {
         menu +
         "</div>" +
         details +
-        '<p class="cityFine">' +
-        info +
-        " The street design adjusts some homes and paths. Service entrances stay fixed." +
-        (mode === "orvan" && step === 0 ? " Terraces do not show ownership." : "") +
-        "</p>" +
         more +
         row(
           "compass",
@@ -12022,22 +12373,6 @@ function cityShelter() {
   ctx.restore();
 }
 
-function scenarioCaption() {
-  if (small)
-    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
-  return (
-    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
-    (state.step === 3
-      ? " · M2 walk"
-      : state.step === 5
-        ? " · H3 shelter exercise"
-        : scale > 0.62 && state.buildings === "raised"
-          ? " · Illustrative heights"
-          : " · A4 / H3") +
-    " · Fictional"
-  );
-}
-
 const shapes = {
   city: "M2 21H22 M4 21V10H10V21M10 15H20V21M9 10V3H17V15M12 6H14M12 9H14M12 12H14M7 13V14M7 17V18M14 18H16",
   play: "M7 4L20 12 7 20Z",
@@ -12191,9 +12526,7 @@ function explorePanel() {
           "data-streets"
         );
         if (streets)
-          out +=
-            cityBlockToggle() +
-            '<p class="cityFine">Select a building to see its entrance. The street design adjusts some homes and paths. Travel times use the register.</p>';
+          out += cityBlockToggle() + '<p class="cityFine">Select a building to see its entrance.</p>';
       } else out += cityBlockToggle();
     }
     if (layer === "places" && s.detail) out += addressPanel(s);
@@ -12236,14 +12569,12 @@ function explorePanel() {
               esc(s.label || s.name) +
                 " · " +
                 esc(s.door) +
-                (s.source === "scenario"
-                  ? "<br>A modelled offer at this door. Availability is unknown."
-                  : ""),
+                (s.source === "scenario" ? "<br>Proposed service. Availability is unconfirmed." : ""),
               s.source === "scenario"
             )
           : note(
-              s.position === "point" ? "Illustrative service point" : "Settlement proxy",
-              "No mapped entrance. A stop here cannot establish the remaining walk.",
+              s.position === "point" ? "Approximate location" : "Settlement proxy",
+              "No mapped entrance. The last part of the walk is unknown.",
               true
             )) +
         (s.operator ? fact("Operator", esc(s.operator)) : "") +
@@ -13065,7 +13396,7 @@ function addressPanel(s) {
       : a.designed
         ? "The entrance stays in place. The street design changes the approach. "
         : "This is the registered entrance. ") +
-    "Travel times use the register. Planting is illustrative.</p></section>"
+    "Travel times use the register.</p></section>"
   );
 }
 

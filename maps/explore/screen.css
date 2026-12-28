@@ -755,11 +755,6 @@ hr {
   line-height: 11px;
   padding: 0 2px 3px;
 }
-#caption {
-  background: #ffffffe0;
-  padding: 3px 8px;
-  border-radius: 5px;
-}
 #toast,
 #loading {
   top: 20px;
@@ -1080,7 +1075,6 @@ pre {
     left: 320px;
     bottom: 9px;
   }
-  #caption,
   .presentation {
     display: none;
   }
@@ -1749,6 +1743,10 @@ pre {
 
 #scale {
   white-space: nowrap;
+  background: #ffffffad;
+}
+#mapCaption.dark #scale {
+  background: #142a368a;
 }
 .circleKey {
   align-items: end;

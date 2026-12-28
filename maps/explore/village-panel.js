@@ -62,8 +62,7 @@ function villageSelection(v, place) {
         "View in Explore",
         "Find this entrance on the country map",
         'data-pick="' + esc(v.id) + "." + index + '"'
-      ) +
-      '<p class="cityFine">The register supplies the building shape, floors and roof. The street design adjusts some positions and paths. Planting and windows are illustrative.</p>'
+      )
     );
   }
   const p = places.get(state.pick);
@@ -147,9 +146,7 @@ function pyrStop(v, place) {
             [distanceLabel(deck), "jetty"],
             [distanceLabel(sailing.metres), "by sea"],
           ]) +
-          (jetty.ferry
-            ? '<p class="cityFine">Boat and dock details are illustrative. Sailing times are not shown.</p>'
-            : sailingTimes(sailing)) +
+          (jetty.ferry ? '<p class="cityFine">Sailing times are unavailable.</p>' : sailingTimes(sailing)) +
           row("walk", "Show the whole walk", "From Pyr Village to the landing", 'id="landing"')
         );
       }
@@ -177,7 +174,7 @@ function pyrStop(v, place) {
         villageDoor(civil, "file", "Birth registration visits") +
         villageDoor(identity, "file") +
         villageDoor(nursing, "heart") +
-        '<p class="cityFine">Choose a building to see its entrance. The street design adjusts some homes and paths. The trees and gardens are illustrative.</p>'
+        '<p class="cityFine">Choose a building to see its entrance.</p>'
       );
     case 3:
       return (
@@ -190,7 +187,7 @@ function pyrStop(v, place) {
           [count(island.registeredByOne), "registered by age one"],
           [count(island.missedByOne), "still waiting at one"],
         ]) +
-        '<p class="cityFine">The P2 estimates cover all eight settlements, wherever families register a birth.</p>' +
+        '<p class="cityFine">Estimates cover all eight settlements, wherever families register a birth.</p>' +
         "<h3>What if the family travels instead?</h3>" +
         weatherSwitch() +
         fact("Village to mainland office", durationLabel(v.mainland[state.weather])) +
@@ -259,8 +256,7 @@ function fenyrStop(v) {
           "Where is the nursing station door?",
           "The directory gives a point, but no building or entrance. Ask locally for the last part of the walk.",
           true
-        ) +
-        '<p class="cityFine">Garden outlines and planting are illustrative.</p>'
+        )
       );
     case 2:
       return (
@@ -287,7 +283,7 @@ function fenyrStop(v) {
           [count(school.age6_11), "children aged 6 to 11"],
           [count(school.demand), "potential pupils"],
         ]) +
-        '<p class="cityFine">P2 estimates how many children in Fenyr may need a place. Enrolment and classroom capacity are unknown.</p>' +
+        '<p class="cityFine">These are estimates of school-age children. Enrolment and classroom capacity are unknown.</p>' +
         cityBlockToggle()
       );
     case 4:

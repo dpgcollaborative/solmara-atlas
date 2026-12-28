@@ -225,7 +225,8 @@ try {
   await has("6 h 12 min");
   await go("#fenyr/2");
   await tap('#panel [data-pick="HF-055"]');
-  await has("Illustrative service point");
+  await has("Approximate location");
+  await has("No mapped entrance.");
   await go("#pyr/1?pick=D-0739-999999");
   await has("Pyr Island");
   assert.equal(new URL(page.url()).hash, "#pyr/1");

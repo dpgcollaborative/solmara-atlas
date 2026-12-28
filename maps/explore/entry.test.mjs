@@ -8,6 +8,14 @@ import { storyState, linkFor } from "./core.mjs";
 import { legacyTarget, demoLinks, workshopLink } from "./entry.mjs";
 import { writeSite, coveragePage } from "./build.mjs";
 
+test("the coverage companion carries the date without a country disclaimer", () => {
+  const text = coveragePage(
+    '<span class="stamp">Fictional country &nbsp; · &nbsp; 1 Jan 2026 &nbsp; · &nbsp; G2 + P2</span><p>Solmara is a fictional country. The January 2026 service registers</p><a href="journeys/index.html">Door journeys ↗</a><a href="cases/index.html">Cases</a>'
+  );
+  assert.doesNotMatch(text, /fictional/i);
+  assert.match(text, /1 Jan 2026/);
+});
+
 test("the country opens first with both named stories directly addressable", () => {
   assert.equal(storyState("").mode, "explore");
   assert.equal(storyState("#halvi").mode, "halvi");

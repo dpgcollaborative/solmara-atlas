@@ -120,7 +120,7 @@ try {
   await page.reload();
   await settle();
   assert.match(await page.locator("[data-approach]").textContent(), /115 m · Mapped/);
-  assert.match(await page.locator("#caption").textContent(), /Register/);
+  assert.equal(await page.locator("body").getAttribute("data-map-layout"), "register");
   await tap("[data-approach]");
   await page.locator('#markers [aria-label="Path end"]').waitFor();
   await shot("falem-path");
@@ -185,7 +185,7 @@ try {
       assert.equal(current(), h);
       assert.match(await page.locator("#panel [data-streets]").textContent(), /Whole settlement/);
       assert.equal(await page.locator("#panel [data-buildings]").count(), 2);
-      assert.match(await page.locator("#caption").textContent(), /Street design/);
+      assert.equal(await page.locator("body").getAttribute("data-map-layout"), "proposed");
       if ((index + 1) % 100 === 0) console.log("Opened", index + 1, "settlements offline");
     }
     console.log("All", all.length, "settlements reached street scale.");

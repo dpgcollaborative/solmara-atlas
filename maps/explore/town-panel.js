@@ -63,15 +63,6 @@ function townPanel(v, place) {
   const details = doors
     .map((p) => row("pin", esc(p.name), "See the entrance", 'data-door="' + p.door + '"'))
     .join("");
-  const scene = {
-    eastmere: "Quay equipment, vessels and cargo",
-    marindi: "Market stalls",
-    odrena: "Fields and channels",
-    orvan: "Terraces",
-  }[mode];
-  const detail = mode === "orvan" ? "trees and walkers" : "trees, people and vehicles";
-  const info =
-    (step === 0 ? scene + ", " + detail : detail[0].toUpperCase() + detail.slice(1)) + " are illustrative.";
   return (
     '<div class="cityGuide" data-guide="' +
     mode +
@@ -85,11 +76,6 @@ function townPanel(v, place) {
         menu +
         "</div>" +
         details +
-        '<p class="cityFine">' +
-        info +
-        " The street design adjusts some homes and paths. Service entrances stay fixed." +
-        (mode === "orvan" && step === 0 ? " Terraces do not show ownership." : "") +
-        "</p>" +
         more +
         row(
           "compass",

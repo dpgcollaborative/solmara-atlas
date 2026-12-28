@@ -2,7 +2,7 @@
 
 **[Open Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/)** · [Hospital access](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=access) · [Age 65+](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=older) · [Marindi](https://dpgcollaborative.github.io/solmara-atlas/#marindi/1)
 
-Explore the 415 settlements of a fictional country. Switch between Map, Terrain and Aerial, look up **4 Orchard Lane, Marindi** or compare access to hospital stops in dry and rainy weather. Use **Copy map link** to share a place or layer.
+Explore Solmara’s 415 settlements. Switch between Map, Terrain and Aerial, look up **4 Orchard Lane, Marindi** or compare access to hospital stops in dry and rainy weather. Use **Copy map link** to share a place or layer.
 
 ## Offline presentations
 
@@ -14,7 +14,7 @@ Open `index.html` directly from a checkout or extract the entire demo ZIP first.
 
 ## Geography, services and research files
 
-Solmara is a fictional island country for public-service demonstrations. The DPG Collaborative atlas gives partner teams one geography for a civil-registration event, a patient referral, a household enrolment, a business opening or an emergency response. The baseline is 1 January 2026. Navaro is the capital and main port.
+The DPG Collaborative atlas of Solmara gives partner teams one geography for a civil-registration event, a patient referral, a household enrolment, a business opening or an emergency response. The baseline is 1 January 2026. Navaro is the capital and main port.
 
 **For new simulations**, use G2 geography with the P2 opening population. [Q1](BASELINE-OPTIONS.md) adds comparisons without changing the selected editions. Use its [walking review](data/baseline-options/index.html#walk) for the cyclone cases. Six original R1 timings conflict with local barriers. Four have no through wheelchair trip, and two have revised walking routes. Keep the earlier population estimates separate from individual histories.
 
@@ -27,7 +27,7 @@ The table includes specialist downloads. Links into the reference atlas, reconci
 | Test a decision and see who still loses out | [Six group exercises](data/baseline-options/index.html#demo) · [Interactive field studies](data/baseline-options/index.html#storm) · [Methods and limitations](BASELINE-OPTIONS.md) |
 | Compare what changed with what the office knew | [Infrastructure history](data/infrastructure-history/index.html) · [Cases and data guide](INFRASTRUCTURE-HISTORY.md) · [Pyr scheduling exercise](data/infrastructure-history/index.html#counter) · [QGIS project](data/infrastructure-history/gis/History.qgz) · [GeoPackage](data/infrastructure-history/gis/History.gpkg) |
 | Rehearse one birth across three services | [One birth in Marindi](data/partner-demos/index.html) · [DHIS2](data/partner-demos/index.html#dhis2) · [OpenCRVS](data/partner-demos/index.html#opencrvs) · [OpenSPP](data/partner-demos/index.html#openspp) · [Setup and verification](PARTNER-DEMOS.md) |
-| Plan services for the fictional population | [Current map](maps/coverage.html) · [People and services guide](RECONCILED.md) · [QGIS project](data/reconciled/Services.qgz) · [GeoPackage](data/reconciled/Services.gpkg) · [Country priorities](COUNTRY-PRIORITIES.md) |
+| Plan services for residents | [Current map](maps/coverage.html) · [People and services guide](RECONCILED.md) · [QGIS project](data/reconciled/Services.qgz) · [GeoPackage](data/reconciled/Services.gpkg) · [Country priorities](COUNTRY-PRIORITIES.md) |
 | Follow Nela, Halvi and Orra across agencies | [Interactive cases](journeys/index.html) · [Case guide](JOURNEYS.md) · [Health stories](HEALTH.md) · [Birth notification](COUNTERS-RECONCILED.md) |
 | Compare the cost of the trip with the household budget | [Halvi on Pyr](data/journey-costs/index.html#halvi) · [Journey costs](JOURNEY-COSTS.md) · [Emergency costs](emergency/index.html#ash/costs) |
 | Find a counter or health site | [Permanent directory](data/reconciled/directory/sites.csv) · [GeoJSON](data/reconciled/directory/sites.geojson) · [Combined inventory](data/reconciled/directory/combined.csv) · [Service definitions](SITES-RECONCILED.md) |
@@ -88,6 +88,6 @@ The [original service directory](data/country/services.csv) includes schools, ba
 
 In QGIS use the **Marindi services** project bookmark. Open **Demo context → Facility trips** and turn on a walk for either season. Under **People and services**, enable households to see the starting points. Try the **Pyr services** bookmark for island outreach. The **Timeline** table separates past events from demo scenarios. Under **Area shading**, compare account access, livelihoods, poverty and cyclone exposure.
 
-The map and datasets are synthetic and intended for testing and demonstrations. Their coordinates sit in the Indian Ocean. Treat the codes as local to this fictional country and keep the dataset out of production reference lists.
+The map and datasets are synthetic and intended for testing and demonstrations. Their coordinates sit in the Indian Ocean. Treat the codes as local to Solmara and keep the dataset out of production reference lists.
 
 Atlas and viewer licence [Apache 2.0](LICENSE). Third-party notices for [Azgaar](licenses/Azgaar-MIT.txt), [Leaflet](licenses/Leaflet-BSD-2-Clause.txt) and [Three.js](miniature/vendor/three/LICENSE).

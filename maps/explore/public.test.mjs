@@ -1,4 +1,5 @@
 import test from "node:test";
+import { decodeLines } from "./chart-lines.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -17,6 +18,22 @@ test("the public builder loads without the offline research modules even in a fu
     ],
     { cwd: new URL("../../", import.meta.url), stdio: "pipe" }
   );
+});
+
+test("the scale stands alone throughout the public and offline maps", () => {
+  for (const scope of ["public", "site", "portable"]) {
+    const html = assemble("{}", scope, "edition");
+    assert.ok(
+      !/fictional|fictitious|id="caption"|scenarioCaption|villageCaption|cityCaption/i.test(html),
+      scope
+    );
+    assert.ok(html.includes('<span id="scale"></span>'));
+    assert.ok(!html.includes("Illustrative service point"));
+    assert.ok(html.includes("Approximate location"));
+    assert.ok(html.includes("No mapped entrance."));
+    assert.ok(html.includes('id="sources"'));
+    assert.ok(!html.includes("All its people, places and services are simulated"));
+  }
 });
 
 test("the public map has no workshop, personal story, scenario or legacy page entry", () => {
@@ -65,10 +82,12 @@ test("the public build contains only the map and its current tiles with no case 
   assert.ok(files.get("index.html").includes('const tileEdition = "' + edition + '"'));
   assert.ok(!("halvi" in data || "nela" in data || "walk" in data.capital || "shelter" in data.capital));
   assert.ok(!("k1" in data.versions));
-  assert.equal(data.overview, original.overview);
+  assert.ok(Buffer.from(data.overview, "base64").length < 2616770, "Stay within the original chart download");
   assert.equal(data.grid, original.grid);
   assert.deepEqual(data.villages.pyr.path.xy, original.halvi.dry.out[1].xy);
   const chart = JSON.parse(gunzipSync(Buffer.from(data.overview, "base64")));
+  assert.equal(typeof chart.roads[0].xy, "string");
+  assert.deepEqual(decodeLines(chart), JSON.parse(gunzipSync(Buffer.from(original.overview, "base64"))));
   assert.equal(chart.places.length, 415);
   for (const key of ["addresses", ...chart.places.map((p) => p.id)]) {
     assert.ok(files.get(tile(key)) === read(key), "Mismatched map tile " + key);

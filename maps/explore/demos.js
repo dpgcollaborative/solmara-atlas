@@ -748,19 +748,3 @@ function cityShelter() {
   }
   ctx.restore();
 }
-
-function scenarioCaption() {
-  if (small)
-    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
-  return (
-    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
-    (state.step === 3
-      ? " · M2 walk"
-      : state.step === 5
-        ? " · H3 shelter exercise"
-        : scale > 0.62 && state.buildings === "raised"
-          ? " · Illustrative heights"
-          : " · A4 / H3") +
-    " · Fictional"
-  );
-}

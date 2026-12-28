@@ -151,9 +151,7 @@ function explorePanel() {
           "data-streets"
         );
         if (streets)
-          out +=
-            cityBlockToggle() +
-            '<p class="cityFine">Select a building to see its entrance. The street design adjusts some homes and paths. Travel times use the register.</p>';
+          out += cityBlockToggle() + '<p class="cityFine">Select a building to see its entrance.</p>';
       } else out += cityBlockToggle();
     }
     if (layer === "places" && s.detail) out += addressPanel(s);
@@ -196,14 +194,12 @@ function explorePanel() {
               esc(s.label || s.name) +
                 " · " +
                 esc(s.door) +
-                (s.source === "scenario"
-                  ? "<br>A modelled offer at this door. Availability is unknown."
-                  : ""),
+                (s.source === "scenario" ? "<br>Proposed service. Availability is unconfirmed." : ""),
               s.source === "scenario"
             )
           : note(
-              s.position === "point" ? "Illustrative service point" : "Settlement proxy",
-              "No mapped entrance. A stop here cannot establish the remaining walk.",
+              s.position === "point" ? "Approximate location" : "Settlement proxy",
+              "No mapped entrance. The last part of the walk is unknown.",
               true
             )) +
         (s.operator ? fact("Operator", esc(s.operator)) : "") +
@@ -1025,6 +1021,6 @@ function addressPanel(s) {
       : a.designed
         ? "The entrance stays in place. The street design changes the approach. "
         : "This is the registered entrance. ") +
-    "Travel times use the register. Planting is illustrative.</p></section>"
+    "Travel times use the register.</p></section>"
   );
 }

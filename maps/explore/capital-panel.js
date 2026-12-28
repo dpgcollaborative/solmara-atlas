@@ -64,7 +64,7 @@ function cityRegistration(extent) {
     count(under5 - registered) +
     " unregistered</p><small>" +
     (extent === "city" ? "Estimated city share" : "Navaro " + extent + " total") +
-    " · P2, January 2026</small></div>"
+    " · January 2026</small></div>"
   );
 }
 function citySurroundings(extent) {
@@ -208,13 +208,9 @@ function cityDoorPanel(v) {
           true
         )
       : "") +
-    '<p class="cityFine">' +
-    (cityPlanEnabled(state, mapOnly)
-      ? v.moved
-        ? "The proposal changes this building’s position. "
-        : "This building stays in place. "
-      : "This is the registered location. ") +
-    "The building shape, floors and roof come from the register. Wall heights, windows and colours are illustrative.</p>" +
+    (v.moved && cityPlanEnabled(state, mapOnly)
+      ? '<p class="cityFine">This building has a different registered position.</p>'
+      : "") +
     row(
       "compass",
       "View in Explore",
@@ -243,7 +239,7 @@ function cityTour() {
         cityLink("office", "2 Port Avenue · " + A.office.floors + " storeys") +
         cityLink("station", "Inside the concourse") +
         cityLink("bank", "Solmara National Bank") +
-        '<p class="cityFine">Pick a building to compare its proposed and registered location. The coastline is modelled. No ferry terminal is mapped here.</p>'
+        '<p class="cityFine">Pick a building to compare its proposed and registered location.</p>'
       );
     case 2:
       return (
@@ -276,7 +272,7 @@ function cityTour() {
         " residents. The national referral hospital sits on the Island Road approach, east of the university.</p>" +
         cityLink("hospital", "Navaro National Referral Hospital") +
         cityLink("university", "Higher education") +
-        '<h3>Within an hour of a hospital stop</h3><p class="cityFine">All Navaro residents · P2 model</p>' +
+        '<h3>Within an hour of a hospital stop</h3><p class="cityFine">All Navaro residents</p>' +
         fact("Dry day", count(navaro.dry)) +
         fact("Rainy day", count(navaro.rain)) +
         row(

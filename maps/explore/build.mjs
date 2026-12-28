@@ -5,7 +5,10 @@ import { isSettlementKey } from "./entry.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
-import { readOverview, checkInputs, relief, features } from "./atlas.mjs";
+import { townPrint, readTownPrint } from "./town-print.mjs";
+import { fieldSites } from "./field-sites.mjs";
+import { decodeLines } from "./chart-lines.mjs";
+import { readOverview, checkInputs, relief, features, landCover, peaks } from "./atlas.mjs";
 import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
 import { partitionBlocks } from "./regions.mjs";
@@ -99,7 +102,10 @@ export async function collect({ streetInputs = false } = {}) {
       const stop = villages.odrena.stops[0];
       stop.pins[0].xy = bedAnchor(local, stop.xy);
     }
-    if (!streetInputs) addStreetDesign(local, place);
+    if (!streetInputs) {
+      addStreetDesign(local, place);
+      place.print = townPrint(local);
+    }
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -113,6 +119,8 @@ export async function collect({ streetInputs = false } = {}) {
   // inputs to routing and design checks. Street access is drawn once,
   // using the current door, gate and shared walk.
   overview.roads = publicStreets(overview.roads);
+  overview.cover = landCover();
+  overview.peaks = peaks();
   for (const [id, cells] of partitionBlocks(footprints)) places.get(id).blocks = cells;
   assert.equal(times.size, 0, "Missing A4 entrance for a hospital walk");
   assert.equal(places.size, Object.keys(chunks).length);
@@ -124,6 +132,7 @@ export async function collect({ streetInputs = false } = {}) {
   assert.deepEqual(overview.sites.find((s) => s.id === "HF-002").xy, nela.sites["HF-002"].xy);
   const [x, y] = overview.sites.find((s) => s.id === "BK-006").xy;
   assert.ok(Math.hypot(x - halvi.anchors.bank[0], y - halvi.anchors.bank[1]) < 0.1);
+  overview.meadows = streetInputs ? [] : fieldSites(overview, dem, grid);
   return JSON.stringify({
     versions,
     buildings,
@@ -157,7 +166,9 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "rooftops.mjs",
     "urban-architecture.mjs",
     "thematic.mjs",
+    "landscape.mjs",
     "draw.js",
+    "landscape-draw.js",
     "thematic-draw.js",
     "thematic-panel.js",
     "capital-panel.js",
@@ -217,7 +228,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .replace("MAP_SCOPE", () => JSON.stringify(scope))
     .replace("MAP_EDITION", () => JSON.stringify(edition))
     .replace("MAP_PAYLOAD", () => data)
-    .replace("/*viewer*/", () => app);
+    .replace("/*viewer*/", () => [readTownPrint.toString(), decodeLines.toString(), app].join("\n"));
 }
 
 // This display-only copy keeps the sealed directory intact. The compact demo
@@ -227,7 +238,11 @@ export function coveragePage(sourceHtml) {
   const cases = 'href="cases/index.html"';
   if ([door, cases].some((token) => sourceHtml.split(token).length !== 2))
     throw Error("Check service coverage links before building");
-  return sourceHtml.replace(door, "").replace(cases, 'href="../journeys/index.html"');
+  return sourceHtml
+    .replace(door, "")
+    .replace(cases, 'href="../journeys/index.html"')
+    .replace("Fictional country &nbsp; · &nbsp; ", "")
+    .replace("Solmara is a fictional country. The January", "The January");
 }
 
 // Publish into a fresh directory so an interrupted build cannot mix releases.

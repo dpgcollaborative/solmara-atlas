@@ -16,6 +16,7 @@ const unpack = async (source, raw = false) => {
   return raw ? new Int16Array(await new Response(stream).arrayBuffer()) : new Response(stream).json();
 };
 const [atlas, heights] = await Promise.all([unpack(bundle.overview), unpack(bundle.grid, true)]);
+decodeLines(atlas);
 const places = new Map(atlas.places.map((p) => [p.id, p]));
 const sites = new Map(atlas.sites.map((s) => [s.id, s]));
 const bySize = [...atlas.places].sort((a, b) => b.residents - a.residents);
@@ -79,6 +80,7 @@ for (const weather of H ? [H.dry, H.rain] : [])
 
 // One small texture for each style, hillshaded from the projected ground samples.
 // Ocean and land still use the vector coastline, including tiny headlands.
+const groundData = groundModel(dem, heights, atlas.cover, atlas.places);
 function terrain(style) {
   const { width: w, height: h } = dem;
   const c = document.createElement("canvas");
@@ -94,7 +96,9 @@ function terrain(style) {
           [187, 219, 176],
           [160, 203, 159],
           [145, 189, 160],
-          [234, 234, 203],
+          [191, 208, 173],
+          [216, 205, 176],
+          [243, 238, 222],
         ]
       : style === "terrain"
         ? [
@@ -103,7 +107,9 @@ function terrain(style) {
             [127, 187, 133],
             [161, 183, 116],
             [207, 183, 133],
-            [248, 244, 219],
+            [202, 166, 121],
+            [224, 202, 163],
+            [255, 250, 231],
           ]
         : [
             [156, 162, 100],
@@ -111,23 +117,29 @@ function terrain(style) {
             [71, 124, 80],
             [47, 103, 71],
             [70, 97, 76],
-            [147, 141, 117],
+            [95, 116, 83],
+            [134, 125, 105],
+            [184, 174, 157],
           ];
-  const stops = [0, 55, 180, 430, 850, 1470];
+  const stops = [0, 55, 180, 430, 850, 1470, 2160, 3000];
+  const forest = style === "map" ? [156, 204, 154] : style === "aerial" ? [44, 100, 66] : [110, 166, 112];
+  const stone = style === "map" ? [216, 210, 198] : style === "aerial" ? [149, 139, 130] : [202, 182, 156];
   let seed = 373;
   for (let i = 0; i < heights.length; i++) {
     const z = Math.max(0, heights[i]);
     let band = 0;
-    while (band < 4 && z > stops[band + 1]) band++;
+    while (band < stops.length - 2 && z > stops[band + 1]) band++;
     const t = Math.min(1, (z - stops[band]) / (stops[band + 1] - stops[band]));
-    const east = (heights[i + 1] < 0 ? z : heights[i + 1]) - (heights[i - 1] < 0 ? z : heights[i - 1]);
-    const south = (heights[i + w] < 0 ? z : heights[i + w]) - (heights[i - w] < 0 ? z : heights[i - w]);
+    const green = (groundData.wood[i] / 255) * (style === "terrain" ? 0.36 : 0.78);
+    const bare = (groundData.rock[i] / 255) * 0.65;
     seed = (1664525 * seed + 1013904223) >>> 0;
     const shade =
-      clamp((east + south) * 0.006, -0.78, 0.74) * (style === "map" ? 53 : 110) +
+      groundData.light[i] * (style === "map" ? 0.48 : 0.93) +
       (seed / 4294967296 - 0.5) * (style === "aerial" ? 32 : 6);
-    for (let k = 0; k < 3; k++)
-      image.data[4 * i + k] = ramp[band][k] * (1 - t) + ramp[band + 1][k] * t + shade;
+    for (let k = 0; k < 3; k++) {
+      const base = ramp[band][k] * (1 - t) + ramp[band + 1][k] * t;
+      image.data[4 * i + k] = base * (1 - green - bare) + green * forest[k] + bare * stone[k] + shade;
+    }
     image.data[4 * i + 3] = 255;
   }
   g.putImageData(image, 0, 0);
@@ -368,7 +380,7 @@ function circle(x, y, r, fill, border, line = 1) {
     ctx.stroke();
   }
 }
-function geography() {
+function geography(towns) {
   const style = state.base,
     shade = style === "terrain";
   const water = sea[style];
@@ -382,8 +394,10 @@ function geography() {
   ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
   const at = (f) => (scale < 0.039 ? f.far : f.near);
   $("#mapCaption").classList.toggle("dark", night);
-  for (const f of atlas.islands.filter((f) => visible(f.bounds))) {
-    const p = at(f);
+  const visibleLand = atlas.islands.filter((f) => visible(f.bounds));
+  if (visibleLand.length) {
+    const p = new Path2D();
+    for (const f of visibleLand) p.addPath(at(f));
     for (const [weight, color] of [
       [85, "#dcffff28"],
       [49, "#ccfff939"],
@@ -412,7 +426,10 @@ function geography() {
         ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
       }
     }
+    ctx.globalAlpha = 1;
+    ruralPaint();
     if (vicinity) groundWash(vicinity);
+    districtPaint(towns);
     areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
@@ -426,9 +443,16 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if ((shade || (state.mode === "fenyr" && !night && scale < 0.36)) && !regionalFill() && scale > 0.008)
-    for (const f of atlas.contours)
-      if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
+  if (!regionalFill() && scale > 0.008) {
+    const full = shade || (state.mode === "fenyr" && !night && scale < 0.36);
+    const relief = state.mode === "explore" && theme === "base" && !night;
+    for (const f of atlas.contours) {
+      if (!visible(f.bounds)) continue;
+      if (full) ink(at(f), f.height % 500 === 0 ? "#69542c85" : "#69542c4a", 0.85);
+      else if (relief && f.height >= 400 && (scale > 0.024 || f.height % 500 === 0))
+        ink(at(f), f.height % 500 === 0 ? "#6f593983" : "#79604132", f.height % 500 === 0 ? 0.97 : 0.68);
+    }
+  }
   for (const f of atlas.rivers)
     if (!regionalFill() && visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
       const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
@@ -776,6 +800,7 @@ function labels() {
     label(name, 0, 0, 11.5, 500, night ? "white" : "#526065", night ? "#323626" : "#fffff9");
     ctx.restore();
   }
+  summitLabels();
   for (const [str, [x, y]] of numbers)
     if (reserve(x, y, str.length * 6, 12)) label(str, x, y, 10, 500, night ? "#fff" : "#6c685b");
 }
@@ -807,22 +832,33 @@ function draw() {
   streets = [];
   numbers = [];
   syncTheme();
-  geography();
-  syncStreetControls();
   const showing = new Set();
   const browsing = state.mode === "explore" && state.layer === "places";
-  const showCity = cityContext() && scale >= 0.013;
+  const preview = browsing && state.layout === "proposed";
+  const towns = [];
+  if (preview && scale > 0.003) {
+    for (const place of atlas.places) {
+      if (!place.print || !visible(place.print[4])) continue;
+      const opacity = printOpacity(scale, localCache.has(place.id), scale > streetScale);
+      if (opacity) towns.push([place, opacity]);
+    }
+  }
+  document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
+  geography(towns);
+  syncStreetControls();
+  const showCity = cityContext() && !preview && scale >= 0.013;
   const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
-  // Keep the surrounding settlements in view when following an address
-  // out to the district. Country and analysis views stay lightweight.
-  const streetDetail =
-    scale > streetScale || (browsing && (selected?.residents || selected?.door) && scale > 0.052);
+  // A search and a free pan use the same district drawing. Load detailed
+  // neighbours only when street scale needs them. Keep register views separate.
+  const streetDetail = scale > streetScale || (browsing && !preview && selected?.door && scale > 0.052);
   if (streetDetail || showCity || village)
     for (const p of atlas.places)
       if (
-        (visible(p.bounds) || (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
+        (visible(p.bounds) ||
+          (preview && p.print && visible(p.print[4])) ||
+          (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
         (streetDetail || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
       ) {
         showing.add(p.id);
@@ -855,21 +891,7 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent = villageMode(state.mode)
-    ? villageCaption()
-    : state.mode === "navaro"
-      ? cityCaption()
-      : browsing && showing.size
-        ? (night ? "Synthetic aerial · " : "") +
-          (state.layout === "register" ? "Register" : "Street design") +
-          " · Fictional"
-        : night
-          ? "Synthetic aerial · G2"
-          : state.base === "terrain"
-            ? "Modelled relief · 100 m · G2"
-            : small
-              ? "G2 / P2 · Fictional"
-              : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
+  document.body.dataset.mapLayout = browsing ? state.layout : "";
   document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }

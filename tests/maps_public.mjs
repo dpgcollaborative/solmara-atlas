@@ -56,6 +56,11 @@ try {
       }),
       "Overflow at " + page.url()
     );
+    assert.equal(await page.locator("#mapCaption").textContent(), await page.locator("#scale").textContent());
+    assert.doesNotMatch(
+      (await page.locator("header, main, #about").allTextContents()).join(" "),
+      /fictional|fictitious/i
+    );
     assert.deepEqual(errors, []);
   }
   async function visit(hash, title) {
@@ -95,9 +100,16 @@ try {
   assert.doesNotMatch(await page.locator("#results").textContent(), /Halvi|Nela|Delmira|pension/i);
   await page.fill("#search", "Navaro");
   await click('#results [data-pick="ST-0649"]');
-  await page.locator("body[data-detail=true]").waitFor();
-  await page.locator("#caption:has-text('Street design')").waitFor({ timeout: 4000 });
-  assert.ok(tiles.has("LC-040201-02.js"), "Navaro's city view should show Rivara at the edge");
+  await page.locator("body[data-ready=true][data-towns~='ST-0649']").waitFor();
+  assert.equal(await page.locator("body").getAttribute("data-map-layout"), "proposed");
+  assert.ok(
+    (await page.locator("body").getAttribute("data-towns")).includes("LC-040201-02"),
+    "Rivara stays visible beside Navaro"
+  );
+  assert.ok(
+    !tiles.has("LC-040201-02.js"),
+    "A neighbourhood preview does not require the full neighbouring town"
+  );
   await click("[data-streets]");
   await page.waitForURL((u) => u.hash.includes("view=streets"));
   await capture("navaro-search");
@@ -131,6 +143,7 @@ try {
     ["#pyr/2", "Pyr Village"],
     ["#pyr/5", "Nursing"],
     ["#fenyr/1", "Fenyr"],
+    ["#explore/1?layer=health&pick=HF-055", "Approximate location"],
   ]) {
     await visit(hash, name);
     if (hash.includes("marindi") || hash.includes("eastmere")) await capture(hash.slice(1, -2));

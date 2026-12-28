@@ -102,7 +102,8 @@ try {
   await expectText("Pyr National ID Outreach");
   await page.fill("#search", "HF-014");
   await click("#results [data-pick]");
-  await expectText("Illustrative");
+  await expectText("Approximate location");
+  await expectText("No mapped entrance.");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url + "#halvi/1?weather=rain");
   await expectText("11:58");

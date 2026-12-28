@@ -123,7 +123,8 @@ test("Market Square offers both A4 doors by name on the map and in the panel", (
   state.step = 2;
   const hospital = townPanel(marindi, place);
   assert.doesNotMatch(hospital, /stalls/i);
-  assert.match(hospital, /illustrative/);
+  assert.match(hospital, /Hospital Road/);
+  assert.doesNotMatch(html + hospital, /illustrative|street design adjusts|fictional/i);
 });
 
 test("the full walk to the street fits the guide frame at each marked entrance", () => {

@@ -206,11 +206,13 @@ try {
     "true",
     "Opening a block keeps the street design from Places"
   );
-  await has("changes this building");
+  const moved = "This building has a different registered position.";
+  await has(moved);
   await click('[data-layout="register"]');
   assert.equal(await page.locator('[data-layout="register"]').getAttribute("aria-pressed"), "true");
+  assert.ok(!(await page.locator("#panel").textContent()).includes(moved));
   await click('[data-layout="proposed"]');
-  await has("changes this building");
+  await has(moved);
   for (const width of [690, 390, 350]) {
     await page.setViewportSize({ width, height: width > 400 ? 989 : 805 });
     await enter("#navaro/1?block=olive&layout=compare");

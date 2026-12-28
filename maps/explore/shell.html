@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="Explore Solmara, a fictional country with 415 settlements. Compare terrain, street maps, population and access to services."
+      content="Explore Solmara’s 415 settlements. Compare terrain, street maps, population and access to services."
     />
     <style>
       /*style*/
@@ -71,7 +71,7 @@
       <button id="info" data-icon="info" aria-label="About and sources" title="About and sources"></button>
     </header>
     <main>
-      <div id="map" aria-label="Map of fictional Solmara" tabindex="0">
+      <div id="map" aria-label="Map of Solmara" tabindex="0">
         <canvas id="surface"></canvas>
       </div>
       <div id="mapTip" hidden></div>
@@ -127,9 +127,9 @@
       <div id="layers" aria-label="Base map">
         <button data-base="map"><canvas></canvas>Map</button>
         <button data-base="terrain"><canvas></canvas>Terrain</button>
-        <button data-base="aerial" title="Illustrated aerial view"><canvas></canvas>Aerial</button>
+        <button data-base="aerial" title="Aerial view"><canvas></canvas>Aerial</button>
       </div>
-      <div id="mapCaption"><span id="scale"></span><span id="caption"></span></div>
+      <div id="mapCaption"><span id="scale"></span></div>
       <div id="toast" role="status" hidden></div>
       <div id="loading" role="status">Opening Solmara…</div>
     </main>
@@ -147,12 +147,11 @@
     <!--/offline-->
     <dialog id="about">
       <form method="dialog"><button aria-label="Close" data-icon="close"></button></form>
-      <div class="eyebrow">CURRENT EDITION · 2026.8-G2 / P2</div>
       <h1>Solmara Maps</h1>
       <!--offline-->
       <p>
-        Solmara is a fictional country for public service demonstrations. These are offline exercises. No
-        service is contacted, no payments move and no records change.
+        Explore the country, follow a journey or open a workshop. The exercises run offline and leave
+        records and payments unchanged.
       </p>
       <h3>Present a story</h3>
       <p>
@@ -170,37 +169,34 @@
       <!--/offline-->
       <!--public-->
       <p>
-        Explore the coast, highlands and streets of Solmara, a fictional country. All its people, places and
-        services are simulated.
-      </p>
-      <h3>Explore the map</h3>
-      <p>
         Choose a layer, then zoom from a district to an individual settlement. Use <kbd>/</kbd> to search for
         places, services or addresses. Try 4 Orchard Lane, Marindi. Use <strong>Copy map link</strong> to
         share a place or layer.
       </p>
       <!--/public-->
-      <h3>What the map knows</h3>
-      <p id="edition"></p>
-      <p>
-        The drawn shoreline and the 100 m ground model are illustrative. Aerial view combines modelled relief,
-        illustrated ground cover and mapped roof colours. It contains no satellite photographs. Service points
-        without a mapped door cannot establish a walk to an entrance.
-      </p>
       <h3>Streets and entrances</h3>
       <p>
-        In Explore, select a settlement and zoom to its streets. Try Eastmere’s port, Marindi’s market,
-        Odrena’s fields or Orvan’s terraces. The street design turns some homes towards the street and adds
-        lanes and paths. Select a home to see its approach and compare its registered position. Lengths
-        follow the displayed path in plan. Analysis layers and travel times use the register. Green spaces
-        show illustrative planting within mapped parks. Street widths, vehicles, people and crops are illustrative.
+        Try Eastmere’s port, Marindi’s market, Odrena’s fields or Orvan’s terraces. Select a building to
+        see the path from the street to its entrance. Where the design differs from the register, you
+        can compare the two. Travel times follow the registered routes.
       </p>
+      <details>
+        <summary>How the map is drawn</summary>
+        <p>
+          The landscape uses 100 m elevation samples and 400 m land cover. The aerial view combines
+          relief and drawn features. Field edges outside the Marindi plots, crops and planting
+          illustrate the landscape. They show no land ownership.
+        </p>
+        <p>
+          Zoom in for building outlines, floors and roof forms. Wall heights, windows and street widths
+          are approximate. Some homes face a new street or footpath. Service entrances stay fixed.
+          Path lengths are measured in plan. A service point alone gives no route to a door.
+        </p>
+      </details>
       <h3>Inside Navaro</h3>
       <p>
-        The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
-        Register view keeps A4 positions and H3 building details. The street proposal moves and rotates
-        buildings, adds short streets and footways, and keeps service entrances fixed. Select a building to
-        compare positions. Wall heights, windows, trees and the skyline are illustrations.
+        The five neighbourhoods make up the city. Navaro district also includes nearby settlements.
+        Choose a neighbourhood to see its streets or compare the proposed layout with the register.
         <!--offline-->
         The dry walk uses M2 baseline paths from the Tellen home to the bank. It models one possible journey.
         The dated H3 shelter exercise keeps its temporary units separate from registered homes.
@@ -232,7 +228,7 @@
       </p>
       <h3>Explore · Hospital access</h3>
       <p>
-        P2 counts residents whose modelled trip from an occupied door reaches a hospital stop within 60
+        This layer counts residents whose estimated trip from an occupied door reaches a hospital stop within 60
         minutes. The sensitivity test adds 15 minutes at settlement proxies only. The journey may change
         destination. Road and trail colours show remaining travel time. Home colours include the walk to the
         road. The model includes ferry journeys and ends at 13 stops for 14 hospitals. Eight stops are
@@ -240,6 +236,7 @@
       </p>
       <details>
         <summary>Sources, editions &amp; licences</summary>
+        <p id="edition"></p>
         <pre id="sources"></pre>
         <pre><!--licenses--></pre>
       </details>

@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { encodeLines } from "./chart-lines.mjs";
 import { assemble } from "./build.mjs";
 import { isSettlementKey } from "./entry.mjs";
 
@@ -27,6 +28,9 @@ export function* publicFiles() {
   const { line, metres } = data.halvi.dry.out[2];
   villages.pyr.jetty.ferry = { line, metres };
   const { id, bounds, areas, anchors, alias, claims, study, registration } = capital;
+  // Keep the offline chart readable by the spatial tools. Compress only the
+  // public transport format, losslessly, including the regional road graph.
+  const vectors = JSON.parse(gunzipSync(Buffer.from(overview, "base64")));
   const chart = {
     versions: { geography, services, addresses, housing, published, g2, p2 },
     buildings,
@@ -35,9 +39,9 @@ export function* publicFiles() {
     villages,
     dem,
     grid,
-    overview,
+    overview: gzipSync(JSON.stringify(encodeLines(vectors))).toString("base64"),
   };
-  const { places } = JSON.parse(gunzipSync(Buffer.from(overview, "base64")));
+  const { places } = vectors;
   const settlements = new Set(places.map((p) => p.id));
   assert.equal(settlements.size, places.length);
   for (const key of ["addresses", ...settlements]) {

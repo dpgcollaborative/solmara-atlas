@@ -1,3 +1,16 @@
+// A 6 m preview can collapse consecutive corners. Keep viable outlines
+// and reuse the detailed planting rule without choosing a street frontage.
+export function previewParks(rings) {
+  const parks = [];
+  for (const xy of rings) {
+    const ring = [];
+    for (let i = 0; i < xy.length; i += 2)
+      if (xy.at(i - 2) !== xy[i] || xy.at(i - 1) !== xy[i + 1]) ring.push(xy[i], xy[i + 1]);
+    if (ring.length >= 6) parks.push(ring);
+  }
+  return parkPlanting({ lines: [], fabric: { parks } });
+}
+
 // The registered reserve stays intact. Only the planted ground is inset.
 // Rings and cubic controls use absolute metres, streets use local centimetres.
 export function parkPlanting(d) {

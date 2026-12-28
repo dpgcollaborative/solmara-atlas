@@ -2,20 +2,6 @@
 // bins and eaves use metres so zooming does not build another city model.
 const cityGeometry = new WeakMap();
 let blockTargets = [];
-function cityCaption() {
-  if (cityRegion())
-    return (
-      (small ? "Navaro " : night ? "Illustrated aerial · Navaro " : "Navaro ") +
-      state.extent +
-      " · G2 / P2 · Fictional"
-    );
-  if (state.step !== 3 && state.step !== 5) {
-    const layer =
-      state.layout === "register" ? "Register" : state.layout === "compare" ? "Street design" : "Proposal";
-    return (night && !small ? "Illustrated aerial · " : "Navaro · ") + layer + " · Fictional";
-  }
-  return mapOnly ? "Navaro · Street design · Fictional" : scenarioCaption();
-}
 function cacheCity(d) {
   const roads = new Map(),
     greens = parkPaths(d),

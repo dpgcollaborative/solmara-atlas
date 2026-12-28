@@ -1,12 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gunzipSync } from "node:zlib";
+import { readTownPrint } from "./town-print.mjs";
 import { collect, assemble } from "./build.mjs";
 
 test("the built atlas joins inhabited areas, destination stops and entrance time bands without age records on homes", async () => {
   const unpack = (data) => JSON.parse(gunzipSync(Buffer.from(data, "base64")));
   const data = JSON.parse(await collect());
   const atlas = unpack(data.overview);
+  assert.ok(Array.isArray(atlas.roads[0].xy));
+  assert.equal(atlas.cover.grid.length, 330 * 300);
+  assert.equal(atlas.peaks.length, 3);
+  assert.equal(atlas.places.length, 415);
+  assert.equal(
+    atlas.places.reduce((n, p) => n + readTownPrint(p.print).roofs.length / 4, 0),
+    data.buildings
+  );
   assert.deepEqual(Object.keys(data.villages).sort(), [
     "eastmere",
     "fenyr",

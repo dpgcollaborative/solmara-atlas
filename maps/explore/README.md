@@ -67,6 +67,7 @@ Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PL
 
 ```sh
 node tests/maps_entry.mjs
+node tests/maps_landscape.mjs ../solmara-public/index.html
 node tests/maps_layers.mjs index.html
 node tests/maps_navaro.mjs index.html
 node tests/maps_navaro.mjs ../Solmara-Maps.html
@@ -96,6 +97,14 @@ The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted Z
 
 Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
 
+## Reading the landscape
+
+In **Explore**, pan inland from Navaro and change between **Map**, **Terrain** and **Aerial**. Try the heights west of the capital, then compare the valley fields north of Marindi with the coast around Odrena. Three summit symbols give elevations from the geography model. Terrain adds 100 m contours. An illustrated aerial view uses the same land, roads and settlements.
+
+The 100 m ground model supplies the light and slope. National land cover at 400 m supplies broad areas of woodland, cultivated and open land, and exposed rock. The drawing breaks up the forest tint around inhabited blocks. The 782 visible plots in the Marindi pilot retain their outlines. Additional strips on gentle open or cultivated ground are visual context only. They yield to water, buildings, streets and mapped plots. They provide no information about ownership, crop type or yield. [Fiji’s Ba River valley](https://science.nasa.gov/earth/earth-observatory/mangroves-and-coral-reefs-viti-levu-fiji-42060/) and [Jamaica’s contrast between open country and forest](https://science.nasa.gov/earth/earth-observatory/jamaica-150517/) informed the drawing.
+
+At district scale, Places shows a compact drawing of each town from the same street design as the close view. Roof centres and streets use a 6 m grid. The drawing stays visible until detailed outlines arrive. Use the close view for a specific building or entrance. Analysis layers and the register retain their own geography.
+
 ## From a country to a doorstep
 
 | Start here | What to try |
@@ -109,7 +118,7 @@ Use **Explore** and select a settlement. **Zoom to streets** opens the local str
 
 The build joins the [national settlement patterns](../../data/growth/national/settlements.csv) by place ID. The 412 settlements outside the three earlier guides use the same local drawing rules, with colours, street edges and planting drawn from eleven settings. Each of the 415 address tiles retains its original coordinates and travel bands alongside the [street design](streets.md#from-a-city-centre-to-open-country). Trees and yards are generated from the local plan. The four guides add landmarks, vehicles and people for illustration. The [quay and market](quays.md) and [farm landscapes](fields.md) have separate design notes. These layers do not change the service directory, farm studies or travel models.
 
-The verandas and shopfronts draw on [Singapore’s shophouses](https://www.ura.gov.sg/conservation/conservation-resources/understanding-the-shophouse/) and [houses on Réunion](https://www.reunion.fr/decouvrez/le-patrimoine-reunionnais/la-reunion-rurale-urbaine-et-son-architecture/). The street planting draws on [UN-Habitat’s guidance on shade](https://unhabitat.org/sites/default/files/2020/06/streets-for-walking-and-cycling.pdf#page=18). These references inform details across different places in the fictional country.
+The verandas and shopfronts draw on [Singapore’s shophouses](https://www.ura.gov.sg/conservation/conservation-resources/understanding-the-shophouse/) and [houses on Réunion](https://www.reunion.fr/decouvrez/le-patrimoine-reunionnais/la-reunion-rurale-urbaine-et-son-architecture/). The street planting draws on [UN-Habitat’s guidance on shade](https://unhabitat.org/sites/default/files/2020/06/streets-for-walking-and-cycling.pdf#page=18).
 
 ## Two kinds of distance
 
@@ -117,7 +126,7 @@ Start on [Pyr Island](../../index.html#pyr/1). Select one of the eight settlemen
 
 In [Fenyr](../../index.html#fenyr/1), follow the 240 m school trail and compare it with the 13.1 km walk to the assumed B04 stop. Drag the profile to trace either route. The short trail uses the 2 m terrain grid. Both long walks use the 100 m grid. The bus example covers walking time only. Neither the route nor the elevation profile establishes step-free access. School-age residents and potential pupils are separate estimates. Neither measures attendance.
 
-The guides share the Atlas geography and service records. The nursing station in Fenyr has a point but no registered entrance. Trees, gardens and the ferry illustration are scenery. The story choices draw on [WHO’s account of island outreach in Fiji](https://www.who.int/westernpacific/newsroom/feature-stories/item/going-the-extra-mile-to-deliver-vaccines-in-fiji) and [UNICEF’s account of mountain schools in Timor-Leste](https://www.unicef.org/timorleste/stories/shifting-education-paradigms-mountains). All Solmara places and journeys are fictional.
+The guides share the Atlas geography and service records. The nursing station in Fenyr has a point but no registered entrance. Trees, gardens and the ferry illustration are scenery. The story choices draw on [WHO’s account of island outreach in Fiji](https://www.who.int/westernpacific/newsroom/feature-stories/item/going-the-extra-mile-to-deliver-vaccines-in-fiji) and [UNICEF’s account of mountain schools in Timor-Leste](https://www.unicef.org/timorleste/stories/shifting-education-paradigms-mountains).
 
 ## Inside Navaro
 

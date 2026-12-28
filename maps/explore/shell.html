@@ -103,6 +103,8 @@
           aria-label="Compare register on left with proposal on right"
         />
       </div>
+      <button id="retryStreet" type="button" hidden>Retry street details</button>
+      <div id="streetLoading" role="status" hidden>Loading streets…</div>
       <button id="returnToDoor" data-icon="fit" hidden>Back to entrance</button>
       <section id="panel" aria-label="Map details"></section>
       <button id="reopen" data-icon="panel" hidden>Show details</button>
@@ -267,7 +269,10 @@
         // Classic script files also load from a folder opened directly from disk.
         // Only the overview is needed until a search or a street view requests more.
         // Only the overview differs. Never accept a cached offline story bundle on the public map.
-        const tileVersion = (id) => (mapOnly && id === "overview" ? "public-" + tileEdition : tileEdition);
+        const climatePayload = CLIMATE_PAYLOAD;
+        const tileVersion = (id) => id.startsWith("climate-") ? "climate-v1"
+          : id.startsWith("street-") ? "street-v1-" + tileEdition
+          : mapOnly && id === "overview" ? "public-v2-" + tileEdition : tileEdition;
         const waiting = new Map();
         window.solmaraTile = (id, value, edition) => {
           const request = waiting.get(id);
@@ -277,11 +282,14 @@
           else request.resolve(value);
         };
         function readTile(id) {
-          if (!isSettlementKey(id) && id !== "overview" && id !== "addresses")
+          const climate = /^climate-(history|projection|coast|storm)$/.test(id);
+          const street = mapOnly && /^street-(ST-\d{4}|LC-\d{6}-\d{2})-(base|\d+)$/.test(id);
+          if (!climate && !street && !isSettlementKey(id) && id !== "overview" && id !== "addresses")
             throw Error("Invalid settlement identifier");
           if (waiting.has(id)) return waiting.get(id).promise;
           const script = document.createElement("script");
-          script.src = "maps/tiles/" + id + ".js?v=" + tileVersion(id);
+          const file = climate ? "climate/" + id.slice(8) : street ? "street/" + id.slice(7) : "tiles/" + id;
+          script.src = "maps/" + file + ".js?v=" + tileVersion(id);
           const request = {};
           request.promise = new Promise((resolve, reject) => {
             request.resolve = resolve;

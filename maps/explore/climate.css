@@ -1,0 +1,205 @@
+.climatePanel {
+  font-variant-numeric: tabular-nums;
+}
+.climateControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 7px;
+  margin-bottom: 13px;
+}
+.climateControls select {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #c8d8d6;
+  border-radius: 8px;
+  background-color: #f6faf8;
+  color: #1e4b50;
+  padding: 7px 4px;
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 38px;
+}
+.climateControls select:nth-child(odd):last-child {
+  grid-column: 1/-1;
+}
+.climateYear {
+  display: flex;
+  grid-column: 1/-1;
+  gap: 10px;
+  align-items: center;
+  color: var(--cool);
+  font-size: 13px;
+}
+.climateYear input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--green);
+}
+.climatePanel .legendTitle .climateDate {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+}
+.climatePanel p {
+  color: #445f66;
+  font-size: 13px;
+  line-height: 1.42;
+  margin: 8px 0 12px;
+}
+.climatePanel .legendTitle span {
+  flex-shrink: 0;
+}
+.climateReadout {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.climateMetric {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 4px 0 0;
+  color: var(--green);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.climateMetric strong {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+}
+.climateMetric div {
+  font-size: 14px;
+  margin-left: auto;
+  text-align: right;
+}
+.climateReadout small {
+  display: block;
+  font-size: 12px;
+  color: #49626a;
+  font-weight: 450;
+}
+#climateLegend {
+  font-size: 13px;
+  margin: 13px 0 10px;
+}
+.climateRamp {
+  position: relative;
+  display: flex;
+  padding-top: 5px;
+  padding-bottom: 18px;
+}
+.climateRamp i {
+  flex: 1;
+  height: 11px;
+}
+.climateRamp i:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.climateRamp i:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+.climateRamp span {
+  position: absolute;
+  top: 17px;
+  font-size: 11.5px;
+  transform: translateX(-50%);
+}
+.climateCell,
+.climatePause {
+  display: inline-block;
+  background: #c52c53;
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.climatePause {
+  background: #9d2041;
+  color: #fff;
+  line-height: 12px;
+  text-align: center;
+  border-radius: 50%;
+}
+.climateOpen {
+  color: #1a5867;
+}
+.climateBars {
+  display: flex;
+  gap: 1px;
+  align-items: stretch;
+}
+.climateBars button {
+  flex: 1;
+  flex-direction: column;
+  border-radius: 4px;
+  gap: 3px;
+  padding: 7px 0 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.climateBars button[aria-pressed="true"] {
+  background: var(--pale);
+  color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.climateBars span {
+  position: relative;
+  height: 58px;
+  width: 68%;
+}
+.climateBars i,
+.climateBars b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.climateBars i {
+  background: #237da0;
+  border-radius: 3px 3px 0 0;
+}
+.climateBars.temperature i {
+  background: #cd7347;
+}
+.climateBars b {
+  height: 2px;
+  background: #163744;
+  box-shadow: 0 0 0 1px #ffffffbb;
+}
+.climatePanel .areaRow {
+  min-height: 42px;
+}
+@media (max-width: 740px), (max-height: 740px) {
+  /* The country frame uses the sheet height before the data arrives. */
+  .climatePanel {
+    min-height: 51vh;
+  }
+  .climateControls {
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .climateControls select {
+    min-height: 35px;
+    padding: 6px 3px;
+  }
+  .climateReadout {
+    padding-top: 6px;
+  }
+  .climateMetric strong {
+    font-size: 23px;
+  }
+  #climateLegend {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 365px) {
+  .climateControls select {
+    font-size: 12px;
+  }
+  .climateReadout small {
+    font-size: 11.5px;
+  }
+}

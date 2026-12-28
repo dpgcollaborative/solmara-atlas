@@ -4,7 +4,7 @@
 
 ## Public website
 
-[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement tiles as the offline Atlas. It includes the three base maps, eight layers, address search and seven local guides. Case histories, workshop pages, downloads and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
+[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement data as the offline Atlas. It includes the three base maps, nine layers, address search and seven local guides. Case histories, workshop pages, downloads and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
 
 [GitHub Pages](../../.github/workflows/maps.yml) publishes only the generated map folder on pushes to `main`. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
 
@@ -13,7 +13,17 @@ node --test maps/explore/public.test.mjs
 node maps/explore/public.mjs ../solmara-public
 ```
 
-Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. The public build reads the committed files in `maps/tiles/` and needs no research archive.
+Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. The public build reads the committed files in `maps/tiles/` and `maps/climate/` and needs no research archive.
+
+The public map first shows a town plan. At street scale it loads the road network and visible 600 m squares for large towns. Small settlements still use one file each. The full register remains available for doorway and layout comparisons. Fields and forests reuse raster tiles drawn in the browser as you pan. Run `node tests/maps_optional.mjs ../solmara-public/index.html` to exercise delayed street loads, recovery and climate controls.
+
+## Climate & environment
+
+Open [January 1981](../../index.html#explore/1?layer=climate&year=1981&month=1). Choose rainfall or temperature, move the year slider through 2024 and select a month or the whole year. Compare with the 1991–2020 normals. The C3 history provides modelled estimates at settlement centres. Region colours average the centres in each area. National figures use a land average.
+
+For future conditions, compare four pathways for 2040–2059 and 2080–2099 against 1995–2014. The coastal exposure and storm tests are separate scenarios without calendar dates. Do not interpret the results as observed losses.
+
+The viewer requests each dataset when selected. History and normals share one download. To verify the four files against a restored research package with GDAL on the path, run `uv run --no-project python scripts/maps_climate.py --check`. Omit `--check` to regenerate them.
 
 ## Present offline
 

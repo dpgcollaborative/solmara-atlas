@@ -6,7 +6,7 @@ function localSetting() {
   if (!guide && (state.mode !== "explore" || state.layer !== "places")) return;
   const tiles = [];
   for (const p of atlas.places) {
-    if (!p.street || !localCache.has(p.id) || (guide && p.id !== guide)) continue;
+    if (!p.street || !frameStreets.has(p.id) || (guide && p.id !== guide)) continue;
     const [x, y] = p.xy,
       r = p.street.radius;
     if (visible([x - r, y - r, x + r, y + r])) tiles.push(p);
@@ -74,7 +74,7 @@ function groundWash(tiles) {
   }
   ctx.restore();
   for (const p of tiles) {
-    const d = localCache.get(p.id);
+    const d = frameStreets.get(p.id);
     if (d.fabric.relief) drawHillside(d);
   }
 }
@@ -263,12 +263,13 @@ function localCanopy(d, geo) {
         const [a, c, radius, kind] = d.fabric.trees[index];
         if (a < l - 9 || a > r + 9 || c < b - 9 || c > t + 9) continue;
         const [x, y] = pixel([a, c]);
+        const source = d.treeIds?.[index] ?? index;
         const size = Math.max(0.7, radius * scale);
         if (size < 2.32) {
-          circle(x, y, size, kind === "pine" ? "#367955" : index % 2 ? "#789c4a" : "#568550");
+          circle(x, y, size, kind === "pine" ? "#367955" : source % 2 ? "#789c4a" : "#568550");
           continue;
         }
-        ctx.drawImage(makeCrown(kind, index % 8), x - 1.2 * size, y - 1.2 * size, size * 3.2, size * 3.2);
+        ctx.drawImage(makeCrown(kind, source % 8), x - 1.2 * size, y - 1.2 * size, size * 3.2, size * 3.2);
       }
     }
 }

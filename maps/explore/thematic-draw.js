@@ -78,7 +78,11 @@ let currentLevel = "district",
   highlight = "",
   clusters = [];
 const broad = () => currentLevel === "district" || currentLevel === "commune";
-const regionalFill = () => broad() && (theme === "access" || theme === "older");
+const regionalFill = () =>
+  broad() &&
+  (theme === "access" ||
+    theme === "older" ||
+    (theme === "climate" && !(state.climate === "storm" && state.metric === "crossings")));
 const rateOf = (p) => (state.layer === "access" ? p[accessKey()] : p.older) / p.residents;
 const percent = (n) => (100 * n).toFixed(1) + "%";
 const gainFor = (level) => (level === "district" ? (small ? 0.7 : 1) : level === "commune" ? 1.2 : 1.75);
@@ -134,6 +138,7 @@ function areaPaint() {
     return;
   }
   if (theme === "base") return;
+  if (theme === "climate") return climatePaint();
   ctx.save();
   if (!regionalFill()) {
     // Tone down base colours where they compete with a quantitative layer.
@@ -207,6 +212,7 @@ function areaName(p) {
   return p.level ? p.name + " " + p.level : p.name;
 }
 function layerLabels() {
+  if (theme === "climate") return climateLabels();
   if (theme === "directory") return serviceGroups();
   if (theme === "times") return stopLabels();
   if (currentLevel === "street") return;
@@ -392,7 +398,7 @@ function serviceGroups() {
   }
 }
 function areaHit(point) {
-  if (theme === "base" || theme === "times" || (!broad() && theme !== "older")) return;
+  if (theme === "base" || theme === "times" || (!broad() && theme !== "older" && theme !== "climate")) return;
   const x = (point.x - offsetX) / scale,
     y = (point.y - offsetY) / scale;
   const contains = (p) => ctx.isPointInPath(p, x, y, "evenodd");
@@ -442,7 +448,8 @@ function pointerDetail(item, point) {
     line = p.sites.map((id) => sites.get(id).name).join(" · ");
   } else if (p.residents) {
     title = areaName(p);
-    if (theme === "directory") {
+    if (theme === "climate") line = climateTip(p);
+    else if (theme === "directory") {
       const n = registrations(state.layer, p.level || "settlement").get(p.id)?.length || 0;
       line = count(n) + " " + keyName(state.layer).toLowerCase() + " " + (n === 1 ? "entry" : "entries");
     } else {

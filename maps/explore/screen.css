@@ -629,6 +629,40 @@ summary {
 .result[aria-selected="true"] {
   background: var(--pale);
 }
+#streetLoading,
+#retryStreet {
+  position: absolute;
+  z-index: 2;
+  right: 84px;
+  top: 16px;
+  font-size: 13px;
+  padding: 7px 12px;
+  color: #15574e;
+  background: #fffffff2;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: streetLoading 0.2s 0.6s both;
+}
+#retryStreet {
+  pointer-events: auto;
+  color: #983d13;
+  animation: none;
+}
+@keyframes streetLoading {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 740px) {
+  #streetLoading,
+  #retryStreet {
+    top: 65px;
+    right: 62px;
+  }
+}
 .choice {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -642,6 +676,9 @@ summary {
   justify-content: flex-start;
   font-size: 12px;
   font-weight: 580;
+}
+.choice button[data-layer="climate"] {
+  grid-column: 1 / -1;
 }
 .choice button svg {
   width: 16px;

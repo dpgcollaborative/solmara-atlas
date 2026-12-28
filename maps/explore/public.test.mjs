@@ -1,8 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { assemble } from "./build.mjs";
+
+test("the public builder loads without the offline research modules even in a full checkout", () => {
+  execFileSync(
+    process.execPath,
+    [
+      "--permission",
+      "--allow-fs-read=./maps",
+      "--input-type=module",
+      "-e",
+      'import "./maps/explore/public.mjs"',
+    ],
+    { cwd: new URL("../../", import.meta.url), stdio: "pipe" }
+  );
+});
 
 test("the public map has no workshop, personal story, scenario or legacy page entry", () => {
   const page = assemble('await readTile("overview")', "public", "web");

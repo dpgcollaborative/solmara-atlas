@@ -10,7 +10,6 @@ import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
 import { partitionBlocks } from "./regions.mjs";
 import { readItineraries, bedAnchor } from "./itinerary.mjs";
-import { publicStreets, centralBlock, settlementTiles } from "./settlement-data.mjs";
 import { readLocal } from "./local.mjs";
 import { readCapital, readRegistration } from "./capital-data.mjs";
 import { mobilityDigest } from "./capital-walk.mjs";
@@ -23,6 +22,8 @@ const pack = (data) => gzipSync(Buffer.isBuffer(data) ? data : JSON.stringify(da
 
 export async function collect() {
   const versions = checkInputs();
+  // Settlement geometry also uses the offline journey engine through the village terrain helpers.
+  const { publicStreets, centralBlock, settlementTiles } = await import("./settlement-data.mjs");
   const { readHalvi } = await import("./halvi.mjs");
   const { readVillages, villageTile } = await import("./village-data.mjs");
   const overview = readOverview();

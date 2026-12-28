@@ -136,7 +136,7 @@ function pyrStop(v, place) {
     case 1: {
       const deck = Math.hypot(jetty.tip[0] - jetty.xy[0], jetty.tip[1] - jetty.xy[1]);
       if (state.view === "landing") {
-        const sailing = H[state.weather].out[2];
+        const sailing = jetty.ferry ?? H[state.weather].out[2];
         return (
           "<p>The path ends at " +
           esc(jetty.name) +
@@ -147,12 +147,9 @@ function pyrStop(v, place) {
             [distanceLabel(deck), "jetty"],
             [distanceLabel(sailing.metres), "by sea"],
           ]) +
-          weatherSwitch() +
-          "<h3>Halvi’s outbound sailing</h3>" +
-          fact("Check-in closes", esc(sailing.cutoff)) +
-          fact("Departure from Pyr", esc(sailing.depart)) +
-          fact("Arrival at Carrowen", esc(sailing.land)) +
-          '<p class="cityFine">The timetable is an assumption in Halvi’s journey. The jetty follows the chart. The boat and dock details are illustrative.</p>' +
+          (jetty.ferry
+            ? '<p class="cityFine">Boat and dock details are illustrative. Sailing times are not shown.</p>'
+            : sailingTimes(sailing)) +
           row("walk", "Show the whole walk", "From Pyr Village to the landing", 'id="landing"')
         );
       }
@@ -165,7 +162,7 @@ function pyrStop(v, place) {
           esc(jetty.name) + " · " + distanceLabel(deck) + " deck",
           'id="landing"'
         ) +
-        '<p class="cityFine">This part of Halvi’s journey starts in the village centre. The walk from home, wait and crossing are separate.</p>'
+        '<p class="cityFine">The walk starts in the village centre. Waiting and crossing times are separate.</p>'
       );
     }
     case 2:
@@ -199,7 +196,7 @@ function pyrStop(v, place) {
         fact("Village to mainland office", durationLabel(v.mainland[state.weather])) +
         '<p class="cityFine">This one-way estimate includes a ' +
         v.mainland[state.weather + "Wait"] +
-        " minute ferry wait. The regional model uses average waits. Halvi’s story uses a timetable.</p>" +
+        " minute ferry wait. The regional model uses average waits.</p>" +
         row(
           "pin",
           esc(v.mainland.name),
@@ -213,11 +210,7 @@ function pyrStop(v, place) {
         esc(nursing.label) +
         ", nurses give vaccinations, see expectant parents and stabilise patients. Solar panels charge the batteries. The station stays in touch by radio.</p>" +
         villageDoor(nursing, "heart", nursing.label) +
-        note(
-          "A different trip for cash",
-          "Halvi needs the bank in Carrowen Harbour. The walk to the jetty is only the first part of the trip."
-        ) +
-        row("ferry", "Travel with Halvi", "Follow the ferry to the bank and back", 'data-mode="halvi"') +
+        (mapOnly ? "" : islandJourney()) +
         row("walk", "Explore Fenyr", "Compare island access with a mountain village", 'data-mode="fenyr"')
       );
   }

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readCapital } from "./capital-data.mjs";
-import { labelExtent, facingWalls, cityChapter, shelterPhase, routePoint } from "./capital.mjs";
+import { labelExtent, facingWalls, cityChapter } from "./capital.mjs";
+import { shelterPhase, routePoint } from "./capital-exercises.mjs";
 import { linkFor, storyState } from "./core.mjs";
 import { demoLinks } from "./entry.mjs";
 

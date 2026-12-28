@@ -4,7 +4,7 @@ The geography adapts the islands Weytes, Nor and Pyr from the Azgaar Fantasy Map
 
 The Solmara atlas snapshot and viewer are distributed under the source project's [Apache 2.0 licence](LICENSE). The viewer bundles [Leaflet 1.9.4](https://leafletjs.com/) under the [BSD 2-Clause licence](licenses/Leaflet-BSD-2-Clause.txt). It uses local vector data, with no remote base tiles.
 
-Cite *Solmara Atlas, DPG Collaborative, version 2026.5, synthetic baseline of 1 January 2026* alongside the link to the snapshot commit you used. The atlas is an independently distributed snapshot of the Solmara geography. It contains public scenario data and map display assets.
+For current Maps, cite *Solmara Atlas, DPG Collaborative, geography 2026.8-G2 and population and services 2026.8-P2, synthetic baseline of 1 January 2026*. Use version 2026.5 for the historical service map. Include the link to the snapshot commit you used. The atlas is an independently distributed snapshot of the Solmara geography. It contains public scenario data and map display assets.
 
 The [physical model](miniature/README.md) uses the 2026.4 shoreline, two lakes, three summit heights, historical elevation samples and settlement anchors. The source checkout retains those inputs in `data/source`. The current products in `data/geography` include the routed drainage, [reconciled river names](RIVERS.md), roads, walking paths, crossings and illustrative outdoor mobile service. The [3D viewer](miniature/index.html) bundles [Three.js](miniature/vendor/three/LICENSE) under MIT. The geography guide records which island comparisons informed the design and which features are assumptions.
 

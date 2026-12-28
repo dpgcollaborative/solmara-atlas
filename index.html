@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Solmara Maps</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23087768' d='M2 32V10l12-6v23z'/%3E%3Cpath fill='%23409786' d='M14 4l13 6v23l-13-6z'/%3E%3Cpath fill='%23105b56' d='M27 33V10l12-6v23z'/%3E%3Cpath fill='%23194453' d='M2 33l12-7 13 6 12-6v4l-12 6-13-6-12 7z'/%3E%3Cpath fill='white' d='M2 25l12-12 13 11 12-9v5l-12 9-13-11L2 30z'/%3E%3Ccircle cx='23' cy='14' r='4' fill='%23ffcd69'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Explore Solmara, a fictional country with 415 settlements. Compare terrain, street maps, population and access to services."
+    />
     <style>
       /* required styles */
 
@@ -3172,7 +3180,7 @@ body[data-city="true"] #next {
           <circle cx="23" cy="14" r="4" fill="#ffcd69" /></svg
         ><span>Solmara <b>Maps</b></span>
       </div>
-      <nav aria-label="Map and stories">
+      <nav aria-label="Map navigation">
         <button data-mode="explore" data-icon="compass">Explore</button>
         <button data-mode="halvi" data-icon="ferry">Halvi<span>’s journey</span></button>
         <button data-mode="nela" data-icon="heart">Nela<span>’s registration</span></button>
@@ -3185,7 +3193,7 @@ body[data-city="true"] #next {
             type="search"
             autocomplete="off"
             placeholder="Search Solmara"
-            aria-label="Search places, stories, services and addresses"
+            aria-label="Search places, services and addresses"
             aria-controls="results"
           />
           <kbd>/</kbd>
@@ -3238,8 +3246,8 @@ body[data-city="true"] #next {
         />
       </div>
       <button id="returnToDoor" data-icon="fit" hidden>Back to entrance</button>
-      <section id="panel" aria-label="Story or place"></section>
-      <button id="reopen" data-icon="panel" hidden>Show story</button>
+      <section id="panel" aria-label="Map details"></section>
+      <button id="reopen" data-icon="panel" hidden>Show details</button>
       <aside class="tools" aria-label="Map controls">
         <button id="frame" data-icon="fit" title="Fit current view" aria-label="Fit current view"></button>
         <button id="country" data-icon="globe" title="Whole country" aria-label="Whole country"></button>
@@ -3315,9 +3323,9 @@ body[data-city="true"] #next {
         The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
         Register view keeps A4 positions and H3 building details. The street proposal moves and rotates
         buildings, adds short streets and footways, and keeps service entrances fixed. Select a building to
-        compare positions. Wall heights, windows, trees and the skyline are illustrations. The dry walk uses
-        M2 baseline paths from the Tellen home to the bank. It models one possible journey. The dated H3
-        shelter exercise keeps its temporary units separate from registered homes.
+        compare positions. Wall heights, windows, trees and the skyline are illustrations.
+        The dry walk uses M2 baseline paths from the Tellen home to the bank. It models one possible journey.
+        The dated H3 shelter exercise keeps its temporary units separate from registered homes.
       </p>
       <h3>Halvi · Journey costs K1</h3>
       <p>
@@ -3804,8 +3812,15 @@ function workshopLink(scope, story) {
 }
 
         const scope = "site";
+        const mapOnly = scope === "public";
         const tileEdition = "7ce7de8116a2b5bf";
         function leaveForStories() {
+          if (mapOnly) {
+            // Preserve the published Marindi bookmark without leaving the map.
+            if (location.hash === "#map" && new URLSearchParams(location.search).get("view") === "marindi")
+              history.replaceState(null, "", location.pathname + "#explore/1?view=streets&pick=ST-0516");
+            return false;
+          }
           const destination = scope !== "portable" && legacyTarget(location.href);
           if (destination) location.replace(destination);
           return Boolean(destination);
@@ -3814,12 +3829,14 @@ function workshopLink(scope, story) {
 
         // Classic script files also load from a folder opened directly from disk.
         // Only the overview is needed until a search or a street view requests more.
+        // Only the overview differs. Never accept a cached offline story bundle on the public map.
+        const tileVersion = (id) => (mapOnly && id === "overview" ? "public-" + tileEdition : tileEdition);
         const waiting = new Map();
         window.solmaraTile = (id, value, edition) => {
           const request = waiting.get(id);
           if (!request) return;
-          if (edition !== tileEdition)
-            request.reject(new Error("Mixed map editions. Reopen the complete demo folder."));
+          if (edition !== tileVersion(id))
+            request.reject(new Error("Mixed map editions. Reload the map to get the current edition."));
           else request.resolve(value);
         };
         function readTile(id) {
@@ -3827,13 +3844,13 @@ function workshopLink(scope, story) {
             throw Error("Invalid settlement identifier");
           if (waiting.has(id)) return waiting.get(id).promise;
           const script = document.createElement("script");
-          script.src = "maps/tiles/" + id + ".js?v=" + tileEdition;
+          script.src = "maps/tiles/" + id + ".js?v=" + tileVersion(id);
           const request = {};
           request.promise = new Promise((resolve, reject) => {
             request.resolve = resolve;
             request.reject = reject;
             script.onerror = script.onload = () =>
-              reject(new Error("Cannot read " + id + ". Extract the whole demo folder and try again."));
+              reject(new Error("Cannot read " + id + ". Reload the map and try again."));
           }).finally(() => {
             waiting.delete(id);
             script.remove();
@@ -4031,8 +4048,8 @@ function serviceLabel(site) {
 const cityChapter = [
   { title: "Navaro", stops: [], next: "Visit the port" },
   { title: "Port centre", stops: ["myrtle", "office", "station", "bank"], next: "Civic quarter" },
-  { title: "Civic quarter", stops: ["registry", "identity", "welfare"], next: "Walk to work" },
-  { title: "Delmira’s walk", stops: ["home", "bank"], next: "Hospital" },
+  { title: "Civic quarter", stops: ["registry", "identity", "welfare"], next: "Market footway" },
+  { title: "Market footway", stops: ["home"], next: "Hospital" },
   { title: "North west", stops: ["hospital", "university"], next: "North east" },
   { title: "Old Falcon Avenue", stops: ["falcon"], next: "South west" },
   { title: "South west", stops: ["coast", "moor"], next: "West hills" },
@@ -4045,36 +4062,6 @@ const neighbourhoods = [
   ["South west", 6, "#9c4865"],
   ["Western extension", 7, "#7d641e"],
 ];
-
-function shelterPhase(shelter, phase) {
-  // A pad can change use. In April, the emergency kit is replaced by a
-  // transitional shelter in place, or removed, following the H3 exercise.
-  const items = shelter.pads
-    .map(([first, next, ring]) => [
-      phase === "initial" ? first : phase === "recovery" ? next : "removed",
-      ring,
-    ])
-    .filter(([kind]) => kind !== "removed");
-  return {
-    date: shelter.phases[phase],
-    items,
-    shelters: items.filter(([kind]) => kind !== "wash" && kind !== "water").length,
-  };
-}
-
-// Fractions are distance along the plan, not elapsed minutes or observations.
-function routePoint(xy, fraction) {
-  if (fraction <= 0) return xy[0];
-  if (fraction >= 1) return xy.at(-1);
-  const sizes = xy.map(([x, y], i) => (i ? Math.hypot(x - xy[i - 1][0], y - xy[i - 1][1]) : 0));
-  let remaining = sizes.reduce((n, length) => n + length, 0) * fraction;
-  for (let i = 1; i < xy.length; i++) {
-    const len = sizes[i];
-    if (len && remaining <= len) return xy[i - 1].map((p, j) => p + ((xy[i][j] - p) * remaining) / len);
-    remaining -= len;
-  }
-  return xy.at(-1);
-}
 
 // A4 includes concave buildings and both winding directions. Orient each
 // exposed edge consistently in screen coordinates before painting facades.
@@ -4832,7 +4819,13 @@ function accessKey() {
   return state.weather === "dry" ? "dry" : state.delay ? "delay" : "rain";
 }
 
-let state = storyState(location.hash),
+function locationState() {
+  const view = storyState(location.hash);
+  if (mapOnly && view.mode !== "explore" && view.mode !== "navaro" && !villageMode(view.mode))
+    return storyState("");
+  return view;
+}
+let state = locationState(),
   selected = null,
   collapsed = false;
 const canvas = $("#surface"),
@@ -4864,7 +4857,7 @@ for (const group of chartGroups)
     f.far = path(outline(f.xy, 18));
     f.near = path(f.xy);
   }
-for (const weather of [H.dry, H.rain])
+for (const weather of H ? [H.dry, H.rain] : [])
   for (const leg of [...weather.out, ...weather.home]) leg.route = path(leg.xy);
 
 // One small texture for each style, hillshaded from the projected ground samples.
@@ -5472,94 +5465,6 @@ function pin(point, title, sub, iconName, color, kind, value, prefer = 1, force 
         'px"></button>'
     );
   ctx.restore();
-}
-function journey() {
-  const a = H.anchors,
-    t = H[state.weather],
-    returning = state.step === 4;
-  const legs = returning ? t.home : t.out;
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  for (const outer of [true, false])
-    for (const leg of legs) {
-      const boat = leg.kind === "ferry";
-      ink(
-        leg.route,
-        outer ? "#ffffffed" : boat ? "#146bb4" : "#c87423",
-        outer ? 8 : 4.9,
-        boat && !outer ? [10, 8] : []
-      );
-    }
-  ctx.restore();
-  const big = scale > 0.06,
-    street = scale > 0.4;
-  const day = returning && t.nights ? "Wed " : "Tue ";
-  if (big || state.step === 2) {
-    for (const leg of legs.slice(1)) circle(...pixel(leg.xy[0]), 4, "#fff", "#bb6a22", 2);
-    pin(
-      a.jetty,
-      "Pyr jetty",
-      day + (returning ? legs[2].land + " arrival" : legs[2].depart + " · FR-02"),
-      "ferry",
-      "#116da9",
-      "step",
-      2,
-      1
-    );
-  }
-  if (street || state.step === 3)
-    pin(
-      a.port,
-      "Carrowen pier",
-      returning ? day + legs[2].cutoff + " check-in" : t.cutoff + " check-in",
-      "ferry",
-      "#116da9",
-      "step",
-      3,
-      1
-    );
-  pin(
-    a.home,
-    big ? "Halvi’s home" : "Pyr Village",
-    returning ? (t.nights ? "Wed " : "Tue ") + t.returnAt : "Home · " + t.out[0].start,
-    "home",
-    "#087162",
-    "step",
-    1,
-    -1
-  );
-  pin(
-    a.bank,
-    big ? "National Bank" : "Carrowen Harbour",
-    returning ? day + legs[0].start + " return" : big ? t.arrival + " arrival" : "Bank · " + t.arrival,
-    "bank",
-    "#12445d",
-    "step",
-    3,
-    -1
-  );
-  const route = legs[2];
-  let total = 0;
-  for (let i = 1; i < route.xy.length; i++) {
-    const [x, y] = route.xy[i - 1],
-      [u, v] = route.xy[i],
-      length = Math.hypot(x - u, y - v);
-    if (total + length >= route.metres / 2) {
-      const f = (route.metres / 2 - total) / length;
-      pin(
-        [x + f * (u - x), y + f * (v - y)],
-        small ? "FR-02" : "Ferry FR-02",
-        (route.metres / 1000).toFixed(1) + " km",
-        "ferry",
-        "#176caf",
-        "step",
-        2,
-        1
-      );
-      break;
-    }
-    total += length;
-  }
 }
 function storyPins() {
   const view = buildingVisit || selected;
@@ -6740,8 +6645,8 @@ function cityOverview() {
       })
       .join("") +
     '<p class="cityFine">Each colour groups buildings by their registered neighbourhood. The proposal keeps the same groups when a building moves.</p>' +
-    "<h3>Try a city story</h3>" +
-    row("walk", "Delmira’s walk to work", "Follow a route from home to the bank", 'data-city="3"') +
+    "<h3>Explore the city</h3>" +
+    (mapOnly ? cityLink("home", "Market footway · North west") : walkLink()) +
     row("file", "Three public counters", "Find the right door in the civic quarter", 'data-city="2"') +
     row("pin", "One name, two doors", "Resolve a street name in the western hills", 'data-city="7"')
   );
@@ -6851,27 +6756,13 @@ function cityTour() {
         ) +
         '<p class="cityFine">This count covers children who live in the commune. They may have been registered at any office.</p>'
       );
-    case 3: {
-      const t = capital.walk,
-        secs = Math.round(t.seconds);
+    case 3:
+      if (!mapOnly) return cityWalkPanel();
       return (
-        "<h1>Delmira’s walk</h1><p>Delmira Tellen lives in North west and works at the bank in Port centre. Follow one possible walk between her two doors.</p>" +
-        cityFacts([
-          [(t.metres / 1000).toFixed(2) + " km", "on foot"],
-          [Math.floor(secs / 60) + " min " + (secs % 60) + " s", "dry weather"],
-        ]) +
-        '<div class="walkControl"><button id="walkPlay" aria-label="Play route">' +
-        icon("play") +
-        '<span>Play</span></button><input id="walkScrub" type="range" min="0" max="100" step="1" value="' +
-        Math.round(100 * walkProgress) +
-        '" aria-label="Distance along the walk"><output id="walkDistance" for="walkScrub">' +
-        km(walkProgress * t.metres) +
-        "</output></div>" +
-        cityLink("home", "Start in North west") +
-        cityLink("bank", "Finish in Port centre") +
-        '<p class="cityFine">M2 models this walk along paths, streets and a bridge. The time is an estimate, and playback follows distance. We have no record of her actual trip.</p>'
+        "<h1>Market footway</h1><p>Explore the paths between the buildings in the north west of Navaro. Select a roof to inspect its entrance.</p>" +
+        cityBlockToggle() +
+        cityLink("home", "North west · Registered entrance")
       );
-    }
     case 4:
       return (
         "<h1>North west</h1><p>The largest neighbourhood has " +
@@ -6890,41 +6781,15 @@ function cityTour() {
         ) +
         '<p class="cityFine">The nearest stop may serve a different hospital. Two city hospitals use a single proxy for the last part of the trip.</p>'
       );
-    case 5: {
-      const f = shelterPhase(capital.shelter, state.phase);
+    case 5:
+      if (!mapOnly) return shelterPanel(ne);
       return (
         "<h1>Old Falcon Avenue</h1><p>North east is home to " +
         count(ne.people) +
-        " people. In this housing exercise, a temporary site opens beside the permanent homes.</p>" +
-        '<div class="cityPhases">' +
-        tabs("phase", [
-          ["baseline", "Jan"],
-          ["initial", "Feb"],
-          ["recovery", "Apr"],
-          ["closed", "Oct"],
-        ]) +
-        "</div>" +
-        '<div class="shelterKey"><b>' +
-        f.date +
-        "</b><strong>" +
-        f.shelters +
-        " shelters</strong></div>" +
-        (f.shelters
-          ? '<div class="cityLegend"><span><i></i>' +
-            (state.phase === "initial" ? "Tent or tarp" : "Transitional shelter") +
-            "</span><span><i></i>Water</span><span><i></i>Wash</span></div>" +
-            (state.phase === "recovery"
-              ? '<p class="cityFine">Timber frames with sheet-metal roofs replace six emergency shelters. The other pads have been cleared.</p>'
-              : "")
-          : '<p class="cityFine">' +
-            (state.phase === "baseline"
-              ? "The site is open ground before the storm."
-              : "The site has closed. The dashed line marks its former extent.") +
-            "</p>") +
-        cityLink("falcon", "Permanent entrance beside the site") +
-        '<p class="cityFine">Changing the date affects the training site only. Temporary units have no permanent addresses or assigned residents.</p>'
+        " people. Look for number 19 and follow the path between the entrance and the street.</p>" +
+        cityBlockToggle() +
+        cityLink("falcon", "North east · Registered entrance")
       );
-    }
     case 6:
       return (
         "<h1>South west</h1><p>The coast curves around a neighbourhood of " +
@@ -7245,10 +7110,12 @@ function cityFrame() {
     case 2:
       return buffer(points("registry", "identity", "welfare"), small ? 42 : 70, 530);
     case 3:
+      if (mapOnly) return buffer(points("home"), 30, 180);
       return buffer(capital.walk.xy, small ? 57 : 94, 920);
     case 4:
       return buffer(points("hospital", "university"), small ? 118 : 160, 1640);
     case 5:
+      if (mapOnly) return buffer(points("falcon"), 30, 180);
       return buffer(cityPairs(capital.shelter.outline), small ? 9 : 17, small ? 95 : 138);
     case 6:
       return buffer(points("coast", "moor"), small ? 21 : 40, 250);
@@ -7278,73 +7145,6 @@ function cityContext() {
   return (
     state.mode === "navaro" || (state.mode === "explore" && state.layer === "places" && selected === navaro)
   );
-}
-
-function cityRoute() {
-  const walk = capital.walk;
-  const route = path(walk.xy);
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  ink(route, "#13423970", 10);
-  ink(route, "#fffdf5", 8);
-  ink(route, "#056e69", 5);
-  ctx.restore();
-  // Arrows on the route show the direction even before starting playback.
-  const length = walk.metres * scale;
-  const spacing = Math.max(0.028, 79 / length);
-  for (let f = spacing; f < 0.995; f += spacing) {
-    const [x, y] = pixel(routePoint(walk.xy, f));
-    if (!onScreen([x, y])) continue;
-    const [u, v] = pixel(routePoint(walk.xy, Math.min(f + 6 / length, 1)));
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.atan2(v - y, u - x));
-    ctx.beginPath();
-    ctx.moveTo(-2, -3);
-    ctx.lineTo(1, 0);
-    ctx.lineTo(-2, 3);
-    ctx.strokeStyle = "#fffbe4";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.restore();
-  }
-  if (walkProgress > 0 && walkProgress < 1) {
-    const [x, y] = pixel(routePoint(walk.xy, walkProgress));
-    circle(x, y, 14, "#d2672344");
-    circle(x, y, 8, "#cb541a", "#fffefa", 3);
-  }
-}
-
-function cityShelter() {
-  const s = capital.shelter;
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  const edge = path(cityPairs(s.outline));
-  edge.closePath();
-  paint(edge, "#fff8dd8a");
-  ink(edge, "#8a6537", 1.6, [5, 3]);
-  const { items } = shelterPhase(s, state.phase);
-  if (items.length) ink(path(cityPairs(s.path)), "#f7f2de", Math.max(1.3, 1.1 * scale));
-  for (const [kind, flat] of items) {
-    const points = cityPairs(flat);
-    const pad = path(points);
-    pad.closePath();
-    const tone = kind === "water" ? "#1674a9" : kind === "wash" ? "#5963a3" : "#c7662f";
-    paint(pad, kind === "core" ? "#738b8e" : tone);
-    ink(pad, kind === "core" ? tone : "#fffdf4", kind === "core" ? 2.4 : 1.5);
-    ctx.beginPath();
-    if (kind === "core" || kind === "tent" || kind === "tarp") {
-      const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
-      const m = mid(points[0], points[1]),
-        n = mid(points[2], points[3]);
-      paint(
-        path([m, points[1], points[2], n]),
-        kind === "core" ? "#adbebc" : kind === "tent" ? "#f4bd6f" : "#ec8e49"
-      );
-      ink(path([m, n]), "#fce7bf", 1.15);
-    }
-  }
-  ctx.restore();
 }
 
 // Collision boxes, pointer hits and keyboard targets stay on the same centre.
@@ -7493,10 +7293,10 @@ function cityPins() {
     cityLabel(buildingVisit.xy, "Entrance", "", "#9d4418", "door", buildingVisit.door, [0, 1], true);
     return;
   }
-  if (state.step === 3) cityRoute();
+  if (!mapOnly && state.step === 3) cityRoute();
   const a = capital.anchors;
   for (const [i, key] of cityChapter[state.step].stops.entries()) {
-    if (state.step === 5) continue;
+    if (!mapOnly && state.step === 5) continue;
     const d = a[key];
     const direction = {
       office: [-1, 0],
@@ -9011,19 +8811,7 @@ function cityCaption() {
       state.layout === "register" ? "Register" : state.layout === "compare" ? "Street design" : "Proposal";
     return (night && !small ? "Illustrated aerial · " : "Navaro · ") + layer + " · Fictional";
   }
-  if (small)
-    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
-  return (
-    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
-    (state.step === 3
-      ? " · M2 walk"
-      : state.step === 5
-        ? " · H3 shelter exercise"
-        : scale > 0.62 && state.buildings === "raised"
-          ? " · Illustrative heights"
-          : " · A4 / H3") +
-    " · Fictional"
-  );
+  return mapOnly ? "Navaro · Register · Fictional" : scenarioCaption();
 }
 function cacheCity(d) {
   const roads = new Map(),
@@ -9333,7 +9121,7 @@ function cityBlocks(d) {
   if (d.fabric.style) localCanopy(d, geo);
   else if (village) villageCanopy(d);
   else cityCanopy(d);
-  if (active && state.step === 5) cityShelter();
+  if (!mapOnly && active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
     const up = [-0.2 * lift * floors, -lift * floors];
@@ -9924,7 +9712,7 @@ function streetPanel() {
     s.streetCount +
     " street links and " +
     s.passageCount +
-    " footways. Explore, the walk to work and the shelter exercise keep the registered positions.</p>"
+    " footways. Explore uses the registered positions.</p>"
   );
 }
 function visitStreet(key) {
@@ -10535,7 +10323,7 @@ function pyrStop(v, place) {
     case 1: {
       const deck = Math.hypot(jetty.tip[0] - jetty.xy[0], jetty.tip[1] - jetty.xy[1]);
       if (state.view === "landing") {
-        const sailing = H[state.weather].out[2];
+        const sailing = jetty.ferry ?? H[state.weather].out[2];
         return (
           "<p>The path ends at " +
           esc(jetty.name) +
@@ -10546,12 +10334,9 @@ function pyrStop(v, place) {
             [distanceLabel(deck), "jetty"],
             [distanceLabel(sailing.metres), "by sea"],
           ]) +
-          weatherSwitch() +
-          "<h3>Halvi’s outbound sailing</h3>" +
-          fact("Check-in closes", esc(sailing.cutoff)) +
-          fact("Departure from Pyr", esc(sailing.depart)) +
-          fact("Arrival at Carrowen", esc(sailing.land)) +
-          '<p class="cityFine">The timetable is an assumption in Halvi’s journey. The jetty follows the chart. The boat and dock details are illustrative.</p>' +
+          (jetty.ferry
+            ? '<p class="cityFine">Boat and dock details are illustrative. Sailing times are not shown.</p>'
+            : sailingTimes(sailing)) +
           row("walk", "Show the whole walk", "From Pyr Village to the landing", 'id="landing"')
         );
       }
@@ -10564,7 +10349,7 @@ function pyrStop(v, place) {
           esc(jetty.name) + " · " + distanceLabel(deck) + " deck",
           'id="landing"'
         ) +
-        '<p class="cityFine">This part of Halvi’s journey starts in the village centre. The walk from home, wait and crossing are separate.</p>'
+        '<p class="cityFine">The walk starts in the village centre. Waiting and crossing times are separate.</p>'
       );
     }
     case 2:
@@ -10598,7 +10383,7 @@ function pyrStop(v, place) {
         fact("Village to mainland office", durationLabel(v.mainland[state.weather])) +
         '<p class="cityFine">This one-way estimate includes a ' +
         v.mainland[state.weather + "Wait"] +
-        " minute ferry wait. The regional model uses average waits. Halvi’s story uses a timetable.</p>" +
+        " minute ferry wait. The regional model uses average waits.</p>" +
         row(
           "pin",
           esc(v.mainland.name),
@@ -10612,11 +10397,7 @@ function pyrStop(v, place) {
         esc(nursing.label) +
         ", nurses give vaccinations, see expectant parents and stabilise patients. Solar panels charge the batteries. The station stays in touch by radio.</p>" +
         villageDoor(nursing, "heart", nursing.label) +
-        note(
-          "A different trip for cash",
-          "Halvi needs the bank in Carrowen Harbour. The walk to the jetty is only the first part of the trip."
-        ) +
-        row("ferry", "Travel with Halvi", "Follow the ferry to the bank and back", 'data-mode="halvi"') +
+        (mapOnly ? "" : islandJourney()) +
         row("walk", "Explore Fenyr", "Compare island access with a mountain village", 'data-mode="fenyr"')
       );
   }
@@ -11069,13 +10850,7 @@ function townPanel(v, place) {
     .join("");
   const intro = townCover(mode) + "<h1>" + esc(stop.title) + "</h1><p>" + esc(stop.text) + "</p>";
   const more =
-    mode === "marindi" && step === 0 && scope !== "portable"
-      ? '<a class="workshop" href="world/index.html">' +
-        icon("walk") +
-        "<span>Walk through Marindi<small>Open the 3D market district</small></span>" +
-        icon("next") +
-        "</a>"
-      : "";
+    mode === "marindi" && step === 0 && scope !== "portable" && scope !== "public" ? marketLink() : "";
   const other = step === 2 ? "<h3>Next place</h3>" + townChoice([next]) : "";
   const details = doors
     .map((p) => row("pin", esc(p.name), "See the entrance", 'data-door="' + p.door + '"'))
@@ -11153,102 +10928,38 @@ function townPins(v) {
   }
 }
 
-const shapes = {
-  city: "M2 21H22 M4 21V10H10V21M10 15H20V21M9 10V3H17V15M12 6H14M12 9H14M12 12H14M7 13V14M7 17V18M14 18H16",
-  play: "M7 4L20 12 7 20Z",
-  pause: "M8 5V19M16 5V19",
-  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-  home: "M3 11 12 3 21 11 M5 10v11h5v-7h4v7h5V10",
-  ferry: "M2 14l10-4 10 4-3 5M5 19l-3-5M6 12V6h12v6M10 6V3h4v3M12 11v6M2 21q2 2 5-1 5 3 10 0 3 3 5 1",
-  bank: "M2 9 12 3 22 9H2M5 12v6m5 0v-6m4 0v6m5 0v-6M3 21h18",
-  heart: "M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13ZM9 11h6m-3-3v6",
-  info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.4",
-  compass: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M16 8l-2 6-6 2 2-6Z",
-  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
-  plus: "M5 12h14M12 5v14",
-  minus: "M5 12h14",
-  back: "M20 12H4m7-7-7 7 7 7",
-  next: "M4 12h16m-7-7 7 7-7 7",
-  chevron: "M9 6l6 6-6 6",
-  close: "M6 6l12 12M6 18 18 6",
-  panel: "M3 4h18v16H3zM9 4v16M13 10l2 2-2 2",
-  expand: "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6",
-  fit: "M12 1v5m0 12v5M1 12h5m12 0h5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
-  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20",
-  link: "M10 14l4-4M7 11 4 14a4 4 0 0 0 6 6l4-4m-4-8 4-4a4 4 0 1 1 6 6l-3 3",
-  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20",
-  rain: "M6 15a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13 1 4 4 0 0 1 0 8M9 13l-2 5m7-5-3 8m6-4-1 3",
-  hospital: "M3 21V5h18v16M2 21h20M12 8v6m-3-3h6M10 21v-4h4v4",
-  pin: "M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
-  file: "M5 2h10l4 4v16H5ZM14 2v5h5M9 11h6m-6 5h4",
-  people: "M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 20v-1q0-5 7-5t7 5v1M17 4q6 4 0 8m1 3q4 1 4 5",
-  market: "M4 11v10h16V11M2 10l2-6h16l2 6q-2 4-5 1-3 3-5 0-3 3-5 0-3 3-5-1M10 21v-6h4v6",
-  school: "M2 9l10-5 10 5-10 5ZM6 12v5q6 5 12 0v-5M22 9v8",
-  walk: "M12 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4M8 21l3-7 1-6-5 3-1 4m5-1 5 3 2 5M12 8l4 5 4 1",
-  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2",
-  replay: "M4 5v6h6M4 11a8 8 0 1 1 2 7",
-};
-function icon(k, cl = "icon") {
-  return (
-    '<svg class="' +
-    cl +
-    '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-    shapes[k] +
-    '"/></svg>'
-  );
+function shelterPhase(shelter, phase) {
+  // A pad can change use. In April, the emergency kit is replaced by a
+  // transitional shelter in place, or removed, following the H3 exercise.
+  const items = shelter.pads
+    .map(([first, next, ring]) => [
+      phase === "initial" ? first : phase === "recovery" ? next : "removed",
+      ring,
+    ])
+    .filter(([kind]) => kind !== "removed");
+  return {
+    date: shelter.phases[phase],
+    items,
+    shelters: items.filter(([kind]) => kind !== "wash" && kind !== "water").length,
+  };
 }
-for (const el of $$("[data-icon]")) el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
-const esc = (s) =>
-  String(s ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-const bubble = (k) => '<span class="bubble">' + icon(k) + "</span>";
-const fact = (k, v) => '<div class="fact"><span>' + k + "</span><b>" + v + "</b></div>";
-const note = (title, words, warm = false) =>
-  '<div class="note' + (warm ? " warm" : "") + '"><b>' + title + "</b>" + words + "</div>";
-const row = (key, title, desc, action) =>
-  '<button class="line" ' +
-  action +
-  ">" +
-  bubble(key) +
-  "<span>" +
-  title +
-  (desc ? "<small>" + desc + "</small>" : "") +
-  "</span>" +
-  icon("chevron", "chev") +
-  "</button>";
-const tabs = (prop, arr) =>
-  '<div class="switch">' +
-  arr
-    .map(
-      ([k, label, svg]) =>
-        "<button data-" +
-        prop +
-        '="' +
-        k +
-        '" aria-pressed="' +
-        (String(+state[prop]) === k || state[prop] === k) +
-        '">' +
-        (svg ? icon(svg) : "") +
-        label +
-        "</button>"
-    )
-    .join("") +
-  "</div>";
-const weatherSwitch = () =>
-  tabs("weather", [
-    ["dry", "Dry day", "sun"],
-    ["rain", "Rainy day", "rain"],
-  ]);
-const topLine = (label) =>
-  '<div class="top"><div class="eyebrow"><i></i>' +
-  label +
-  '</div><button id="collapse" aria-label="Hide panel" title="Hide panel">' +
-  icon("panel") +
-  "</button></div>";
-const km = (m) => (m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km");
+
+// Fractions are distance along the plan, not elapsed minutes or observations.
+function routePoint(xy, fraction) {
+  if (fraction <= 0) return xy[0];
+  if (fraction >= 1) return xy.at(-1);
+  const sizes = xy.map(([x, y], i) => (i ? Math.hypot(x - xy[i - 1][0], y - xy[i - 1][1]) : 0));
+  let remaining = sizes.reduce((n, length) => n + length, 0) * fraction;
+  for (let i = 1; i < xy.length; i++) {
+    const len = sizes[i];
+    if (len && remaining <= len) return xy[i - 1].map((p, j) => p + ((xy[i][j] - p) * remaining) / len);
+    remaining -= len;
+  }
+  return xy.at(-1);
+}
+
+// Presentation-only panels and links. The public website omits this file.
+
 const clockDiff = (end, start) => {
   const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
   const n = mins(end) - mins(start);
@@ -11601,6 +11312,515 @@ function nelaPanel() {
     "</p></details>"
   );
 }
+
+function journey() {
+  const a = H.anchors,
+    t = H[state.weather],
+    returning = state.step === 4;
+  const legs = returning ? t.home : t.out;
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  for (const outer of [true, false])
+    for (const leg of legs) {
+      const boat = leg.kind === "ferry";
+      ink(
+        leg.route,
+        outer ? "#ffffffed" : boat ? "#146bb4" : "#c87423",
+        outer ? 8 : 4.9,
+        boat && !outer ? [10, 8] : []
+      );
+    }
+  ctx.restore();
+  const big = scale > 0.06,
+    street = scale > 0.4;
+  const day = returning && t.nights ? "Wed " : "Tue ";
+  if (big || state.step === 2) {
+    for (const leg of legs.slice(1)) circle(...pixel(leg.xy[0]), 4, "#fff", "#bb6a22", 2);
+    pin(
+      a.jetty,
+      "Pyr jetty",
+      day + (returning ? legs[2].land + " arrival" : legs[2].depart + " · FR-02"),
+      "ferry",
+      "#116da9",
+      "step",
+      2,
+      1
+    );
+  }
+  if (street || state.step === 3)
+    pin(
+      a.port,
+      "Carrowen pier",
+      returning ? day + legs[2].cutoff + " check-in" : t.cutoff + " check-in",
+      "ferry",
+      "#116da9",
+      "step",
+      3,
+      1
+    );
+  pin(
+    a.home,
+    big ? "Halvi’s home" : "Pyr Village",
+    returning ? (t.nights ? "Wed " : "Tue ") + t.returnAt : "Home · " + t.out[0].start,
+    "home",
+    "#087162",
+    "step",
+    1,
+    -1
+  );
+  pin(
+    a.bank,
+    big ? "National Bank" : "Carrowen Harbour",
+    returning ? day + legs[0].start + " return" : big ? t.arrival + " arrival" : "Bank · " + t.arrival,
+    "bank",
+    "#12445d",
+    "step",
+    3,
+    -1
+  );
+  const route = legs[2];
+  let total = 0;
+  for (let i = 1; i < route.xy.length; i++) {
+    const [x, y] = route.xy[i - 1],
+      [u, v] = route.xy[i],
+      length = Math.hypot(x - u, y - v);
+    if (total + length >= route.metres / 2) {
+      const f = (route.metres / 2 - total) / length;
+      pin(
+        [x + f * (u - x), y + f * (v - y)],
+        small ? "FR-02" : "Ferry FR-02",
+        (route.metres / 1000).toFixed(1) + " km",
+        "ferry",
+        "#176caf",
+        "step",
+        2,
+        1
+      );
+      break;
+    }
+    total += length;
+  }
+}
+
+function prepareDemos() {
+  const sections = new Map();
+  for (const item of demoLinks(scope)) {
+    if (!sections.has(item.group)) sections.set(item.group, []);
+    sections.get(item.group).push(item);
+  }
+  const [stories, ...groups] = [...sections];
+  const features = stories[1]
+    .map(({ href, title, description }, i) => {
+      const art = scene(i ? "town" : "boat")
+        .replaceAll("sky", "card-sky-" + i)
+        .replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
+      return (
+        '<a href="' +
+        esc(href) +
+        '">' +
+        art +
+        "<span><b>" +
+        esc(title) +
+        "</b><small>" +
+        esc(description) +
+        "</small></span>" +
+        icon("next") +
+        "</a>"
+      );
+    })
+    .join("");
+  const labels = ["Map views", "Workshops", "Studies", "Archive"];
+  if (scope === "site") labels.splice(2, 1);
+  const selected = scope === "portable" ? 0 : 1;
+  $("#featured").innerHTML = features;
+  const filters = $("#filters");
+  filters.hidden = groups.length === 1;
+  filters.innerHTML = groups
+    .map(
+      (_, i) =>
+        '<button data-section="' +
+        i +
+        '" aria-pressed="' +
+        (i === selected) +
+        '" aria-controls="group-' +
+        i +
+        '">' +
+        labels[i] +
+        "</button>"
+    )
+    .join("");
+  $("#listings").innerHTML = groups
+    .map(([group, items], i) => {
+      const rows = items
+        .map(
+          ({ href, title, description, symbol }) =>
+            '<a href="' +
+            esc(href) +
+            '"><i>' +
+            icon(symbol) +
+            "</i><span><b>" +
+            esc(title) +
+            "</b><small>" +
+            esc(description) +
+            "</small></span>" +
+            icon("chevron") +
+            "</a>"
+        )
+        .join("");
+      return (
+        '<section id="group-' +
+        i +
+        '" aria-label="' +
+        esc(group) +
+        '" ' +
+        (i === selected ? "" : "hidden") +
+        ">" +
+        (group.includes("2026.") ? '<div class="archive-note">' + esc(group) + "</div>" : "") +
+        rows +
+        "</section>"
+      );
+    })
+    .join("");
+  filters.onclick = (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    for (const item of filters.children) item.setAttribute("aria-pressed", item === button);
+    for (const tab of $("#listings").children) tab.hidden = tab.id !== button.getAttribute("aria-controls");
+  };
+}
+function showDemos() {
+  hideResults();
+  if (!directory.open) directory.showModal();
+  directory.scrollTop = 0;
+}
+// The native close event is queued. A new #demos link can arrive before it
+// fires, so finish explicit dismissals with the Escape or Submit action.
+function dismissDirectory() {
+  if (location.hash === "#demos") history.replaceState(null, "", linkFor(state));
+}
+function installDemos() {
+  prepareDemos();
+  directory.addEventListener("cancel", dismissDirectory);
+  directory.addEventListener("submit", dismissDirectory);
+  directory.addEventListener("click", (event) => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    directory.close();
+    collapsed = false;
+    if (location.hash === anchor.hash) restore();
+  });
+}
+
+function followUp() {
+  const url = workshopLink(scope, state.mode);
+  const last = state.mode === "halvi" ? 4 : 6;
+  if (!url || state.step !== last) return "";
+  const who = state.mode === "halvi" ? "Halvi" : "Nela";
+  return (
+    '<a class="workshop" href="' +
+    url +
+    '">' +
+    icon("people") +
+    "<span>Continue to " +
+    who +
+    "’s workshop<small>Try a new decision in a separate exercise.</small></span>" +
+    icon("next") +
+    "</a>"
+  );
+}
+
+function personalStories() {
+  return (
+    row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
+    row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"')
+  );
+}
+
+function storyTitle() {
+  return state.mode === "halvi" ? "Halvi’s journey" : "Nela’s registration";
+}
+
+const storySearch = [
+  ["mode", "halvi", "ferry", "Halvi’s pension journey", "Pyr Village · ferry · banking · rain"],
+  ["mode", "nela", "heart", "Nela’s registration", "Marindi · birth · Elvessa · welfare"],
+];
+
+const walkSearch = ["city", 3, "walk", "Delmira’s walk to work", "Navaro · Bank · 2 Market footway"];
+
+function marketLink() {
+  return (
+    '<a class="workshop" href="world/index.html">' +
+    icon("walk") +
+    "<span>Walk through Marindi<small>Open the 3D market district</small></span>" +
+    icon("next") +
+    "</a>"
+  );
+}
+
+function sailingTimes(sailing) {
+  return (
+    weatherSwitch() +
+    "<h3>Halvi’s outbound sailing</h3>" +
+    fact("Check-in closes", esc(sailing.cutoff)) +
+    fact("Departure from Pyr", esc(sailing.depart)) +
+    fact("Arrival at Carrowen", esc(sailing.land)) +
+    '<p class="cityFine">The timetable is an assumption in Halvi’s journey. The jetty follows the chart. The boat and dock details are illustrative.</p>'
+  );
+}
+
+function islandJourney() {
+  return (
+    note(
+      "A different trip for cash",
+      "Halvi needs the bank in Carrowen Harbour. The walk to the jetty is only the first part of the trip."
+    ) + row("ferry", "Travel with Halvi", "Follow the ferry to the bank and back", 'data-mode="halvi"')
+  );
+}
+
+cityChapter[2].next = "Walk to work";
+cityChapter[3] = { title: "Delmira’s walk", stops: ["home", "bank"], next: "Hospital" };
+
+function walkLink() {
+  return row("walk", "Delmira’s walk to work", "Follow a route from home to the bank", 'data-city="3"');
+}
+
+function cityWalkPanel() {
+  const t = capital.walk,
+    secs = Math.round(t.seconds);
+  return (
+    "<h1>Delmira’s walk</h1><p>Delmira Tellen lives in North west and works at the bank in Port centre. Follow one possible walk between her two doors.</p>" +
+    cityFacts([
+      [(t.metres / 1000).toFixed(2) + " km", "on foot"],
+      [Math.floor(secs / 60) + " min " + (secs % 60) + " s", "dry weather"],
+    ]) +
+    '<div class="walkControl"><button id="walkPlay" aria-label="Play route">' +
+    icon("play") +
+    '<span>Play</span></button><input id="walkScrub" type="range" min="0" max="100" step="1" value="' +
+    Math.round(100 * walkProgress) +
+    '" aria-label="Distance along the walk"><output id="walkDistance" for="walkScrub">' +
+    km(walkProgress * t.metres) +
+    "</output></div>" +
+    cityLink("home", "Start in North west") +
+    cityLink("bank", "Finish in Port centre") +
+    '<p class="cityFine">M2 models this walk along paths, streets and a bridge. The time is an estimate, and playback follows distance. We have no record of her actual trip.</p>'
+  );
+}
+
+function shelterPanel(ne) {
+  const f = shelterPhase(capital.shelter, state.phase);
+  return (
+    "<h1>Old Falcon Avenue</h1><p>North east is home to " +
+    count(ne.people) +
+    " people. In this housing exercise, a temporary site opens beside the permanent homes.</p>" +
+    '<div class="cityPhases">' +
+    tabs("phase", [
+      ["baseline", "Jan"],
+      ["initial", "Feb"],
+      ["recovery", "Apr"],
+      ["closed", "Oct"],
+    ]) +
+    "</div>" +
+    '<div class="shelterKey"><b>' +
+    f.date +
+    "</b><strong>" +
+    f.shelters +
+    " shelters</strong></div>" +
+    (f.shelters
+      ? '<div class="cityLegend"><span><i></i>' +
+        (state.phase === "initial" ? "Tent or tarp" : "Transitional shelter") +
+        "</span><span><i></i>Water</span><span><i></i>Wash</span></div>" +
+        (state.phase === "recovery"
+          ? '<p class="cityFine">Timber frames with sheet-metal roofs replace six emergency shelters. The other pads have been cleared.</p>'
+          : "")
+      : '<p class="cityFine">' +
+        (state.phase === "baseline"
+          ? "The site is open ground before the storm."
+          : "The site has closed. The dashed line marks its former extent.") +
+        "</p>") +
+    cityLink("falcon", "Permanent entrance beside the site") +
+    '<p class="cityFine">Changing the date affects the training site only. Temporary units have no permanent addresses or assigned residents.</p>'
+  );
+}
+
+function cityRoute() {
+  const walk = capital.walk;
+  const route = path(walk.xy);
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  ink(route, "#13423970", 10);
+  ink(route, "#fffdf5", 8);
+  ink(route, "#056e69", 5);
+  ctx.restore();
+  // Arrows on the route show the direction even before starting playback.
+  const length = walk.metres * scale;
+  const spacing = Math.max(0.028, 79 / length);
+  for (let f = spacing; f < 0.995; f += spacing) {
+    const [x, y] = pixel(routePoint(walk.xy, f));
+    if (!onScreen([x, y])) continue;
+    const [u, v] = pixel(routePoint(walk.xy, Math.min(f + 6 / length, 1)));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(v - y, u - x));
+    ctx.beginPath();
+    ctx.moveTo(-2, -3);
+    ctx.lineTo(1, 0);
+    ctx.lineTo(-2, 3);
+    ctx.strokeStyle = "#fffbe4";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (walkProgress > 0 && walkProgress < 1) {
+    const [x, y] = pixel(routePoint(walk.xy, walkProgress));
+    circle(x, y, 14, "#d2672344");
+    circle(x, y, 8, "#cb541a", "#fffefa", 3);
+  }
+}
+
+function cityShelter() {
+  const s = capital.shelter;
+  ctx.save();
+  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  const edge = path(cityPairs(s.outline));
+  edge.closePath();
+  paint(edge, "#fff8dd8a");
+  ink(edge, "#8a6537", 1.6, [5, 3]);
+  const { items } = shelterPhase(s, state.phase);
+  if (items.length) ink(path(cityPairs(s.path)), "#f7f2de", Math.max(1.3, 1.1 * scale));
+  for (const [kind, flat] of items) {
+    const points = cityPairs(flat);
+    const pad = path(points);
+    pad.closePath();
+    const tone = kind === "water" ? "#1674a9" : kind === "wash" ? "#5963a3" : "#c7662f";
+    paint(pad, kind === "core" ? "#738b8e" : tone);
+    ink(pad, kind === "core" ? tone : "#fffdf4", kind === "core" ? 2.4 : 1.5);
+    ctx.beginPath();
+    if (kind === "core" || kind === "tent" || kind === "tarp") {
+      const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+      const m = mid(points[0], points[1]),
+        n = mid(points[2], points[3]);
+      paint(
+        path([m, points[1], points[2], n]),
+        kind === "core" ? "#adbebc" : kind === "tent" ? "#f4bd6f" : "#ec8e49"
+      );
+      ink(path([m, n]), "#fce7bf", 1.15);
+    }
+  }
+  ctx.restore();
+}
+
+function scenarioCaption() {
+  if (small)
+    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
+  return (
+    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
+    (state.step === 3
+      ? " · M2 walk"
+      : state.step === 5
+        ? " · H3 shelter exercise"
+        : scale > 0.62 && state.buildings === "raised"
+          ? " · Illustrative heights"
+          : " · A4 / H3") +
+    " · Fictional"
+  );
+}
+
+const shapes = {
+  city: "M2 21H22 M4 21V10H10V21M10 15H20V21M9 10V3H17V15M12 6H14M12 9H14M12 12H14M7 13V14M7 17V18M14 18H16",
+  play: "M7 4L20 12 7 20Z",
+  pause: "M8 5V19M16 5V19",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  home: "M3 11 12 3 21 11 M5 10v11h5v-7h4v7h5V10",
+  ferry: "M2 14l10-4 10 4-3 5M5 19l-3-5M6 12V6h12v6M10 6V3h4v3M12 11v6M2 21q2 2 5-1 5 3 10 0 3 3 5 1",
+  bank: "M2 9 12 3 22 9H2M5 12v6m5 0v-6m4 0v6m5 0v-6M3 21h18",
+  heart: "M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13ZM9 11h6m-3-3v6",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.4",
+  compass: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M16 8l-2 6-6 2 2-6Z",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
+  plus: "M5 12h14M12 5v14",
+  minus: "M5 12h14",
+  back: "M20 12H4m7-7-7 7 7 7",
+  next: "M4 12h16m-7-7 7 7-7 7",
+  chevron: "M9 6l6 6-6 6",
+  close: "M6 6l12 12M6 18 18 6",
+  panel: "M3 4h18v16H3zM9 4v16M13 10l2 2-2 2",
+  expand: "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6",
+  fit: "M12 1v5m0 12v5M1 12h5m12 0h5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20",
+  link: "M10 14l4-4M7 11 4 14a4 4 0 0 0 6 6l4-4m-4-8 4-4a4 4 0 1 1 6 6l-3 3",
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20",
+  rain: "M6 15a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13 1 4 4 0 0 1 0 8M9 13l-2 5m7-5-3 8m6-4-1 3",
+  hospital: "M3 21V5h18v16M2 21h20M12 8v6m-3-3h6M10 21v-4h4v4",
+  pin: "M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  file: "M5 2h10l4 4v16H5ZM14 2v5h5M9 11h6m-6 5h4",
+  people: "M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 20v-1q0-5 7-5t7 5v1M17 4q6 4 0 8m1 3q4 1 4 5",
+  market: "M4 11v10h16V11M2 10l2-6h16l2 6q-2 4-5 1-3 3-5 0-3 3-5 0-3 3-5-1M10 21v-6h4v6",
+  school: "M2 9l10-5 10 5-10 5ZM6 12v5q6 5 12 0v-5M22 9v8",
+  walk: "M12 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4M8 21l3-7 1-6-5 3-1 4m5-1 5 3 2 5M12 8l4 5 4 1",
+  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2",
+  replay: "M4 5v6h6M4 11a8 8 0 1 1 2 7",
+};
+function icon(k, cl = "icon") {
+  return (
+    '<svg class="' +
+    cl +
+    '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    shapes[k] +
+    '"/></svg>'
+  );
+}
+for (const el of $$("[data-icon]")) el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+const esc = (s) =>
+  String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const bubble = (k) => '<span class="bubble">' + icon(k) + "</span>";
+const fact = (k, v) => '<div class="fact"><span>' + k + "</span><b>" + v + "</b></div>";
+const note = (title, words, warm = false) =>
+  '<div class="note' + (warm ? " warm" : "") + '"><b>' + title + "</b>" + words + "</div>";
+const row = (key, title, desc, action) =>
+  '<button class="line" ' +
+  action +
+  ">" +
+  bubble(key) +
+  "<span>" +
+  title +
+  (desc ? "<small>" + desc + "</small>" : "") +
+  "</span>" +
+  icon("chevron", "chev") +
+  "</button>";
+const tabs = (prop, arr) =>
+  '<div class="switch">' +
+  arr
+    .map(
+      ([k, label, svg]) =>
+        "<button data-" +
+        prop +
+        '="' +
+        k +
+        '" aria-pressed="' +
+        (String(+state[prop]) === k || state[prop] === k) +
+        '">' +
+        (svg ? icon(svg) : "") +
+        label +
+        "</button>"
+    )
+    .join("") +
+  "</div>";
+const weatherSwitch = () =>
+  tabs("weather", [
+    ["dry", "Dry day", "sun"],
+    ["rain", "Rainy day", "rain"],
+  ]);
+const topLine = (label) =>
+  '<div class="top"><div class="eyebrow"><i></i>' +
+  label +
+  '</div><button id="collapse" aria-label="Hide panel" title="Hide panel">' +
+  icon("panel") +
+  "</button></div>";
+const km = (m) => (m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km");
 const layers = [
   ["places", "Places", "compass"],
   ["health", "Health", "heart"],
@@ -11739,8 +11959,14 @@ function explorePanel() {
       "Compare journeys to hospital stops",
       'data-layer="access"'
     ) +
-    row("ferry", "Who needs a ferry to get paid?", "Follow Halvi from Pyr Village", 'data-mode="halvi"') +
-    row("heart", "What happens after a birth?", "Follow Nela across three services", 'data-mode="nela"') +
+    (mapOnly
+      ? row(
+          "people",
+          "Where do older people live?",
+          "Compare the share and number of residents aged 65+",
+          'data-layer="older"'
+        )
+      : personalStories()) +
     '<div class="block">' +
     fact("Residents", count(population)) +
     fact("Service directory entries", count(atlas.sites.length)) +
@@ -11836,133 +12062,11 @@ function toast(message) {
   }, 3500);
 }
 const directory = $("#demos");
-function prepareDemos() {
-  const sections = new Map();
-  for (const item of demoLinks(scope)) {
-    if (!sections.has(item.group)) sections.set(item.group, []);
-    sections.get(item.group).push(item);
-  }
-  const [stories, ...groups] = [...sections];
-  const features = stories[1]
-    .map(({ href, title, description }, i) => {
-      const art = scene(i ? "town" : "boat")
-        .replaceAll("sky", "card-sky-" + i)
-        .replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
-      return (
-        '<a href="' +
-        esc(href) +
-        '">' +
-        art +
-        "<span><b>" +
-        esc(title) +
-        "</b><small>" +
-        esc(description) +
-        "</small></span>" +
-        icon("next") +
-        "</a>"
-      );
-    })
-    .join("");
-  const labels = ["Map views", "Workshops", "Studies", "Archive"];
-  if (scope === "site") labels.splice(2, 1);
-  const selected = scope === "portable" ? 0 : 1;
-  $("#featured").innerHTML = features;
-  const filters = $("#filters");
-  filters.hidden = groups.length === 1;
-  filters.innerHTML = groups
-    .map(
-      (_, i) =>
-        '<button data-section="' +
-        i +
-        '" aria-pressed="' +
-        (i === selected) +
-        '" aria-controls="group-' +
-        i +
-        '">' +
-        labels[i] +
-        "</button>"
-    )
-    .join("");
-  $("#listings").innerHTML = groups
-    .map(([group, items], i) => {
-      const rows = items
-        .map(
-          ({ href, title, description, symbol }) =>
-            '<a href="' +
-            esc(href) +
-            '"><i>' +
-            icon(symbol) +
-            "</i><span><b>" +
-            esc(title) +
-            "</b><small>" +
-            esc(description) +
-            "</small></span>" +
-            icon("chevron") +
-            "</a>"
-        )
-        .join("");
-      return (
-        '<section id="group-' +
-        i +
-        '" aria-label="' +
-        esc(group) +
-        '" ' +
-        (i === selected ? "" : "hidden") +
-        ">" +
-        (group.includes("2026.") ? '<div class="archive-note">' + esc(group) + "</div>" : "") +
-        rows +
-        "</section>"
-      );
-    })
-    .join("");
-  filters.onclick = (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    for (const item of filters.children) item.setAttribute("aria-pressed", item === button);
-    for (const tab of $("#listings").children) tab.hidden = tab.id !== button.getAttribute("aria-controls");
-  };
-}
-prepareDemos();
-function showDemos() {
-  hideResults();
-  if (!directory.open) directory.showModal();
-  directory.scrollTop = 0;
-}
-// The native close event is queued. A new #demos link can arrive before it
-// fires, so finish explicit dismissals with the Escape or Submit action.
-function dismissDirectory() {
-  if (location.hash === "#demos") history.replaceState(null, "", linkFor(state));
-}
-directory.addEventListener("cancel", dismissDirectory);
-directory.addEventListener("submit", dismissDirectory);
-directory.addEventListener("click", (event) => {
-  const anchor = event.target.closest('a[href^="#"]');
-  if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  directory.close();
-  collapsed = false;
-  if (location.hash === anchor.hash) restore();
-});
+if (directory) installDemos();
 function save() {
-  if (directory.open && location.hash === "#demos") return;
+  if (directory?.open && location.hash === "#demos") return;
   const next = linkFor(state);
   if (location.hash !== next) history.replaceState(null, "", next);
-}
-function followUp() {
-  const url = workshopLink(scope, state.mode);
-  const last = state.mode === "halvi" ? 4 : 6;
-  if (!url || state.step !== last) return "";
-  const who = state.mode === "halvi" ? "Halvi" : "Nela";
-  return (
-    '<a class="workshop" href="' +
-    url +
-    '">' +
-    icon("people") +
-    "<span>Continue to " +
-    who +
-    "’s workshop<small>Try a new decision in a separate exercise.</small></span>" +
-    icon("next") +
-    "</a>"
-  );
 }
 function render(move = true, instant = false, scroll = false) {
   pointerDetail();
@@ -11994,7 +12098,7 @@ function render(move = true, instant = false, scroll = false) {
           : state.mode === "nela"
             ? nelaPanel()
             : explorePanel()) +
-    followUp() +
+    (mapOnly ? "" : followUp()) +
     "</div>" +
     footer();
   if (city) walkControls();
@@ -12020,11 +12124,9 @@ function render(move = true, instant = false, scroll = false) {
             cityStudySites[state.block]?.name ||
             (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
           (state.step || state.block || buildingVisit ? " · Navaro" : "")
-        : state.mode === "halvi"
-          ? "Halvi’s journey"
-          : state.mode === "nela"
-            ? "Nela’s registration"
-            : selected?.name || "Explore") + " · Solmara Maps";
+        : state.mode === "explore"
+          ? selected?.name || "Explore"
+          : storyTitle()) + " · Solmara Maps";
   save();
   if (move) {
     map.invalidateSize({ animate: false });
@@ -12168,16 +12270,15 @@ function hideResults() {
 }
 const examples = [
   ["mode", "navaro", "city", "Inside Navaro", "Visit the capital · five neighbourhoods"],
-  ["mode", "halvi", "ferry", "Halvi’s pension journey", "Pyr Village · ferry · banking · rain"],
-  ["mode", "nela", "heart", "Nela’s registration", "Marindi · birth · Elvessa · welfare"],
+  ...(mapOnly ? [["layer", "older", "people", "Age 65+", "Population by age"]] : storySearch),
   ["layer", "access", "clock", "Hospital access in rain", "Compare travel time and coverage"],
   ["pick", "ST-0516", "compass", "Marindi", "Explore the market town"],
-  ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Pension collection"],
+  ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Bank branch"],
 ];
 const searchItems = [
-  ...examples.slice(0, 4),
+  ...examples.filter(([kind]) => kind !== "pick"),
   ["block", "olive", "city", "Old Olive Road", "Navaro · Compare street designs"],
-  ["city", 3, "walk", "Delmira’s walk to work", "Navaro · Bank · 2 Market footway"],
+  ...(mapOnly ? [] : [walkSearch]),
   ["city", 7, "pin", capital.alias, "Navaro · Two matching entrances"],
   ["city", 2, "file", "Civic quarter", "Navaro · Registration, ID and welfare"],
   ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
@@ -12411,7 +12512,7 @@ document.addEventListener("click", async (e) => {
       change(state.step - 1);
       break;
     case "openDemos":
-      showDemos();
+      if (directory) showDemos();
       break;
     case "info":
       $("#about").showModal();
@@ -12463,7 +12564,7 @@ document.addEventListener("change", (e) => {
   $("#" + e.target.id)?.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", (e) => {
-  if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (directory?.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
     else if (villageMode(state.mode) && (state.pick || state.view === "landing")) go(state.mode, state.step);
@@ -12528,13 +12629,13 @@ async function restore() {
   // Discard any address still loading for the previous URL.
   selectionNumber++;
   if (leaveForStories()) return;
-  if (location.hash === "#demos") showDemos();
-  else if (directory.open) directory.close();
+  if (directory && location.hash === "#demos") showDemos();
+  else if (directory?.open) directory.close();
   stopWalk(true);
   buildingVisit = null;
   $("#toast").hidden = true;
   stopVillagePlayback();
-  state = storyState(location.hash);
+  state = locationState();
   streetRange.value = 50;
   collapsed = false;
   selected = null;

@@ -1,0 +1,48 @@
+header #share {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 24px;
+  color: var(--green);
+  background: var(--pale);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+header #share:hover {
+  background: #d3ebe4;
+}
+@media (max-width: 860px) {
+  header #share {
+    padding: 0;
+    width: 34px;
+    background: transparent;
+  }
+  header #share span {
+    display: none;
+  }
+}
+
+/* With a single map tab the title also fits on a phone. */
+@media (max-width: 740px) {
+  .brand span {
+    display: inline;
+    font-size: 19px;
+  }
+  .brand b {
+    font-size: 17px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  nav {
+    margin: 0 0 0 auto;
+  }
+}
+@media (max-width: 370px) {
+  .brand span {
+    font-size: 17px;
+  }
+  .brand b {
+    font-size: 15px;
+  }
+}

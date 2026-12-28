@@ -1,6 +1,19 @@
 # Solmara Maps
 
-[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Pyr Island](../../index.html#pyr/1) · [Fenyr](../../index.html#fenyr/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
+[Open the public map](https://dpgcollaborative.github.io/solmara-atlas/) · [Open the offline Atlas](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Pyr Island](../../index.html#pyr/1) · [Fenyr](../../index.html#fenyr/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
+
+## Public website
+
+[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement tiles as the offline Atlas. It includes the three base maps, eight layers, address search and seven local guides. Case histories, workshop pages, downloads and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
+
+[GitHub Pages](../../.github/workflows/maps.yml) publishes only the generated map folder on pushes to `main`. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
+
+```sh
+node --test maps/explore/public.test.mjs
+node maps/explore/public.mjs ../solmara-public
+```
+
+Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. The public build reads the committed files in `maps/tiles/` and needs no research archive.
 
 ## Present offline
 
@@ -46,7 +59,7 @@ node maps/explore/build.mjs --site ../map-output
 node maps/explore/build.mjs ../Solmara-Maps.html
 ```
 
-The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a web host or a compact checkout.
+The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a compact offline checkout. The public website uses the separate command above.
 
 The second build makes a single HTML file with the same map data, seven place guides and two stories, suitable for a presentation without the companion applications.
 
@@ -145,10 +158,10 @@ Aerial is illustrative relief, roof colour and terrain texture. It supplies no i
 
 Use [the selected geography](../../REFERENCE.md) with [the selected population and services](../../RECONCILED.md). Keep the original 2026.5 service stories for historical playback. A confirmed match checks data provenance only. It cannot certify that two viewers or their travel models agree.
 
-When checking an upstream update, supply a complete GitHub tree. This read-only comparison can run without fetching a working tree or switching branches.
+To check the 29 original inputs to P2, compare the preserved files with the Git tree of the published 2026.5 baseline. This read-only check requires the restored research files. The current Atlas intentionally updates [four tables](../../RECONCILED.md#what-changed-from-the-published-atlas). Comparing with the moving `main` branch instead will report those differences.
 
 ```sh
-gh api 'repos/dpgcollaborative/solmara-atlas/git/trees/main?recursive=1' | node maps/explore/published.mjs
+gh api 'repos/dpgcollaborative/solmara-atlas/git/trees/e9eb97770435f9eb7b28723b692ee70e7402056a?recursive=1' | node maps/explore/published.mjs
 ```
 
 On macOS, if using a QGIS bundle with command-line GDAL, set `QGIS_ROOT` to the installed application's Contents folder, then prefix the build and test commands with `PATH="$QGIS_ROOT/MacOS:$PATH" PROJ_DATA="$QGIS_ROOT/Resources/qgis/proj"` when those are the bundle's binary and projection folders.

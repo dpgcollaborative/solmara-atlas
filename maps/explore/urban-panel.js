@@ -75,7 +75,7 @@ function streetPanel() {
     s.streetCount +
     " street links and " +
     s.passageCount +
-    " footways. Explore, the walk to work and the shelter exercise keep the registered positions.</p>"
+    " footways. Explore uses the registered positions.</p>"
   );
 }
 function visitStreet(key) {

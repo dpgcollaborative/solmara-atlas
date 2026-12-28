@@ -174,11 +174,16 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "village-panel.js",
     "postcards.js",
     "town-panel.js",
+    ...(scope === "public" ? [] : ["capital-exercises.mjs", "demos.js"]),
     "ui.js",
   ]
     .map((f) => source(f).replace(/^export /gm, ""))
     .join("\n");
+  // The public template omits the directory and all case descriptions.
   return source("shell.html")
+    .replace(/^[ \t]*<!--(public|offline)-->\n([\s\S]*?)^[ \t]*<!--\/\1-->\n/gm, (_, name, body) =>
+      (scope === "public") === (name === "public") ? body : ""
+    )
     .replace(
       "<!--share-->",
       scope === "portable"
@@ -196,11 +201,14 @@ export function assemble(data, scope = "portable", edition = "embedded") {
         "\n" +
         source("village.css") +
         "\n" +
-        source("village-profile.css")
+        source("village-profile.css") +
+        (scope === "public" ? "\n" + source("public.css") : "")
     )
     .replace("<!--licenses-->", () => credits)
     .replace("/*leaflet*/", () => leaflet)
-    .replace("/*entry*/", () => source("entry.mjs").replace(/^export /gm, ""))
+    .replace("/*entry*/", () =>
+      scope === "public" ? isSettlementKey.toString() : source("entry.mjs").replace(/^export /gm, "")
+    )
     .replace("MAP_SCOPE", () => JSON.stringify(scope))
     .replace("MAP_EDITION", () => JSON.stringify(edition))
     .replace("MAP_PAYLOAD", () => data)

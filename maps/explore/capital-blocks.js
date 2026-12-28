@@ -14,19 +14,7 @@ function cityCaption() {
       state.layout === "register" ? "Register" : state.layout === "compare" ? "Street design" : "Proposal";
     return (night && !small ? "Illustrated aerial · " : "Navaro · ") + layer + " · Fictional";
   }
-  if (small)
-    return (state.step === 3 ? "M2 walk" : state.step === 5 ? "H3 exercise" : "Navaro · G2") + " · Fictional";
-  return (
-    (night ? "Illustrated aerial" : state.base === "terrain" ? "Modelled relief" : "Navaro") +
-    (state.step === 3
-      ? " · M2 walk"
-      : state.step === 5
-        ? " · H3 shelter exercise"
-        : scale > 0.62 && state.buildings === "raised"
-          ? " · Illustrative heights"
-          : " · A4 / H3") +
-    " · Fictional"
-  );
+  return mapOnly ? "Navaro · Register · Fictional" : scenarioCaption();
 }
 function cacheCity(d) {
   const roads = new Map(),
@@ -336,7 +324,7 @@ function cityBlocks(d) {
   if (d.fabric.style) localCanopy(d, geo);
   else if (village) villageCanopy(d);
   else cityCanopy(d);
-  if (active && state.step === 5) cityShelter();
+  if (!mapOnly && active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
     const up = [-0.2 * lift * floors, -lift * floors];

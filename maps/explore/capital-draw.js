@@ -51,10 +51,12 @@ function cityFrame() {
     case 2:
       return buffer(points("registry", "identity", "welfare"), small ? 42 : 70, 530);
     case 3:
+      if (mapOnly) return buffer(points("home"), 30, 180);
       return buffer(capital.walk.xy, small ? 57 : 94, 920);
     case 4:
       return buffer(points("hospital", "university"), small ? 118 : 160, 1640);
     case 5:
+      if (mapOnly) return buffer(points("falcon"), 30, 180);
       return buffer(cityPairs(capital.shelter.outline), small ? 9 : 17, small ? 95 : 138);
     case 6:
       return buffer(points("coast", "moor"), small ? 21 : 40, 250);
@@ -84,73 +86,6 @@ function cityContext() {
   return (
     state.mode === "navaro" || (state.mode === "explore" && state.layer === "places" && selected === navaro)
   );
-}
-
-function cityRoute() {
-  const walk = capital.walk;
-  const route = path(walk.xy);
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  ink(route, "#13423970", 10);
-  ink(route, "#fffdf5", 8);
-  ink(route, "#056e69", 5);
-  ctx.restore();
-  // Arrows on the route show the direction even before starting playback.
-  const length = walk.metres * scale;
-  const spacing = Math.max(0.028, 79 / length);
-  for (let f = spacing; f < 0.995; f += spacing) {
-    const [x, y] = pixel(routePoint(walk.xy, f));
-    if (!onScreen([x, y])) continue;
-    const [u, v] = pixel(routePoint(walk.xy, Math.min(f + 6 / length, 1)));
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.atan2(v - y, u - x));
-    ctx.beginPath();
-    ctx.moveTo(-2, -3);
-    ctx.lineTo(1, 0);
-    ctx.lineTo(-2, 3);
-    ctx.strokeStyle = "#fffbe4";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.restore();
-  }
-  if (walkProgress > 0 && walkProgress < 1) {
-    const [x, y] = pixel(routePoint(walk.xy, walkProgress));
-    circle(x, y, 14, "#d2672344");
-    circle(x, y, 8, "#cb541a", "#fffefa", 3);
-  }
-}
-
-function cityShelter() {
-  const s = capital.shelter;
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  const edge = path(cityPairs(s.outline));
-  edge.closePath();
-  paint(edge, "#fff8dd8a");
-  ink(edge, "#8a6537", 1.6, [5, 3]);
-  const { items } = shelterPhase(s, state.phase);
-  if (items.length) ink(path(cityPairs(s.path)), "#f7f2de", Math.max(1.3, 1.1 * scale));
-  for (const [kind, flat] of items) {
-    const points = cityPairs(flat);
-    const pad = path(points);
-    pad.closePath();
-    const tone = kind === "water" ? "#1674a9" : kind === "wash" ? "#5963a3" : "#c7662f";
-    paint(pad, kind === "core" ? "#738b8e" : tone);
-    ink(pad, kind === "core" ? tone : "#fffdf4", kind === "core" ? 2.4 : 1.5);
-    ctx.beginPath();
-    if (kind === "core" || kind === "tent" || kind === "tarp") {
-      const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
-      const m = mid(points[0], points[1]),
-        n = mid(points[2], points[3]);
-      paint(
-        path([m, points[1], points[2], n]),
-        kind === "core" ? "#adbebc" : kind === "tent" ? "#f4bd6f" : "#ec8e49"
-      );
-      ink(path([m, n]), "#fce7bf", 1.15);
-    }
-  }
-  ctx.restore();
 }
 
 // Collision boxes, pointer hits and keyboard targets stay on the same centre.
@@ -299,10 +234,10 @@ function cityPins() {
     cityLabel(buildingVisit.xy, "Entrance", "", "#9d4418", "door", buildingVisit.door, [0, 1], true);
     return;
   }
-  if (state.step === 3) cityRoute();
+  if (!mapOnly && state.step === 3) cityRoute();
   const a = capital.anchors;
   for (const [i, key] of cityChapter[state.step].stops.entries()) {
-    if (state.step === 5) continue;
+    if (!mapOnly && state.step === 5) continue;
     const d = a[key];
     const direction = {
       office: [-1, 0],

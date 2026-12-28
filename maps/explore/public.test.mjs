@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { assemble } from "./build.mjs";
+
+test("the public map has no workshop, personal story, scenario or legacy page entry", () => {
+  const page = assemble('await readTile("overview")', "public", "web");
+  for (const token of [
+    'id="openDemos"',
+    'id="demos"',
+    "Choose a demo",
+    "Halvi",
+    "Nela",
+    "Delmira",
+    "Tellen",
+    "shelter exercise",
+    "H3 exercise",
+    "stories.html",
+    "journeys/index.html",
+    "world/index.html",
+    "maps/coverage.html",
+    "Child Support Grant",
+    "demo folder",
+  ]) {
+    assert.ok(!page.includes(token), token);
+  }
+  for (const token of ["Solmara Maps", "Hospital access", "Age 65+", "Explore Solmara", "Leaflet", "Azgaar"])
+    assert.ok(page.includes(token), token);
+});
+
+test("the local Atlas still includes the two stories and workshop directory", () => {
+  const local = assemble('await readTile("overview")', "site", "offline");
+  for (const token of ['id="openDemos"', "Halvi’s ferry", "Nela’s registration", "journeys/index.html"])
+    assert.ok(local.includes(token), token);
+});
+
+test("the public build contains only the map and its current tiles with no case data", async () => {
+  const { publicFiles } = await import("./public.mjs");
+  const files = new Map(publicFiles());
+  assert.equal(files.size, 418);
+  const read = (file) => readFileSync(new URL("../tiles/" + file + ".js", import.meta.url), "utf8");
+  const tile = (key) => "maps/tiles/" + key + ".js";
+  const parse = (js) => JSON.parse("[" + js.trim().slice("solmaraTile(".length, -2) + "]");
+  const [key, data, overviewEdition] = parse(files.get(tile("overview")));
+  const [, original, edition] = parse(read("overview"));
+  assert.equal(key, "overview");
+  assert.equal(overviewEdition, "public-" + edition);
+  assert.notEqual(overviewEdition, edition);
+  assert.ok(files.get("index.html").includes('const tileEdition = "' + edition + '"'));
+  assert.ok(!("halvi" in data || "nela" in data || "walk" in data.capital || "shelter" in data.capital));
+  assert.ok(!("k1" in data.versions));
+  assert.equal(data.overview, original.overview);
+  assert.equal(data.grid, original.grid);
+  assert.deepEqual(data.villages.pyr.path.xy, original.halvi.dry.out[1].xy);
+  const chart = JSON.parse(gunzipSync(Buffer.from(data.overview, "base64")));
+  assert.equal(chart.places.length, 415);
+  for (const key of ["addresses", ...chart.places.map((p) => p.id)]) {
+    assert.ok(files.get(tile(key)) === read(key), "Mismatched map tile " + key);
+  }
+});

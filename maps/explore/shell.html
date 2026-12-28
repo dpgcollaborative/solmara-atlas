@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Solmara Maps</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23087768' d='M2 32V10l12-6v23z'/%3E%3Cpath fill='%23409786' d='M14 4l13 6v23l-13-6z'/%3E%3Cpath fill='%23105b56' d='M27 33V10l12-6v23z'/%3E%3Cpath fill='%23194453' d='M2 33l12-7 13 6 12-6v4l-12 6-13-6-12 7z'/%3E%3Cpath fill='white' d='M2 25l12-12 13 11 12-9v5l-12 9-13-11L2 30z'/%3E%3Ccircle cx='23' cy='14' r='4' fill='%23ffcd69'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Explore Solmara, a fictional country with 415 settlements. Compare terrain, street maps, population and access to services."
+    />
     <style>
       /*style*/
     </style>
@@ -21,10 +29,12 @@
           <circle cx="23" cy="14" r="4" fill="#ffcd69" /></svg
         ><span>Solmara <b>Maps</b></span>
       </div>
-      <nav aria-label="Map and stories">
+      <nav aria-label="Map navigation">
         <button data-mode="explore" data-icon="compass">Explore</button>
+        <!--offline-->
         <button data-mode="halvi" data-icon="ferry">Halvi<span>’s journey</span></button>
         <button data-mode="nela" data-icon="heart">Nela<span>’s registration</span></button>
+        <!--/offline-->
       </nav>
       <div id="find">
         <form role="search">
@@ -34,13 +44,14 @@
             type="search"
             autocomplete="off"
             placeholder="Search Solmara"
-            aria-label="Search places, stories, services and addresses"
+            aria-label="Search places, services and addresses"
             aria-controls="results"
           />
           <kbd>/</kbd>
         </form>
         <div id="results" hidden></div>
       </div>
+      <!--offline-->
       <button
         id="openDemos"
         data-icon="grid"
@@ -51,6 +62,12 @@
       >
         <span>Demos</span>
       </button>
+      <!--/offline-->
+      <!--public-->
+      <button id="share" data-icon="link" aria-label="Copy map link" title="Copy map link">
+        <span>Copy map link</span>
+      </button>
+      <!--/public-->
       <button id="info" data-icon="info" aria-label="About and sources" title="About and sources"></button>
     </header>
     <main>
@@ -87,8 +104,8 @@
         />
       </div>
       <button id="returnToDoor" data-icon="fit" hidden>Back to entrance</button>
-      <section id="panel" aria-label="Story or place"></section>
-      <button id="reopen" data-icon="panel" hidden>Show story</button>
+      <section id="panel" aria-label="Map details"></section>
+      <button id="reopen" data-icon="panel" hidden>Show details</button>
       <aside class="tools" aria-label="Map controls">
         <button id="frame" data-icon="fit" title="Fit current view" aria-label="Fit current view"></button>
         <button id="country" data-icon="globe" title="Whole country" aria-label="Whole country"></button>
@@ -97,12 +114,14 @@
         <button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
       </aside>
       <div class="presentation">
+        <!--offline-->
         <button
           id="share"
           data-icon="link"
           aria-label="Copy link to step or place"
           title="Copy link to step or place"
         ></button>
+        <!--/offline-->
         <button id="present" data-icon="expand" aria-label="Full screen" title="Full screen"></button>
       </div>
       <div id="layers" aria-label="Base map">
@@ -114,6 +133,7 @@
       <div id="toast" role="status" hidden></div>
       <div id="loading" role="status">Opening Solmara…</div>
     </main>
+    <!--offline-->
     <dialog id="demos" aria-labelledby="demoTitle">
       <div class="demoHeader">
         <form method="dialog"><button aria-label="Close demos" data-icon="close" autofocus></button></form>
@@ -124,10 +144,12 @@
       <div id="filters" role="group" aria-label="Browse demos"></div>
       <div id="listings"></div>
     </dialog>
+    <!--/offline-->
     <dialog id="about">
       <form method="dialog"><button aria-label="Close" data-icon="close"></button></form>
       <div class="eyebrow">CURRENT EDITION · 2026.8-G2 / P2</div>
       <h1>Solmara Maps</h1>
+      <!--offline-->
       <p>
         Solmara is a fictional country for public service demonstrations. These are offline exercises. No
         service is contacted, no payments move and no records change.
@@ -145,6 +167,19 @@
         physical geography. P2 uses the same geography for population and service planning. The original
         2026.5 service map and earlier simulations preserve their own dated assumptions.
       </p>
+      <!--/offline-->
+      <!--public-->
+      <p>
+        Explore the coast, highlands and streets of Solmara, a fictional country. All its people, places and
+        services are simulated.
+      </p>
+      <h3>Explore the map</h3>
+      <p>
+        Choose a layer, then zoom from a district to an individual settlement. Use <kbd>/</kbd> to search for
+        places, services or addresses. Try 4 Orchard Lane, Marindi. Use <strong>Copy map link</strong> to
+        share a place or layer.
+      </p>
+      <!--/public-->
       <h3>What the map knows</h3>
       <p id="edition"></p>
       <p>
@@ -164,10 +199,13 @@
         The five neighbourhoods group A4 doors. City totals exclude other settlements in Navaro district. The
         Register view keeps A4 positions and H3 building details. The street proposal moves and rotates
         buildings, adds short streets and footways, and keeps service entrances fixed. Select a building to
-        compare positions. Wall heights, windows, trees and the skyline are illustrations. The dry walk uses
-        M2 baseline paths from the Tellen home to the bank. It models one possible journey. The dated H3
-        shelter exercise keeps its temporary units separate from registered homes.
+        compare positions. Wall heights, windows, trees and the skyline are illustrations.
+        <!--offline-->
+        The dry walk uses M2 baseline paths from the Tellen home to the bank. It models one possible journey.
+        The dated H3 shelter exercise keeps its temporary units separate from registered homes.
+        <!--/offline-->
       </p>
+      <!--offline-->
       <h3>Halvi · Journey costs K1</h3>
       <p>
         The original R1 route, assumed schedule and January budget compare a single collection with a second
@@ -182,6 +220,7 @@
         DHIS2, OpenCRVS and OpenSPP are independent exercises. The check is an authorised example, with no
         live integration.
       </p>
+      <!--/offline-->
       <h3>Explore · Age 65+ and services</h3>
       <p>
         Each district and commune uses its total residents as the denominator. The age key stays fixed at all
@@ -212,8 +251,15 @@
       (async () => {
         /*entry*/
         const scope = MAP_SCOPE;
+        const mapOnly = scope === "public";
         const tileEdition = MAP_EDITION;
         function leaveForStories() {
+          if (mapOnly) {
+            // Preserve the published Marindi bookmark without leaving the map.
+            if (location.hash === "#map" && new URLSearchParams(location.search).get("view") === "marindi")
+              history.replaceState(null, "", location.pathname + "#explore/1?view=streets&pick=ST-0516");
+            return false;
+          }
           const destination = scope !== "portable" && legacyTarget(location.href);
           if (destination) location.replace(destination);
           return Boolean(destination);
@@ -222,12 +268,14 @@
 
         // Classic script files also load from a folder opened directly from disk.
         // Only the overview is needed until a search or a street view requests more.
+        // Only the overview differs. Never accept a cached offline story bundle on the public map.
+        const tileVersion = (id) => (mapOnly && id === "overview" ? "public-" + tileEdition : tileEdition);
         const waiting = new Map();
         window.solmaraTile = (id, value, edition) => {
           const request = waiting.get(id);
           if (!request) return;
-          if (edition !== tileEdition)
-            request.reject(new Error("Mixed map editions. Reopen the complete demo folder."));
+          if (edition !== tileVersion(id))
+            request.reject(new Error("Mixed map editions. Reload the map to get the current edition."));
           else request.resolve(value);
         };
         function readTile(id) {
@@ -235,13 +283,13 @@
             throw Error("Invalid settlement identifier");
           if (waiting.has(id)) return waiting.get(id).promise;
           const script = document.createElement("script");
-          script.src = "maps/tiles/" + id + ".js?v=" + tileEdition;
+          script.src = "maps/tiles/" + id + ".js?v=" + tileVersion(id);
           const request = {};
           request.promise = new Promise((resolve, reject) => {
             request.resolve = resolve;
             request.reject = reject;
             script.onerror = script.onload = () =>
-              reject(new Error("Cannot read " + id + ". Extract the whole demo folder and try again."));
+              reject(new Error("Cannot read " + id + ". Reload the map and try again."));
           }).finally(() => {
             waiting.delete(id);
             script.remove();

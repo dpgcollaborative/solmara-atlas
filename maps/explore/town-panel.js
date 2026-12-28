@@ -58,13 +58,7 @@ function townPanel(v, place) {
     .join("");
   const intro = townCover(mode) + "<h1>" + esc(stop.title) + "</h1><p>" + esc(stop.text) + "</p>";
   const more =
-    mode === "marindi" && step === 0 && scope !== "portable"
-      ? '<a class="workshop" href="world/index.html">' +
-        icon("walk") +
-        "<span>Walk through Marindi<small>Open the 3D market district</small></span>" +
-        icon("next") +
-        "</a>"
-      : "";
+    mode === "marindi" && step === 0 && scope !== "portable" && scope !== "public" ? marketLink() : "";
   const other = step === 2 ? "<h3>Next place</h3>" + townChoice([next]) : "";
   const details = doors
     .map((p) => row("pin", esc(p.name), "See the entrance", 'data-door="' + p.door + '"'))

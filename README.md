@@ -1,8 +1,12 @@
 # Solmara Atlas
 
-**[Open Solmara Maps](index.html)** · [Choose a demo](index.html#demos) · [Halvi’s ferry](index.html#halvi/1) · [Nela’s registration](index.html#nela/1)
+**[Open Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/)** · [Hospital access](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=access) · [Age 65+](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=older) · [Marindi](https://dpgcollaborative.github.io/solmara-atlas/#marindi/1)
 
-Start here for a presentation. Find a place, search for **4 Orchard Lane, Marindi**, or [compare hospital access in the rain](index.html#explore/1?layer=access). Choose **Demos** to run a workshop or open another map. The two stories end with a link to a separate decision exercise. No records change and no payments move.
+Explore the 415 settlements of a fictional country. Switch between Map, Terrain and Aerial, look up **4 Orchard Lane, Marindi** or compare access to hospital stops in dry and rainy weather. Use **Copy map link** to share a place or layer.
+
+## Offline presentations
+
+Open [index.html](index.html) locally to use **Demos**, [Halvi’s ferry](index.html#halvi/1) and [Nela’s registration](index.html#nela/1). These exercises and the workshop pages are available in the repository and offline package only. No records change and no payments move.
 
 The map uses G2 geography and P2 services. Halvi’s travel and January budget follow the K1 exercise. Nela’s seven dates show what each office recorded. The [original multilingual map](stories.html#map) and the [3D hospital journeys](miniature/index.html) keep the earlier 2026.5 assumptions.
 

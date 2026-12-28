@@ -36,7 +36,13 @@ function accessKey() {
   return state.weather === "dry" ? "dry" : state.delay ? "delay" : "rain";
 }
 
-let state = storyState(location.hash),
+function locationState() {
+  const view = storyState(location.hash);
+  if (mapOnly && view.mode !== "explore" && view.mode !== "navaro" && !villageMode(view.mode))
+    return storyState("");
+  return view;
+}
+let state = locationState(),
   selected = null,
   collapsed = false;
 const canvas = $("#surface"),
@@ -68,7 +74,7 @@ for (const group of chartGroups)
     f.far = path(outline(f.xy, 18));
     f.near = path(f.xy);
   }
-for (const weather of [H.dry, H.rain])
+for (const weather of H ? [H.dry, H.rain] : [])
   for (const leg of [...weather.out, ...weather.home]) leg.route = path(leg.xy);
 
 // One small texture for each style, hillshaded from the projected ground samples.
@@ -676,94 +682,6 @@ function pin(point, title, sub, iconName, color, kind, value, prefer = 1, force 
         'px"></button>'
     );
   ctx.restore();
-}
-function journey() {
-  const a = H.anchors,
-    t = H[state.weather],
-    returning = state.step === 4;
-  const legs = returning ? t.home : t.out;
-  ctx.save();
-  ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
-  for (const outer of [true, false])
-    for (const leg of legs) {
-      const boat = leg.kind === "ferry";
-      ink(
-        leg.route,
-        outer ? "#ffffffed" : boat ? "#146bb4" : "#c87423",
-        outer ? 8 : 4.9,
-        boat && !outer ? [10, 8] : []
-      );
-    }
-  ctx.restore();
-  const big = scale > 0.06,
-    street = scale > 0.4;
-  const day = returning && t.nights ? "Wed " : "Tue ";
-  if (big || state.step === 2) {
-    for (const leg of legs.slice(1)) circle(...pixel(leg.xy[0]), 4, "#fff", "#bb6a22", 2);
-    pin(
-      a.jetty,
-      "Pyr jetty",
-      day + (returning ? legs[2].land + " arrival" : legs[2].depart + " · FR-02"),
-      "ferry",
-      "#116da9",
-      "step",
-      2,
-      1
-    );
-  }
-  if (street || state.step === 3)
-    pin(
-      a.port,
-      "Carrowen pier",
-      returning ? day + legs[2].cutoff + " check-in" : t.cutoff + " check-in",
-      "ferry",
-      "#116da9",
-      "step",
-      3,
-      1
-    );
-  pin(
-    a.home,
-    big ? "Halvi’s home" : "Pyr Village",
-    returning ? (t.nights ? "Wed " : "Tue ") + t.returnAt : "Home · " + t.out[0].start,
-    "home",
-    "#087162",
-    "step",
-    1,
-    -1
-  );
-  pin(
-    a.bank,
-    big ? "National Bank" : "Carrowen Harbour",
-    returning ? day + legs[0].start + " return" : big ? t.arrival + " arrival" : "Bank · " + t.arrival,
-    "bank",
-    "#12445d",
-    "step",
-    3,
-    -1
-  );
-  const route = legs[2];
-  let total = 0;
-  for (let i = 1; i < route.xy.length; i++) {
-    const [x, y] = route.xy[i - 1],
-      [u, v] = route.xy[i],
-      length = Math.hypot(x - u, y - v);
-    if (total + length >= route.metres / 2) {
-      const f = (route.metres / 2 - total) / length;
-      pin(
-        [x + f * (u - x), y + f * (v - y)],
-        small ? "FR-02" : "Ferry FR-02",
-        (route.metres / 1000).toFixed(1) + " km",
-        "ferry",
-        "#176caf",
-        "step",
-        2,
-        1
-      );
-      break;
-    }
-    total += length;
-  }
 }
 function storyPins() {
   const view = buildingVisit || selected;

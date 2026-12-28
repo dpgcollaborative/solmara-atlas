@@ -151,8 +151,8 @@ function cityOverview() {
       })
       .join("") +
     '<p class="cityFine">Each colour groups buildings by their registered neighbourhood. The proposal keeps the same groups when a building moves.</p>' +
-    "<h3>Try a city story</h3>" +
-    row("walk", "Delmira’s walk to work", "Follow a route from home to the bank", 'data-city="3"') +
+    "<h3>Explore the city</h3>" +
+    (mapOnly ? cityLink("home", "Market footway · North west") : walkLink()) +
     row("file", "Three public counters", "Find the right door in the civic quarter", 'data-city="2"') +
     row("pin", "One name, two doors", "Resolve a street name in the western hills", 'data-city="7"')
   );
@@ -262,27 +262,13 @@ function cityTour() {
         ) +
         '<p class="cityFine">This count covers children who live in the commune. They may have been registered at any office.</p>'
       );
-    case 3: {
-      const t = capital.walk,
-        secs = Math.round(t.seconds);
+    case 3:
+      if (!mapOnly) return cityWalkPanel();
       return (
-        "<h1>Delmira’s walk</h1><p>Delmira Tellen lives in North west and works at the bank in Port centre. Follow one possible walk between her two doors.</p>" +
-        cityFacts([
-          [(t.metres / 1000).toFixed(2) + " km", "on foot"],
-          [Math.floor(secs / 60) + " min " + (secs % 60) + " s", "dry weather"],
-        ]) +
-        '<div class="walkControl"><button id="walkPlay" aria-label="Play route">' +
-        icon("play") +
-        '<span>Play</span></button><input id="walkScrub" type="range" min="0" max="100" step="1" value="' +
-        Math.round(100 * walkProgress) +
-        '" aria-label="Distance along the walk"><output id="walkDistance" for="walkScrub">' +
-        km(walkProgress * t.metres) +
-        "</output></div>" +
-        cityLink("home", "Start in North west") +
-        cityLink("bank", "Finish in Port centre") +
-        '<p class="cityFine">M2 models this walk along paths, streets and a bridge. The time is an estimate, and playback follows distance. We have no record of her actual trip.</p>'
+        "<h1>Market footway</h1><p>Explore the paths between the buildings in the north west of Navaro. Select a roof to inspect its entrance.</p>" +
+        cityBlockToggle() +
+        cityLink("home", "North west · Registered entrance")
       );
-    }
     case 4:
       return (
         "<h1>North west</h1><p>The largest neighbourhood has " +
@@ -301,41 +287,15 @@ function cityTour() {
         ) +
         '<p class="cityFine">The nearest stop may serve a different hospital. Two city hospitals use a single proxy for the last part of the trip.</p>'
       );
-    case 5: {
-      const f = shelterPhase(capital.shelter, state.phase);
+    case 5:
+      if (!mapOnly) return shelterPanel(ne);
       return (
         "<h1>Old Falcon Avenue</h1><p>North east is home to " +
         count(ne.people) +
-        " people. In this housing exercise, a temporary site opens beside the permanent homes.</p>" +
-        '<div class="cityPhases">' +
-        tabs("phase", [
-          ["baseline", "Jan"],
-          ["initial", "Feb"],
-          ["recovery", "Apr"],
-          ["closed", "Oct"],
-        ]) +
-        "</div>" +
-        '<div class="shelterKey"><b>' +
-        f.date +
-        "</b><strong>" +
-        f.shelters +
-        " shelters</strong></div>" +
-        (f.shelters
-          ? '<div class="cityLegend"><span><i></i>' +
-            (state.phase === "initial" ? "Tent or tarp" : "Transitional shelter") +
-            "</span><span><i></i>Water</span><span><i></i>Wash</span></div>" +
-            (state.phase === "recovery"
-              ? '<p class="cityFine">Timber frames with sheet-metal roofs replace six emergency shelters. The other pads have been cleared.</p>'
-              : "")
-          : '<p class="cityFine">' +
-            (state.phase === "baseline"
-              ? "The site is open ground before the storm."
-              : "The site has closed. The dashed line marks its former extent.") +
-            "</p>") +
-        cityLink("falcon", "Permanent entrance beside the site") +
-        '<p class="cityFine">Changing the date affects the training site only. Temporary units have no permanent addresses or assigned residents.</p>'
+        " people. Look for number 19 and follow the path between the entrance and the street.</p>" +
+        cityBlockToggle() +
+        cityLink("falcon", "North east · Registered entrance")
       );
-    }
     case 6:
       return (
         "<h1>South west</h1><p>The coast curves around a neighbourhood of " +

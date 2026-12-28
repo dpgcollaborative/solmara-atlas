@@ -4,6 +4,8 @@
 
 Explore Solmara’s 415 settlements. Switch between Map, Terrain and Aerial, look up **4 Orchard Lane, Marindi** or compare access to hospital stops in dry and rainy weather. Use **Copy map link** to share a place or layer.
 
+[Download Solmara Maps for QGIS](https://dpgcollaborative.github.io/solmara-atlas/data/solmara-qgis.zip) · [QGIS guide](QGIS-MAPS.md). Extract the ZIP and open **Solmara Maps.qgz** to compare proposed streets with registered entrances and replay climate history. The project is rebuilt with every Maps release.
+
 ## Offline presentations
 
 Open [index.html](index.html) locally to use **Demos**, [Halvi’s ferry](index.html#halvi/1) and [Nela’s registration](index.html#nela/1). These exercises and the workshop pages are available in the repository and offline package only. No records change and no payments move.
@@ -50,7 +52,7 @@ The table includes specialist downloads. Links into the reference atlas, reconci
 | Explore the volcanic islands and follow a named river | [3D viewer](miniature/index.html#highlands) · [River register](RIVERS.md) · [Terrain and simulation guide](miniature/README.md) |
 | Reproduce the original bridge closure and season examples | [Network, rasters and terrain project](data/geography) · [Six example journeys](data/geography/Solmara-scenarios.geojson) · [Python routing example](scripts/simulate_access.py) · [QGIS routing](scripts/qgis_network.py) |
 | Browse the original service stories offline | [Offline HTML map bundle](data/solmara-web-map.zip). Unzip it and open `index.html`. |
-| Open the original service story map in QGIS | [QGIS bundle](data/solmara-qgis.zip). Unzip it and open `solmara-context.qgz` with the three GeoPackages alongside it. |
+| Open the original service story map in QGIS | [Legacy service projects](data/solmara-qgis.zip). Unzip it and open `solmara-context.qgz` with the three GeoPackages alongside it. |
 | Load administrative areas or places into a demo | [Excel workbook](data/administrative/solmara-administrative-areas.xlsx), [area CSV](data/administrative/solmara-administrative-areas.csv), [gazetteer CSV](data/administrative/solmara-gazetteer.csv). |
 | Import boundaries | GeoJSON [ADM0](data/administrative/solmara-adm0.geojson), [ADM1](data/administrative/solmara-adm1.geojson), [ADM2](data/administrative/solmara-adm2.geojson), [ADM3](data/administrative/solmara-adm3.geojson), or [all four as shapefiles](data/administrative/solmara-administrative-boundaries-shapefile.zip). |
 | Build scenarios around facilities, connectivity or travel | [Context datasets](data/context) and [field notes](DATA.md#service-and-access-scenarios). |

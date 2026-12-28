@@ -3,18 +3,19 @@ name: Publish Solmara Maps
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -23,13 +24,37 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: node --test maps/explore/public.test.mjs
-      - run: node maps/explore/public.mjs _site
+      - run: node --test maps/explore/public.test.mjs maps/explore/qgis-*.test.mjs
+
+      # Both products use this checkout. Only a verified archive goes to Pages.
+      - name: Build and reopen the QGIS project
+        env:
+          # QGIS Desktop 4.4.1 on Ubuntu Resolute
+          QGIS_IMAGE: qgis/qgis@sha256:2f143abe3456a2595d1ac626c875a379273ed1b91be8cc59bdb41eebb4c89abc
+        run: |
+          mkdir "$RUNNER_TEMP/qgis"
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e QGIS_PREFIX_PATH=/usr -e QT_QPA_PLATFORM=offscreen \
+            -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONUNBUFFERED=1 \
+            -v "$PWD:/atlas:ro" -w /atlas \
+            -v "$(command -v node):/usr/local/bin/node:ro" \
+            -v "$RUNNER_TEMP/qgis:/output" \
+            --entrypoint /bin/bash "$QGIS_IMAGE" -euo pipefail -c '
+              /usr/bin/python3 -m unittest discover -s tests -p "test_maps_qgis*.py"
+              /usr/bin/python3 scripts/maps_qgis.py /output/solmara-qgis.zip
+              /usr/bin/python3 -m zipfile -e /output/solmara-qgis.zip /tmp/check
+              /usr/bin/python3 tests/test_maps_qgis.py --verify "/tmp/check/Solmara Maps"
+              /usr/bin/python3 tests/maps_qgis_render.py "/tmp/check/Solmara Maps"
+            '
+      - name: Assemble Maps and the QGIS download
+        run: node maps/explore/public.mjs _site "$RUNNER_TEMP/qgis/solmara-qgis.zip"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.ref == 'refs/heads/main'
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

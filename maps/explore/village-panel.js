@@ -63,7 +63,7 @@ function villageSelection(v, place) {
         "Find this entrance on the country map",
         'data-pick="' + esc(v.id) + "." + index + '"'
       ) +
-      '<p class="cityFine">The register supplies the building shape, floors and roof. The gardens, trees and window details are illustrative.</p>'
+      '<p class="cityFine">The register supplies the building shape, floors and roof. The street design adjusts some positions and paths. Planting and windows are illustrative.</p>'
     );
   }
   const p = places.get(state.pick);
@@ -177,7 +177,7 @@ function pyrStop(v, place) {
         villageDoor(civil, "file", "Birth registration visits") +
         villageDoor(identity, "file") +
         villageDoor(nursing, "heart") +
-        '<p class="cityFine">Choose a building to see its registered entrance. The trees and gardens are illustrative.</p>'
+        '<p class="cityFine">Choose a building to see its entrance. The street design adjusts some homes and paths. The trees and gardens are illustrative.</p>'
       );
     case 3:
       return (

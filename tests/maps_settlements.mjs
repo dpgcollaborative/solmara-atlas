@@ -103,16 +103,30 @@ try {
   await go("#explore/1?pick=LC-010101-01.0");
   await page.locator("#panel [data-address-detail]").waitFor();
   const address = await page.locator("#panel").textContent();
-  for (const s of ["Little Cedar House", "coastal house", "115 m", "Shoreline lanes"])
+  for (const s of [
+    "Little Cedar House",
+    "coastal house",
+    "7 m · Designed approach",
+    "115 m",
+    "Shoreline lanes",
+  ])
     assert.ok(address.includes(s), s);
   await tap('[data-buildings="flat"]');
   await shot("falem-plan");
   await tap('[data-buildings="raised"]');
   await shot("falem");
+  await tap('[data-layout="register"]');
+  assert.equal(current(), "#explore/1?layout=register&pick=LC-010101-01.0");
+  await page.reload();
+  await settle();
+  assert.match(await page.locator("[data-approach]").textContent(), /115 m · Mapped/);
+  assert.match(await page.locator("#caption").textContent(), /Register/);
   await tap("[data-approach]");
   await page.locator('#markers [aria-label="Path end"]').waitFor();
   await shot("falem-path");
   await tap("[data-approach]");
+  await tap('[data-layout="proposed"]');
+  assert.match(await page.locator("[data-approach]").textContent(), /7 m · Designed/);
   assert.equal(await page.locator('#markers [aria-label="Path end"]').count(), 0);
   assert.equal(current(), "#explore/1?pick=LC-010101-01.0");
   await go("#marindi/1");
@@ -165,15 +179,13 @@ try {
     assert.equal(all.length, 415);
     for (const [index, name] of all.entries()) {
       const id = name.slice(0, -3);
-      const city = id === "ST-0649";
-      const h = city ? "#navaro/2" : "#explore/1?view=streets&pick=" + id;
+      const h = "#explore/1?view=streets&pick=" + id;
       await go(h);
       await page.locator("body[data-detail=true]").waitFor();
       assert.equal(current(), h);
-      if (!city) {
-        assert.match(await page.locator("#panel [data-streets]").textContent(), /Whole settlement/);
-        assert.equal(await page.locator("#panel [data-buildings]").count(), 2);
-      }
+      assert.match(await page.locator("#panel [data-streets]").textContent(), /Whole settlement/);
+      assert.equal(await page.locator("#panel [data-buildings]").count(), 2);
+      assert.match(await page.locator("#caption").textContent(), /Street design/);
       if ((index + 1) % 100 === 0) console.log("Opened", index + 1, "settlements offline");
     }
     console.log("All", all.length, "settlements reached street scale.");
@@ -187,6 +199,9 @@ try {
     await page.setViewportSize({ width: w, height: h });
     if (w === 390) {
       await go("#eastmere/2?pick=D-0012-179826");
+      assert.match(await page.locator("[data-approach]").textContent(), /5 m · Designed/);
+      await tap('[data-layout="register"]');
+      assert.match(await page.locator("[data-approach]").textContent(), /2,229 m · Mapped/);
       await tap("[data-approach]");
       const end = page.locator('#markers [aria-label="Path end"]');
       await end.waitFor();

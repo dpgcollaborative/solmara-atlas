@@ -209,7 +209,7 @@ function cityDoorPanel(v) {
         )
       : "") +
     '<p class="cityFine">' +
-    (cityPlanEnabled(state)
+    (cityPlanEnabled(state, mapOnly)
       ? v.moved
         ? "The proposal changes this building’s position. "
         : "This building stays in place. "
@@ -218,7 +218,7 @@ function cityDoorPanel(v) {
     row(
       "compass",
       "View in Explore",
-      "See the registered site on the country map",
+      "See this entrance in the street design",
       'data-pick="' + capital.id + "." + v.index + '"'
     )
   );
@@ -373,12 +373,18 @@ async function visitBuilding(id, instant = false) {
     return;
   }
   if (seq !== selectionNumber) return;
-  if (village) state.view = "auto";
-  else if (state.mode !== "navaro")
-    state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
+  if (village) {
+    state.view = "auto";
+    if (!instant) state.layout = "proposed";
+  } else if (state.mode !== "navaro")
+    state = {
+      ...storyState("#navaro/1"),
+      base: state.base,
+      layout: cityPlanEnabled(state, mapOnly) ? "proposed" : "register",
+    };
   state.extent = "city";
   if (state.layout === "compare") state.layout = "proposed";
-  if (cityPlanEnabled(state)) d = proposedCity(d);
+  d = streetTile(d, state, mapOnly);
   const index = d.doors.findIndex((r) => r[4] === id);
   if (index < 0) {
     state.pick = "";
@@ -393,7 +399,7 @@ async function visitBuilding(id, instant = false) {
     buildingVisit = {
       index,
       door: id,
-      detail: d.fabric.style ? addressDetail(d, index) : null,
+      detail: d.fabric.fronts ? addressDetail(d, index) : null,
       b,
       name: title.title,
       near: title.near,

@@ -178,14 +178,37 @@ try {
   await click('[data-pick="ST-0649.27897"]');
   assert.match(page.url(), /#explore/);
   assert.doesNotMatch(page.url(), /layout|block/);
+  await enter("#explore/1?pick=ST-0649.5519");
+  await has("Registered address");
+  await has("660 m west of the town centre");
+  assert.doesNotMatch(await page.locator("#panel h2").textContent(), /660 m west/);
+  await enter("#explore/1?pick=ST-0649.11424");
+  await has("1 Mango Place");
+  await has("11 m · Designed approach");
+  await click('[data-layout="register"]');
+  await has("76 m · Mapped approach");
+  await enter("#explore/1?pick=ST-0649.19721");
+  await has("4 m · Designed approach");
+  await has("Show registered approach");
+  await click('[data-layout="register"]');
+  await has("2,591 m · Mapped approach");
+  await click('[data-layout="proposed"]');
+  await has("The entrance stays in place");
   await enter("#explore/1?pick=ST-0649.2217");
+  await has("5 m · Designed approach");
+  await click('[data-layout="register"]');
+  await has("280 m · Mapped approach");
+  await click('[data-layout="proposed"]');
   await click('.cityEntry[data-door="D-0649-15178"]');
   await has("10 Old Wind Mews");
   assert.equal(
-    await page.locator('[data-layout="register"]').getAttribute("aria-pressed"),
+    await page.locator('[data-layout="proposed"]').getAttribute("aria-pressed"),
     "true",
-    "Address handoff opens in register"
+    "Opening a block keeps the street design from Places"
   );
+  await has("changes this building");
+  await click('[data-layout="register"]');
+  assert.equal(await page.locator('[data-layout="register"]').getAttribute("aria-pressed"), "true");
   await click('[data-layout="proposed"]');
   await has("changes this building");
   for (const width of [690, 390, 350]) {

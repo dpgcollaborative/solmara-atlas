@@ -141,7 +141,7 @@ function explorePanel() {
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
       "</p>" +
       placeTheme(s);
-    if (layer === "places" && p !== navaro) {
+    if (layer === "places") {
       if (p === s) {
         const streets = state.view === "streets";
         out += row(
@@ -153,7 +153,7 @@ function explorePanel() {
         if (streets)
           out +=
             cityBlockToggle() +
-            '<p class="cityFine">Select a building to see its entrance. Street details and planting are illustrative.</p>';
+            '<p class="cityFine">Select a building to see its entrance. The street design adjusts some homes and paths. Travel times use the register.</p>';
       } else out += cityBlockToggle();
     }
     if (layer === "places" && s.detail) out += addressPanel(s);
@@ -188,7 +188,11 @@ function explorePanel() {
         (s.access ? "<p>" + esc(s.access) + "</p>" : "") +
         (s.door
           ? note(
-              s.source === "scenario" ? "Candidate " + s.position : "Mapped entrance",
+              s.source === "scenario"
+                ? "Candidate " + s.position
+                : s.detail?.moved
+                  ? "Registered address"
+                  : "Mapped entrance",
               esc(s.label || s.name) +
                 " · " +
                 esc(s.door) +
@@ -460,6 +464,7 @@ async function pick(id, instant = false) {
   const seq = ++selectionNumber;
   stopWalk(true);
   stopVillagePlayback();
+  if (!instant) state.layout = "proposed";
   if (villageMode(state.mode)) state = { ...storyState(""), base: state.base };
   buildingVisit = null;
   if (state.mode === "navaro") {
@@ -477,7 +482,11 @@ async function pick(id, instant = false) {
     if (places.has(key) && /^\d+$/.test(index)) {
       let area;
       try {
-        area = await details(key);
+        area = streetTile(
+          await details(key),
+          { mode: "explore", layer: state.layer, layout: state.layout },
+          mapOnly
+        );
       } catch (error) {
         if (seq === selectionNumber) {
           toast(error.message);
@@ -489,24 +498,27 @@ async function pick(id, instant = false) {
       }
       const d = area.doors[+index];
       if (seq !== selectionNumber) return;
-      if (d)
+      if (d) {
+        const detail = state.layer === "places" ? addressDetail(area, +index) : null;
         p = {
           id,
-          name: d[0],
+          name: detail?.moved ? addressHeading(area, d).title : d[0],
+          label: d[0],
           door: d[4],
           xy: entrance(area, d),
           kind: "Street address",
-          detail: area.fabric.style ? addressDetail(area, +index) : null,
+          detail,
           place: key,
           bands: area.bands[+index],
         };
+      }
     }
   }
   if (!p) {
     state.pick = "";
     toast("This location is unavailable in this edition.");
   } else state.pick = id;
-  if (state.view === "streets" && (!p?.residents || !instant || p === navaro)) state.view = "auto";
+  if (state.view === "streets" && (!p?.residents || !instant)) state.view = "auto";
   selected = p;
   collapsed = false;
   state.mode = "explore";
@@ -514,7 +526,10 @@ async function pick(id, instant = false) {
   render(true, instant);
 }
 function selectLayer(layer, compare = false) {
-  if (layer !== "places") state.buildings = "raised";
+  if (layer !== "places") {
+    state.buildings = "raised";
+    state.layout = "proposed";
+  }
   state.layer = layer;
   state.view = "auto";
   state.measure = "share";
@@ -523,6 +538,7 @@ function selectLayer(layer, compare = false) {
     state.delay = false;
   }
   if (!compare || layer === "places") return go("explore");
+  if (selected?.kind === "Street address") return pick(selected.id, true);
   // A presenter comparing two measures keeps the current camera and place.
   // A destination stop belongs only to its network layer.
   selectionNumber++;
@@ -943,9 +959,15 @@ function addressDetail(d, index) {
   const route = cityMetres(d, mappedApproach(d, index));
   const plot = cityMetres(d, d.buildings[d.doors[index][1]][0]);
   const other = d.doors[facts.other];
+  const raw = localCache.get(d.id);
+  const design = proposedCity(raw);
+  const city = !!raw.fabric.plan;
   return {
     ...facts,
-    style: d.fabric.style,
+    ...approachComparison(raw, design, d, index),
+    style: city
+      ? capital.areas[d.fabric.profiles[d.doors[index][1]][0]].name
+      : d.fabric.style || (d.fabric.village === "pyr" ? "Island footpaths" : "Hillside paths"),
     route,
     plot,
     second: other?.[4],
@@ -959,9 +981,21 @@ function addressActions(detail, placeId, guide) {
     row(
       detail.showPath ? "city" : "walk",
       detail.showPath ? "Back to the entrance" : "See the full path",
-      metres + " m · Mapped approach in plan",
+      count(metres) + (detail.designed ? " m · Designed approach in plan" : " m · Mapped approach in plan"),
       "data-approach"
     ) +
+    (detail.comparison !== null
+      ? row(
+          "pin",
+          detail.designed
+            ? detail.moved
+              ? "Show registered position"
+              : "Show registered approach"
+            : "Show street design",
+          count(detail.comparison) + " m · Door to street",
+          detail.designed ? 'data-layout="register"' : 'data-layout="proposed"'
+        )
+      : "") +
     (second
       ? row(
           "pin",
@@ -985,6 +1019,12 @@ function addressPanel(s) {
     fact("Building", esc(a.kind)) +
     fact("Roof", esc(a.material)) +
     addressActions(a, s.place, false) +
-    '<p class="cityFine">Buildings and paths follow the register. Planting and street details are illustrative.</p></section>'
+    '<p class="cityFine">' +
+    (a.moved
+      ? "The street design moves this building and its approach. "
+      : a.designed
+        ? "The entrance stays in place. The street design changes the approach. "
+        : "This is the registered entrance. ") +
+    "Travel times use the register. Planting is illustrative.</p></section>"
   );
 }

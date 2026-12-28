@@ -48,6 +48,7 @@ function villageFrame() {
 }
 
 function villageCaption() {
+  if (buildingVisit) return (state.layout === "register" ? "Register" : "Street design") + " · Fictional";
   const guide = bundle.villages[state.mode];
   if (guide.stops)
     return places.get(guide.id).name + (night ? " · Synthetic aerial" : " · Illustrated") + " · Fictional";
@@ -59,7 +60,7 @@ function villageCaption() {
         ? "Synthetic aerial"
         : state.mode === "fenyr" && state.step === 4
           ? "R1 scenario"
-          : "G2";
+          : "Street design";
   return place + " · " + source + " · Fictional";
 }
 

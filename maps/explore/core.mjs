@@ -80,8 +80,15 @@ export function storyState(url) {
     guide && step === 0 && extent === "city"
       ? choice("block", ["", "olive", "quay", "civic", "garden", "court", "hill"])
       : "";
+  // A local comparison belongs to one selected entrance. Following a
+  // guide, selecting another place or opening a layer starts afresh.
+  const entranceView = village
+    ? q.get("pick")?.startsWith("D-")
+    : mode === "explore" &&
+      (!q.has("layer") || q.get("layer") === "places") &&
+      /^(?:ST-\d{4}|LC-\d{6}-\d{2})\.\d+$/.test(q.get("pick"));
   const layout =
-    guide && extent === "city"
+    (guide && extent === "city") || entranceView
       ? choice(
           "layout",
           block && !q.get("pick") ? ["proposed", "register", "compare"] : ["proposed", "register"]

@@ -20,7 +20,8 @@ import { normalize, entrance } from "./core.mjs";
 const source = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const pack = (data) => gzipSync(Buffer.isBuffer(data) ? data : JSON.stringify(data)).toString("base64");
 
-export async function collect() {
+export async function collect({ streetInputs = false } = {}) {
+  const { addStreetDesign } = await import("./street-source.mjs");
   const versions = checkInputs();
   // Settlement geometry also uses the offline journey engine through the village terrain helpers.
   const { publicStreets, centralBlock, settlementTiles } = await import("./settlement-data.mjs");
@@ -98,6 +99,7 @@ export async function collect() {
       const stop = villages.odrena.stops[0];
       stop.pins[0].xy = bedAnchor(local, stop.xy);
     }
+    if (!streetInputs) addStreetDesign(local, place);
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -167,6 +169,8 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "rooftops-draw.js",
     "slope-draw.js",
     "settlement-draw.js",
+    "parks.mjs",
+    "parks-draw.js",
     "capital-blocks.js",
     "urban-draw.js",
     "urban-panel.js",
@@ -247,11 +251,17 @@ export function writeSite(target, packed, scope = "site", portal) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [file, target, scope, ...rest] = process.argv.slice(2);
-  if (file === "--site" && target && (!scope || scope === "--full") && !rest.length) {
+  if (file === "--street-inputs" && target && !scope && !rest.length) {
+    writeSite(target, await collect({ streetInputs: true }));
+    console.log("Created street inputs in " + join(target, "maps/tiles"));
+  } else if (file === "--site" && target && (!scope || scope === "--full") && !rest.length) {
     writeSite(target, await collect(), scope === "--full" ? "full" : "site");
     console.log("Created " + join(target, "index.html"));
   } else if (file?.endsWith(".html") && !target) {
     writeFileSync(file, assemble(await collect()), { flag: "wx" });
     console.log("Created " + file);
-  } else throw Error("Supply a new .html file or --site <new directory> [--full]");
+  } else
+    throw Error(
+      "Supply a new .html file or --site <new directory> [--full] or --street-inputs <new directory>"
+    );
 }

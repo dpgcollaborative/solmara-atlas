@@ -34,7 +34,7 @@ function syncStreetControls() {
   $("#streetRule span:nth-child(2)").hidden = x > r - 77;
 }
 function compareBlocks(d) {
-  if (streetSplit === null) return cityBlocks(cityPlanEnabled(state) ? proposedCity(d) : d);
+  if (streetSplit === null) return cityBlocks(streetTile(d, state, mapOnly));
   if (streetSplit > 0) half(d, 0, streetSplit);
   if (streetSplit < width) half(proposedCity(d), streetSplit, width);
   function half(tile, left, right) {

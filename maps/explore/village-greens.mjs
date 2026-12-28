@@ -5,13 +5,13 @@ const point = (x, y) => [x, y, x, y];
 
 // Use the whole disk, including the space between neighbouring samples of
 // a garden strip. Clip long off-map lines to the local index, never the land.
-function clearings(raw, chart, centre, limit) {
+export function clearings(raw, chart, centre, limit, maxRadius = 6) {
   const cells = new Map(),
     cell = (x) => Math.floor(x / 32);
   const [east, north] = centre;
   function reserve(flat, gap, side) {
     const [l, b, r, t] = bounds(flat),
-      pad = gap + 6;
+      pad = gap + maxRadius;
     for (let i = cell(Math.max(east - limit, l - pad)); i <= cell(Math.min(east + limit, r + pad)); i++)
       for (let j = cell(Math.max(north - limit, b - pad)); j <= cell(Math.min(north + limit, t + pad)); j++) {
         const key = i + "," + j;

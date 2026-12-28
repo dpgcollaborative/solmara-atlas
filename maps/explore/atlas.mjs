@@ -126,7 +126,7 @@ function chart(layer) {
       case "places":
         return { id: p.id, name: p.name, xy, elevation: p.elevation_m };
       case "roads":
-        return { xy, type: p.class, name: p.name };
+        return { xy, type: p.class, name: p.name, approach: p.kind === "approach" || undefined };
       case "rivers":
         return { xy, area: p.area_km2, name: p.river_name, season: p.season };
       case "contours":
@@ -252,7 +252,7 @@ export function relief() {
 // Preserve the north-up M2 grid at native resolution for short walks.
 // The release check and the grid bounds prevent a silent switch of village.
 export function localRelief(id) {
-  if (id !== "ST-0901") throw Error("Check local walk coverage for " + id);
+  if (id !== "ST-0901" && id !== "ST-0904") throw Error("Check local walk coverage for " + id);
   const relative = "terrain/" + id + ".tif";
   const layer = file("mobility-national/" + relative);
   assert.ok(verify("mobility-national", mobilityDigest, (n) => n === relative).has(relative));
@@ -260,6 +260,9 @@ export function localRelief(id) {
   const [width, height] = meta.size;
   const [left, step, a, top, b, south] = meta.geoTransform;
   assert.deepEqual([a, b, step, south], [0, 0, 2, -2]);
+  assert.deepEqual([width, height], [501, 501]);
+  const corner = id === "ST-0901" ? [357740.71, 8881256.34] : [384249.21, 8836181.01];
+  assert.ok(Math.hypot(left - corner[0], top - corner[1]) < 0.01, "Unexpected terrain bounds for " + id);
   assert.match(meta.coordinateSystem.wkt, /32744/);
   const text = gdal("gdal_translate", ["-q", "-of", "XYZ", layer, "/vsistdout/"]);
   const grid = new Float32Array(width * height);

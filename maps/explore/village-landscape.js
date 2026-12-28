@@ -1,5 +1,6 @@
 // Only service points with a registered entrance can light up a roof.
 function villageDoors(mode, place, step) {
+  if (place.stops) return new Set(place.stops[step].pins.map((p) => p.door).filter(Boolean));
   const keys =
     mode === "pyr"
       ? [[], [], ["school", "nursing", "civil", "identity"], ["civil", "identity"], ["nursing"]]

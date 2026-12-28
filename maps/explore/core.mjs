@@ -28,8 +28,9 @@ export function lookup(index, input, limit = 8, names = index) {
 export function entrance({ origin: [e, n] }, [, , path]) {
   return [(Math.round(e * 100) + path[0]) / 100, (Math.round(n * 100) + path[1]) / 100];
 }
+export const townKeys = { eastmere: "0012", marindi: "0516", odrena: "0692", orvan: "0904" };
 export function villageMode(mode) {
-  return mode === "pyr" || mode === "fenyr";
+  return mode === "pyr" || mode === "fenyr" || Object.hasOwn(townKeys, mode);
 }
 export function storyState(url) {
   const [chapter, query] = url.replace(/^#/, "").split("?");
@@ -44,20 +45,30 @@ export function storyState(url) {
     Math.max(
       0,
       Math.min(
-        village || mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0,
+        Object.hasOwn(townKeys, mode)
+          ? 2
+          : village || mode === "halvi"
+            ? 4
+            : mode === "nela"
+              ? 6
+              : mode === "navaro"
+                ? 7
+                : 0,
         (Number(num) || 1) - 1
       )
     ) | 0;
   if (village) {
     for (const k of ["layer", "measure", "retry", "check", "delay", "phase"]) q.delete(k);
-    const door = mode === "pyr" ? /^D-0739-\d+$/ : /^D-0901-\d+$/;
+    if (Object.hasOwn(townKeys, mode)) q.delete("weather");
+    const code = townKeys[mode] || (mode === "pyr" ? "0739" : "0901");
+    const door = new RegExp("^D-" + code + "-\\d+" + (mode === "marindi" ? "X?" : "") + "$");
     const islander = mode === "pyr" && step === 0 && /^(ST-0739|LC-030310-0[1-7])$/.test(q.get("pick"));
     if (!islander && !door.test(q.get("pick"))) q.delete("pick");
   } else if (mode === "navaro") {
     for (const k of ["layer", "view", "measure", "retry", "check", "delay", "weather"]) q.delete(k);
   } else {
     q.delete("phase");
-    q.delete("buildings");
+    if (mode !== "explore" || (q.has("layer") && q.get("layer") !== "places")) q.delete("buildings");
   }
   const access = mode === "explore" && q.get("layer") === "access";
   const guide = mode === "navaro" && step !== 3 && step !== 5;
@@ -92,7 +103,11 @@ export function storyState(url) {
       ? mode === "pyr" && step === 1 && !q.get("pick")
         ? choice("view", ["auto", "landing"])
         : "auto"
-      : choice("view", ["auto", "times"]),
+      : mode === "explore" &&
+          (!q.has("layer") || q.get("layer") === "places") &&
+          /^(ST-\d{4}|LC-\d{6}-\d{2})$/.test(q.get("pick"))
+        ? choice("view", ["auto", "times", "streets"])
+        : choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
     buildings: choice("buildings", ["raised", "flat"]),
     phase: choice("phase", ["initial", "recovery", "closed", "baseline"]),

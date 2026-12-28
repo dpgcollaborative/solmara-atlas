@@ -493,7 +493,24 @@ function explorePanel() {
       esc((p === s ? "" : p.name + " · ") + p.district + " district · " + p.province) +
       "</p>" +
       placeTheme(s);
-    if (p === navaro) out += cityEntry(s.door);
+    if (layer === "places" && p !== navaro) {
+      if (p === s) {
+        const streets = state.view === "streets";
+        out += row(
+          streets ? "compass" : "city",
+          streets ? "Whole settlement" : "Zoom to streets",
+          esc(p.street?.style || "See the centre of " + p.name),
+          "data-streets"
+        );
+        if (streets)
+          out +=
+            cityBlockToggle() +
+            '<p class="cityFine">Select a building to see its entrance. Street details and planting are illustrative.</p>';
+      } else out += cityBlockToggle();
+    }
+    if (layer === "places" && s.detail) out += addressPanel(s);
+    if (guideByPlace.has(p.id)) out += townChoice([guideByPlace.get(p.id)]);
+    else if (p === navaro) out += cityEntry(s.door);
     else if (p.id === bundle.villages.fenyr.id) out += villageChoice("fenyr");
     else if (bundle.villages.pyr.island.places.includes(p.id)) out += villageChoice("pyr");
     if (p === s) {
@@ -583,7 +600,7 @@ function explorePanel() {
       : "") +
     bar +
     cityEntry() +
-    (layer === "places" ? villageChoice() : "") +
+    (layer === "places" ? townChoice() + villageChoice() : "") +
     detail
   );
 }
@@ -803,7 +820,9 @@ function render(move = true, instant = false, scroll = false) {
   $("#reopen").innerHTML =
     icon("panel") +
     (village
-      ? villageChapters[state.mode][0][0]
+      ? bundle.villages[state.mode].stops
+        ? places.get(bundle.villages[state.mode].id).name
+        : villageChapters[state.mode][0][0]
       : city
         ? "Navaro"
         : state.mode === "explore"
@@ -877,6 +896,8 @@ function go(mode, step = 0, extent = "city") {
     state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
+  if (state.view === "streets") state.view = "auto";
+  if (mode === "nela" || mode === "halvi") state.buildings = "raised";
   state = { ...state, mode, step, extent, pick: "", block: "", layout: "proposed" };
   render();
 }
@@ -896,7 +917,13 @@ function visitIslandPlace(id, instant = false) {
 }
 function change(i) {
   if (state.mode === "explore") return;
-  const max = state.mode === "navaro" ? cityChapter.length - 1 : state.mode === "nela" ? 6 : 4;
+  const max = villageMode(state.mode)
+    ? villageChapters[state.mode].length - 1
+    : state.mode === "navaro"
+      ? cityChapter.length - 1
+      : state.mode === "nela"
+        ? 6
+        : 4;
   go(state.mode, i > max ? 0 : Math.max(i, 0));
 }
 async function pick(id, instant = false) {
@@ -939,6 +966,7 @@ async function pick(id, instant = false) {
           door: d[4],
           xy: entrance(area, d),
           kind: "Street address",
+          detail: area.fabric.style ? addressDetail(area, +index) : null,
           place: key,
           bands: area.bands[+index],
         };
@@ -948,6 +976,7 @@ async function pick(id, instant = false) {
     state.pick = "";
     toast("This location is unavailable in this edition.");
   } else state.pick = id;
+  if (state.view === "streets" && (!p?.residents || !instant || p === navaro)) state.view = "auto";
   selected = p;
   collapsed = false;
   state.mode = "explore";
@@ -955,6 +984,7 @@ async function pick(id, instant = false) {
   render(true, instant);
 }
 function selectLayer(layer, compare = false) {
+  if (layer !== "places") state.buildings = "raised";
   state.layer = layer;
   state.view = "auto";
   state.measure = "share";
@@ -997,6 +1027,13 @@ const searchItems = [
   ["city", 2, "file", "Civic quarter", "Navaro · Registration, ID and welfare"],
   ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
   ...neighbourhoods.map(([name, step]) => ["city", step, "city", name, "Navaro · City guide"]),
+  ...Object.entries(guides).map(([k, g]) => [
+    "mode",
+    k,
+    "compass",
+    places.get(bundle.villages[k].id).name + " guide",
+    g.tag,
+  ]),
   ...bySize.map((p) => ["pick", p.id, "compass", p.name, p.district + " district · " + p.type]),
   ["mode", "pyr", "ferry", "Pyr Island", "Island guide · services and the jetty"],
   ["mode", "fenyr", "walk", "Fenyr trails", "Mountain guide · school and bus"],
@@ -1131,6 +1168,23 @@ document.addEventListener("click", async (e) => {
   if (o.islander) return visitIslandPlace(o.islander);
   if (o.landing != null || b.id === "landing") return toggleLanding();
   if (o.door) return visitBuilding(o.door);
+  if (o.streets != null) {
+    state.view = state.view === "streets" ? "auto" : "streets";
+    render(true);
+    $("[data-streets]")?.focus({ preventScroll: true });
+    return;
+  }
+  if (o.endpoint != null) return inspectEnd();
+  if (o.approach != null) {
+    const a = buildingVisit?.detail || selected?.detail;
+    if (a) {
+      a.showPath = !a.showPath;
+      render(false, false, true);
+      focus();
+      $("[data-approach]")?.focus({ preventScroll: true });
+    }
+    return;
+  }
   if (o.cityAccess) {
     state.layer = "access";
     state.weather = o.cityAccess;
@@ -1296,6 +1350,7 @@ map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
   else if (item?.kind === "islander") visitIslandPlace(item.value);
+  else if (item?.kind === "endpoint") inspectEnd();
   else if (item?.kind === "landing") toggleLanding();
   else if (item?.kind === "door") {
     if (streetSplit !== null && item.block) state.layout = item.block.layout;
@@ -1352,3 +1407,55 @@ $("#sources").textContent =
 thumbnails();
 await restore();
 $("#loading").hidden = true;
+
+// Keep the measured parts of an entrance separate from illustrated scenery.
+function addressDetail(d, index) {
+  const facts = doorSummary(d, index);
+  const route = cityMetres(d, mappedApproach(d, index));
+  const plot = cityMetres(d, d.buildings[d.doors[index][1]][0]);
+  const other = d.doors[facts.other];
+  return {
+    ...facts,
+    style: d.fabric.style,
+    route,
+    plot,
+    second: other?.[4],
+    otherName: other && (sites.get(other[3])?.name || other[0]),
+  };
+}
+function addressActions(detail, placeId, guide) {
+  if (!detail) return "";
+  const { metres, other, second, otherName } = detail;
+  return (
+    row(
+      detail.showPath ? "city" : "walk",
+      detail.showPath ? "Back to the entrance" : "See the full path",
+      metres + " m · Mapped approach in plan",
+      "data-approach"
+    ) +
+    (second
+      ? row(
+          "pin",
+          esc(otherName),
+          "Other entrance · " + esc(second),
+          guide ? 'data-door="' + esc(second) + '"' : 'data-pick="' + esc(placeId) + "." + other + '"'
+        )
+      : "")
+  );
+}
+function addressPanel(s) {
+  const a = s.detail;
+  return (
+    "<section data-address-detail>" +
+    cityFacts([
+      [a.floors, a.floors === 1 ? "storey" : "storeys"],
+      [a.built, "built"],
+      [a.roof, "roof form"],
+    ]) +
+    fact("Setting", esc(a.style)) +
+    fact("Building", esc(a.kind)) +
+    fact("Roof", esc(a.material)) +
+    addressActions(a, s.place, false) +
+    '<p class="cityFine">Buildings and paths follow the register. Planting and street details are illustrative.</p></section>'
+  );
+}

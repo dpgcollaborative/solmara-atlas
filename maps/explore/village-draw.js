@@ -3,6 +3,7 @@
 function villageFrame() {
   const v = bundle.villages[state.mode],
     p = places.get(v.id);
+  if (v.stops) return townFrame(v);
   const fit = (xy, margin, span) => {
     const [l, b, r, t] = boundsOf(xy);
     return target(
@@ -47,6 +48,9 @@ function villageFrame() {
 }
 
 function villageCaption() {
+  const guide = bundle.villages[state.mode];
+  if (guide.stops)
+    return places.get(guide.id).name + (night ? " · Synthetic aerial" : " · Illustrated") + " · Fictional";
   const place = state.mode === "pyr" ? "Pyr" : "Fenyr";
   const source =
     state.view === "landing"
@@ -69,6 +73,7 @@ function villagePins() {
     cityLabel(buildingVisit.xy, "Entrance", "", ochre, "door", buildingVisit.door, [0, 1], true);
     return;
   }
+  if (v.stops) return townPins(v);
   const island = state.mode === "pyr";
   const site = (s, title, sub, side, color = teal) =>
     cityLabel(s.xy, title, sub, color, s.door ? "door" : "pick", s.door || s.id, side, true);

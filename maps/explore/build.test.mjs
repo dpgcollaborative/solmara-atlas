@@ -7,13 +7,29 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
   const unpack = (data) => JSON.parse(gunzipSync(Buffer.from(data, "base64")));
   const data = JSON.parse(await collect());
   const atlas = unpack(data.overview);
-  assert.deepEqual(Object.keys(data.villages).sort(), ["fenyr", "pyr"]);
+  assert.deepEqual(Object.keys(data.villages).sort(), [
+    "eastmere",
+    "fenyr",
+    "marindi",
+    "odrena",
+    "orvan",
+    "pyr",
+  ]);
   for (const [name, place] of Object.entries(data.villages)) {
     const local = unpack(data.chunks[place.id]);
     assert.equal(local.fabric.village, name);
     assert.equal(local.fabric.profiles.length, local.buildings.length);
     assert.equal(local.fabric.plan, undefined);
     assert.ok(local.fabric.trees.length > 500);
+    if (place.stops) {
+      assert.equal(place.stops.length, 3);
+      assert.ok(
+        ["odrena", "orvan"].includes(name)
+          ? local.fabric.fields.strips.length
+          : local.fabric.quay.apron.length
+      );
+      continue;
+    }
     assert.ok(place.path.elevations.length >= 51);
     assert.ok(local.doors.some((d) => d[4] === place.school.door));
   }
@@ -75,8 +91,11 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
     assert.equal(city.buildings[door[1]][2], a.floors);
     if (a.site) assert.deepEqual(atlas.sites.find((s) => s.id === a.site).xy, a.xy);
   }
-  assert.equal(unpack(data.chunks["ST-0516"]).fabric, undefined);
+  assert.equal(unpack(data.chunks["ST-0516"]).fabric.plan, undefined);
+  const styles = new Set();
   assert.equal(atlas.regions.length, 78);
+  assert.equal(atlas.roads.length, 1201);
+  assert.ok(!atlas.roads.some((r) => r.name === "HH-0000001"));
   assert.equal(atlas.reach?.roads.length, 1278);
   assert.equal(atlas.reach.stops.length, 13);
   assert.equal(atlas.reach.stops.flatMap((s) => s.sites).length, 14);
@@ -97,6 +116,16 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
         }
     }
     const local = unpack(data.chunks[p.id]);
+    assert.equal(local.fabric.profiles.length, local.buildings.length, p.id);
+    assert.equal(local.fabric.lots.length, local.buildings.length, p.id);
+    if (local.fabric.style) {
+      styles.add(local.fabric.style);
+      assert.equal(p.street.style, local.fabric.style);
+    }
+    assert.ok(
+      local.doors.some((d) => Math.hypot(d[2][0], d[2][1]) <= 6500),
+      p.id + " centre misses its streets"
+    );
     assert.equal(local.bands.length, local.doors.length);
     assert.equal(local.older, undefined);
     for (const bands of local.bands) {
@@ -105,6 +134,7 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
       occupied++;
     }
   }
+  assert.equal(styles.size, 11);
   assert.equal(occupied, 251817);
 });
 

@@ -433,6 +433,7 @@ async function visitBuilding(id, instant = false) {
     buildingVisit = {
       index,
       door: id,
+      detail: d.fabric.style ? addressDetail(d, index) : null,
       b,
       name: title.title,
       near: title.near,

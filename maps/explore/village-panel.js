@@ -53,6 +53,7 @@ function villageSelection(v, place) {
       fact("Building", esc(profile[1])) +
       fact("Roof", esc(material)) +
       fact("Entrance", esc(door)) +
+      addressActions(buildingVisit.detail, v.id, true) +
       (service
         ? row("pin", esc(service.name), "Open the service record", 'data-pick="' + esc(service.id) + '"')
         : "") +
@@ -314,6 +315,7 @@ function fenyrStop(v) {
 function villagePanel() {
   const v = bundle.villages[state.mode],
     place = places.get(v.id);
+  if (v.stops) return townPanel(v, place);
   const title = state.view === "landing" ? v.jetty.name : villageChapters[state.mode][state.step][0];
   const pyr = state.mode === "pyr";
   const selectedDoor = buildingVisit || v.island?.places.includes(state.pick);

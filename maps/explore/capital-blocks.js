@@ -33,14 +33,17 @@ function cacheCity(d) {
     greens = new Path2D(),
     smallRoofs = capital.areas.map(() => new Path2D());
   const cells = new Map();
-  const doors = new Map(d.doors.map((v, index) => [v[1], { v, index }]));
+  const doors = entrancesByBuilding(d.doors);
   for (const area of d.fabric.parks) {
     const p = path(cityPairs(area));
     p.closePath();
     greens.addPath(p);
   }
   for (const [kind, , flat] of d.lines) {
-    const type = d.fabric.village || ["road", "lane", "infill", "passage"].includes(kind) ? kind : "path";
+    const type =
+      d.fabric.village || d.fabric.style || ["road", "lane", "infill", "passage"].includes(kind)
+        ? kind
+        : "path";
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -54,7 +57,7 @@ function cacheCity(d) {
     const z = d.fabric.profiles[i][0];
     const door = doors.get(i)?.v,
       doorIndex = doors.get(i)?.index;
-    cells.get(k).push({ i, x, y, door, doorIndex });
+    cells.get(k).push({ i, x, y, door, doorIndex, other: doors.get(i)?.other });
     if (z < 0) continue;
     const p = smallRoofs[z];
     p.moveTo(points[0][0] - originX, originY - points[0][1]);
@@ -72,26 +75,41 @@ function cacheCity(d) {
 function cityGround(d, geo, distant) {
   ctx.save();
   ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
+  if (d.fabric.fields) drawFields(d, geo);
+  if (d.fabric.quay) drawQuay(d, geo);
   paint(geo.greens, night ? "#365f41" : "#92c289");
   ink(geo.greens, night ? "#708966" : "#73a775", 0.8);
   const proposal = !!d.fabric.design;
   const village = d.fabric.village;
-  if (village) {
+  const tracks = village && !d.fabric.style;
+  if (tracks) {
     villageGardens(d, geo);
     villageTracks(geo.roads);
   }
-  const roadTypes = village
-    ? []
-    : scale < 0.21
-      ? ["infill", "lane", "road"]
-      : ["path", "passage", "infill", "lane", "road"];
+  if (d.fabric.style) localStreets(d, geo.roads);
+  const roadTypes =
+    tracks || d.fabric.style
+      ? []
+      : scale < 0.21
+        ? ["infill", "lane", "road"]
+        : ["trail", "link", "jetty", "path", "passage", "infill", "lane", "road"];
   for (const layer of ["edge", "paving", "centre"]) {
     for (const kind of roadTypes) {
       const road = geo.roads.get(kind);
       if (!road) continue;
       const arterial = kind === "road",
-        minor = kind === "path" || kind === "passage";
-      const w = arterial ? 7.2 : minor ? 1.6 : kind === "infill" ? 5.25 : proposal ? 4.65 : 4.2;
+        minor = ["path", "passage", "trail", "link", "jetty"].includes(kind);
+      const w = arterial
+        ? 7.2
+        : kind === "trail"
+          ? 2.45
+          : minor
+            ? 1.6
+            : kind === "infill"
+              ? 5.25
+              : proposal
+                ? 4.65
+                : 4.2;
       if (layer === "edge") {
         if (scale < 0.15 && !arterial) continue;
         ink(
@@ -119,6 +137,8 @@ function cityGround(d, geo, distant) {
         ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
     }
   }
+  if (d.fabric.quay) quayEdge(d);
+  if (d.fabric.life) drawStreetLife(d);
   if (distant) {
     for (const [i, p] of geo.smallRoofs.entries()) {
       const tone = cityRegion() ? "#18726b" : neighbourhoods[i][2];
@@ -139,7 +159,7 @@ function cityGround(d, geo, distant) {
     if (
       !name ||
       (kind === "jetty" && state.view === "landing") ||
-      (!village && !["road", "lane"].includes(kind))
+      (!village && !d.fabric.style && !["road", "lane"].includes(kind))
     )
       continue;
     for (let j = 2; j < line.length; j += 2) {
@@ -182,7 +202,9 @@ function blockHit(point) {
       if (streetSplit !== null && point.x < streetSplit !== (layout === "register")) continue;
       if (Math.abs(x - point.x) > w || Math.abs(y - point.y) > h) continue;
       if (ctx.isPointInPath(body, point.x, point.y))
-        return { kind: "door", value: door, block: blockTargets[i] };
+        return blockTargets[i].address
+          ? { kind: "pick", value: blockTargets[i].address, block: blockTargets[i] }
+          : { kind: "door", value: door, block: blockTargets[i] };
     }
   } finally {
     ctx.restore();
@@ -212,8 +234,12 @@ function cityBlocks(d) {
   cityGround(d, geo, distant);
   if (distant) return;
   const active = state.mode === "navaro" || village === state.mode;
-  const lift = active && state.buildings === "raised" ? clamp((scale - 0.53) * 0.94, 0, 1) * 2.34 * scale : 0;
-  const selectedDoor = buildingVisit?.door || (village && state.pick);
+  const explore = state.mode === "explore" && d.id !== capital.id;
+  const lift =
+    (active || explore) && state.buildings === "raised"
+      ? clamp((scale - 0.53) * 0.94, 0, 1) * 2.34 * scale
+      : 0;
+  const selectedDoor = explore ? selected?.door : buildingVisit?.door || (village && state.pick);
   const keyDoors =
     !active || selectedDoor
       ? new Set()
@@ -230,7 +256,10 @@ function cityBlocks(d) {
   };
   const targets = [];
   ctx.save();
-  for (const { i, x, y, door, doorIndex } of list) {
+  for (const block of list) {
+    const { i, x, y, other } = block;
+    const doorIndex = other !== undefined && d.doors[other][4] === selectedDoor ? other : block.doorIndex;
+    const door = d.doors[doorIndex];
     const [ring, use, floors, material, colour, form] = d.buildings[i];
     const points = cityPairs(ring).map(([x, y]) => pt(x, y));
     const base = polygon(points);
@@ -238,7 +267,20 @@ function cityBlocks(d) {
     const profile = d.fabric.profiles[i];
     // Shadows and access paths belong on the ground, behind every wall.
     if (scale > 0.73) buildingShadow(points, floors, lift);
-    if (door && (lit || scale > (village ? 0.94 : 2))) {
+    if (door && d.fabric.style) {
+      for (const entry of other === undefined ? [doorIndex] : [block.doorIndex, other]) {
+        const match = d.doors[entry][4];
+        const active = keyDoors.has(match) || match === selectedDoor;
+        if (!active && scale < 1.38) continue;
+        const flat = active ? mappedApproach(d, entry) : d.doors[entry][2];
+        const p = new Path2D();
+        for (let j = 0; j < flat.length; j += 2) p.lineTo(...pt(flat[j], flat[j + 1]));
+        const w = active ? clamp(0.65 * scale, 3.8, 7.2) : Math.max(1.08, scale * 0.93);
+        stroke(p, active ? "#fff6da" : night ? "#65553e" : "#97836494", w + (active ? 3 : scale * 0.26));
+        stroke(p, active ? "#ae4f21" : night ? "#ddc69b" : "#fff2d6", w);
+        if (active) circle(...pt(flat.at(-2), flat.at(-1)), w * 0.85, "#ae4f21", "#fff7dc", 1.65);
+      }
+    } else if (door && (lit || scale > (village ? 0.94 : 2))) {
       const flat = door[2];
       const p = new Path2D();
       for (let j = 0; j < flat.length; j += 2) p.lineTo(...pt(flat[j], flat[j + 1]));
@@ -276,19 +318,23 @@ function cityBlocks(d) {
       form,
       material,
     };
-    if (village || d.fabric.design) {
+    item.localRoof = !!d.fabric.style;
+    if (village || d.fabric.design || d.fabric.style) {
       item.village = village;
-      item.district = village
-        ? village === "pyr"
-          ? "port"
-          : "hills"
-        : cityCharacters[+d.fabric.design.characters[doorIndex]];
+      item.district = d.fabric.style
+        ? localPaint(d.fabric.style)
+        : village
+          ? village === "pyr"
+            ? "port"
+            : "hills"
+          : cityCharacters[+d.fabric.design.characters[doorIndex]];
       item.materials = urbanMaterials(item);
       if (door && lift >= 2.9) item.entry = urbanEntrance(ring, door[2]);
     }
     targets.push(item);
   }
-  if (village) villageCanopy(d);
+  if (d.fabric.style) localCanopy(d, geo);
+  else if (village) villageCanopy(d);
   else cityCanopy(d);
   if (active && state.step === 5) cityShelter();
   for (const item of targets) {
@@ -312,7 +358,7 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
-    paint(roof, item.materials && (village || scale > 1.3) ? item.materials.roof : tone);
+    paint(roof, item.materials && (village || d.fabric.style || scale > 1.3) ? item.materials.roof : tone);
     if (scale > 0.57 || lit)
       stroke(
         roof,
@@ -320,8 +366,10 @@ function cityBlocks(d) {
         lit ? 2.1 : Math.min(1.5, 0.65 + scale * 0.085)
       );
     if (scale > (village ? 0.65 : 1.2)) cityRoof(item, roof, up);
+    if (item.localRoof) rooftopDetails(d, item, roof, up);
+    if (d.fabric.quay) quayRoof(d, item, roof, up);
     if (!door) continue;
-    if (active && (village || scale > 0.45)) {
+    if ((active || explore) && (village || scale > 0.45)) {
       body.addPath(roof);
       const extents = boundsOf(points);
       blockTargets.push({
@@ -331,14 +379,15 @@ function cityBlocks(d) {
         h: (extents[3] - extents[1]) / 2 + Math.abs(up[1]) + 2,
         body,
         door: door[4],
+        address: explore ? d.id + "." + doorIndex : null,
         label: /^\d+ m /.test(door[0]) ? profile[1][0].toUpperCase() + profile[1].slice(1) : door[0],
         layout: d.fabric.design ? "proposed" : "register",
         floors,
         type: profile[1],
       });
     }
-    const number = door[0].match(/^\d+[A-Z]?\b/)?.[0];
-    if (!d.fabric.design && !lift && number && scale > 4 && !lit && !(village && /^\d+ m /.test(door[0])))
+    const number = houseNumber(door[0]);
+    if (!d.fabric.design && !lift && number && scale > 4 && !lit)
       numbers.push([number, pt(door[2][0], door[2][1])]);
     if (!lift && selectedDoor === door[4]) stroke(base, "#a84e27", 1.3);
     if (!active && scale > 0.72) {
@@ -384,7 +433,7 @@ function cityWall(body, a, b, up, lift, item) {
   if (item.materials) {
     const entry = item.entry;
     const bay = entry && item.points[entry[0]] === a && item.points[entry[1]] === b ? entry[2] : null;
-    if (item.village) villageWall(item, length, lift);
+    if (item.village || item.localRoof) villageWall(item, length, lift);
     urbanFacade(ctx, item, length, lift, bay);
     ctx.restore();
     return;
@@ -434,7 +483,7 @@ function cityRoof(item, roof, [dx, dy]) {
   const p = points.map(([x, y]) => [x + dx, y + dy]);
   ctx.save();
   ctx.clip(roof);
-  if (form !== "flat" && p.length >= 4) {
+  if (item.localRoof ? localRoofPlanes(form, p.length) : form !== "flat" && p.length >= 4) {
     const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
     const m = mid(p[0], p[1]),
       n = mid(p[2], p[3]);
@@ -445,7 +494,7 @@ function cityRoof(item, roof, [dx, dy]) {
       paint(polygon([p[0], p[1], mid(m, c)]), "#fff7db5e");
       paint(polygon([p[2], p[3], mid(n, c)]), "#30383637");
     }
-  } else if (scale > 1.8) {
+  } else if (form === "flat" && scale > 1.8) {
     ctx.lineWidth = Math.max(1, scale * 0.54);
     ctx.strokeStyle = "#fff5daaa";
     ctx.stroke(roof);
@@ -535,15 +584,17 @@ function blockPaths(d) {
 function cityParcels(d, geo, list) {
   const [ox, oy] = pixel(d.origin),
     u = scale / 100;
-  const tone = night
-    ? ["#6d895e3d", "#a48b6a48", "#9eab6740", "#bdaf7940"]
-    : d.fabric.design
-      ? ["#d4dfb8d4", "#e6d6c1d4", "#b5cc9bae", "#e8e2cacc"]
-      : ["#e1e3bd99", "#e2d3b970", "#b2cfa560", "#ebe5cbb0"];
+  const tone = d.fabric.style
+    ? landscape(d.fabric.style).yards.map((colour) => colour + (night ? "83" : "c2"))
+    : night
+      ? ["#6d895e3d", "#a48b6a48", "#9eab6740", "#bdaf7940"]
+      : d.fabric.design
+        ? ["#d4dfb8d4", "#e6d6c1d4", "#b5cc9bae", "#e8e2cacc"]
+        : ["#e1e3bd99", "#e2d3b970", "#b2cfa560", "#ebe5cbb0"];
   const outlines = new Path2D(),
     grounds = tone.map(() => new Path2D());
   for (const { i, door } of list) {
-    if (!door) continue;
+    if (!door && !d.fabric.style) continue;
     const ring = d.fabric.lots[i];
     const p = new Path2D();
     for (let j = 0; j < ring.length; j += 2) p.lineTo(ox + ring[j] * u, oy - ring[j + 1] * u);
@@ -552,7 +603,8 @@ function cityParcels(d, geo, list) {
     outlines.addPath(p);
   }
   for (let i = 0; i < tone.length; i++) paint(grounds[i], tone[i]);
-  if (scale > 1.82) {
+  if (d.fabric.style && scale > 1.16) yardBorders(d, grounds, outlines);
+  else if (scale > 1.82) {
     ctx.strokeStyle = night ? "#dbe6ca52" : "#888d6970";
     ctx.lineWidth = clamp(scale * 0.11, 0.48, 1.3);
     ctx.stroke(outlines);
@@ -566,6 +618,11 @@ function cityParcels(d, geo, list) {
     for (let j = Math.floor((b - 220) / 220); j <= Math.floor((t + 220) / 220); j++) {
       const p = geo.links.get(i + "," + j);
       if (!p) continue;
+      if (d.fabric.style) {
+        ink(p, night ? "#523f2cb2" : "#91724e87", clamp(1.34 * scale, 1.35, 22));
+        ink(p, night ? "#d0b386" : "#fef1d4", clamp(1.11 * scale, 1, 18));
+        continue;
+      }
       if (d.fabric.design || d.fabric.village) {
         ink(p, night ? "#bca689" : "#b9a987", clamp(1.25 * scale, 1.3, 18));
         ink(p, night ? "#dac7ac" : "#fff7dd", clamp(1.03 * scale, 0.82, 15));

@@ -272,6 +272,9 @@ function locationFrame(whole = false) {
       [278000, 8787000],
       [415000, 8914000],
     ]);
+  const approach = buildingVisit?.detail || selected?.detail;
+  if (approach?.showPath && (villageMode(state.mode) || state.layer === "places"))
+    return target(frameApproach([...approach.route, ...approach.plot]), 68);
   if (villageMode(state.mode)) return buildingVisit ? cityFrame() : villageFrame();
   if (state.mode === "navaro") return cityFrame();
   if (selected) {
@@ -279,6 +282,7 @@ function locationFrame(whole = false) {
       const home = locationFrame(true)[2];
       return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400, home + 0.76, home + 2.18);
     }
+    if (selected.residents && state.view === "streets") return target([selected.xy], small ? 202 : 248);
     if (selected.residents) return target([selected.bounds.slice(0, 2), selected.bounds.slice(2)], 1400);
     return target([selected.xy], selected.position === "point" ? 1500 : Math.min(390, width * 0.36));
   }
@@ -301,12 +305,12 @@ function locationFrame(whole = false) {
       )
     : target([point], small ? 430 : 760);
 }
-function focus(whole = false, instant = false) {
+function focus(whole = false, instant = false, frameTarget = null) {
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   small = narrow();
   cancelAnimationFrame(motion);
-  const [x, y, z] = locationFrame(whole);
+  const [x, y, z] = frameTarget || locationFrame(whole);
   const set = (x, y, z) => map.setView([y, x], z, { animate: false });
   if (instant || reduceMotion.matches || !map.getBounds().isValid()) {
     set(x, y, z);
@@ -393,14 +397,16 @@ function geography() {
       ctx.drawImage(surfaces.terrain, 0, 0, 132000, 120000);
       ctx.globalAlpha = 1;
     }
+    const vicinity = localSetting();
     if (night && scale > 0.045) {
       ctx.fillStyle = ground;
       for (const size of [1.71, 0.48]) {
         ground.setTransform(new DOMMatrix().scale(size));
-        ctx.globalAlpha = Math.min(size > 1 ? 0.25 : 0.63, scale * 1.6);
+        ctx.globalAlpha = Math.min(size > 1 ? 0.25 : 0.63, scale * 1.6) * (vicinity ? 0.34 : 1);
         ctx.fillRect(east - originX, originY - north, width / scale, height / scale);
       }
     }
+    if (vicinity) groundWash(vicinity);
     areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
@@ -534,7 +540,7 @@ function localLayer(d) {
       const r = clamp(5 * scale, 8, 36);
       hits.push({ x: p[0], y: p[1], w: r, h: r, kind: "pick", value: d.id + "." + i, address: true });
     }
-    const number = label.match(/^\d+[A-Z]?\b/)?.[0];
+    const number = houseNumber(label);
     if (number && scale > 2.65) numbers.push([number, p]);
   }
   for (let i = 0; i < d.buildings.length; i++) {
@@ -760,6 +766,10 @@ function journey() {
   }
 }
 function storyPins() {
+  const view = buildingVisit || selected;
+  if (view?.detail?.showPath && (villageMode(state.mode) || state.layer === "places"))
+    return approachPins(view);
+
   if (villageMode(state.mode)) return villagePins();
   if (state.mode === "navaro") return cityPins();
   if (state.mode === "halvi") journey();
@@ -789,7 +799,7 @@ function storyPins() {
       );
     }
   }
-  if (selected && !selected.level)
+  if (selected && !selected.level && state.view !== "streets")
     pin(
       selected.xy,
       selected.name.length > 26 ? selected.name.slice(0, 24) + "…" : selected.name,
@@ -820,7 +830,7 @@ function labels() {
         !onScreen([x, y]) ||
         p === selected ||
         (state.mode === "pyr" && bundle.villages.pyr.island.places.includes(p.id)) ||
-        (state.mode === "fenyr" && p.id === bundle.villages.fenyr.id) ||
+        (villageMode(state.mode) && p.id === bundle.villages[state.mode].id) ||
         (region && p[region.level + "Id"] !== region.id) ||
         (state.mode === "navaro" && p === navaro && (region || scale >= 0.013)) ||
         (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
@@ -896,7 +906,11 @@ function draw() {
         if (localCache.has(p.id)) {
           const d = localCache.get(p.id);
           if (p === navaro && showCity) compareBlocks(d);
-          else if (p.id === village) cityBlocks(d);
+          else if (
+            p.id === village ||
+            (state.mode === "explore" && state.layer === "places" && p !== navaro && scale > 0.2)
+          )
+            cityBlocks(d);
           else localLayer(d);
         } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));

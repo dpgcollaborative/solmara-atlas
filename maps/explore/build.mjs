@@ -9,6 +9,8 @@ import { readOverview, checkInputs, relief, features } from "./atlas.mjs";
 import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
 import { partitionBlocks } from "./regions.mjs";
+import { readItineraries, bedAnchor } from "./itinerary.mjs";
+import { publicStreets, centralBlock, settlementTiles } from "./settlement-data.mjs";
 import { readLocal } from "./local.mjs";
 import { readCapital, readRegistration } from "./capital-data.mjs";
 import { mobilityDigest } from "./capital-walk.mjs";
@@ -34,7 +36,11 @@ export async function collect() {
   const { grid, ...dem } = relief();
   const halvi = readHalvi(),
     nela = readNela();
-  const villages = readVillages(overview, features, halvi, { ...dem, grid });
+  const villages = {
+    ...readVillages(overview, features, halvi, { ...dem, grid }),
+    ...readItineraries(overview),
+  };
+  const fabricFor = settlementTiles(overview, { ...dem, grid });
   const villageIds = new Map(Object.entries(villages).map(([k, v]) => [v.id, k]));
   const chunks = {},
     addresses = [],
@@ -83,7 +89,14 @@ export async function collect() {
         lots: fabric.lots.map((ring) => ring.map((v, i) => Math.round(100 * (v - local.origin[i % 2])))),
       };
     }
-    if (villageIds.has(id)) local.fabric = villageTile(local, overview, villageIds.get(id));
+    const key = villageIds.get(id);
+    if (key === "fenyr" || key === "pyr") local.fabric = villageTile(local, overview, key);
+    else if (id !== capital.id) local.fabric = fabricFor(local, key);
+    if (local.fabric.style) place.street = centralBlock(local);
+    if (key === "odrena") {
+      const stop = villages.odrena.stops[0];
+      stop.pins[0].xy = bedAnchor(local, stop.xy);
+    }
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -93,6 +106,10 @@ export async function collect() {
     });
     addresses.push([id, normalize(place.name), labels]);
   }
+  // Match the A4 address export. The 79 regional private spurs remain
+  // inputs to routing and design checks. Street access is drawn once,
+  // using the current door, gate and shared walk.
+  overview.roads = publicStreets(overview.roads);
   for (const [id, cells] of partitionBlocks(footprints)) places.get(id).blocks = cells;
   assert.equal(times.size, 0, "Missing A4 entrance for a hospital walk");
   assert.equal(places.size, Object.keys(chunks).length);
@@ -133,6 +150,8 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "capital.mjs",
     "urban.mjs",
     "village.mjs",
+    "settlement.mjs",
+    "rooftops.mjs",
     "urban-architecture.mjs",
     "thematic.mjs",
     "draw.js",
@@ -141,12 +160,20 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "capital-panel.js",
     "capital-draw.js",
     "village-landscape.js",
+    "fields-draw.js",
+    "quays-draw.js",
+    "street-life-draw.js",
+    "rooftops-draw.js",
+    "slope-draw.js",
+    "settlement-draw.js",
     "capital-blocks.js",
     "urban-draw.js",
     "urban-panel.js",
     "village-draw.js",
     "village-profile.js",
     "village-panel.js",
+    "postcards.js",
+    "town-panel.js",
     "ui.js",
   ]
     .map((f) => source(f).replace(/^export /gm, ""))

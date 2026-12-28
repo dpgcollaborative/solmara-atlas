@@ -40,6 +40,10 @@ export function demoLinks(scope) {
       "Explore five neighbourhoods and trace a walk to work in the capital.",
       "city",
     ],
+    ["#eastmere/1", "Eastmere", "From a working quay to the lanes of New Gardens.", "ferry"],
+    ["#marindi/1", "Marindi", "See the market hall, Orchard Lane and the district hospital.", "market"],
+    ["#odrena/1", "Odrena", "Follow the irrigation channels to the farming town.", "sun"],
+    ["#orvan/1", "Orvan", "Climb the terraces to a pair of houses with similar names.", "walk"],
     ["#pyr/1", "Pyr Island", "Follow the trail to the ferry and find two visiting services.", "ferry"],
     ["#fenyr/1", "Fenyr", "Walk to a mountain school and find the nearest bus pickup.", "walk"],
     [

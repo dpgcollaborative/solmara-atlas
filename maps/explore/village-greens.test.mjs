@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readOverview } from "./atlas.mjs";
 import { readAddressPlace } from "./local.mjs";
 import { fits, bounds } from "./capital-greens.mjs";
-import { villageGreens } from "./village-greens.mjs";
+import { villageGreens, clearings } from "./village-greens.mjs";
 
 const chart = readOverview();
 const near = ([a, b], [x, y]) => Math.hypot(a - x, b - y);
@@ -141,3 +141,20 @@ for (const { raw, trees, gardens, centre } of scenes) {
     assert.ok(fits(island.xy.flat(), ...centre, raw.id === "ST-0739" ? 710 : 460, "inside"));
   });
 }
+
+test("a field wider than a crown reserves neighbouring cells for roof clearance", () => {
+  const edge = [-200, -200, 200, -200, 200, 200, -200, 200];
+  const raw = { buildings: [], lines: [], doors: [], nodes: [], stops: [], areas: [["land", "", edge]] };
+  const empty = {
+    sites: [],
+    roads: [],
+    rivers: [],
+    lakes: [],
+    fields: [],
+    islands: [{ name: "Solmara", xy: [edge] }],
+  };
+  const space = clearings(raw, empty, [0, 0], 100, 30);
+  space.reserve([15, 1, 15, 2], 1);
+  assert.equal(space.clear(40, 2, 27), false);
+  assert.equal(space.clear(40, 2, 20), true);
+});

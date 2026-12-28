@@ -21,16 +21,6 @@
   gap: 0;
   padding: 0;
 }
-.villageChoices button:only-child .villageArt {
-  grid-row: span 2;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  background: #dce8df;
-}
-.villageChoices button:only-child small {
-  margin-bottom: 9px;
-}
 .villageChoices button:hover {
   background: #dbece3;
 }
@@ -60,6 +50,56 @@
 .cityGuide > .villageArt {
   width: calc(100% + 46px);
   margin: 5px -23px 15px;
+}
+.villageChoices button:only-child .villageArt {
+  grid-row: span 2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  background: #dce8df;
+}
+.villageChoices button:only-child small {
+  margin-bottom: 9px;
+}
+.townIndex {
+  margin: 14px 0 6px;
+  border-block: 1px solid #dfe7df;
+  padding: 6px 0;
+}
+.townIndex button[data-step] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 9px;
+  padding: 10px;
+  color: #365452;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 42px;
+}
+.townIndex button span {
+  color: #63827c;
+  font:
+    600 11px/1.1 Arial,
+    sans-serif;
+  letter-spacing: 0.07em;
+}
+.townIndex .icon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+.townIndex button:hover {
+  background: #f4f6ef;
+}
+.townIndex [aria-pressed="true"] {
+  background: #e2f2eb;
+  color: #005947;
+}
+.townIndex [aria-pressed="true"] span {
+  color: inherit;
 }
 .cityGuide[data-guide] .line > span:nth-child(2) {
   min-width: 0;

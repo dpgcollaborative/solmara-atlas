@@ -14,7 +14,7 @@ To take all the presentation views to another computer, run the following comman
 python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip
 ```
 
-Extract the entire archive and open its `index.html`. The capital guide, two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
+Extract the entire archive and open its `index.html`. The seven place guides, two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
 
 ## Restore the research files
 
@@ -48,7 +48,7 @@ node maps/explore/build.mjs ../Solmara-Maps.html
 
 The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a web host or a compact checkout.
 
-The second build makes a single HTML file with the same map data, capital guide and two stories, suitable for a presentation without the companion applications.
+The second build makes a single HTML file with the same map data, seven place guides and two stories, suitable for a presentation without the companion applications.
 
 Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PLAYWRIGHT` to an installed Playwright ES module path if needed. Run these after installing the generated files. Use `full` in place of `site` for a research installation.
 
@@ -61,11 +61,15 @@ node tests/maps_urban.mjs index.html
 node tests/maps_urban.mjs ../Solmara-Maps.html
 node tests/maps_villages.mjs index.html
 node tests/maps_villages.mjs ../Solmara-Maps.html
+node tests/maps_settlements.mjs index.html --all
+node tests/maps_settlements.mjs ../Solmara-Maps.html
 node tests/maps_demos.mjs index.html site
 node tests/maps_companions.mjs index.html site
 node maps/explore/offline.mjs index.html
 node maps/explore/offline.mjs ../Solmara-Maps.html
 ```
+
+The optional `--all` flag on `maps_settlements.mjs` opens the street view for all 415 places offline. Its second argument can be a screenshot directory.
 
 The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs`, `maps_layers.mjs`, `maps_navaro.mjs` or `offline.mjs`.
 
@@ -78,6 +82,21 @@ The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted Z
 - Select a service layer. Each number counts directory entries in a district, commune or settlement. A double ring groups nearby locations. At street scale, select a location to see which entries share it. A listing may represent a proposal, a scenario or a visiting service.
 
 Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
+
+## From a country to a doorstep
+
+| Start here | What to try |
+| --- | --- |
+| [Eastmere](../../index.html#eastmere/1) | Find the cranes at the quay. Compare two addresses in New Gardens, then see where the paths to the ID centre and civil registration office meet Island Road. |
+| [Marindi](../../index.html#marindi/1) | Select the south door and the east wall ATM. The market has one roof and two different approaches. Compare that with [4 Orchard Lane](../../index.html#marindi/2) and the [district hospital](../../index.html#marindi/3). |
+| [Odrena](../../index.html#odrena/1) | Trace water from a pond to the flooded beds. Find the irrigation store set back from the coast road, then compare a numbered address and a house name. |
+| [Orvan](../../index.html#orvan/1) | Look for the bends in the terraces. Compare the entrances of the two Nutmeg houses before following the trail downhill. |
+
+Use **Explore** and select a settlement. **Zoom to streets** opens the registered centre. In the capital, use **Inside Navaro**. Compare **Raised roofs** with **Street plan**. Try [Falem](../../index.html#explore/1?view=streets&pick=LC-010101-01) outside the guided examples. Choose a roof with a registered entrance, then **See the full path**. Select the end of the path for a closer view or use the target to see the whole walk again. The length follows the A4 plan from door to gate and along the shared path. A path alone says nothing about an accessible crossing, walking speed or service availability.
+
+The build joins the [national settlement patterns](../../data/growth/national/settlements.csv) by place ID. The 412 settlements outside the three earlier guides use the same local drawing rules, with colours, street edges and planting drawn from eleven settings. The 415 address tiles keep their original coordinates, buildings, entrances and travel bands. Trees and yards are generated from the local plan. The four guides add landmarks, vehicles and people for illustration. The [quay and market](quays.md) and [farm landscapes](fields.md) have separate design notes. These layers do not change the service directory, farm studies or travel models.
+
+The verandas and shopfronts draw on [Singapore’s shophouses](https://www.ura.gov.sg/conservation/conservation-resources/understanding-the-shophouse/) and [houses on Réunion](https://www.reunion.fr/decouvrez/le-patrimoine-reunionnais/la-reunion-rurale-urbaine-et-son-architecture/). The street planting draws on [UN-Habitat’s guidance on shade](https://unhabitat.org/sites/default/files/2020/06/streets-for-walking-and-cycling.pdf#page=18). These references inform details across different places in the fictional country.
 
 ## Two kinds of distance
 

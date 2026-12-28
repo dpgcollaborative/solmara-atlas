@@ -20,7 +20,7 @@ HF-016,Ulmor Nursing Station,nursing-station,LC-010101-03,Ulmor,XS-010101,XS-010
 HF-017,Grenem Nursing Station,nursing-station,LC-010102-02,Grenem,XS-010102,XS-0101,79.131111,-10.060680,"antenatal,immunisation,stabilisation",1974,HF-014,1733
 HF-018,Havga Nursing Station,nursing-station,LC-010102-01,Havga,XS-010102,XS-0101,79.166233,-10.089056,"antenatal,immunisation,stabilisation",1985,HF-014,2680
 HF-019,Nesna Nursing Station,nursing-station,LC-010102-05,Nesna,XS-010102,XS-0101,79.093393,-10.062049,"antenatal,immunisation,stabilisation",2014,HF-014,637
-HF-020,Mero Quay Cistern Square Health Centre,health-centre,ST-0013,Mero Quay,XS-010201,XS-0102,79.347296,-10.220910,"antenatal,immunisation,outpatient",1999,HF-003,11545
+HF-020,Mero Quay Cistern Square Health Centre,health-centre,ST-0013,Mero Quay,XS-010201,XS-0102,79.347441,-10.220592,"antenatal,immunisation,outpatient",1999,HF-003,11545
 HF-021,Mero Quay Health Centre,health-centre,ST-0013,Mero Quay,XS-010201,XS-0102,79.341030,-10.209540,"antenatal,immunisation,outpatient",2000,HF-003,12724
 HF-022,Mero Quay Schoolhouse Health Centre,health-centre,ST-0013,Mero Quay,XS-010201,XS-0102,79.354214,-10.212040,"antenatal,immunisation,outpatient",2004,HF-003,10793
 HF-023,Ovasse Coopers Health Centre,health-centre,ST-0408,Ovasse,XS-010202,XS-0102,79.337225,-9.938643,"antenatal,birth-notification,immunisation,outpatient,planned-delivery,stabilisation",1999,HF-003,4399
@@ -57,7 +57,7 @@ HF-053,Selora Nursing Station,nursing-station,LC-010303-02,Selora,XS-010303,XS-0
 HF-054,Serindi Nursing Station,nursing-station,LC-010303-08,Serindi,XS-010303,XS-0103,79.434538,-10.032005,"antenatal,immunisation,stabilisation",1984,HF-042,2423
 HF-055,Fenyr Nursing Station,nursing-station,ST-0901,Fenyr,XS-010304,XS-0103,79.706702,-10.122890,"antenatal,immunisation,stabilisation",2007,HF-003,3442
 HF-056,Salvet District Hospital,district-hospital,ST-0208,Salvet Quay,XS-020102,XS-0201,79.084072,-10.448318,"birth-notification,death-notification,emergency,planned-delivery",1965,HF-001,0
-HF-057,Salvet Quay Cinnamon Health Centre,health-centre,ST-0208,Salvet Quay,XS-020102,XS-0201,79.096479,-10.442139,"antenatal,immunisation,outpatient",1976,HF-056,7242
+HF-057,Salvet Quay Cinnamon Health Centre,health-centre,ST-0208,Salvet Quay,XS-020102,XS-0201,79.096386,-10.446947,"antenatal,immunisation,outpatient",1976,HF-056,7242
 HF-058,Salvet Quay Lantern Street Health Centre,health-centre,ST-0208,Salvet Quay,XS-020102,XS-0201,79.105567,-10.450115,"antenatal,immunisation,outpatient",1968,HF-056,8461
 HF-059,Salvet Quay Tamarind Health Centre,health-centre,ST-0208,Salvet Quay,XS-020102,XS-0201,79.092724,-10.452006,"antenatal,immunisation,outpatient",1983,HF-056,6911
 HF-060,Vandora Health Centre,health-centre,ST-0292,Vandora,XS-020103,XS-0201,79.121041,-10.463898,"antenatal,immunisation,outpatient",1989,HF-056,4076
@@ -75,11 +75,11 @@ HF-071,Solina Nursing Station,nursing-station,LC-020107-04,Solina,XS-020107,XS-0
 HF-072,Verora Nursing Station,nursing-station,LC-020107-03,Verora,XS-020107,XS-0201,79.227717,-10.420930,"antenatal,immunisation,stabilisation",2019,HF-060,930
 HF-073,Varen Hospital,district-hospital,ST-0014,Varen,XS-020201,XS-0202,79.257658,-10.339132,"birth-notification,death-notification,emergency,planned-delivery",1974,HF-001,0
 HF-074,Varen Cistern Square Health Centre,health-centre,ST-0014,Varen,XS-020201,XS-0202,79.251252,-10.325729,"antenatal,immunisation,outpatient",2003,HF-073,10809
-HF-075,Varen Health Centre,health-centre,ST-0014,Varen,XS-020201,XS-0202,79.261484,-10.352679,"antenatal,immunisation,outpatient",1974,HF-073,8733
-HF-076,Varen Orchard Health Centre,health-centre,ST-0014,Varen,XS-020201,XS-0202,79.245168,-10.336990,"antenatal,immunisation,outpatient",1981,HF-073,8341
+HF-075,Varen Health Centre,health-centre,ST-0014,Varen,XS-020201,XS-0202,79.259432,-10.351874,"antenatal,immunisation,outpatient",1974,HF-073,8733
+HF-076,Varen Orchard Health Centre,health-centre,ST-0014,Varen,XS-020201,XS-0202,79.246554,-10.337202,"antenatal,immunisation,outpatient",1981,HF-073,8341
 HF-077,Strenga Bellfield Health Centre,health-centre,ST-0384,Strenga,XS-020202,XS-0202,79.196029,-10.220568,"antenatal,immunisation,outpatient,stabilisation",2005,HF-002,5865
-HF-078,Strenga Health Centre,health-centre,ST-0384,Strenga,XS-020202,XS-0202,79.206452,-10.217544,"antenatal,immunisation,outpatient,stabilisation",1969,HF-002,8849
-HF-079,Strenga Long Wall Health Centre,health-centre,ST-0384,Strenga,XS-020202,XS-0202,79.187543,-10.221913,"antenatal,immunisation,outpatient,stabilisation",1978,HF-002,5449
+HF-078,Strenga Health Centre,health-centre,ST-0384,Strenga,XS-020202,XS-0202,79.206186,-10.217427,"antenatal,immunisation,outpatient,stabilisation",1969,HF-002,8849
+HF-079,Strenga Long Wall Health Centre,health-centre,ST-0384,Strenga,XS-020202,XS-0202,79.188680,-10.222411,"antenatal,immunisation,outpatient,stabilisation",1978,HF-002,5449
 HF-080,Marindi Copper Gate Health Centre,health-centre,ST-0516,Marindi,XS-020205,XS-0202,79.203431,-10.336459,"antenatal,immunisation,outpatient",1996,HF-002,11932
 HF-081,Marindi Mill Lane Health Centre,health-centre,ST-0516,Marindi,XS-020205,XS-0202,79.190711,-10.314909,"antenatal,immunisation,outpatient",2010,HF-002,13011
 HF-082,Marindi Pepper Lane Health Centre,health-centre,ST-0516,Marindi,XS-020205,XS-0202,79.185233,-10.338568,"antenatal,immunisation,outpatient",2013,HF-002,13422
@@ -124,7 +124,7 @@ HF-120,Lodem Nursing Station,nursing-station,LC-020303-03,Lodem,XS-020303,XS-020
 HF-121,Mogva Nursing Station,nursing-station,LC-020303-02,Mogva,XS-020303,XS-0203,79.382205,-10.300420,"antenatal,immunisation,stabilisation",1990,HF-111,2369
 HF-122,Telor Nursing Station,nursing-station,LC-020303-04,Telor,XS-020303,XS-0203,79.369297,-10.308641,"antenatal,immunisation,stabilisation",2022,HF-111,2347
 HF-123,Lunaro Nursing Station,nursing-station,ST-0711,Lunaro,XS-020304,XS-0203,79.374649,-10.257985,"antenatal,immunisation,stabilisation",1978,HF-105,6726
-HF-124,Lydessa District Hospital,district-hospital,ST-0238,Lydessa,XS-030101,XS-0301,79.584473,-10.531924,"birth-notification,death-notification,emergency,planned-delivery",1975,HF-001,0
+HF-124,Lydessa District Hospital,district-hospital,ST-0238,Lydessa,XS-030101,XS-0301,79.584042,-10.531861,"birth-notification,death-notification,emergency,planned-delivery",1975,HF-001,0
 HF-125,Lydessa Long Wall Health Centre,health-centre,ST-0238,Lydessa,XS-030101,XS-0301,79.592162,-10.526382,"antenatal,immunisation,outpatient",1974,HF-124,4979
 HF-126,Lydessa Orchard Health Centre,health-centre,ST-0238,Lydessa,XS-030101,XS-0301,79.578310,-10.523997,"antenatal,immunisation,outpatient",2010,HF-124,4230
 HF-127,Lydessa Schoolhouse Health Centre,health-centre,ST-0238,Lydessa,XS-030101,XS-0301,79.584873,-10.525581,"antenatal,immunisation,outpatient",1979,HF-124,4404
@@ -164,11 +164,11 @@ HF-160,Falna Nursing Station,nursing-station,LC-030204-02,Falna,XS-030204,XS-030
 HF-161,Sutan Nursing Station,nursing-station,LC-030204-03,Sutan,XS-030204,XS-0302,79.659809,-10.653860,"antenatal,immunisation,stabilisation",1998,HF-149,2565
 HF-162,Murek Nursing Station,nursing-station,ST-0903,Murek,XS-030205,XS-0302,79.856837,-10.690686,"antenatal,immunisation,stabilisation",1991,HF-143,1229
 HF-163,Turor Nursing Station,nursing-station,LC-030205-03,Turor,XS-030205,XS-0302,79.845840,-10.758538,"antenatal,immunisation,stabilisation",1980,HF-143,2185
-HF-164,Carrowen Harbour Bellfield Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.064337,-10.484611,"antenatal,immunisation,outpatient",1991,HF-004,5017
+HF-164,Carrowen Harbour Bellfield Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.064340,-10.483659,"antenatal,immunisation,outpatient",1991,HF-004,5017
 HF-165,Carrowen Harbour Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.054137,-10.477593,"antenatal,immunisation,outpatient",2016,HF-004,6987
 HF-166,Carrowen Harbour Lantern Street Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.047104,-10.468462,"antenatal,immunisation,outpatient",2010,HF-004,6516
 HF-167,Carrowen Harbour Pepper Lane Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.065582,-10.474783,"antenatal,immunisation,outpatient",2016,HF-004,4546
-HF-168,Carrowen Harbour Ropewalk Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.063112,-10.461271,"antenatal,immunisation,outpatient",2007,HF-004,5073
+HF-168,Carrowen Harbour Ropewalk Health Centre,health-centre,ST-0271,Carrowen Harbour,XS-030303,XS-0303,80.063111,-10.461601,"antenatal,immunisation,outpatient",2007,HF-004,5073
 HF-169,Telga Health Centre,health-centre,ST-0282,Telga,XS-030304,XS-0303,80.049535,-10.417529,"antenatal,immunisation,outpatient,stabilisation",1988,HF-004,5397
 HF-170,Cala Harbour Health Centre,health-centre,ST-0615,Cala Harbour,XS-030307,XS-0303,80.079773,-10.341375,"antenatal,immunisation,outpatient,stabilisation",1989,HF-004,9800
 HF-171,Corga Health Centre,health-centre,ST-0737,Corga,XS-030309,XS-0303,79.975240,-10.632983,"antenatal,birth-notification,immunisation,outpatient,planned-delivery,stabilisation",1973,HF-004,2268
@@ -187,13 +187,13 @@ HF-183,Drenyr Nursing Station,nursing-station,LC-030310-03,Drenyr,XS-030310,XS-0
 HF-184,Siven Nursing Station,nursing-station,LC-030310-05,Siven,XS-030310,XS-0303,80.050528,-10.824774,"antenatal,immunisation,stabilisation",2001,HF-004,1677
 HF-185,Orvan Nursing Station,nursing-station,ST-0904,Orvan,XS-030311,XS-0303,79.945981,-10.531692,"antenatal,immunisation,stabilisation",1991,HF-004,1140
 HF-186,Vesca Nursing Station,nursing-station,LC-030311-03,Vesca,XS-030311,XS-0303,79.984324,-10.530331,"antenatal,immunisation,stabilisation",1993,HF-004,907
-HF-187,Eastmere District Hospital,district-hospital,ST-0012,Eastmere,XS-040101,XS-0401,80.055074,-9.959413,"birth-notification,death-notification,emergency,planned-delivery",1973,HF-001,0
+HF-187,Eastmere District Hospital,district-hospital,ST-0012,Eastmere,XS-040101,XS-0401,80.050206,-9.957383,"birth-notification,death-notification,emergency,planned-delivery",1973,HF-001,0
 HF-188,Vellano Hospital,district-hospital,ST-0908,Vellano,XS-040104,XS-0401,79.758076,-9.922729,"birth-notification,death-notification,emergency,planned-delivery",1967,HF-001,0
 HF-189,Eastmere Banyan Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.032900,-9.969594,"antenatal,immunisation,outpatient",1969,HF-187,13079
-HF-190,Eastmere Bellfield Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.011508,-9.964246,"antenatal,immunisation,outpatient",1990,HF-187,14108
-HF-191,Eastmere Fountain Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.006926,-9.944800,"antenatal,immunisation,outpatient,stabilisation",2000,HF-187,13732
+HF-190,Eastmere Bellfield Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.012550,-9.962769,"antenatal,immunisation,outpatient",1990,HF-187,14108
+HF-191,Eastmere Fountain Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.011917,-9.946054,"antenatal,immunisation,outpatient,stabilisation",2000,HF-187,13732
 HF-192,Eastmere Orchard Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.023236,-9.959887,"antenatal,immunisation,outpatient",1981,HF-187,13879
-HF-193,Eastmere Pepper Lane Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.014593,-9.935107,"antenatal,immunisation,outpatient,stabilisation",1993,HF-187,17899
+HF-193,Eastmere Pepper Lane Health Centre,health-centre,ST-0012,Eastmere,XS-040101,XS-0401,80.016267,-9.935805,"antenatal,immunisation,outpatient,stabilisation",1993,HF-187,17899
 HF-194,Albrena Health Centre,health-centre,ST-0906,Albrena,XS-040102,XS-0401,79.954447,-9.878084,"antenatal,immunisation,outpatient,stabilisation",1969,HF-187,5638
 HF-195,Marovel Health Centre,health-centre,ST-0907,Marovel,XS-040103,XS-0401,79.857788,-9.882402,"antenatal,immunisation,outpatient,stabilisation",1970,HF-188,6625
 HF-196,Solaro Health Centre,health-centre,LC-040104-03,Solaro,XS-040104,XS-0401,79.797762,-9.913572,"antenatal,immunisation,outpatient",1991,HF-188,5000
@@ -214,17 +214,17 @@ HF-210,Galora Nursing Station,nursing-station,LC-040105-02,Galora,XS-040105,XS-0
 HF-211,Garna Nursing Station,nursing-station,LC-040106-09,Garna,XS-040106,XS-0401,79.941807,-10.046628,"antenatal,immunisation,stabilisation",2015,HF-199,4900
 HF-212,Osna Nursing Station,nursing-station,LC-040106-05,Osna,XS-040106,XS-0401,79.952087,-10.027944,"antenatal,immunisation,stabilisation",2007,HF-199,5000
 HF-213,Navaro Harbour Hospital,district-hospital,ST-0649,Navaro,XS-040204,XS-0402,80.139314,-10.133919,"birth-notification,death-notification,emergency,planned-delivery",1968,HF-001,0
-HF-214,Navaro Mother and Child Hospital,district-hospital,ST-0649,Navaro,XS-040204,XS-0402,80.153111,-10.077389,"birth-notification,death-notification,emergency,planned-delivery",1983,HF-001,0
+HF-214,Navaro Mother and Child Hospital,district-hospital,ST-0649,Navaro,XS-040204,XS-0402,80.149233,-10.089959,"birth-notification,death-notification,emergency,planned-delivery",1983,HF-001,0
 HF-215,Torreval Health Centre,health-centre,ST-0392,Torreval,XS-040201,XS-0402,80.068496,-10.082128,"antenatal,immunisation,outpatient,stabilisation",2014,HF-214,9002
 HF-216,Serano Health Centre,health-centre,ST-0555,Serano,XS-040202,XS-0402,80.056071,-10.064973,"antenatal,immunisation,outpatient,stabilisation",2001,HF-214,8718
 HF-217,Esmera Health Centre,health-centre,ST-0562,Esmera,XS-040203,XS-0402,80.125717,-10.171034,"antenatal,immunisation,outpatient",1996,HF-213,15202
-HF-218,Navaro Almond Walk Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.179435,-10.089104,"antenatal,immunisation,outpatient",1980,HF-214,15685
+HF-218,Navaro Almond Walk Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.179123,-10.092397,"antenatal,immunisation,outpatient",1980,HF-214,15685
 HF-219,Navaro Banyan Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.130644,-10.106399,"antenatal,immunisation,outpatient",1989,HF-001,15622
 HF-220,Navaro Bellfield Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.142241,-10.092890,"antenatal,immunisation,outpatient",1983,HF-214,13792
 HF-221,Navaro Cinnamon Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.173102,-10.111818,"antenatal,immunisation,outpatient",2012,HF-001,14325
 HF-222,Navaro Cistern Square Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.150667,-10.122822,"antenatal,immunisation,outpatient",2016,HF-213,16642
 HF-223,Navaro Copper Gate Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.132283,-10.121228,"antenatal,immunisation,outpatient",1979,HF-213,13703
-HF-224,Navaro Fountain Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.165106,-10.083434,"antenatal,immunisation,outpatient",1972,HF-214,14927
+HF-224,Navaro Fountain Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.161149,-10.090724,"antenatal,immunisation,outpatient",1972,HF-214,14927
 HF-225,Navaro Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.162669,-10.117293,"antenatal,immunisation,outpatient",2006,HF-001,14842
 HF-226,Navaro Long Wall Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.155937,-10.094431,"antenatal,immunisation,outpatient",2007,HF-001,14110
 HF-227,Navaro Mill Lane Health Centre,health-centre,ST-0649,Navaro,XS-040204,XS-0402,80.143964,-10.104547,"antenatal,immunisation,outpatient",2005,HF-001,14933
@@ -240,11 +240,11 @@ HF-236,Lorel Nursing Station,nursing-station,LC-040204-02,Lorel,XS-040204,XS-040
 HF-237,Rava Nursing Station,nursing-station,LC-040204-05,Rava,XS-040204,XS-0402,80.125479,-10.121127,"antenatal,immunisation,stabilisation",2004,HF-223,3414
 HF-238,Rivesa Nursing Station,nursing-station,LC-040204-03,Rivesa,XS-040204,XS-0402,80.154457,-10.089434,"antenatal,immunisation,stabilisation",2007,HF-226,3809
 HF-239,Pelara Nursing Station,nursing-station,ST-0713,Pelara,XS-040205,XS-0402,80.054398,-10.086731,"antenatal,immunisation,stabilisation",2003,HF-215,6471
-HF-240,Vestrel District Hospital,district-hospital,ST-0272,Vestrel,XS-040303,XS-0403,80.030625,-10.183044,"birth-notification,death-notification,emergency,planned-delivery",1994,HF-001,0
+HF-240,Vestrel District Hospital,district-hospital,ST-0272,Vestrel,XS-040303,XS-0403,80.029788,-10.181872,"birth-notification,death-notification,emergency,planned-delivery",1994,HF-001,0
 HF-241,Tesaro Health Centre,health-centre,ST-0060,Tesaro,XS-040301,XS-0403,80.087351,-10.311831,"antenatal,birth-notification,immunisation,outpatient,planned-delivery,stabilisation",1981,HF-240,10473
 HF-242,Onvera Health Centre,health-centre,ST-0115,Onvera,XS-040302,XS-0403,79.992132,-10.169405,"antenatal,immunisation,outpatient",1990,HF-240,7469
-HF-243,Vestrel Lantern Street Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.008743,-10.165966,"antenatal,immunisation,outpatient",2003,HF-240,7609
-HF-244,Vestrel Mill Lane Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.013397,-10.180775,"antenatal,immunisation,outpatient",1970,HF-240,7040
+HF-243,Vestrel Lantern Street Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.010668,-10.165730,"antenatal,immunisation,outpatient",2003,HF-240,7609
+HF-244,Vestrel Mill Lane Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.014195,-10.179854,"antenatal,immunisation,outpatient",1970,HF-240,7040
 HF-245,Vestrel Orchard Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.031626,-10.170389,"antenatal,immunisation,outpatient",2000,HF-240,7408
 HF-246,Vestrel Weavers Row Health Centre,health-centre,ST-0272,Vestrel,XS-040303,XS-0403,80.023053,-10.177257,"antenatal,immunisation,outpatient",1979,HF-240,7372
 HF-247,Alvero Health Centre,health-centre,ST-0455,Alvero,XS-040304,XS-0403,80.069218,-10.231603,"antenatal,immunisation,outpatient,stabilisation",1982,HF-240,4798

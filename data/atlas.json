@@ -1,0 +1,10 @@
+{
+  "current": "2026.8-G2",
+  "root": "reference",
+  "open": "reference/index.html",
+  "inventory": "reference/country.json",
+  "release": "reference/reference.json",
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "as_of": "2026-01-01",
+  "parent": "2026.8"
+}

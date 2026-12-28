@@ -1,0 +1,400 @@
+month,site_id,aspect,unit,on,as_reported,as_reported_key,revised,revised_key,revised_by,comparison
+2023-12,BK-001,benefit_deposits,,2023-12-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2023-12,HC-001,appointment_slots,illustrative front desk slots per staffed day,2023-12-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2023-12,HF-002,appointment_slots,illustrative front desk slots per staffed day,2023-12-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2023-12,HF-002,beds,beds,2023-12-31,99,MA-002,99,MA-002,2026-04-30,unchanged
+2023-12,HF-012,nurses,nurses,2023-12-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2023-12,MK-001,stalls,illustrative pitches per session,2023-12-31,36,MH-001,36,MH-001,2026-04-30,unchanged
+2023-12,PS-002,appointment_slots,illustrative front desk slots per staffed day,2023-12-31,9,MA-009,12,MA-011,2026-04-30,changed
+2023-12,PS-004,power_loss,,2023-12-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2023-12,SC-001,classrooms,rooms,2023-12-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2023-12,SC-001,school_meals,,2023-12-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2023-12,SC-005,classrooms,rooms,2023-12-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2023-12,SC-005,lower_secondary_rooms,rooms,2023-12-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-01,BK-001,benefit_deposits,,2024-01-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-01,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-01-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-01,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-01-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-01,HF-002,beds,beds,2024-01-31,99,MA-002,99,MA-002,2026-04-30,unchanged
+2024-01,HF-012,nurses,nurses,2024-01-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-01,MK-001,stalls,illustrative pitches per session,2024-01-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-01,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-01-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-01,PS-004,power_loss,,2024-01-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-01,SC-001,classrooms,rooms,2024-01-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-01,SC-001,school_meals,,2024-01-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-01,SC-005,classrooms,rooms,2024-01-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-01,SC-005,lower_secondary_rooms,rooms,2024-01-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-02,BK-001,benefit_deposits,,2024-02-29,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-02,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-02-29,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-02,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-02-29,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-02,HF-002,beds,beds,2024-02-29,99,MA-002,99,MA-002,2026-04-30,unchanged
+2024-02,HF-012,nurses,nurses,2024-02-29,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-02,MK-001,stalls,illustrative pitches per session,2024-02-29,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-02,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-02-29,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-02,PS-004,power_loss,,2024-02-29,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-02,SC-001,classrooms,rooms,2024-02-29,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-02,SC-001,school_meals,,2024-02-29,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-02,SC-005,classrooms,rooms,2024-02-29,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-02,SC-005,lower_secondary_rooms,rooms,2024-02-29,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-03,BK-001,benefit_deposits,,2024-03-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-03,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-03-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-03,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-03-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-03,HF-002,beds,beds,2024-03-31,99,MA-002,99,MA-002,2026-04-30,unchanged
+2024-03,HF-012,nurses,nurses,2024-03-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-03,MK-001,stalls,illustrative pitches per session,2024-03-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-03,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-03-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-03,PS-004,power_loss,,2024-03-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-03,SC-001,classrooms,rooms,2024-03-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-03,SC-001,school_meals,,2024-03-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-03,SC-005,classrooms,rooms,2024-03-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-03,SC-005,lower_secondary_rooms,rooms,2024-03-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-04,BK-001,benefit_deposits,,2024-04-30,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-04,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-04-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-04,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-04-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-04,HF-002,beds,beds,2024-04-30,99,MA-002,99,MA-002,2026-04-30,unchanged
+2024-04,HF-012,nurses,nurses,2024-04-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-04,MK-001,stalls,illustrative pitches per session,2024-04-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-04,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-04-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-04,PS-004,power_loss,,2024-04-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-04,SC-001,classrooms,rooms,2024-04-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-04,SC-001,school_meals,,2024-04-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-04,SC-005,classrooms,rooms,2024-04-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-04,SC-005,lower_secondary_rooms,rooms,2024-04-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-05,BK-001,benefit_deposits,,2024-05-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-05,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-05-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-05,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-05-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-05,HF-002,beds,beds,2024-05-31,99,MA-002,99,MA-002,2026-04-30,unchanged
+2024-05,HF-012,nurses,nurses,2024-05-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-05,MK-001,stalls,illustrative pitches per session,2024-05-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-05,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-05-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-05,PS-004,power_loss,,2024-05-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-05,SC-001,classrooms,rooms,2024-05-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-05,SC-001,school_meals,,2024-05-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-05,SC-005,classrooms,rooms,2024-05-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-05,SC-005,lower_secondary_rooms,rooms,2024-05-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-06,BK-001,benefit_deposits,,2024-06-30,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-06,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-06-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-06,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-06-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-06,HF-002,beds,beds,2024-06-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-06,HF-012,nurses,nurses,2024-06-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-06,MK-001,stalls,illustrative pitches per session,2024-06-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-06,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-06-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-06,PS-004,power_loss,,2024-06-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-06,SC-001,classrooms,rooms,2024-06-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-06,SC-001,school_meals,,2024-06-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-06,SC-005,classrooms,rooms,2024-06-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-06,SC-005,lower_secondary_rooms,rooms,2024-06-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-07,BK-001,benefit_deposits,,2024-07-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-07,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-07-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-07,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-07-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-07,HF-002,beds,beds,2024-07-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-07,HF-012,nurses,nurses,2024-07-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-07,MK-001,stalls,illustrative pitches per session,2024-07-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-07,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-07-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-07,PS-004,power_loss,,2024-07-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-07,SC-001,classrooms,rooms,2024-07-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-07,SC-001,school_meals,,2024-07-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-07,SC-005,classrooms,rooms,2024-07-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-07,SC-005,lower_secondary_rooms,rooms,2024-07-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-08,BK-001,benefit_deposits,,2024-08-31,no,MA-014,no,MA-014,2026-04-30,unchanged
+2024-08,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-08-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-08,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-08-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-08,HF-002,beds,beds,2024-08-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-08,HF-012,nurses,nurses,2024-08-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-08,MK-001,stalls,illustrative pitches per session,2024-08-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-08,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-08-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-08,PS-004,power_loss,,2024-08-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-08,SC-001,classrooms,rooms,2024-08-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-08,SC-001,school_meals,,2024-08-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-08,SC-005,classrooms,rooms,2024-08-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-08,SC-005,lower_secondary_rooms,rooms,2024-08-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-09,BK-001,benefit_deposits,,2024-09-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2024-09,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-09-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-09,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-09-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-09,HF-002,beds,beds,2024-09-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-09,HF-012,nurses,nurses,2024-09-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-09,MK-001,stalls,illustrative pitches per session,2024-09-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-09,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-09-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-09,PS-004,power_loss,,2024-09-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-09,SC-001,classrooms,rooms,2024-09-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-09,SC-001,school_meals,,2024-09-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-09,SC-005,classrooms,rooms,2024-09-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-09,SC-005,lower_secondary_rooms,rooms,2024-09-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-10,BK-001,benefit_deposits,,2024-10-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2024-10,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-10-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-10,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-10-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-10,HF-002,beds,beds,2024-10-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-10,HF-012,nurses,nurses,2024-10-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-10,MK-001,stalls,illustrative pitches per session,2024-10-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-10,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-10-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-10,PS-004,power_loss,,2024-10-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-10,SC-001,classrooms,rooms,2024-10-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-10,SC-001,school_meals,,2024-10-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-10,SC-005,classrooms,rooms,2024-10-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-10,SC-005,lower_secondary_rooms,rooms,2024-10-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-11,BK-001,benefit_deposits,,2024-11-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2024-11,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-11-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-11,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-11-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-11,HF-002,beds,beds,2024-11-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-11,HF-012,nurses,nurses,2024-11-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-11,MK-001,stalls,illustrative pitches per session,2024-11-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-11,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-11-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-11,PS-004,power_loss,,2024-11-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-11,SC-001,classrooms,rooms,2024-11-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-11,SC-001,school_meals,,2024-11-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-11,SC-005,classrooms,rooms,2024-11-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-11,SC-005,lower_secondary_rooms,rooms,2024-11-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2024-12,BK-001,benefit_deposits,,2024-12-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2024-12,HC-001,appointment_slots,illustrative front desk slots per staffed day,2024-12-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2024-12,HF-002,appointment_slots,illustrative front desk slots per staffed day,2024-12-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2024-12,HF-002,beds,beds,2024-12-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2024-12,HF-012,nurses,nurses,2024-12-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2024-12,MK-001,stalls,illustrative pitches per session,2024-12-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2024-12,PS-002,appointment_slots,illustrative front desk slots per staffed day,2024-12-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2024-12,PS-004,power_loss,,2024-12-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2024-12,SC-001,classrooms,rooms,2024-12-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2024-12,SC-001,school_meals,,2024-12-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2024-12,SC-005,classrooms,rooms,2024-12-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2024-12,SC-005,lower_secondary_rooms,rooms,2024-12-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-01,BK-001,benefit_deposits,,2025-01-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-01,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-01-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-01,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-01-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-01,HF-002,beds,beds,2025-01-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-01,HF-012,nurses,nurses,2025-01-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-01,MK-001,stalls,illustrative pitches per session,2025-01-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-01,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-01-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-01,PS-004,power_loss,,2025-01-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-01,SC-001,classrooms,rooms,2025-01-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-01,SC-001,school_meals,,2025-01-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-01,SC-005,classrooms,rooms,2025-01-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-01,SC-005,lower_secondary_rooms,rooms,2025-01-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-02,BK-001,benefit_deposits,,2025-02-28,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-02,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-02-28,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-02,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-02-28,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-02,HF-002,beds,beds,2025-02-28,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-02,HF-012,nurses,nurses,2025-02-28,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-02,HF-169,clinic_service,,2025-02-28,open,CY-004,open,CY-004,2026-04-30,unchanged
+2025-02,HF-169,reporting_channel,,2025-02-28,available,CY-005,available,CY-005,2026-04-30,unchanged
+2025-02,HF-171,clinic_service,,2025-02-28,open,CY-006,open,CY-006,2026-04-30,unchanged
+2025-02,HF-171,reporting_channel,,2025-02-28,available,CY-008,available,CY-008,2026-04-30,unchanged
+2025-02,HF-172,clinic_service,,2025-02-28,open,CY-009,open,CY-009,2026-04-30,unchanged
+2025-02,HF-172,reporting_channel,,2025-02-28,unavailable,CY-010,unavailable,CY-010,2026-04-30,unchanged
+2025-02,HF-173,clinic_service,,2025-02-28,open,CY-013,open,CY-013,2026-04-30,unchanged
+2025-02,HF-173,grid_supply,,2025-02-28,restored,CY-015,restored,CY-015,2026-04-30,unchanged
+2025-02,HF-173,reporting_channel,,2025-02-28,available,CY-017,available,CY-017,2026-04-30,unchanged
+2025-02,HF-174,clinic_service,,2025-02-28,open,CY-019,open,CY-019,2026-04-30,unchanged
+2025-02,MK-001,stalls,illustrative pitches per session,2025-02-28,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-02,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-02-28,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-02,PS-004,power_loss,,2025-02-28,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-02,SC-001,classrooms,rooms,2025-02-28,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-02,SC-001,school_meals,,2025-02-28,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-02,SC-005,classrooms,rooms,2025-02-28,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-02,SC-005,lower_secondary_rooms,rooms,2025-02-28,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-02,TR-001,freight_intake,,2025-02-28,paused,HA-005,resumed,HA-008,2026-04-30,changed
+2025-02,TR-001,grid_supply,,2025-02-28,restored,HA-007,restored,HA-007,2026-04-30,unchanged
+2025-03,BK-001,benefit_deposits,,2025-03-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-03,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-03-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-03,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-03-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-03,HF-002,beds,beds,2025-03-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-03,HF-012,nurses,nurses,2025-03-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-03,HF-169,clinic_service,,2025-03-31,open,CY-004,open,CY-004,2026-04-30,unchanged
+2025-03,HF-169,reporting_channel,,2025-03-31,available,CY-005,available,CY-005,2026-04-30,unchanged
+2025-03,HF-171,clinic_service,,2025-03-31,open,CY-006,open,CY-006,2026-04-30,unchanged
+2025-03,HF-171,reporting_channel,,2025-03-31,available,CY-008,available,CY-008,2026-04-30,unchanged
+2025-03,HF-172,clinic_service,,2025-03-31,open,CY-009,open,CY-009,2026-04-30,unchanged
+2025-03,HF-172,reporting_channel,,2025-03-31,available,CY-011,available,CY-011,2026-04-30,unchanged
+2025-03,HF-173,clinic_service,,2025-03-31,open,CY-013,open,CY-013,2026-04-30,unchanged
+2025-03,HF-173,grid_supply,,2025-03-31,restored,CY-015,restored,CY-015,2026-04-30,unchanged
+2025-03,HF-173,reporting_channel,,2025-03-31,available,CY-017,available,CY-017,2026-04-30,unchanged
+2025-03,HF-174,clinic_service,,2025-03-31,open,CY-019,open,CY-019,2026-04-30,unchanged
+2025-03,MK-001,stalls,illustrative pitches per session,2025-03-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-03,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-03-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-03,PS-004,power_loss,,2025-03-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-03,SC-001,classrooms,rooms,2025-03-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-03,SC-001,school_meals,,2025-03-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-03,SC-005,classrooms,rooms,2025-03-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-03,SC-005,lower_secondary_rooms,rooms,2025-03-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-03,TR-001,freight_intake,,2025-03-31,,,,,2026-04-30,unknown
+2025-03,TR-001,grid_supply,,2025-03-31,,,,,2026-04-30,unknown
+2025-04,BK-001,benefit_deposits,,2025-04-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-04,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-04-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-04,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-04-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-04,HF-002,beds,beds,2025-04-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-04,HF-012,nurses,nurses,2025-04-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-04,HF-169,clinic_service,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-169,reporting_channel,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-171,clinic_service,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-171,reporting_channel,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-172,clinic_service,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-172,reporting_channel,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-173,clinic_service,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-173,grid_supply,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-173,reporting_channel,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,HF-174,clinic_service,,2025-04-30,,,,,2026-04-30,unknown
+2025-04,MK-001,stalls,illustrative pitches per session,2025-04-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-04,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-04-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-04,PS-004,power_loss,,2025-04-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-04,SC-001,classrooms,rooms,2025-04-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-04,SC-001,school_meals,,2025-04-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-04,SC-005,classrooms,rooms,2025-04-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-04,SC-005,lower_secondary_rooms,rooms,2025-04-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-05,BK-001,benefit_deposits,,2025-05-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-05,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-05-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-05,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-05-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-05,HF-002,beds,beds,2025-05-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-05,HF-012,nurses,nurses,2025-05-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-05,HF-012,task_light,,2025-05-31,,,working,AS-010,2026-04-30,late
+2025-05,MK-001,stalls,illustrative pitches per session,2025-05-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-05,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-05-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-05,PS-004,power_loss,,2025-05-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-05,SC-001,classrooms,rooms,2025-05-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-05,SC-001,school_meals,,2025-05-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-05,SC-005,classrooms,rooms,2025-05-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-05,SC-005,lower_secondary_rooms,rooms,2025-05-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-06,BK-001,benefit_deposits,,2025-06-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-06,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-06-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-06,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-06-30,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-06,HF-002,beds,beds,2025-06-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-06,HF-012,nurses,nurses,2025-06-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-06,HF-012,task_light,,2025-06-30,working,AS-012,working,AS-012,2026-04-30,unchanged
+2025-06,MK-001,stalls,illustrative pitches per session,2025-06-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-06,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-06-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-06,PS-004,power_loss,,2025-06-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-06,SC-001,classrooms,rooms,2025-06-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-06,SC-001,school_meals,,2025-06-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-06,SC-005,classrooms,rooms,2025-06-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-06,SC-005,lower_secondary_rooms,rooms,2025-06-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-07,BK-001,benefit_deposits,,2025-07-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-07,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-07-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-07,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-07-31,24,MA-005,24,MA-005,2026-04-30,unchanged
+2025-07,HF-002,beds,beds,2025-07-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-07,HF-012,nurses,nurses,2025-07-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-07,HF-012,task_light,,2025-07-31,,,,,2026-04-30,unknown
+2025-07,MK-001,stalls,illustrative pitches per session,2025-07-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-07,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-07-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-07,PS-004,power_loss,,2025-07-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-07,SC-001,classrooms,rooms,2025-07-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-07,SC-001,school_meals,,2025-07-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-07,SC-005,classrooms,rooms,2025-07-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-07,SC-005,lower_secondary_rooms,rooms,2025-07-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-08,BK-001,benefit_deposits,,2025-08-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-08,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-08-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-08,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-08-31,24,MA-022,24,MA-022,2026-04-30,unchanged
+2025-08,HF-002,beds,beds,2025-08-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-08,HF-012,nurses,nurses,2025-08-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-08,MK-001,south_entrance,,2025-08-31,closed,MH-004,clear,MH-008,2026-04-30,changed
+2025-08,MK-001,stalls,illustrative pitches per session,2025-08-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-08,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-08-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-08,PS-004,power_loss,,2025-08-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-08,SC-001,classrooms,rooms,2025-08-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-08,SC-001,school_meals,,2025-08-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-08,SC-005,classrooms,rooms,2025-08-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-08,SC-005,lower_secondary_rooms,rooms,2025-08-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-09,BK-001,benefit_deposits,,2025-09-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-09,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-09-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-09,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-09-30,24,MA-022,24,MA-022,2026-04-30,unchanged
+2025-09,HF-002,beds,beds,2025-09-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-09,HF-012,nurses,nurses,2025-09-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-09,MK-001,south_entrance,,2025-09-30,,,,,2026-04-30,unknown
+2025-09,MK-001,stalls,illustrative pitches per session,2025-09-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-09,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-09-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-09,PS-004,power_loss,,2025-09-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-09,SC-001,classrooms,rooms,2025-09-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-09,SC-001,school_meals,,2025-09-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-09,SC-005,classrooms,rooms,2025-09-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-09,SC-005,lower_secondary_rooms,rooms,2025-09-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-10,BK-001,benefit_deposits,,2025-10-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-10,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-10-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-10,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-10-31,24,MA-022,24,MA-022,2026-04-30,unchanged
+2025-10,HF-002,beds,beds,2025-10-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-10,HF-012,nurses,nurses,2025-10-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-10,MK-001,stalls,illustrative pitches per session,2025-10-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-10,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-10-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-10,PS-004,power_loss,,2025-10-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-10,SC-001,classrooms,rooms,2025-10-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-10,SC-001,school_meals,,2025-10-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-10,SC-005,classrooms,rooms,2025-10-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-10,SC-005,lower_secondary_rooms,rooms,2025-10-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-11,BK-001,benefit_deposits,,2025-11-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-11,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-11-30,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-11,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-11-30,24,MA-022,24,MA-022,2026-04-30,unchanged
+2025-11,HF-002,beds,beds,2025-11-30,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-11,HF-012,nurses,nurses,2025-11-30,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-11,MK-001,stalls,illustrative pitches per session,2025-11-30,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-11,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-11-30,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-11,PS-004,power_loss,,2025-11-30,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-11,SC-001,classrooms,rooms,2025-11-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-11,SC-001,school_meals,,2025-11-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-11,SC-005,classrooms,rooms,2025-11-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-11,SC-005,lower_secondary_rooms,rooms,2025-11-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2025-12,BK-001,benefit_deposits,,2025-12-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2025-12,HC-001,appointment_slots,illustrative front desk slots per staffed day,2025-12-31,24,MA-007,24,MA-007,2026-04-30,unchanged
+2025-12,HF-002,appointment_slots,illustrative front desk slots per staffed day,2025-12-31,24,MA-022,24,MA-022,2026-04-30,unchanged
+2025-12,HF-002,beds,beds,2025-12-31,115,MA-003,115,MA-003,2026-04-30,unchanged
+2025-12,HF-012,nurses,nurses,2025-12-31,2,AS-008,2,AS-008,2026-04-30,unchanged
+2025-12,MK-001,stalls,illustrative pitches per session,2025-12-31,48,MH-003,48,MH-003,2026-04-30,unchanged
+2025-12,PS-002,appointment_slots,illustrative front desk slots per staffed day,2025-12-31,12,MA-011,12,MA-011,2026-04-30,unchanged
+2025-12,PS-004,power_loss,,2025-12-31,backup,HA-002,backup,HA-002,2026-04-30,unchanged
+2025-12,SC-001,classrooms,rooms,2025-12-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2025-12,SC-001,school_meals,,2025-12-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2025-12,SC-005,classrooms,rooms,2025-12-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2025-12,SC-005,lower_secondary_rooms,rooms,2025-12-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2026-01,AT-002,requires,,2026-01-31,power|bank_link|card,MH-010,power|bank_link|card,MH-010,2026-04-30,unchanged
+2026-01,BK-001,benefit_deposits,,2026-01-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2026-01,HC-001,appointment_slots,illustrative front desk slots per staffed day,2026-01-31,24,MA-019,24,MA-019,2026-04-30,unchanged
+2026-01,HC-001,connection,,2026-01-31,fixed,MA-016,fixed,MA-016,2026-04-30,unchanged
+2026-01,HF-002,appointment_slots,illustrative front desk slots per staffed day,2026-01-31,24,MA-018,24,MA-018,2026-04-30,unchanged
+2026-01,HF-002,beds,beds,2026-01-31,115,MA-017,115,MA-017,2026-04-30,unchanged
+2026-01,HF-012,nurses,nurses,2026-01-31,2,AS-009,2,AS-009,2026-04-30,unchanged
+2026-01,MK-001,stalls,illustrative pitches per session,2026-01-31,48,MH-009,48,MH-009,2026-04-30,unchanged
+2026-01,PS-002,appointment_slots,illustrative front desk slots per staffed day,2026-01-31,12,MA-020,12,MA-020,2026-04-30,unchanged
+2026-01,PS-004,power_loss,,2026-01-31,backup,HA-009,backup,HA-009,2026-04-30,unchanged
+2026-01,SC-001,classrooms,rooms,2026-01-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2026-01,SC-001,school_meals,,2026-01-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2026-01,SC-005,classrooms,rooms,2026-01-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2026-01,SC-005,lower_secondary_rooms,rooms,2026-01-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2026-01,TR-001,power_loss,,2026-01-31,interrupted,HA-010,interrupted,HA-010,2026-04-30,unchanged
+2026-02,AT-002,requires,,2026-02-28,power|bank_link|card,MH-010,power|bank_link|card,MH-010,2026-04-30,unchanged
+2026-02,BK-001,benefit_deposits,,2026-02-28,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2026-02,HC-001,appointment_slots,illustrative front desk slots per staffed day,2026-02-28,24,MA-019,24,MA-019,2026-04-30,unchanged
+2026-02,HC-001,connection,,2026-02-28,fixed,MA-016,fixed,MA-016,2026-04-30,unchanged
+2026-02,HF-002,appointment_slots,illustrative front desk slots per staffed day,2026-02-28,24,MA-018,24,MA-018,2026-04-30,unchanged
+2026-02,HF-002,beds,beds,2026-02-28,115,MA-017,115,MA-017,2026-04-30,unchanged
+2026-02,HF-012,nurses,nurses,2026-02-28,2,AS-009,2,AS-009,2026-04-30,unchanged
+2026-02,MK-001,stalls,illustrative pitches per session,2026-02-28,48,MH-009,48,MH-009,2026-04-30,unchanged
+2026-02,PS-002,appointment_slots,illustrative front desk slots per staffed day,2026-02-28,12,MA-020,12,MA-020,2026-04-30,unchanged
+2026-02,PS-004,power_loss,,2026-02-28,backup,HA-009,backup,HA-009,2026-04-30,unchanged
+2026-02,SC-001,classrooms,rooms,2026-02-28,7,AS-002,7,AS-002,2026-04-30,unchanged
+2026-02,SC-001,school_meals,,2026-02-28,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2026-02,SC-005,classrooms,rooms,2026-02-28,9,AS-005,9,AS-005,2026-04-30,unchanged
+2026-02,SC-005,lower_secondary_rooms,rooms,2026-02-28,3,AS-006,3,AS-006,2026-04-30,unchanged
+2026-02,TR-001,power_loss,,2026-02-28,interrupted,HA-010,interrupted,HA-010,2026-04-30,unchanged
+2026-03,AT-002,requires,,2026-03-31,power|bank_link|card,MH-010,power|bank_link|card,MH-010,2026-04-30,unchanged
+2026-03,BK-001,benefit_deposits,,2026-03-31,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2026-03,HC-001,appointment_slots,illustrative front desk slots per staffed day,2026-03-31,24,MA-019,24,MA-019,2026-04-30,unchanged
+2026-03,HC-001,connection,,2026-03-31,fixed,MA-016,fixed,MA-016,2026-04-30,unchanged
+2026-03,HF-002,appointment_slots,illustrative front desk slots per staffed day,2026-03-31,24,MA-018,24,MA-018,2026-04-30,unchanged
+2026-03,HF-002,beds,beds,2026-03-31,115,MA-017,115,MA-017,2026-04-30,unchanged
+2026-03,HF-012,nurses,nurses,2026-03-31,2,AS-009,2,AS-009,2026-04-30,unchanged
+2026-03,MK-001,stalls,illustrative pitches per session,2026-03-31,48,MH-009,48,MH-009,2026-04-30,unchanged
+2026-03,PS-002,appointment_slots,illustrative front desk slots per staffed day,2026-03-31,12,MA-020,12,MA-020,2026-04-30,unchanged
+2026-03,PS-004,power_loss,,2026-03-31,backup,HA-009,backup,HA-009,2026-04-30,unchanged
+2026-03,SC-001,classrooms,rooms,2026-03-31,7,AS-002,7,AS-002,2026-04-30,unchanged
+2026-03,SC-001,school_meals,,2026-03-31,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2026-03,SC-005,classrooms,rooms,2026-03-31,9,AS-005,9,AS-005,2026-04-30,unchanged
+2026-03,SC-005,lower_secondary_rooms,rooms,2026-03-31,3,AS-006,3,AS-006,2026-04-30,unchanged
+2026-03,TR-001,power_loss,,2026-03-31,interrupted,HA-010,interrupted,HA-010,2026-04-30,unchanged
+2026-04,AT-002,requires,,2026-04-30,power|bank_link|card,MH-010,power|bank_link|card,MH-010,2026-04-30,unchanged
+2026-04,BK-001,benefit_deposits,,2026-04-30,yes,MA-015,yes,MA-015,2026-04-30,unchanged
+2026-04,HC-001,appointment_slots,illustrative front desk slots per staffed day,2026-04-30,24,MA-019,24,MA-019,2026-04-30,unchanged
+2026-04,HC-001,connection,,2026-04-30,fixed,MA-016,fixed,MA-016,2026-04-30,unchanged
+2026-04,HF-002,appointment_slots,illustrative front desk slots per staffed day,2026-04-30,24,MA-018,24,MA-018,2026-04-30,unchanged
+2026-04,HF-002,beds,beds,2026-04-30,115,MA-017,115,MA-017,2026-04-30,unchanged
+2026-04,HF-012,nurses,nurses,2026-04-30,2,AS-009,2,AS-009,2026-04-30,unchanged
+2026-04,MK-001,stalls,illustrative pitches per session,2026-04-30,48,MH-009,48,MH-009,2026-04-30,unchanged
+2026-04,PS-002,appointment_slots,illustrative front desk slots per staffed day,2026-04-30,12,MA-020,12,MA-020,2026-04-30,unchanged
+2026-04,PS-004,power_loss,,2026-04-30,backup,HA-009,backup,HA-009,2026-04-30,unchanged
+2026-04,SC-001,classrooms,rooms,2026-04-30,7,AS-002,7,AS-002,2026-04-30,unchanged
+2026-04,SC-001,school_meals,,2026-04-30,yes,MA-013,yes,MA-013,2026-04-30,unchanged
+2026-04,SC-005,classrooms,rooms,2026-04-30,9,AS-005,9,AS-005,2026-04-30,unchanged
+2026-04,SC-005,lower_secondary_rooms,rooms,2026-04-30,3,AS-006,3,AS-006,2026-04-30,unchanged
+2026-04,TR-001,power_loss,,2026-04-30,interrupted,HA-010,interrupted,HA-010,2026-04-30,unchanged

@@ -107,6 +107,39 @@ class MapTests(unittest.TestCase):
                 {"type": "Point", "coordinates": [site["longitude"], site["latitude"]]},
             )
 
+    def test_offline_geography(self):
+        from zipfile import ZipFile
+
+        with (
+            ZipFile(ROOT / "data/solmara-web-map.zip") as web,
+            ZipFile(ROOT / "data/solmara-qgis.zip") as qgis,
+        ):
+            self.assertIn(b'href="miniature/index.html"', web.read("index.html"))
+            self.assertIn("scripts/qgis_network.py", qgis.namelist())
+            for path in (ROOT / "miniature").rglob("*"):
+                if path.is_file() and (
+                    path.suffix in {".js", ".css", ".html", ".md"}
+                    or path.name == "LICENSE"
+                ):
+                    key = path.relative_to(ROOT).as_posix()
+                    self.assertTrue(web.read(key) == path.read_bytes(), key)
+            for path in (ROOT / "data/geography").iterdir():
+                if path.suffix in {".qgz", ".gpkg", ".json", ".geojson", ".tif"}:
+                    self.assertTrue(
+                        qgis.read("geography/" + path.name) == path.read_bytes(),
+                        path.name,
+                    )
+            for key in [
+                "scripts/simulate_access.py",
+                "scripts/qgis_network.py",
+                "RIVERS.md",
+                "data/source/river-names.json",
+                "data/source/solmara-2026.4.gpkg",
+                "data/source/travel.json",
+            ]:
+                self.assertEqual(qgis.read(key), (ROOT / key).read_bytes())
+                self.assertEqual(web.read(key), qgis.read(key))
+
     def test_offline_copies(self):
         from zipfile import ZipFile
 

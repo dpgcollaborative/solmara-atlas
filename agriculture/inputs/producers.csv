@@ -1,0 +1,7 @@
+producer,party_authority,party_key,form,district,since,recorded
+F01,exercise,PARTY-01,individual,XS-0202,2025-03-01,2025-03-02
+F02,exercise,PARTY-02,individual,XS-0202,2025-03-01,2025-03-04
+F03,exercise,PARTY-03,individual,XS-0202,2025-03-01,2025-03-02
+F04,exercise,PARTY-04,individual,XS-0202,2025-03-01,2025-03-08
+F05,exercise,PARTY-05,individual,XS-0202,2025-03-01,2025-03-03
+F06,p2-business,B-002,partnership,XS-0301,2026-01-01,2026-01-01

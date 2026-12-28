@@ -1,0 +1,701 @@
+apiVersion: id.registrystack.org/formats/rstack/journeys/v1alpha1
+kind: RStackJourneys
+journeys:
+- id: land-register-1
+  steps:
+  - id: create-mv-0373
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0373
+    body:
+      data:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    capture:
+      mv-0373:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0373
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0373}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0373
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: paddy
+        /data/domainData/areaM2: 13176
+        /data/domainData/commune: XS-020205
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-12'
+        /data/domainData/sourceRecorded: '2025-03-13'
+  - id: outside-mv-0373
+    product: breg
+    as: lydessa
+    method: GET
+    path: /v1/records/parcels/{{mv-0373}}
+    expect:
+      status: 404
+  - id: duplicate-mv-0373
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 409
+    headers:
+      Idempotency-Key: duplicate-mv-0373
+    body:
+      data:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+  - id: create-mv-0372
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0372
+    body:
+      data:
+        fieldId: MV-0372
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 10584
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    capture:
+      mv-0372:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0372
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0372}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0372
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: non-paddy
+        /data/domainData/areaM2: 10584
+        /data/domainData/commune: XS-020205
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-12'
+        /data/domainData/sourceRecorded: '2025-03-13'
+  - id: create-mv-0034
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0034
+    body:
+      data:
+        fieldId: MV-0034
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 9905
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-13'
+        sourceRecorded: '2025-03-14'
+    capture:
+      mv-0034:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0034
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0034}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0034
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: paddy
+        /data/domainData/areaM2: 9905
+        /data/domainData/commune: XS-020205
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-13'
+        /data/domainData/sourceRecorded: '2025-03-14'
+  - id: create-c01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c01
+    body:
+      data:
+        claimId: C01
+        parcelId: '{{mv-0373}}'
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture:
+      c01:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c01
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c01}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C01
+        /data/domainData/parcelId: '{{mv-0373}}'
+        /data/domainData/holdingId: H01
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F01
+        /data/domainData/relationship: customary
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-04-03'
+        /data/domainData/district: XS-0202
+  - id: outside-c01
+    product: breg
+    as: lydessa
+    method: GET
+    path: /v1/records/interests/{{c01}}
+    expect:
+      status: 404
+  - id: duplicate-c01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 409
+    headers:
+      Idempotency-Key: duplicate-c01
+    body:
+      data:
+        claimId: ALT-C01
+        parcelId: '{{mv-0373}}'
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+  - id: create-c02
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c02
+    body:
+      data:
+        claimId: C02
+        parcelId: '{{mv-0373}}'
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F02
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture:
+      c02:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c02
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c02}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C02
+        /data/domainData/parcelId: '{{mv-0373}}'
+        /data/domainData/holdingId: H01
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F02
+        /data/domainData/relationship: customary
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-04-03'
+        /data/domainData/district: XS-0202
+  - id: create-c03
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c03
+    body:
+      data:
+        claimId: C03
+        parcelId: '{{mv-0372}}'
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-08'
+        district: XS-0202
+    capture:
+      c03:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c03
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c03}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C03
+        /data/domainData/parcelId: '{{mv-0372}}'
+        /data/domainData/holdingId: H01
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F01
+        /data/domainData/relationship: tenant
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2025-10-31'
+        /data/domainData/sourceRecorded: '2025-04-08'
+        /data/domainData/district: XS-0202
+  - id: create-c04
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c04
+    body:
+      data:
+        claimId: C04
+        parcelId: '{{mv-0034}}'
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    capture:
+      c04:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c04
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c04}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C04
+        /data/domainData/parcelId: '{{mv-0034}}'
+        /data/domainData/holdingId: H02
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F03
+        /data/domainData/relationship: tenant
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-04-07'
+        /data/domainData/district: XS-0202
+- id: land-register-2
+  steps:
+  - id: create-mv-0168
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0168
+    body:
+      data:
+        fieldId: MV-0168
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 3929
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    capture:
+      mv-0168:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0168
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0168}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0168
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: non-paddy
+        /data/domainData/areaM2: 3929
+        /data/domainData/commune: XS-020207
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-14'
+        /data/domainData/sourceRecorded: '2025-03-16'
+  - id: create-mv-0169
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0169
+    body:
+      data:
+        fieldId: MV-0169
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 5821
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    capture:
+      mv-0169:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0169
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0169}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0169
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: paddy
+        /data/domainData/areaM2: 5821
+        /data/domainData/commune: XS-020207
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-14'
+        /data/domainData/sourceRecorded: '2025-03-16'
+  - id: create-mv-0145
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/parcels
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-mv-0145
+    body:
+      data:
+        fieldId: MV-0145
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 5117
+        commune: XS-020203
+        district: XS-0202
+        observedOn: '2025-03-15'
+        sourceRecorded: '2025-03-17'
+    capture:
+      mv-0145:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-mv-0145
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/parcels/{{mv-0145}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/fieldId: MV-0145
+        /data/domainData/geometryEdition: 2026.8-G2
+        /data/domainData/landClass: non-paddy
+        /data/domainData/areaM2: 5117
+        /data/domainData/commune: XS-020203
+        /data/domainData/district: XS-0202
+        /data/domainData/observedOn: '2025-03-15'
+        /data/domainData/sourceRecorded: '2025-03-17'
+  - id: create-c05
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c05
+    body:
+      data:
+        claimId: C05
+        parcelId: '{{mv-0169}}'
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-05'
+        district: XS-0202
+    capture:
+      c05:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c05
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c05}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C05
+        /data/domainData/parcelId: '{{mv-0169}}'
+        /data/domainData/holdingId: H03
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F04
+        /data/domainData/relationship: tenant
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-04-05'
+        /data/domainData/district: XS-0202
+  - id: create-c06
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c06
+    body:
+      data:
+        claimId: C06
+        parcelId: '{{mv-0169}}'
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: disputed
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-12-18'
+        district: XS-0202
+    capture:
+      c06:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c06
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c06}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C06
+        /data/domainData/parcelId: '{{mv-0169}}'
+        /data/domainData/holdingId: H04
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F05
+        /data/domainData/relationship: occupier
+        /data/domainData/standing: disputed
+        /data/domainData/validFrom: '2025-11-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-12-18'
+        /data/domainData/district: XS-0202
+  - id: create-c07
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c07
+    body:
+      data:
+        claimId: C07
+        parcelId: '{{mv-0168}}'
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    capture:
+      c07:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c07
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c07}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C07
+        /data/domainData/parcelId: '{{mv-0168}}'
+        /data/domainData/holdingId: H03
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F04
+        /data/domainData/relationship: tenant
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2025-10-31'
+        /data/domainData/sourceRecorded: '2025-04-07'
+        /data/domainData/district: XS-0202
+  - id: create-c08
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c08
+    body:
+      data:
+        claimId: C08
+        parcelId: '{{mv-0168}}'
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-11-05'
+        district: XS-0202
+    capture:
+      c08:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c08
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c08}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C08
+        /data/domainData/parcelId: '{{mv-0168}}'
+        /data/domainData/holdingId: H02
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F03
+        /data/domainData/relationship: tenant
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-11-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-11-05'
+        /data/domainData/district: XS-0202
+  - id: create-c09
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/interests
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-c09
+    body:
+      data:
+        claimId: C09
+        parcelId: '{{mv-0145}}'
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture:
+      c09:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-c09
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/interests/{{c09}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/claimId: C09
+        /data/domainData/parcelId: '{{mv-0145}}'
+        /data/domainData/holdingId: H04
+        /data/domainData/producerAuthority: solmara-producers
+        /data/domainData/producerId: F05
+        /data/domainData/relationship: occupier
+        /data/domainData/standing: recorded
+        /data/domainData/validFrom: '2025-04-01'
+        /data/domainData/validThrough: '2026-04-30'
+        /data/domainData/sourceRecorded: '2025-04-03'
+        /data/domainData/district: XS-0202

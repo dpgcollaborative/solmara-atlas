@@ -1,6 +1,7 @@
 """Exercise the joins a partner uses when importing the fictional country."""
 
 import csv
+import json
 import unittest
 from datetime import date
 from pathlib import Path
@@ -94,6 +95,44 @@ class CountryTests(unittest.TestCase):
             counts = [int(row[field]) for row in districts.values()]
             self.assertGreaterEqual(min(counts), 0, field)
             self.assertEqual(sum(counts), total, field)
+
+    def test_published_exposure_and_household_walks_match_the_tables(self):
+        country = (DATA.parent / "COUNTRY.md").read_text(encoding="utf-8")
+        indicators = json.loads((DATA / "country/indicators.json").read_text())
+        exposed = sum(
+            int(place["households"]) for place in self.places.values()
+            if place["district_code"] in indicators["cycloneDistricts"]
+        )
+        self.assertIn(f"{exposed:,} households", country)
+        with (DATA / "country/facility-travel.csv").open(newline="", encoding="utf-8") as source:
+            walks = {
+                (r["siteId"], r["season"]): r for r in csv.DictReader(source)
+                if r["originId"] == "HH-0000001" and r["mode"] == "foot"
+            }
+        for site, name in (("SC-001", "Marindi Primary"), ("HF-002", "Marindi District Hospital"),
+                           ("MK-001", "Marindi Market Hall")):
+            cells = []
+            for season in ("dry", "rainy"):
+                walk = walks[site, season]
+                metres = int(walk["metres"])
+                distance = f"{metres} m" if metres < 1000 else f"{metres / 1000:.2f} km"
+                cells.append(f"{distance}, {walk['minutes']} min")
+            row = next(line for line in country.splitlines() if f"to {name} |" in line)
+            self.assertIn(" | ".join(cells), row, site)
+
+    def test_published_seasonal_examples_use_regional_trip_times(self):
+        country = (DATA.parent / "COUNTRY.md").read_text(encoding="utf-8")
+        trips = self.table(
+            "context/travel-times", "travelId",
+            optional=("minutes", "destinationId", "destinationName", "distanceKm",
+                      "ferryRouteId", "ferryWaitMinutes"),
+        )
+        for origin, destination, mode in (("ST-0739", "office", "ferry"), ("ST-0904", "hospital", "foot")):
+            for season in ("dry", "rainy"):
+                trip = trips[f"{origin}/{destination}/{season}/{mode}"]
+                paragraph = next(p for p in country.splitlines() if f"**{trip['settlementName']}**" in p)
+                hours, minutes = divmod(int(trip["minutes"]), 60)
+                self.assertIn(f"{hours} h {minutes} min", paragraph)
 
     def test_named_services_fit_district_network(self):
         districts = self.table("country/districts", "districtCode")

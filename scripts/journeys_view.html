@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Service journeys | Solmara Atlas</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="18" fill="#164846"/>
+          <path d="M5 21Q12 17 18 21T31 21 M8 26Q13 23 18 26T28 26" stroke="#afe3cc" stroke-width="2" fill="none"/>
+          <path d="M10 16a8 8 0 0 1 16 0Z" fill="#f2be74"/>
+        </svg>
+        Solmara Atlas
+      </div>
+      <span class="tag">Offline workshop</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav id="cases" aria-label="Choose a service journey"></nav>
+    <div id="warning" role="alert" hidden>This link contains an unavailable step. The first exercise has been reset.</div>
+    <noscript>Enable JavaScript to choose a service journey. The workshop runs entirely on this device.</noscript>
+    <section class="hero">
+      <div>
+        <div class="eyebrow" id="place"></div>
+        <h1 id="title"></h1>
+      </div>
+      <svg id="locator" viewBox="0 0 180 118" role="img"></svg>
+    </section>
+    <div class="columns">
+      <aside>
+        <section class="record">
+          <div class="eyebrow">Atlas record · 2026</div>
+          <p id="boundary"></p>
+          <details id="events">
+            <summary>Recorded events</summary>
+            <ol id="history"></ol>
+          </details>
+        </section>
+        <details class="panel" id="budget">
+          <summary>January household budget</summary>
+          <div id="amounts"></div>
+          <p id="context"></p>
+        </details>
+        <details class="panel" id="sources">
+          <summary>Check the sources</summary>
+          <div id="citations"></div>
+        </details>
+      </aside>
+      <article>
+        <section id="assumptions">
+          <div class="eyebrow" id="when"></div>
+          <p id="assumption"></p>
+        </section>
+        <section id="decision" aria-labelledby="question">
+          <div class="step">
+            <span id="office"></span>
+            <span id="number"></span>
+          </div>
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="reason"></p>
+          <p id="evidence"></p>
+          <div id="notice">
+            <div class="eyebrow">Message to the household</div>
+            <p id="message"></p>
+          </div>
+          <div id="actions"></div>
+          <div id="discussion" hidden></div>
+          <div class="controls">
+            <button id="back" type="button">Back one step</button>
+            <button id="reset" type="button">Start over</button>
+          </div>
+        </section>
+        <section id="log">
+          <h3>Workshop record</h3>
+          <p id="subject"></p>
+          <ol id="trail"></ol>
+          <p id="total"></p>
+          <div class="controls">
+            <button id="save" type="button">Save record (.json)</button>
+            <button id="print" type="button">Print summary</button>
+          </div>
+        </section>
+      </article>
+    </div>
+    <footer>Fictional country · Facilitator view · Choices stay in this link. No service receives a request or a payment.</footer>
+  </main>
+  <script type="application/json" id="data">/* DATA */</script>
+  <script>/* REPLAY */</script>
+</body>
+</html>

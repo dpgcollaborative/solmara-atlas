@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>A morning in Marindi · Solmara Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="../miniature/vendor/three/three.min.js"></script>
+  <script defer src="../assets/atlas-data.js"></script>
+  <script defer src="../assets/country-data.js"></script>
+  <script defer src="../miniature/land.js"></script>
+  <script defer src="../miniature/heights.js"></script>
+  <script defer src="../miniature/relief.js"></script>
+  <script defer src="../miniature/water.js"></script>
+  <script defer src="../miniature/details.js"></script>
+  <script defer src="kit.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="valley.js"></script>
+  <script defer src="streets.js"></script>
+  <script defer src="blocks.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="vehicles.js"></script>
+  <script defer src="traffic.js"></script>
+  <script defer src="clouds.js"></script>
+  <script defer src="flock.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="palm.js"></script>
+  <script defer src="truck.js"></script>
+  <script defer src="houses.js"></script>
+  <script defer src="square.js"></script>
+  <script defer src="hall.js"></script>
+  <script defer src="stall.js"></script>
+  <script defer src="people.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="tour.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="view" aria-label="Marindi Valley, Market Square and the interior of Marindi Market Hall in three dimensions" tabindex="0"></canvas>
+    <div id="frame">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 25 14 5l6 9 4-6 15 17M10 24l9-12 9 12M2 28q4-3 9 0t9 0 9 0 10 0M5 33q3-2 7 0t8 0 8 0 9 0"/><circle cx="33" cy="6" r="3.3"/></svg>
+          Solmara Atlas
+        </div>
+        <nav>
+          <button id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 6 3 1.8 4.6v14C6 17 8 17 12 20c4-3 6-3 10.2-1.4v-14C18 3 16 3 12 6v14"/></svg><span>Field notes</span></button>
+          <button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+        </nav>
+      </header>
+      <section id="caption">
+        <p id="kicker"></p>
+        <h1>A morning in Marindi</h1>
+      </section>
+      <section id="cockpit" aria-label="Journey controls">
+        <div class="toolbar">
+          <button id="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M6 3v18l15-9Z"/></svg></button>
+          <button id="previous" title="Previous chapter" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M5 5v14m14 0L8 12l11-7z"/></svg></button>
+          <button id="next" title="Next chapter" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 19l11-7L5 5z"/></svg></button>
+          <span id="clock"></span>
+          <div class="spacer"></div>
+          <button id="return" hidden>Resume route</button>
+          <span id="hint">Drag to look around</span>
+          <button id="speed" title="Playback speed">1×</button>
+          <button id="clean" title="Hide controls (H)" aria-label="Hide controls"><svg viewBox="0 0 24 24"><path d="M1 12q11-16 22 0Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="track">
+          <input id="time" type="range" min="0" max="43" step=".01" value="0" aria-label="Journey time">
+          <div id="markers"></div>
+        </div>
+        <div id="chapters" aria-label="Chapters"></div>
+      </section>
+    </div>
+    <dialog id="book" aria-labelledby="book-title">
+      <form method="dialog"><button aria-label="Close notes">×</button></form>
+      <p class="label">Solmara Atlas &nbsp; / &nbsp; Field notes</p>
+      <h2 id="book-title">Follow the beans</h2>
+      <p id="note"></p>
+      <ol id="consignment"></ol>
+      <dl id="records"></dl>
+      <details><summary>About the model</summary>
+        <p>Solmara is fictional. The Atlas supplies the terrain, fields, roof groups, market address and service stories. The flight uses the proposed relief with distant heights accentuated. Streets near the hall, buildings, characters, goods and movement are illustrations. The flight has no travel-time meaning.</p>
+      </details>
+      <details><summary>Camera controls</summary>
+        <p>Press Space to play or pause. Drag to look around, scroll to zoom, or use W A S D to move the camera. Use the timeline to return to the route. H hides or restores the controls. On touch screens tap once to restore them.</p>
+      </details>
+    </dialog>
+    <div id="loading" role="status">Building Marindi…</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore and download the fictional geography of Solmara for interoperable public-service demonstrations.">
+  <title>Solmara Atlas | DPG Collaborative</title>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/atlas.css?v=4">
+  <link rel="stylesheet" href="assets/explore.css">
+  <script defer src="assets/vendor/leaflet.js"></script>
+  <script defer src="assets/atlas-data.js"></script>
+  <script defer src="assets/locale.js"></script>
+  <script defer src="assets/country-data.js"></script>
+  <script defer src="assets/land-data.js"></script>
+  <script defer src="assets/land.js"></script>
+  <script defer src="assets/travel-data.js"></script>
+  <script defer src="assets/health-data.js"></script>
+  <script defer src="assets/registration-data.js"></script>
+  <script defer src="assets/explore.js"></script>
+  <script defer src="assets/atlas.js?v=4"></script>
+</head>
+<body>
+  <header class="top"><div class="width">
+    <a href="./" class="brand" data-i18n="brand">Solmara Atlas</a>
+    <nav aria-label="Page" data-i18n-aria="page"><a href="index.html" data-maps-home hreflang="en" lang="en">Solmara Maps</a><a href="#map" data-i18n="map">Map</a><a href="miniature/index.html" data-i18n="terrain3D">3D terrain</a><a href="#downloads" data-i18n="downloads">Downloads</a><a href="https://github.com/dpgcollaborative/solmara-atlas">GitHub</a>
+      <select id="atlas-language" aria-label="Language" data-i18n-aria="language">
+        <option value="en" lang="en">English</option>
+        <option value="eo" lang="eo">Esperanto</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ar" lang="ar" dir="rtl">العربية</option>
+      </select>
+    </nav>
+  </div></header>
+  <main class="width">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow" data-i18n="eyebrow">DPG Collaborative / Demo geography</p>
+      <h1 id="title" data-i18n="title">Explore Solmara</h1>
+      <p class="lede" data-i18n="lede">Solmara is a fictional archipelago. Follow families from home to school, the market or a clinic, and use their stories to demonstrate how public services work.</p>
+      <p class="lede"><strong><a href="maps/coverage.html" hreflang="en" data-i18n="currentViewer">Open the new G2/P2 population and service access map for 415 places (in English)</a></strong></p></div>
+      <dl class="summary"><div><dt data-i18n="provinces">Provinces</dt><dd>4</dd></div><div><dt data-i18n="districts">Districts</dt><dd>12</dd></div><div><dt data-i18n="communes">Communes</dt><dd>66</dd></div></dl>
+    </section>
+    <div class="explorer">
+      <section class="map-panel" aria-label="Interactive atlas" data-i18n-aria="interactive">
+        <div class="map-bar"><strong data-i18n="islands">Island atlas</strong><div class="presets" role="group" aria-label="Map views" data-i18n-aria="views">
+          <button type="button" data-view="country" aria-pressed="true" data-i18n="whole">All islands</button>
+          <button type="button" data-view="navaro" aria-pressed="false">Navaro</button>
+          <button type="button" data-view="marindi" aria-pressed="false" data-i18n="valley">Marindi Valley</button>
+        </div></div>
+        <div id="map" aria-label="Map of Solmara" data-i18n-aria="mapLabel"></div>
+        <div class="map-foot"><span data-i18n="baseline">Atlas 2026.5 stories · 1 January 2026 baseline</span><a href="PROVENANCE.md" data-i18n="sources">Map sources</a></div>
+      </section>
+      <aside class="controls" aria-label="Atlas controls" data-i18n-aria="controls">
+        <p class="eyebrow" data-i18n="storyScope">Atlas 2026.5 stories · Travel times to 70 example sites</p>
+        <div id="country-explorer"></div>
+        <label for="find-area" data-i18n="find">Find an area</label>
+        <select id="find-area"><option value="" data-i18n="selectArea">Select an administrative area</option></select>
+        <label for="shading" data-i18n="shading">Area shading</label>
+        <select id="shading">
+          <option value="relief" data-i18n="relief">Elevation</option><option value="zones" data-i18n="zones">Development zones</option>
+          <option value="population" data-i18n="population">Population density</option><option value="coverage" data-i18n="coverage">Mobile coverage</option>
+          <option value="none" data-i18n="noShade">None</option>
+        </select>
+        <ul id="legend" aria-label="Legend" data-i18n-aria="legend"></ul>
+        <fieldset><legend data-i18n="layers">Map layers</legend>
+          <label><input type="checkbox" name="layer" value="districts" checked> <span data-i18n="districtBounds">District boundaries</span></label>
+          <label><input type="checkbox" name="layer" value="communes"> <span data-i18n="communeBounds">Commune boundaries</span></label>
+          <label><input type="checkbox" name="layer" value="healthNetwork"> <span data-i18n="healthNetwork">All 261 health facilities</span></label>
+          <div class="health-key" hidden><span data-i18n="hospitals">Hospitals</span><span data-i18n="healthCentres">Health centres</span><span data-i18n="nursingStations">Nursing stations</span></div>
+          <label><input type="checkbox" name="layer" value="registrationOffices"> <span class="office-diamond" aria-hidden="true"></span> <span data-i18n="registrationOffices">All 22 civil registration offices</span></label>
+          <label><input type="checkbox" name="layer" value="serviceLinks"> <span data-i18n="serviceLinks">Examples · 12 health referrals and 2 civil registration handoffs</span></label>
+          <label><input type="checkbox" name="layer" value="transport" checked> <span data-i18n="transport">Roads, paths and ferries</span></label>
+          <label><input type="checkbox" name="layer" value="water" checked> <span data-i18n="water">Rivers and lakes</span></label>
+          <label><input type="checkbox" name="layer" value="built" checked> <span data-i18n="built">Built-up areas</span></label>
+          <div class="land-key"><span data-i18n="residential">Housing</span><span data-i18n="centre">Town centres</span><span data-i18n="service">Service sites</span><span data-i18n="parks">Parks</span></div>
+          <label><input type="checkbox" name="layer" value="farmland" checked> <span data-i18n="farmland">Farmland</span></label>
+          <label><input type="checkbox" name="layer" value="gazetteer"> <span data-i18n="gazetteer">Villages and other named places</span></label>
+        </fieldset>
+        <details id="travel"><summary data-i18n="travel">Nearest hospital or civil registration counter</summary>
+          <p data-i18n="regionalNote">Compare trips from 33 communities to towns with 14 hospitals and 22 civil registration counters. Times run between settlement centres. Navaro’s main office represents all three city counters. Eastmere District Hospital (HF-187) appears here but falls outside the 70 story sites.</p>
+          <label for="travel-from" data-i18n="community">Community</label><select id="travel-from"></select>
+          <label for="travel-to" data-i18n="destination">Destination</label><select id="travel-to"><option value="hospital" data-i18n="hospital">Hospital</option><option value="office" data-i18n="office">Civil registration</option></select>
+          <label for="travel-mode" data-i18n="mode">Travel mode</label><select id="travel-mode"><option value="road" data-i18n="road">Road</option><option value="foot" data-i18n="foot">On foot</option><option value="ferry" data-i18n="ferry">Ferry</option></select>
+          <label for="travel-season" data-i18n="season">Season shown on map</label><select id="travel-season"><option value="dry" data-i18n="dry">Dry season</option><option value="rainy" data-i18n="rainy">Rainy season</option></select>
+          <output id="travel-result" aria-live="polite"></output>
+        </details>
+      </aside>
+      <noscript>Enable JavaScript to explore the atlas or download the QGIS project below.</noscript>
+    </div>
+    <section class="downloads" id="downloads" aria-labelledby="download-title">
+      <p class="eyebrow" data-i18n="reuse">Reuse the dataset</p>
+      <h2 id="download-title" data-i18n="take">Take Solmara with you</h2>
+      <div class="download-grid">
+        <article><h3 data-i18n="qgis">QGIS atlas</h3><p data-i18n="qgisNote">Three projects, four GeoPackages, terrain grids and print layouts for the islands and Marindi Valley.</p><a href="data/solmara-qgis.zip" download data-i18n="bundle">Download QGIS bundle ↓</a></article>
+        <article><h3 data-i18n="areas">Administrative areas</h3><p data-i18n="areaNote">Four admin levels with stable place codes. The workbook includes the gazetteer of 415 named places.</p>
+          <a href="data/administrative/solmara-administrative-areas.xlsx" download>Excel ↓</a>
+          <a href="data/administrative/solmara-administrative-areas.csv" download data-i18n="areaCsv">Area CSV ↓</a>
+          <a href="data/administrative/solmara-gazetteer.csv" download data-i18n="gazetteerCsv">Gazetteer CSV ↓</a></article>
+        <article><h3 data-i18n="boundaries">Boundary data</h3><p data-i18n="boundaryNote">WGS 84 polygons with country-to-commune hierarchy.</p>
+          <a href="data/administrative/solmara-adm0.geojson" download>ADM0</a>
+          <a href="data/administrative/solmara-adm1.geojson" download>ADM1</a>
+          <a href="data/administrative/solmara-adm2.geojson" download>ADM2</a>
+          <a href="data/administrative/solmara-adm3.geojson" download>ADM3</a>
+          <a href="data/administrative/solmara-administrative-boundaries-shapefile.zip" download data-i18n="shapes">Shapefiles ↓</a></article>
+        <article><h3 data-i18n="services">Service and access data</h3><p data-i18n="serviceNote">Atlas 2026.5 stories cover 70 example sites. The separate town-centre comparison covers 14 hospitals and 22 civil registration counters.</p>
+          <a href="data/country/services.csv" download data-i18n="facilities">70 story sites CSV ↓</a>
+          <a href="data/health/facilities.geojson" download data-i18n="healthData">Health facilities GeoJSON ↓</a>
+          <a href="data/country/registration-offices.geojson" download data-i18n="registrationData">Civil registration offices GeoJSON ↓</a>
+          <a href="data/country/facility-travel.csv" download data-i18n="facilityTimes">Trips to 70 story sites CSV ↓</a>
+          <a href="data/context/travel-times.csv" download data-i18n="times">Nearest hospital or civil registration counter by town CSV ↓</a>
+          <a href="data/country/services.geojson" download data-i18n="context">70 story sites GeoJSON ↓</a>
+          <a href="data/country/map.json" download data-i18n="mapData">Story map JSON ↓</a>
+          <a href="data/country/locations.csv" download data-i18n="locations">Locations CSV ↓</a></article>
+        <article class="story-downloads"><h3 data-i18n="stories">Service stories</h3>
+          <p data-i18n="storyNote">Start with a scenario. Match each step to its event in the timeline to see who did what and when.</p>
+          <a href="data/country/scenarios.csv" download data-i18n="scenarios">Scenarios CSV ↓</a>
+          <a href="data/country/case-steps.csv" download data-i18n="steps">Case steps CSV ↓</a>
+          <a href="data/country/timeline.csv" download data-i18n="timeline">Timeline CSV ↓</a>
+          <a href="data/country/people.csv" download data-i18n="people">Residents CSV ↓</a>
+          <a href="data/country/staff.csv" download data-i18n="staff">Staff CSV ↓</a>
+          <a href="data/country/rules.csv" download data-i18n="rules">Service rules CSV ↓</a>
+          <a href="data/country/businesses.csv" download data-i18n="businesses">Businesses CSV ↓</a>
+          <a href="data/country/business-roles.csv" download data-i18n="businessRoles">Business roles CSV ↓</a>
+          <a href="data/country/premises.csv" download data-i18n="premises">Premises CSV ↓</a></article>
+      </div>
+      <div class="download-note"><a href="maps/country.png" data-i18n="print">Island print map</a><a href="maps/marindi-valley.png" data-i18n="printValley">Marindi Valley print map</a><a href="data/solmara-web-map.zip" download data-i18n="offline">Offline HTML map ↓</a><a href="DATA.md" data-i18n="guide">Import guide</a></div>
+    </section>
+  </main>
+  <footer class="width"><span><span data-i18n="brand">Solmara Atlas</span> · solmara-context-2026.4</span><a href="PROVENANCE.md" data-i18n="licences">Provenance and licences</a></footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "id": "slope",
+  "title": "One roof, two returns",
+  "event": "Fictional slope evacuation · March 2026",
+  "region": "Carrowen district",
+  "unit": "households",
+  "intro": "Families have left an unstable hillside above Orvan. Arrange places to stay for 90 nights. When can two households sharing a roof each choose to go home?",
+  "places": ["ST-0904", "LC-030311-03", "ST-0271"],
+  "services": ["HF-004", "PS-004", "SC-006"],
+  "focus": ["LC-030311-03", "ST-0904", "ST-0271", "ST-0904", "ST-0904"],
+  "rounds": [
+    {
+      "time": "Night 1",
+      "label": "Shelter",
+      "source": "Carrowen district · Arrival desks",
+      "title": "Which hall opens tonight?",
+      "report": "After ground movement, six households from Orvan have reached Vesca and six have reached Carrowen Harbour. Three in each place have hosts for one week. The other six need places. One crew can open a checked hall at one site.",
+      "question": "Who will contact the other three households? Orvan and Vesca have no mapped mobile service.",
+      "choices": [
+        ["Open the Vesca hall", "Three households can stay for seven nights. The harbour team keeps looking."],
+        ["Open the school hall", "House three at Carrowen Harbour Primary (SC-006), near the district hospital (HF-004). The hall reopens for lessons after four nights."]
+      ]
+    },
+    {
+      "time": "Day 3",
+      "label": "Claims",
+      "source": "Orvan commune · Sealed paper returns",
+      "title": "Eight roofs, twelve households",
+      "report": "Four buildings each housed two households. Four tenants contest their omission from return agreements. Two growers living in Vesca also report losing access to gardens in Orvan. Only one plot appears as cultivated in the records. One reviewer can hear one queue.",
+      "question": "What evidence can a tenant or a grower offer without a deed? How will you give a private answer?",
+      "choices": [
+        ["Hear four tenancy claims", "Review informal agreements and witness accounts. Keep both growers on the callback list."],
+        ["Hear both growers", "Check current use with each household and refer supported cases to agriculture. Tenancy claims remain open."]
+      ]
+    },
+    {
+      "time": "Day 8",
+      "label": "Hosts",
+      "source": "Harbour and Vesca · Host visits",
+      "title": "A spare room has a time limit",
+      "report": "Neither hall can take families tonight. One household can go home after inspection. Six host arrangements expire today. Five other households have no host. The district can support one group through night 30.",
+      "question": "Who checks consent again if a host runs short of water or a guest wants to leave?",
+      "choices": [
+        ["Extend six host stays", "Supply water and food to six willing host families. The five without hosts have no confirmed room."],
+        ["Reserve five rooms", "Offer local rooms to the five without hosts, including tenants. The six hosting commitments end."]
+      ]
+    },
+    {
+      "time": "Day 31",
+      "label": "Funding",
+      "source": "District housing team · Works and rental offers",
+      "title": "Six leases or three repairs?",
+      "report": "Temporary arrangements have ended. Inspectors permit work on three shared buildings, A, B and C. Three others remain closed to entry and one awaits a second check. Finance has set aside XSL 36,000. Temporary rooms require no property title.",
+      "question": "What can a paid invoice tell you about the ground, the building or a tenant’s permission to return?",
+      "choices": [
+        ["Lease six homes", "Six households have suitable offers for nights 31 to 90. No repair starts."],
+        ["Repair three buildings", "Each houses two households. Work takes 15 days. Independent checks and individual agreements still govern return."]
+      ]
+    },
+    {
+      "time": "Day 61",
+      "label": "Visit",
+      "source": "Orvan · Second visit",
+      "title": "One more trip before the season changes",
+      "report": "Building F still awaits its site review. Any work on C needs a second check of its entrance. One field team can escort inspectors or complete three room handovers from a separate reserve. Buildings D, G and H remain closed.",
+      "question": "Who needs a plan for night 91? How will you follow up a household that declines to return?",
+      "choices": [
+        ["Arrange three rooms", "Cover three households without a confirmed place for the last 30 nights. Inspections wait."],
+        ["Escort the inspectors", "Revisit F and, if repaired, C. Households can choose to return only after clearance and an individual agreement."]
+      ]
+    }
+  ],
+  "buildings": {
+    "B-0904-100446": "repair",
+    "B-0904-100615": "repair",
+    "B-0904-100721": "repair_recheck",
+    "B-0904-100961": "closed",
+    "B-0904-100273": "cleared",
+    "B-0904-100275": "recheck",
+    "B-0904-100276": "closed",
+    "B-0904-100277": "closed"
+  },
+  "batches": [
+    {"id":"A1","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100446","host":true,"agreement":"signed"},
+    {"id":"A2","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100446","host":false,"agreement":"witnessed"},
+    {"id":"B1","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100615","host":true,"agreement":"signed"},
+    {"id":"B2","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100615","host":false,"agreement":"witnessed"},
+    {"id":"C1","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100721","host":true,"agreement":"signed"},
+    {"id":"C2","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100721","host":false,"agreement":"witnessed"},
+    {"id":"D1","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100961","host":true,"agreement":"signed"},
+    {"id":"D2","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100961","host":false,"agreement":"disputed"},
+    {"id":"E","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100273","host":false,"agreement":"signed"},
+    {"id":"F","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100275","host":false,"agreement":"signed"},
+    {"id":"G","home":"ST-0904","at":"LC-030311-03","count":1,"building":"B-0904-100276","host":true,"agreement":"signed"},
+    {"id":"H","home":"ST-0904","at":"ST-0271","count":1,"building":"B-0904-100277","host":true,"agreement":"signed"},
+    {"id":"J","home":"LC-030311-03","at":"LC-030311-03","count":1,"plot":"EX-B"},
+    {"id":"K","home":"LC-030311-03","at":"LC-030311-03","count":1,"plot":"EX-C"}
+  ],
+  "lease_offers": ["C1", "C2", "D1", "D2", "G", "H"],
+  "metrics": {
+    "gap_nights": "Unconfirmed household-nights",
+    "returns": "Households back by night 90",
+    "open_claims": "Open tenancy claims",
+    "referrals": "Grower referrals",
+    "harbour_hall": "Harbour hall household-nights",
+    "host_nights": "Hosted household-nights",
+    "room_nights": "Hall and room household-nights",
+    "home_nights": "Household-nights back home",
+    "xsl": "Day 31 commitment (XSL)",
+    "leases": "Leases on day 31",
+    "repairs": "Buildings repaired",
+    "no_place": "No confirmed place on night 90"
+  },
+  "columns": {
+    "claim": "Case",
+    "host_nights": "Host nights",
+    "room_nights": "Room nights",
+    "return_night": "Return night",
+    "gap_nights": "Gap nights",
+    "follow_up": "Next step"
+  },
+  "highlights": ["gap_nights", "returns"],
+  "assumptions": [
+    "The 12 displaced households contribute 1,080 household-nights. A gap means no confirmed arrangement in this exercise. Where someone slept remains unknown. Two other households, J and K, report garden access only. They add no shelter nights.",
+    "The location after the arrow is the first contact point. A zero return night means no recorded return. Halls count with rooms. School capacity, hosts, offers, prices, inspections, consent and dates are invented. The civil registration office cannot settle a tenancy claim.",
+    "A hearing confirms three informal agreements. D2 still needs evidence. Both growers can obtain a referral after review. One cultivates a plot missing from the record. A referral establishes neither ownership nor compensation.",
+    "Only C1, C2, D1, D2, G and H have matching 60-night offers. The last three rooms go in case order to households still waiting. All cleared households with an agreement choose to return. Repaired C requires a second visit. No fixed address changes.",
+    "The XSL 36,000 covers the day 31 choice alone. The exercise assigns no value to host time or separate relief resources. It uses no cyclone benefit. The map shows reference geography and cannot establish damage or habitability."
+  ],
+  "sources": [
+    {
+      "title": "Enga landslide · IFRC, 2024 operation",
+      "url": "https://go-api.ifrc.org/api/downloadfile/88501/MDRPG012_PNG_Landslide_Final%20DREF%20Narrative%20Report.#page=2",
+      "lesson": "Access constraints prolonged hosting and centre stays. Set an expiry and revisit each arrangement.",
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Nepal reconstruction programme · January 2016",
+      "url": "https://documents1.worldbank.org/curated/en/212431467996657377/pdf/102949-WP-P155969-NRHRP-FAQs-01-2016-Box394845B-PUBLIC.pdf#page=1",
+      "lesson": "Several households in one building could require special review. Keep a separate claim per household.",
+      "rounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "title": "Nepal independent monitoring · April 2017",
+      "url": "https://asiafoundation.org/wp-content/uploads/2024/08/Aid-and-Recovery-in-Post-Earthquake-Nepal-Synthesis-Report-Phase-4-1.pdf#page=29",
+      "lesson": "Families in Prapcha faced pressure to rebuild on unsafe ground. Keep site clearance separate from funding.",
+      "rounds": [
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Grand Bahama rental monitoring · 2020",
+      "url": "https://adore.ifrc.org/Download.aspx?.pdf=&FileId=366251#page=6",
+      "lesson": "Recipients reported difficulties finding rooms. Count matched offers separately from the budget.",
+      "rounds": [
+        4
+      ]
+    },
+    {
+      "title": "The Bahamas · IFRC final report, 2023",
+      "url": "https://adore.ifrc.org/Download.aspx?FileId=754578#page=7",
+      "lesson": "Some rentals were extended. Five households left the repair programme after the first instalment. Their eventual repair outcomes are unknown.",
+      "rounds": [
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

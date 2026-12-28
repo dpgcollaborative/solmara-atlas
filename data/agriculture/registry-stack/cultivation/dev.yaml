@@ -1,0 +1,32 @@
+apiVersion: id.registrystack.org/formats/rstack/dev/v1alpha1
+kind: RStackDev
+issuer: https://identity.solmara.example
+products:
+  breg:
+    projects:
+      breg:
+        path: .
+audiences:
+  breg: urn:solmara:agriculture:cultivation
+people:
+  marindi:
+    subject: synthetic-marindi
+    client: cultivation-office
+    roles:
+    - cultivation-registrar
+    claims:
+      breg:
+        district: XS-0202
+    purposes:
+      breg: cultivation-registration
+  lydessa:
+    subject: synthetic-lydessa
+    client: cultivation-office
+    roles:
+    - cultivation-registrar
+    claims:
+      breg:
+        district: XS-0301
+    purposes:
+      breg: cultivation-registration
+journeyFile: dev-journeys.yaml

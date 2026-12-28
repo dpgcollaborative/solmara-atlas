@@ -1,0 +1,325 @@
+[
+  {
+    "date": "2026-01-01",
+    "dhis2": {
+      "births": 0,
+      "events": []
+    },
+    "opencrvs": {
+      "notification": null,
+      "receipt": null,
+      "registered": null,
+      "registration_number": null
+    },
+    "openspp": {
+      "awards": 0,
+      "drafts": 0,
+      "entitlements": 0,
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 4,
+      "payments": 0,
+      "people": 24
+    }
+  },
+  {
+    "date": "2026-02-03",
+    "dhis2": {
+      "births": 0,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        }
+      ]
+    },
+    "opencrvs": {
+      "notification": null,
+      "receipt": null,
+      "registered": null,
+      "registration_number": null
+    },
+    "openspp": {
+      "awards": 0,
+      "drafts": 0,
+      "entitlements": 0,
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 4,
+      "payments": 0,
+      "people": 24
+    }
+  },
+  {
+    "date": "2026-03-12",
+    "dhis2": {
+      "births": 1,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Delivery and birth notification",
+          "date": "2026-03-12",
+          "newborn": "NELA-01",
+          "occurrence": "BIRTH-01",
+          "site": "HF-002",
+          "sources": [
+            "E-012",
+            "E-159"
+          ],
+          "subject": "P-001"
+        }
+      ]
+    },
+    "opencrvs": {
+      "exercise_child": "NELA-01",
+      "notification": "sent",
+      "occurrence": "BIRTH-01",
+      "receipt": null,
+      "registered": null,
+      "registration_number": null,
+      "site": "HF-002"
+    },
+    "openspp": {
+      "awards": 0,
+      "drafts": 0,
+      "entitlements": 0,
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 4,
+      "payments": 0,
+      "people": 24
+    }
+  },
+  {
+    "date": "2026-03-16",
+    "dhis2": {
+      "births": 1,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Delivery and birth notification",
+          "date": "2026-03-12",
+          "newborn": "NELA-01",
+          "occurrence": "BIRTH-01",
+          "site": "HF-002",
+          "sources": [
+            "E-012",
+            "E-159"
+          ],
+          "subject": "P-001"
+        }
+      ]
+    },
+    "opencrvs": {
+      "exercise_child": "NELA-01",
+      "notification": "sent",
+      "occurrence": "BIRTH-01",
+      "receipt": null,
+      "registered": null,
+      "registration_number": null,
+      "site": "HF-002"
+    },
+    "openspp": {
+      "awards": 0,
+      "drafts": 0,
+      "entitlements": 0,
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 4,
+      "payments": 0,
+      "people": 24
+    }
+  },
+  {
+    "date": "2026-03-17",
+    "dhis2": {
+      "births": 1,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Delivery and birth notification",
+          "date": "2026-03-12",
+          "newborn": "NELA-01",
+          "occurrence": "BIRTH-01",
+          "site": "HF-002",
+          "sources": [
+            "E-012",
+            "E-159"
+          ],
+          "subject": "P-001"
+        }
+      ]
+    },
+    "opencrvs": {
+      "exercise_child": "NELA-01",
+      "notification": "sent",
+      "occurrence": "BIRTH-01",
+      "office": "PS-002",
+      "receipt": null,
+      "registered": "2026-03-17",
+      "registration_number": null,
+      "site": "HF-002",
+      "source": "E-013"
+    },
+    "openspp": {
+      "awards": 0,
+      "drafts": 0,
+      "entitlements": 0,
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 4,
+      "payments": 0,
+      "people": 24
+    }
+  },
+  {
+    "date": "2026-03-24",
+    "dhis2": {
+      "births": 1,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Delivery and birth notification",
+          "date": "2026-03-12",
+          "newborn": "NELA-01",
+          "occurrence": "BIRTH-01",
+          "site": "HF-002",
+          "sources": [
+            "E-012",
+            "E-159"
+          ],
+          "subject": "P-001"
+        }
+      ]
+    },
+    "opencrvs": {
+      "exercise_child": "NELA-01",
+      "notification": "sent",
+      "occurrence": "BIRTH-01",
+      "office": "PS-002",
+      "receipt": null,
+      "registered": "2026-03-17",
+      "registration_number": null,
+      "site": "HF-002",
+      "source": "E-013"
+    },
+    "openspp": {
+      "awards": 0,
+      "decision": "pending",
+      "drafts": 1,
+      "entitlements": 0,
+      "exercise_child": "NELA-01",
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 5,
+      "payments": 0,
+      "people": 25,
+      "programme": "Child Support Grant",
+      "site": "SW-001",
+      "source": "E-014",
+      "start": "2026-03-24"
+    }
+  },
+  {
+    "date": "2026-04-23",
+    "dhis2": {
+      "births": 1,
+      "events": [
+        {
+          "action": "Antenatal visit",
+          "date": "2026-02-03",
+          "site": "HC-001",
+          "sources": [
+            "E-008"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Delivery and birth notification",
+          "date": "2026-03-12",
+          "newborn": "NELA-01",
+          "occurrence": "BIRTH-01",
+          "site": "HF-002",
+          "sources": [
+            "E-012",
+            "E-159"
+          ],
+          "subject": "P-001"
+        },
+        {
+          "action": "Six-week vaccination visit",
+          "date": "2026-04-23",
+          "site": "HC-001",
+          "sources": [
+            "E-165"
+          ],
+          "subject": "NELA-01"
+        }
+      ]
+    },
+    "opencrvs": {
+      "exercise_child": "NELA-01",
+      "notification": "sent",
+      "occurrence": "BIRTH-01",
+      "office": "PS-002",
+      "receipt": null,
+      "registered": "2026-03-17",
+      "registration_number": null,
+      "site": "HF-002",
+      "source": "E-013"
+    },
+    "openspp": {
+      "awards": 0,
+      "decision": "pending",
+      "drafts": 1,
+      "entitlements": 0,
+      "exercise_child": "NELA-01",
+      "group": "HH-0000001",
+      "groups": 9,
+      "members": 5,
+      "payments": 0,
+      "people": 25,
+      "programme": "Child Support Grant",
+      "site": "SW-001",
+      "source": "E-014",
+      "start": "2026-03-24"
+    }
+  }
+]

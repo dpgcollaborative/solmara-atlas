@@ -1,0 +1,13 @@
+season,limit,boundary,planned,national_load,minimax
+dry,30,open,1988,2037,planned
+dry,30,district,1988,2037,planned
+dry,45,open,2362,2265,national_load
+dry,45,district,2362,2265,national_load
+dry,60,open,2234,1466,national_load
+dry,60,district,2093,1431,national_load
+rainy,30,open,2082,1837,national_load
+rainy,30,district,2082,1837,national_load
+rainy,45,open,1936,2221,planned
+rainy,45,district,1936,2221,planned
+rainy,60,open,2370,2308,national_load
+rainy,60,district,2370,2308,national_load

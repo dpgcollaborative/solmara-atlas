@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Climate and public services</title>
+<style>
+:root{color-scheme:light;--ink:#163c41;--paper:#fbfaf4;--green:#00675e;--muted:#516e70;--line:#cbd9d1;--rust:#a44727}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:transparent;font-weight:600}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #eeb747;outline-offset:-3px}
+button:hover{color:var(--green)}
+header,nav,.brand,.row,.pair,.subhead,.tagline{display:flex;align-items:center}
+header{height:78px;background:var(--paper);border-bottom:1px solid var(--line);padding:0 2.7%;gap:5%}
+.brand{font:600 29px/1 Georgia,serif;gap:10px;letter-spacing:-.9px}
+.brand small,.eyebrow,.caption{font:700 10px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.55px}
+.brand small{display:block;color:#36595d;letter-spacing:1.5px;margin-top:3px}
+nav{height:100%;gap:23px}
+nav button{padding:4px 3px 0;height:100%;font-size:15px;border-bottom:4px solid transparent;color:#4b6a6b}
+nav button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+#notes{margin-left:auto;border-radius:22px;border:1px solid #98b3aa;font-size:13px;padding:8px 17px}
+main{display:grid;grid-template-columns:1fr clamp(390px,31.5vw,515px);height:calc(100dvh - 78px)}
+#sheet{position:relative;overflow:hidden;background:#d9ebec;isolation:isolate}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#stamp,#zoom,#legend,#fitLabel,#tip{position:absolute;background:#fffef6f5;box-shadow:0 2px 6px #12363e13,0 6px 21px #12363e19;border-radius:10px}
+#stamp{top:24px;left:25px;padding:16px 19px;pointer-events:none}
+#stamp h2{font:normal 28px/1.15 Georgia;margin:5px 0}
+#stamp .eyebrow{color:var(--green)}
+#placeLine,#date,#smallprint{color:var(--muted);font-size:13px}
+#zoom{right:25px;top:24px;overflow:hidden}
+#zoom button{display:block;width:41px;height:40px;font-size:21px}
+#zoom button+button{border-top:1px solid var(--line)}
+#zoom button:hover{background:#e5efeb}
+#legend{bottom:25px;left:25px;padding:13px 18px;font-size:12px;min-width:254px;max-width:90%;pointer-events:none}
+#legend .caption{color:var(--muted);font-size:10px;letter-spacing:1.35px}
+#gradient{margin:7px 0 3px;height:10px;border-radius:2px}
+#ticks,.row,.subhead{justify-content:space-between}
+#ticks{display:flex;font-size:12px;font-variant-numeric:tabular-nums}
+#scale{position:absolute;bottom:26px;right:26px;font-size:12px;text-align:right;font-weight:600}
+#rule{height:7px;margin-top:2px;border:solid var(--ink);border-width:0 1px 2px}
+#tip{pointer-events:none;padding:7px 11px;font-size:13px;background:#10383f;color:white;max-width:88%}
+#details{padding:28px clamp(23px,2.4vw,40px);overflow-y:auto;min-width:0;background:var(--paper);border-left:1px solid #bfd2ce}
+.eyebrow{color:#386861}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,#metric{font-family:Georgia,serif;letter-spacing:-.5px;font-weight:normal}
+h1{font-size:clamp(28px,2.2vw,37px);line-height:1.08;margin:7px 0 16px}
+h3{font-size:23px;line-height:1.13}
+select{display:block;width:100%;min-width:0;border:1px solid #b6ccc3;background:white;border-radius:7px;height:40px;font-size:14px;padding:0 8px}
+label,.label{display:block;min-width:0;font-size:12px;font-weight:600;line-height:1.6;color:#466467;margin:7px 0 0}
+label select{font-weight:500;line-height:normal;color:var(--ink);margin-top:3px}
+.pair{gap:12px}
+.pair>*{flex:1}
+#place{background:#eef4ee}
+#spot{font-size:21px}
+.subhead{gap:8px;margin:22px 0 0}
+#placeLine{text-align:right;font-size:12px}
+#metric{font-size:clamp(40px,3.8vw,60px);line-height:1.02;letter-spacing:-1.6px;color:var(--green);margin:7px 0}
+#change{font-weight:600;font-size:15px;line-height:1.38}
+#readout{font-size:13px;font-variant-numeric:tabular-nums;color:#385854;margin:5px 0}
+#series g{cursor:pointer}
+#series g:focus,#series g:hover{opacity:1;outline:none}
+#series g:focus .target,#series g:hover .target{fill:#10807720}
+#metricLabel{font-weight:550;margin-top:3px}
+#agreement{color:var(--muted);margin:5px 0 13px;font-size:14px}
+.box{border-top:1px solid var(--line);padding:13px 0}
+.row{gap:12px}
+.row strong{font-size:14px;font-weight:650}
+.row small,.quiet{font-size:12px;color:var(--muted)}
+#series svg,#spark svg{width:100%;display:block;overflow:visible}
+#series svg text,#spark svg text{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+#chartKey{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:5px}
+#uncertainty{font-size:14px;border-left:3px solid #88b8aa;background:#eaf2eb;padding:11px 14px;line-height:1.43;margin-top:4px}
+#smallprint{margin-top:16px;font-size:12px}
+#smallprint a{color:var(--green)}
+#viewChoice{display:flex;position:absolute;left:50%;bottom:23px;transform:translateX(-50%);border:4px solid #fffef7;border-radius:25px;background:#fffef7;box-shadow:0 2px 12px #163c4126}
+#viewChoice button{font-size:13px;padding:8px 14px;border-radius:19px;white-space:nowrap}
+#viewChoice button[aria-pressed=true]{background:var(--green);color:white}
+#rows{margin-top:6px}
+#rows .row{padding:7px 0;border-bottom:1px solid #dfe6dc;font-size:14px}
+#rows strong{font-variant-numeric:tabular-nums}
+dialog{max-width:min(550px,92vw);max-height:86dvh;background:var(--paper);color:var(--ink);border:0;box-shadow:0 12px 50px #002e3d40;padding:26px 30px;border-radius:14px}
+dialog h2{font-size:28px}dialog p{margin:12px 0;font-size:14px}
+dialog button{background:var(--green);color:white;border-radius:21px;padding:9px 16px}dialog button:hover{color:white;background:#19474a}dialog::backdrop{background:#09282d77}
+[hidden]{display:none!important}
+@media(min-width:861px) and (max-width:1200px){#viewChoice{bottom:112px}#legend{bottom:15px}#stamp{left:16px;top:16px}#zoom{top:16px;right:16px}#stamp h2{font-size:22px}}
+@media(max-width:860px){header{height:auto;min-height:98px;display:grid;grid-template-columns:1fr auto;grid-template-rows:55px 43px;padding:0 16px;gap:0}nav{grid-row:2;grid-column:span 2;justify-content:space-around;gap:8px}nav button{font-size:14px}.brand{font-size:24px;gap:7px}.brand svg{width:32px}.brand small{font-size:8px}#notes{font-size:12px;padding:6px 14px}main{display:block;height:auto}#sheet{height:clamp(350px,51dvh,590px)}#stamp{top:10px;left:10px;max-width:65%;padding:8px 12px}#stamp h2{font-size:17px;margin:1px 0}#date{font-size:11px}#zoom{top:10px;right:10px}#zoom button{width:32px;height:32px;font-size:18px}#scale{display:none}#legend{left:10px;bottom:10px;min-width:0;width:46%;font-size:11px;padding:8px 10px}#legend .caption{font-size:9px;letter-spacing:.6px}#ticks{font-size:10px}#gradient{height:7px;margin:3px 0}#viewChoice{left:auto;right:8px;bottom:12px;transform:none}#viewChoice button{padding:7px 9px;font-size:11px}#details{border:none;padding:21px max(19px,5vw);overflow:visible}h1{margin-bottom:10px;font-size:26px}#series,#spark{max-width:490px}#stamp .eyebrow{font-size:8px}}
+@media(max-width:364px){#viewChoice button{padding:6px 5px}#stamp .eyebrow{display:none}}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><circle cx="22" cy="22" r="21.5" fill="#075145"/><g stroke="#fffbea" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 26 15 15 21 21 27 11 37 26M13 26 19 18M23 18 28 22 31 18M9 29Q12 26 16 29T23 29T30 29T36 29M11 33Q14 31 18 33T25 33T33 33"/></g></svg><span>Solmara<small>National Atlas</small></span></div>
+<nav aria-label="Studies"><button id="climate">Seasons</button><button id="coast">Coast</button><button id="storms">Hospital routes</button></nav>
+<button id="notes">Methods</button></header>
+<main><section id="sheet" aria-label="Climate map">
+<canvas id="map" aria-label="Map of Solmara. Select a place, drag to move or use the arrow keys to pan." tabindex="0"></canvas>
+<div id="stamp"><div class="eyebrow" id="stampName"></div><h2 id="mapTitle"></h2><p id="date"></p></div>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit islands">⛶</button></div>
+<div id="legend"><div id="legendName" class="caption"></div><div id="gradient"></div><div id="ticks"></div></div>
+<div id="viewChoice"><button id="ref">Reference</button><button id="new">Scenario</button></div>
+<div id="scale"><div id="km"></div><div id="rule"></div></div>
+<div id="tip" hidden></div></section>
+<aside id="details"><div class="eyebrow" id="tag"></div><h1 id="question"></h1>
+<div id="projections"><label>Climate indicator<select id="measure"><option value="dry_mm">Dry-season rainfall</option><option value="rain_mm">Annual rainfall</option><option value="wet_mm">Wet-season rainfall</option><option value="temp_c">Mean annual temperature</option></select></label>
+<div class="pair"><label>Emissions pathway<select id="pathway"><option value="ssp126">SSP1-2.6</option><option value="ssp245" selected>SSP2-4.5</option><option value="ssp370">SSP3-7.0</option><option value="ssp585">SSP5-8.5</option></select></label>
+<label>Period<select id="period"><option value="2040">2040–2059</option><option value="2080">2080–2099</option></select></label></div></div>
+<label id="water">Level above mean sea level<select id="level"><option value="25">+0.25 m</option><option value="50">+0.5 m</option><option value="100" selected>+1 m</option><option value="200">+2 m</option><option value="300">+3 m</option></select></label>
+<div id="routes"><label>24-hour storm, national mean<select id="increase"><option value="0">130 mm · reference storm</option><option value="7">139.1 mm · +7%</option><option value="14" selected>148.2 mm · +14%</option><option value="28">166.4 mm · +28%</option></select></label>
+<label>Crossing inspection rule<select id="policy"><option value="combined">Above bank on both soils</option><option value="expanded">Above bank on slower soil</option></select></label></div>
+<label>Inspect an area<select id="place"><option value="all">All of Solmara</option></select></label>
+<section aria-live="polite"><div class="subhead"><h3 id="spot"></h3><span id="placeLine"></span></div><div id="metric"></div><p id="metricLabel"></p><p id="change"></p><p id="agreement"></p></section>
+<div class="box" id="calendar"><div class="row"><strong id="chartTitle"></strong><small id="units"></small></div>
+<div id="series"></div><div id="chartKey"></div><p id="readout" aria-live="polite"></p></div>
+<div class="box" id="past"><div class="row"><strong>Synthetic history</strong><small>1981–2024</small></div>
+<div id="spark"></div><div id="range" class="quiet"></div></div>
+<section class="box" id="extra"><h3 id="label"></h3><div id="rows"></div></section>
+<div id="uncertainty"></div><p id="smallprint"></p>
+</aside></main>
+<dialog id="method"><div class="eyebrow">Reading this atlas</div><h2>One country, three questions</h2>
+<p><strong>Seasons.</strong> NASA POWER data for four cells in the Comoros archipelago supply monthly variability. Baseline seasonality follows the Comoros national report. Solmara’s terrain sets spatial contrasts. The reference is 1995–2014. Each of 16 CMIP6 climate models supplies a temperature change and rainfall ratio for every month under each pathway.</p>
+<p>The main number averages the land or samples a place centre. The figure at home weights occupied cells by residents before taking the median across models. The map switch changes the climate surface. The figures compare both periods. Bands show the 10th to 90th percentiles across models. Model votes show agreement, with one vote per model. The same monthly changes apply across the country. Wet and dry seasonal medians can differ from the annual median when added together.</p>
+<p><strong>Coast.</strong> Each undated water level reaches contiguous low ground through cell edges. The count places households at the centres of their occupied buildings. At country scale red dots mark places with residents on connected low ground. Select a place to see the individual 100 m cells. Comparing all dry positions in each three-by-three window gives the sensitivity range. There is no tide, wave, damage or evacuation model.</p>
+<p><strong>Hospital routes.</strong> Both ferries pause. Rainy-season travel follows the national graph. Pause a crossing only when all three channel tests exceed the assumed bank under the chosen soil rule. Purple crosses mark the paused crossings. The 130 mm storm uses the same rule as the comparison. The future climate selector does not set the storm or the water level.</p>
+<p>Solmara is fictional. All calculations hold the January 2026 population and infrastructure fixed. A 100 m terrain grid supports the map. No local weather has been observed.</p>
+<form method="dialog"><button>Return to map</button></form></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script type="module">
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,html=(id,v)=>$(id).innerHTML=v;
+const db=JSON.parse($("data").textContent),canvas=$("map"),ctx=canvas.getContext("2d",{alpha:false});
+const all=Object.values(db.places).sort((a,b)=>b.population-a.population);
+const paths=Object.fromEntries(["roads","streams","ferry"].map(k=>[k,new Path2D(db[k])]));
+const modes=["climate","coast","storms"],indicators=["temp_c","rain_mm","dry_mm","wet_mm"];
+const fmt=(x,n=0)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const sign=(x,n=0)=>(x>0?"+":"")+fmt(x,n),txt=id=>$(id).selectedOptions[0].textContent;
+const el=(name,value)=>'<div class="row"><span>'+name+'</span><strong>'+value+'</strong></div>';
+const swatch=(c,name)=>'<span><i class="swatch" style="background:'+c+'"></i>'+name+'</span>';
+const air="#d8e9e9",ink="#163c41",teal="#006a60",red="#b33828",sand="#fffef0";
+const names=["Annual temperature","Annual rainfall","Dry-season rainfall","Wet-season rainfall"];
+const stops=[
+ [9,13,17,21,25,29,33],
+ [500,1200,1900,2600,3300,4000,4700],
+ [50,180,310,440,570,700,830],
+ [400,1000,1600,2200,2800,3400,4000]
+];
+const cool=["#ad6439","#dfab66","#f5e4ad","#accbb1","#559f9b","#246883","#203f67"];
+const warm=["#315575","#497f9a","#89bfbd","#f2e7bd","#f7c482","#e67744","#ae3530"];
+const opt={climate:["Climate projections","How are the seasons changing?"],coast:["Coastal exposure","Who lives on low ground?"],storms:["Access to care","Where can a storm cut hospital access?"]};
+let mode="climate",key,slot,p,region,hold=false,scenario,caseKey,level,score,base;
+let width,height,dpr,zoom=1,cx=720,cy=720,scale,left,top,flat,heights,sheet,stamp,visible=[];
+let pending=false,live=false;
+$("place").append(...[...all].sort((a,b)=>a.name.localeCompare(b.name,"en")).map(s=>new Option(s.name+" · "+s.district,s.id)));
+function plots(){
+  const temp=slot===0,show=slot===2||slot===3,filter=i=>!show||(slot===2)===(i>=4&&i<10);
+  const a=db.summary.baseline.monthly[1],b=db.summary[key].monthly,series=[];
+  const loc=p.cases.baseline;
+  for(let i=0;i<12;i++){
+    const j=i>=4&&i<10?2:3;
+    const value=q=>temp?q[i][0]+loc[0][1]-db.all.cases.baseline[0][1]:q[i][1]*loc[j][1]/db.all.cases.baseline[j][1];
+    series.push([value(a),value(b[0]),value(b[1]),value(b[2])]);
+  }
+  const low=temp?Math.floor(Math.min(...series.flat())-1):0,high=Math.ceil(Math.max(...series.flat()));
+  const y=v=>99-(v-low)/(high-low)*83;
+  const months="January February March April May June July August September October November December".split(" ");
+  function details(i){
+    const [v,l,m,u]=series[i];return months[i]+" · "+fmt(v,1)+" → "+fmt(m,1)+(temp?" °C":" mm")+"  ("+fmt(l,1)+"–"+fmt(u,1)+")";
+  }
+  let chart='<svg role="group" aria-label="Monthly averages, January to December" viewBox="0 0 360 121">';
+  for(let i=0;i<12;i++){
+    const [v,l,m,u]=series[i],x=10+29*i,fg=temp?"#ba512f":teal;
+    chart+='<g role="button" tabindex="0" data-month="'+(i+1)+'" aria-label="'+details(i)+'" opacity="'+(filter(i)?1:.5)+'"><rect class="target" x="'+(x-4)+'" y="3" width="27" height="117" fill="transparent"/>';
+    chart+='<rect fill="#bdd0cc" x="'+x+'" y="'+y(v)+'" width="9" height="'+(99-y(v))+'"/>';
+    chart+='<rect fill="'+fg+'" x="'+(x+10)+'" y="'+y(m)+'" width="9" height="'+(99-y(m))+'"/>';
+    chart+='<path d="M'+(x+14)+' '+y(l)+'V'+y(u)+'m-3 0h6M'+(x+11)+' '+y(l)+'h6" fill="none" stroke="'+ink+'" stroke-width="1"/>';
+    chart+='<text x="'+(x+9)+'" y="115" text-anchor="middle">'+months[i][0]+'</text></g>';
+  }
+  put("chartTitle",temp?"Mean temperature by month":"Rainfall by month");
+  put("units",fmt(low)+" to "+fmt(high)+(temp?" °C":" mm"));
+  html("series",chart+"</svg>");
+  put("readout",details(slot===2?9:0));
+  for (const [i,g] of [...$("series").querySelectorAll("[data-month]")].entries()){
+    g.onfocus=g.onclick=g.onpointerenter=()=>put("readout",details(i));
+    g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();put("readout",details(i))}};
+  }
+  html("chartKey",swatch("#bdd0cc","1995–2014")+swatch(temp?"#ba512f":teal,txt("period"))+'<span>↕ 10th–90th percentile</span>');
+  const vals=p.history.map(v=>v[slot]),max=Math.max(...vals),min=Math.min(...vals);
+  const path=vals.map((v,i)=>(i?"L":"M")+(i*8.15+5)+","+(48-(v-min)/(max-min)*39)).join("");
+  const ref=48-(base[1]-min)/(max-min)*39;
+  html("spark",'<svg role="img" aria-label="Annual sequence, 1981 to 2024" viewBox="0 0 360 55"><path stroke="#bcae85" stroke-dasharray="4 3" d="M4 '+ref+'H356"/><path d="'+path+'" stroke="'+(temp?"#ba512f":teal)+'" stroke-width="1.75" fill="none"/></svg>');
+  put("range",fmt(min,1)+" in "+(1981+vals.indexOf(min))+" to "+fmt(max,1)+" in "+(1981+vals.indexOf(max))+(temp?" · °C":" · mm"));
+}
+function panel(){
+  const world=p.id==="all";
+  for(const name of modes)$(name).setAttribute("aria-pressed",mode===name);
+  for(const [part,k] of [["projections","climate"],["water","coast"],["routes","storms"],["calendar","climate"],["past","climate"],["viewChoice","climate"]])$(part).hidden=mode!==k;
+  $("extra").hidden=mode==="climate";
+  put("tag",opt[mode][0]);put("question",opt[mode][1]);put("spot",p.name);
+  const distance=m=>m<1000?fmt(m)+" m":fmt(m/1000,1)+" km";
+  put("placeLine",world?"National estimate":p.district+" · "+fmt(p.population)+" residents · "+distance(p.sea)+" from sea");
+  put("stampName",mode==="climate"?(hold?"Reference climate":"Median of 16 models"):"Undated stress test");
+  put("metricLabel","");
+  if(mode==="climate"){
+    score=p.cases[key][slot];base=p.cases.baseline[slot];
+    const temp=slot===0,diff=score[1]-base[1],pct=100*diff/base[1];
+    const digits=temp?2:0,unit=temp?" °C":" mm";
+    put("metric",fmt(score[1],digits)+unit);
+    put("metricLabel",(world?"Land average":"Place centre")+" · "+fmt(p.residential[key][slot],digits)+unit+" at home");
+    put("change",(temp?sign(diff,2)+" °C":sign(pct,1)+"%")+" from "+fmt(base[1],digits)+unit+" in 1995–2014");
+    const more=db.summary[key][indicators[slot]+"_higher"];
+    const members=db.summary[key].members;
+    const below=members.filter(r=>r[slot]<db.summary.baseline.members[0][slot]).length;
+    const votes=slot===1&&!world?null:(diff>0?more:below);
+    put("agreement",(votes===null?"Across 16 models":votes+" of 16 models give "+(temp?"warming":diff>0?"more rain":"less rain"))+". The middle 80% spans "+fmt(score[0],digits)+" to "+fmt(score[2],digits)+unit+".");
+    put("uncertainty",temp?"Elevation cools the uplands. Each model applies the same monthly warming to every location. These means cannot tell us how many days exceed a heat threshold.":slot===1?"Models disagree on annual rainfall. Our matched ensemble can give a different direction of change from the World Bank’s full Comoros ensemble. Compare wet and dry months separately.":"Dry months run from May to October. The same monthly rainfall ratios apply nationwide, so a wetter slope can lose more millimetres for the same percentage change.");
+    put("smallprint","Synthetic monthly replay from NASA POWER and the Comoros climate report. Matched World Bank CMIP6 model runs supply changes. The model spread excludes local terrain and sampling uncertainty.");
+    put("mapTitle",names[slot]);
+    put("date",hold?"1995–2014":txt("period")+" · "+txt("pathway"));
+    put("legendName",temp?"Temperature · °C":"Rainfall · mm");
+    $("gradient").hidden=false;
+    $("gradient").style.background="linear-gradient(90deg,"+(temp?warm:cool).join(",")+")";
+    html("ticks",stops[slot].filter((v,i)=>!(i%2)).map(v=>"<span>"+fmt(v)+"</span>").join(""));
+    $("ref").setAttribute("aria-pressed",hold);$("new").setAttribute("aria-pressed",!hold);
+    plots();
+    return;
+  }
+  $("gradient").hidden=true;
+  if(mode==="coast"){
+    const c=db.coast[level],s=world?[c.home_residents,c.home_households,c.screened_services,c.home_all_dry,c.home_any_dry,c.screened_residents]:p.coast[level];
+    put("metric",fmt(s[0]));put("change","Residents on connected low ground");
+    put("agreement",fmt(s[1])+" households represented · "+s[2]+" mapped service sites");
+    put("label","Why locations matter");
+    html("rows",el("Residents using neighbourhood samples",fmt(s[5]))+(world?
+      el("Places with homes on low ground",c.home_places)+el("Place centres on low ground",c.screened_centres):
+      el("Place centre on low ground",s[6]?"Yes":"No")+el("Median home elevation",fmt(p.homes[1],1)+" m")+el("Nearest river from centre",distance(p.river))));
+    put("uncertainty","Moving each building by up to one grid cell gives "+fmt(s[3])+" to "+fmt(s[4])+" residents in this area. These bounds describe sensitivity to location.");
+    put("smallprint","The main count uses occupied buildings. The neighbourhood estimate groups the same residents at 16,326 points. Zoom in to compare homes on connected low ground in red with other homes in green. This test excludes waves, storm timing, barriers and damage.");
+    put("mapTitle","Coastal low ground");put("date",txt("level")+" above mean sea level");
+    put("legendName","Connected ground");html("ticks",swatch("#07648d","Low land")+swatch(red,"Residents"));
+  }else{
+    const c=db.storms.hospital[caseKey],b=db.storms.hospital[$("policy").value];
+    const soil=db.storms.events["cyclone"+scenario],fast=db.storms.events["drained"+scenario];
+    const travel=v=>v===null?"No route":fmt(v)+" min";
+    put("metric",world?fmt(c.unreachable):travel(p.trips[caseKey]));
+    put("metricLabel",world?"Residents without a hospital route":"Rainy-season journey to hospital");
+    put("change",world?(c.increase_pct?sign(c.newly_unreachable)+" compared with the 130 mm storm":"Reference storm · 130 mm"):"Hospital journey · "+travel(p.trips[$("policy").value])+" at 130 mm");
+    put("agreement",world?"Both ferries and "+c.crossings+" crossings paused. The reference leaves "+fmt(b.unreachable)+" residents without a route.":p.trips[caseKey]===null?fmt(p.population)+" residents share this place of origin.":"Travel starts at the place centre and includes waiting.");
+    put("label","National storm results");
+    html("rows",el("Runoff · faster infiltration",fmt(fast.outflow_m3/1e6,1)+" million m³")+el("Runoff · slower infiltration",fmt(soil.outflow_m3/1e6,1)+" million m³")+el("Crossings paused",c.crossings+" of 171")+el("Within one hour",fmt(c.within60)+" residents"));
+    put("uncertainty","These are precautionary inspections. No damage is assumed. Channel geometry and roughness can change which crossings meet the rule.");
+    put("smallprint","The same synthetic storm is scaled over 24 hours. Storm size is independent of the climate pathways and has no assigned frequency.");
+    put("mapTitle","Hospital access");put("date",fmt(soil.mean_rain_mm,1)+" mm over 24 hours");
+    put("legendName","Hospital route");html("ticks",swatch(red,"New loss")+swatch("#9b644e","No route")+swatch(teal,"Open"));
+  }
+}
+function palette(colours){
+  const rgb=colours.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
+  return Array.from({length:601},(_,i)=>{
+    const a=Math.min(5,Math.floor(i/100)),u=i/100-a;
+    return rgb[a].map((v,k)=>v*(1-u)+u*rgb[a+1][k]);
+  });
+}
+function raster(){
+  const signature=[mode,key,level,slot,hold].join(":");if(signature===stamp)return;
+  stamp=signature;
+  const out=sheet.getContext("2d"),im=out.createImageData(1441,1441);
+  const ramp=palette(slot===0?warm:cool),[lo,,,,,,hi]=stops[slot];
+  const coef=db.coeff[hold?"baseline":key];
+  const ratios=Array.from({length:1001},(_,i)=>{
+    const q=coef.map(c=>c[1]*i/1000+c[2]*(1-i/1000)).sort((a,b)=>a-b);
+    return q.length===1?q[0]:(q[7]+q[8])*.5;
+  });
+  const val=db.all.cases[hold?"baseline":key][slot][1],reference=db.all.cases.baseline[slot][1];
+  const limit=[25,50,100,200,300].indexOf(+level)+1;
+  for(let n=0;n<flat.length;n+=4){
+    const type=heights[n+1];if(type===254||type===255)continue;
+    let c;
+    if(type===253)c=[152,204,212];
+    else if(mode==="coast")c=type>0&&type<=limit?[7,100,141]:[236,229,199];
+    else if(mode==="storms")c=[230,229,196];
+    else{
+      const wet=flat[n]*24,dry=flat[n+1]*6;
+      const v=slot===0?5+flat[n+2]/10+val-reference:slot===1?(wet+dry)*ratios[Math.round(1000*dry/Math.max(1,wet+dry))]:(slot===2?dry:wet)*val/reference;
+      c=ramp[Math.max(0,Math.min(600,Math.round((v-lo)*600/(hi-lo))))];
+    }
+    const relief=(heights[n]-128)*.64;
+    for(let i=0;i<3;i++)im.data[n+i]=c[i]+relief;
+    im.data[n+3]=255;
+  }
+  out.putImageData(im,0,0);
+}
+function screen([x,y]){return [left+scale*x,top+scale*y]}
+function paint(){
+  pending=false;
+  if(!live||!width||!height)return;
+  raster();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const mobile=width<595,extra=mobile?47:54;
+  const span=Math.min(width-(mobile?6:42),height-extra)*zoom;
+  scale=span/1441;left=width/2-cx*scale;top=height/2-cy*scale-(mobile?3:12);
+  const sky=ctx.createLinearGradient(0,0,width,height);
+  sky.addColorStop(0,"#e3f0ed");sky.addColorStop(1,"#b6d6dc");ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle="#49838b19";ctx.lineWidth=1;ctx.beginPath();
+  for(let n=-1400;n<2900;n+=200){const [x,y]=screen([n,n]);ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.moveTo(0,y);ctx.lineTo(width,y)}
+  ctx.stroke();
+  ctx.save();
+  ctx.shadowColor="#305d654d";ctx.shadowOffsetY=3;ctx.shadowBlur=6;
+  const detail=mode==="coast"&&zoom>=4;
+  ctx.imageSmoothingEnabled=!detail;
+  ctx.imageSmoothingQuality="high";ctx.drawImage(sheet,left,top,span,span);
+  ctx.restore();
+  ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
+  function stroke(name,colour,weight,dash=[]){
+    ctx.lineWidth=weight/scale;ctx.strokeStyle=colour;ctx.setLineDash(dash.map(d=>d/scale));ctx.stroke(paths[name]);
+  }
+  if(mode!=="climate"||zoom>1.8)stroke("streams","#29758d98",.8);
+  if(mode==="storms"||zoom>2.5){stroke("roads","#fffbe7dd",2.5);stroke("roads","#946044",1.14)}
+  stroke("ferry","#366c80ab",1.1,[4,4]);
+  ctx.restore();
+  let count=0,other=0;
+  if(mode==="coast"){
+    const muted="#98a67e";
+    put("legendName",detail?"Occupied cells":"Connected ground");
+    html("ticks",detail?swatch(red,"Reached")+swatch(muted,"Other homes"):swatch("#07648d","Low land")+swatch(red,"Places"));
+    if(detail){
+      const step=[25,50,100,200,300].indexOf(+level)+1;
+      for(const [i,j,code] of db.home_cells){
+        const x=left+i*scale,y=top+j*scale;
+        if(x+scale<0||x>=width||y+scale<0||y>=height)continue;
+        if(code>0&&code<=step){count++;ctx.fillStyle=red}else{other++;ctx.fillStyle=muted}
+        ctx.fillRect(x+.08*scale,y+.08*scale,.84*scale,.84*scale);
+      }
+    }
+  }
+  canvas.dataset.homes=count;canvas.dataset.other=other;
+  const used=[[5,6,mobile?157:246,mobile?53:116],[width-76,0,width,150],[0,height-(mobile?61:114),mobile?188:310,height],[width/2-106,height-73,width/2+131,height]];
+  visible=[];
+  const dots=[];
+  for(const s of all){
+    const [x,y]=screen(s.xy);
+    if(x<0||y<0||x>width||y>height)continue;
+    const picked=s===p;
+    const major=picked||s.population>=24000||["Pyr Village","Nor Village","Orvan","Fenyr","Dormela"].includes(s.name);
+    const exposed=mode==="coast"&&!detail&&s.coast[level][0]>0;
+    const lost=mode==="storms"&&s.trips[caseKey]===null;
+    const added=lost&&s.trips[$("policy").value]!==null;
+    const priority=picked?4:added||exposed?3:major?2:lost?1:0;
+    if(!priority&&zoom<1.6&&mode!=="storms"&&s.population<5200)continue;
+    const colour=added||exposed?red:lost?"#9b644e":mode==="storms"?teal:ink;
+    const radius=(picked?5:exposed?3+Math.sqrt(s.coast[level][0])/25:added?4.6:major?3.8:mode==="storms"?2.9:2.1)*(mobile?.8:1);
+    dots.push({s,x,y,priority,radius,colour,major});
+  }
+  dots.sort((a,b)=>a.priority-b.priority||a.s.population-b.s.population);
+  for(const {s,x,y,priority,radius:r,colour} of dots){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=colour;ctx.fill();
+    ctx.strokeStyle=sand;ctx.lineWidth=priority?1.2:.74;ctx.stroke();visible.push([s,x,y]);
+    if(s===p){ctx.beginPath();ctx.arc(x,y,r+4,0,Math.PI*2);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke()}
+  }
+  if(mode==="storms")for(const id of db.storms.hospital[caseKey].paused){
+    if(!db.crossings[id])continue;
+    const [x,y]=screen(db.crossings[id]);ctx.strokeStyle="#622635";ctx.lineWidth=2;
+    ctx.fillStyle="#fffbe7";ctx.fillRect(x-4,y-4,8,8);ctx.strokeRect(x-4,y-4,8,8);
+    ctx.beginPath();ctx.moveTo(x-3,y-3);ctx.lineTo(x+3,y+3);ctx.moveTo(x+3,y-3);ctx.lineTo(x-3,y+3);ctx.stroke();
+  }
+  for(const {s,x,y,priority,radius:r,major} of dots.reverse()){
+    if(!major&&zoom<1.9&&(priority<3||s.population<4800))continue;
+    const fs=mobile?11:s===p?18:major?15:12;
+    ctx.font="600 "+fs+"px Georgia";ctx.textBaseline="middle";
+    const tw=ctx.measureText(s.name).width,h=fs+4;
+    for(const [a,b] of [[x+r+5,y],[x-r-tw-5,y],[x-tw/2,y-h],[x-tw/2,y+h]]){
+      if(a<6||b<8||a+tw>width-5||b>height-9)continue;
+      if(used.some(([l,t,r,d])=>a-4<r&&a+tw+4>l&&b-h/2<d&&b+h/2>t))continue;
+      used.push([a,b-h/2,a+tw,b+h/2]);
+      ctx.strokeStyle="#fffbeded";ctx.lineWidth=3.3;ctx.lineJoin="round";ctx.strokeText(s.name,a,b);
+      ctx.fillStyle=ink;ctx.fillText(s.name,a,b);break;
+    }
+  }
+  const km=[20,10,5,2,1,.5].find(k=>10*k*scale<120)||.5;
+  $("rule").style.width=(km*10*scale)+"px";put("km",km<1?"500 m":km+" km");
+  canvas.dataset.zoom=zoom;canvas.dataset.ready="yes";
+}
+function redraw(){canvas.dataset.ready="no";if(!pending){pending=true;requestAnimationFrame(paint)}}
+function update(){
+  key=$("pathway").value+"_"+$("period").value;slot=indicators.indexOf($("measure").value);
+  region=$("place").value;p=region==="all"?db.all:db.places[region];
+  level=$("level").value;
+  scenario=+$("increase").value?"_p"+$("increase").value.padStart(2,"0"):"";
+  caseKey=$("policy").value+scenario;
+  panel();redraw();
+}
+function reset(){zoom=1;cx=cy=720;redraw()}
+function pick(id){
+  $("place").value=id;
+  if(id==="all")reset();
+  else{[cx,cy]=db.places[id].xy;zoom=mode==="coast"?11:2.8}
+  $("tip").hidden=true;update();
+}
+for(const k of modes)$(k).onclick=()=>{mode=k;hold=false;pick("all");$("details").scrollTop=0};
+for(const id of ["period","measure","pathway","level","increase","policy"])$(id).onchange=()=>{hold=false;update()};
+$("place").onchange=()=>pick($("place").value);
+$("ref").onclick=()=>{hold=true;update()};$("new").onclick=()=>{hold=false;update()};
+$("notes").onclick=()=>$("method").showModal();
+function resize(){
+  dpr=devicePixelRatio;width=canvas.clientWidth;height=canvas.clientHeight;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);redraw();
+}
+function magnify(factor,x=width/2,y=height/2){
+  const next=Math.max(1,Math.min(16,zoom*factor));
+  cx+=(x-width/2)*(1-zoom/next)/scale;cy+=(y-height/2)*(1-zoom/next)/scale;
+  zoom=next;if(zoom===1)reset();else redraw()
+}
+$("plus").onclick=()=>magnify(1.7);$("minus").onclick=()=>magnify(1/1.7);$("fit").onclick=()=>pick("all");
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-Math.max(-180,Math.min(180,e.deltaY))*.002),e.offsetX,e.offsetY)};
+canvas.onkeydown=e=>{
+  if(e.key==="+"||e.key==="=")magnify(1.5);
+  else if(e.key==="-")magnify(1/1.5);
+  else if(e.key==="ArrowLeft")cx-=80/scale;
+  else if(e.key==="ArrowRight")cx+=80/scale;
+  else if(e.key==="ArrowUp")cy-=80/scale;
+  else if(e.key==="ArrowDown")cy+=80/scale;
+  else return;
+  e.preventDefault();redraw();
+};
+function near(x,y){
+  let best=16,item=null;
+  for(const [q,a,b] of visible){const r=Math.hypot(x-a,y-b);if(r<best){best=r;item=q}}
+  return item;
+}
+let drag=null;
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);$("tip").hidden=true;
+  drag={x:e.offsetX,y:e.offsetY,cx,cy,moved:false};
+};
+canvas.onpointermove=e=>{
+  const x=e.offsetX,y=e.offsetY;
+  if(drag){
+    if(Math.hypot(x-drag.x,y-drag.y)<4&&!drag.moved)return;
+    drag.moved=true;
+    cx=Math.max(0,Math.min(1441,drag.cx-(x-drag.x)/scale));
+    cy=Math.max(0,Math.min(1441,drag.cy-(y-drag.y)/scale));
+    redraw();return;
+  }
+  const q=near(x,y),tip=$("tip");tip.hidden=!q;
+  if(q){
+    const mark=q.trips[caseKey];
+    const v=mode==="coast"?fmt(q.coast[level][0])+" screened":mode==="storms"?(mark===null?"No route":fmt(mark)+" min"):fmt(q.cases[hold?"baseline":key][slot][1],slot===0?1:0)+(slot===0?" °C":" mm");
+    tip.textContent=q.name+" · "+v;tip.style.left=Math.max(4,Math.min(x+15,width-tip.offsetWidth-5))+"px";tip.style.top=Math.max(0,y-47)+"px";
+  }
+};
+canvas.onpointerup=e=>{const q=near(e.offsetX,e.offsetY);if(drag&&!drag.moved&&q)pick(q.id);drag=null};
+canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null};
+canvas.onpointerleave=()=>{$("tip").hidden=true};
+new ResizeObserver(resize).observe(canvas);
+sheet=document.createElement("canvas");sheet.width=sheet.height=1441;
+async function decode(url){
+  const im=new Image();im.src=url;await im.decode();
+  const c=document.createElement("canvas");c.width=c.height=1441;
+  const a=c.getContext("2d");a.drawImage(im,0,0);return a.getImageData(0,0,1441,1441).data;
+}
+if(modes.includes(location.hash.slice(1)))mode=location.hash.slice(1);
+resize();update();
+Promise.all([decode(db.weather),decode(db.shade)]).then(values=>{[flat,heights]=values;live=true;redraw()});
+</script></body></html>

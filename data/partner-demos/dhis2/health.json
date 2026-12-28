@@ -1,0 +1,4769 @@
+{
+  "dataSet": "S70b4f62d9b",
+  "dataValues": [
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20150101",
+      "dataElement": "S180d0ac026",
+      "value": "12"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20200706",
+      "dataElement": "S180d0ac026",
+      "value": "24"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S235bff630b",
+      "period": "20260101",
+      "dataElement": "S180d0ac026",
+      "value": "24"
+    },
+    {
+      "orgUnit": "S11fc90466b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S11fc90466b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S11fc90466b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S86bfe2c3d8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "160"
+    },
+    {
+      "orgUnit": "S86bfe2c3d8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "42"
+    },
+    {
+      "orgUnit": "S86bfe2c3d8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20150101",
+      "dataElement": "S3bd372d43c",
+      "value": "87"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20150101",
+      "dataElement": "S180d0ac026",
+      "value": "16"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20170814",
+      "dataElement": "S3bd372d43c",
+      "value": "99"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20190408",
+      "dataElement": "S180d0ac026",
+      "value": "24"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20240603",
+      "dataElement": "S3bd372d43c",
+      "value": "115"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20250804",
+      "dataElement": "S180d0ac026",
+      "value": "16"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20250818",
+      "dataElement": "S180d0ac026",
+      "value": "24"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "115"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "20"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "113"
+    },
+    {
+      "orgUnit": "S80e815435e",
+      "period": "20260101",
+      "dataElement": "S180d0ac026",
+      "value": "24"
+    },
+    {
+      "orgUnit": "S16dc021bdd",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "90"
+    },
+    {
+      "orgUnit": "S16dc021bdd",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "15"
+    },
+    {
+      "orgUnit": "S16dc021bdd",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "87"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "50"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "9"
+    },
+    {
+      "orgUnit": "S0881deaac8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "49"
+    },
+    {
+      "orgUnit": "Se21d229327",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se21d229327",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Se21d229327",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S5698491e16",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5698491e16",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5698491e16",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Secf7e16d51",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Secf7e16d51",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Secf7e16d51",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S9e62f7244c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S9e62f7244c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "10"
+    },
+    {
+      "orgUnit": "S9e62f7244c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "64"
+    },
+    {
+      "orgUnit": "S04a7278d95",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S04a7278d95",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S04a7278d95",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S4987bf689c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4987bf689c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4987bf689c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sea515424cb",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc3c44b4bd0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0178bfa42d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0178bfa42d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0178bfa42d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sa244951c2e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sa244951c2e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sa244951c2e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S6eb8cc3cab",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6eb8cc3cab",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6eb8cc3cab",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb5fd2b5413",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb5fd2b5413",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb5fd2b5413",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7a60794103",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7a60794103",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7a60794103",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9b611af4e5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9b611af4e5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9b611af4e5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S73e8ce0a16",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S73e8ce0a16",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S73e8ce0a16",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2d0efe13ce",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2d0efe13ce",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S2d0efe13ce",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S473bbf1619",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S473bbf1619",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S473bbf1619",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S86bd557673",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S86bd557673",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S86bd557673",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Sf5405bd9bc",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Sf5405bd9bc",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sf5405bd9bc",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S66eb08ec69",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S66eb08ec69",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S66eb08ec69",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S2456c2d8ff",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2456c2d8ff",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2456c2d8ff",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S3cc74f4c24",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3cc74f4c24",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3cc74f4c24",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S09cefc5466",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S09cefc5466",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S09cefc5466",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9e931a3e85",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9e931a3e85",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9e931a3e85",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S566e52b98e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S566e52b98e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S566e52b98e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S97f5c38f2c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S97f5c38f2c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S97f5c38f2c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S257ecc3243",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S257ecc3243",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S257ecc3243",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S5c4d65d701",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5c4d65d701",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5c4d65d701",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Se7ab757abb",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se7ab757abb",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Se7ab757abb",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0296ea02f7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0296ea02f7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0296ea02f7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Saeb24d7608",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saeb24d7608",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Saeb24d7608",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sfe9f1565ad",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sfe9f1565ad",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sfe9f1565ad",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S7ca80c62b8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7ca80c62b8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7ca80c62b8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd7e47a078f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd7e47a078f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd7e47a078f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S706a7dc9c3",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S706a7dc9c3",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S706a7dc9c3",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sf7fd0a567e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf7fd0a567e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf7fd0a567e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S1728da0c74",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S1728da0c74",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S1728da0c74",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S4be0fe2ec2",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S4be0fe2ec2",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S4be0fe2ec2",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sa347e39e85",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa347e39e85",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa347e39e85",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S5220bf0573",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5220bf0573",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5220bf0573",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Saf37afc0d9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saf37afc0d9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saf37afc0d9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sce88491791",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sce88491791",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sce88491791",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7e532ad882",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7e532ad882",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7e532ad882",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Saa3ab04b10",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saa3ab04b10",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saa3ab04b10",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S34b4dd21b3",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S34b4dd21b3",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S34b4dd21b3",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0bdfc765e4",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0bdfc765e4",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0bdfc765e4",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d8b8c5c1b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d8b8c5c1b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d8b8c5c1b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S246291ead9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S246291ead9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S246291ead9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd4908fb4ad",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd4908fb4ad",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd4908fb4ad",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S354e468262",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S354e468262",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S354e468262",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sed4b247756",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sed4b247756",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sed4b247756",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S85d1489765",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "40"
+    },
+    {
+      "orgUnit": "S85d1489765",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "10"
+    },
+    {
+      "orgUnit": "S85d1489765",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "44"
+    },
+    {
+      "orgUnit": "S384b6dc9a9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S384b6dc9a9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S384b6dc9a9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S9f72ffc9f8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9f72ffc9f8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9f72ffc9f8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S0c017241fe",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0c017241fe",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0c017241fe",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S4943d6df4c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4943d6df4c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4943d6df4c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S3ebc62c8a1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3ebc62c8a1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3ebc62c8a1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S238abccdc6",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S238abccdc6",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S238abccdc6",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S5a3f05566c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a3f05566c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5a3f05566c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf08538da13",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf08538da13",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf08538da13",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf39c9c0af2",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf39c9c0af2",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf39c9c0af2",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S2ecc0c1446",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2ecc0c1446",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2ecc0c1446",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S65d1b84632",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S65d1b84632",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S65d1b84632",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S075db400d9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S075db400d9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S075db400d9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S999a452e8d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S999a452e8d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S999a452e8d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S69cd220668",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S69cd220668",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S69cd220668",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d27e06745",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d27e06745",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d27e06745",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0eaf73b917",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0eaf73b917",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0eaf73b917",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa2b83ae515",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "25"
+    },
+    {
+      "orgUnit": "Sa2b83ae515",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "9"
+    },
+    {
+      "orgUnit": "Sa2b83ae515",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "30"
+    },
+    {
+      "orgUnit": "Sf7285c8df4",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf7285c8df4",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sf7285c8df4",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S15fa0d6852",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S15fa0d6852",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S15fa0d6852",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S3dd3ff4c8a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3dd3ff4c8a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3dd3ff4c8a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "Sa8d526b34b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa8d526b34b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa8d526b34b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S02276b157d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S02276b157d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S02276b157d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "Sffe7b9f554",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sffe7b9f554",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sffe7b9f554",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Scb767056b5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Scb767056b5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Scb767056b5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S144c5b3137",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S144c5b3137",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S144c5b3137",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S101325eeb8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S101325eeb8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S101325eeb8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S316a393935",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S316a393935",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S316a393935",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Sce4befd60a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sce4befd60a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sce4befd60a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S867a7fedc4",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S867a7fedc4",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S867a7fedc4",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S28f2acb768",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S28f2acb768",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S28f2acb768",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S9fc3f63ea5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9fc3f63ea5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9fc3f63ea5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc8c229f212",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc8c229f212",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc8c229f212",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0f382603ad",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f382603ad",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f382603ad",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S77d0487370",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S77d0487370",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S77d0487370",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbb4a2088f7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbb4a2088f7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbb4a2088f7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sed63815854",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sed63815854",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sed63815854",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S829c9089ea",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S829c9089ea",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S829c9089ea",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sdaf657909d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sdaf657909d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sdaf657909d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0477f850ef",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0477f850ef",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0477f850ef",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sadb81b7c34",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sadb81b7c34",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sadb81b7c34",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sbabe8fe320",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbabe8fe320",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbabe8fe320",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Saf8d98ec23",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saf8d98ec23",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saf8d98ec23",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S229370fd3c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S229370fd3c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S229370fd3c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S435dc41679",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S435dc41679",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S435dc41679",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S58062fb9fc",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S58062fb9fc",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S58062fb9fc",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sfcbe51563b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sfcbe51563b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sfcbe51563b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Se9a4ef17d7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se9a4ef17d7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Se9a4ef17d7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S656a2e84c9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S656a2e84c9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S656a2e84c9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S2ab7d77f4c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2ab7d77f4c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2ab7d77f4c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sd0512c7d21",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd0512c7d21",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd0512c7d21",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0ab49e7fe6",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0ab49e7fe6",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0ab49e7fe6",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0f468e143d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0f468e143d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0f468e143d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S74f02a122e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S74f02a122e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S74f02a122e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S2b89eb4d02",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2b89eb4d02",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2b89eb4d02",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S7605158fb7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7605158fb7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7605158fb7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sa0de0ee851",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa0de0ee851",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa0de0ee851",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sba656ef64c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sba656ef64c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sba656ef64c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd3d21408f1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd3d21408f1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd3d21408f1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S519d5886ab",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S519d5886ab",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S519d5886ab",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2e9e476ad0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2e9e476ad0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2e9e476ad0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7daf1c74a6",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7daf1c74a6",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7daf1c74a6",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sfef772dc27",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sfef772dc27",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sfef772dc27",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd5fae36743",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd5fae36743",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd5fae36743",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S7507708894",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7507708894",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7507708894",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S60915da968",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S60915da968",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S60915da968",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbb081b3941",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbb081b3941",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbb081b3941",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3f557f3659",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3f557f3659",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3f557f3659",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S870089b75a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "30"
+    },
+    {
+      "orgUnit": "S870089b75a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "10"
+    },
+    {
+      "orgUnit": "S870089b75a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "30"
+    },
+    {
+      "orgUnit": "S377bbad1e0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S377bbad1e0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S377bbad1e0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sf9e68e5267",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf9e68e5267",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf9e68e5267",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sff1da46200",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sff1da46200",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sff1da46200",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S7cbb1b95d2",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7cbb1b95d2",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7cbb1b95d2",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sd6479f305f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd6479f305f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd6479f305f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S82cbb360d1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S82cbb360d1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S82cbb360d1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4ac1041698",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4ac1041698",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4ac1041698",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5ced397891",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5ced397891",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5ced397891",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sb3674b8fc1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb3674b8fc1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb3674b8fc1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9fc4a4ccb3",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9fc4a4ccb3",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9fc4a4ccb3",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbf9e57a090",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbf9e57a090",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbf9e57a090",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd5d8e926d7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd5d8e926d7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd5d8e926d7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S1d3abcb23d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S1d3abcb23d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S1d3abcb23d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S4f7b503955",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4f7b503955",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4f7b503955",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf62751c5dd",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf62751c5dd",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf62751c5dd",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Se17a487ba5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se17a487ba5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se17a487ba5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbc1f2196f5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbc1f2196f5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbc1f2196f5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S78b97bd8c5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S78b97bd8c5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S78b97bd8c5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4356239773",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "45"
+    },
+    {
+      "orgUnit": "S4356239773",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "11"
+    },
+    {
+      "orgUnit": "S4356239773",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "46"
+    },
+    {
+      "orgUnit": "Sf306213979",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf306213979",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf306213979",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S14aaed8067",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S14aaed8067",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S14aaed8067",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sd8e4ee60da",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "8"
+    },
+    {
+      "orgUnit": "Sd8e4ee60da",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sd8e4ee60da",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Scb9415d0d1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Scb9415d0d1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Scb9415d0d1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S53f8793a4d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S53f8793a4d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S53f8793a4d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S98afdf410d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S98afdf410d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S98afdf410d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sc0bbf23a70",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc0bbf23a70",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc0bbf23a70",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9fddd98837",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9fddd98837",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9fddd98837",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S57aac52a70",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S57aac52a70",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S57aac52a70",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S7ee72da579",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7ee72da579",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S7ee72da579",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb16ca9fde7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb16ca9fde7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb16ca9fde7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S6ff007cd9c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6ff007cd9c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6ff007cd9c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S190a8e5278",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S190a8e5278",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S190a8e5278",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S183ed78f4b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S183ed78f4b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S183ed78f4b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S8008fcd646",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8008fcd646",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8008fcd646",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sea3e767d2b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sea3e767d2b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sea3e767d2b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S55048c8236",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S55048c8236",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S55048c8236",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sec0b9d6e57",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sec0b9d6e57",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sec0b9d6e57",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S8ca433f347",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8ca433f347",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8ca433f347",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc0b886aa38",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc0b886aa38",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc0b886aa38",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd6a90aefb8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd6a90aefb8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd6a90aefb8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S8b39a9c0fd",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8b39a9c0fd",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S8b39a9c0fd",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S2f5bb5dd11",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2f5bb5dd11",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2f5bb5dd11",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Secbf849d21",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Secbf849d21",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Secbf849d21",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sbc4cf51a50",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbc4cf51a50",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbc4cf51a50",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf7ed356b66",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sb139a4fb6a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb139a4fb6a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sb139a4fb6a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0f407843e5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S13f750dfa8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4d2d3b692b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5a068341db",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2df08e664c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S9d0b94de88",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9d0b94de88",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9d0b94de88",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S3a4603bb7e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3a4603bb7e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3a4603bb7e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S51c8fab413",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S51c8fab413",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S51c8fab413",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3811e385e9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3811e385e9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3811e385e9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S494882abee",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S494882abee",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S494882abee",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2c05d6cd8d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2c05d6cd8d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2c05d6cd8d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa6648ea3e8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa6648ea3e8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa6648ea3e8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb6ab03c983",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb6ab03c983",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb6ab03c983",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S282489fa48",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S282489fa48",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S282489fa48",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S284316ea3f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S284316ea3f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S284316ea3f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd72f56b658",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd72f56b658",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd72f56b658",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S876aea9435",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "70"
+    },
+    {
+      "orgUnit": "S876aea9435",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "14"
+    },
+    {
+      "orgUnit": "S876aea9435",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "67"
+    },
+    {
+      "orgUnit": "S3c174d1565",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "30"
+    },
+    {
+      "orgUnit": "S3c174d1565",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "13"
+    },
+    {
+      "orgUnit": "S3c174d1565",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "30"
+    },
+    {
+      "orgUnit": "Sea44485d39",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sea44485d39",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sea44485d39",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Sa8c0467a73",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa8c0467a73",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sa8c0467a73",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S08661bc15d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S08661bc15d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S08661bc15d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S2a676c24db",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2a676c24db",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S2a676c24db",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "Sa9b1d48554",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa9b1d48554",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sa9b1d48554",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S5d22292076",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5d22292076",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S5d22292076",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S2784429b53",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2784429b53",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2784429b53",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0548dfa31a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0548dfa31a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S0548dfa31a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S5ecdc3f8bd",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S5ecdc3f8bd",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S5ecdc3f8bd",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S877c8f6af1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S877c8f6af1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S877c8f6af1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0a4f13fc95",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S0a4f13fc95",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0a4f13fc95",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S024057d2a2",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S024057d2a2",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S024057d2a2",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sc870806934",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc870806934",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sc870806934",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd75013a5a0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd75013a5a0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd75013a5a0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S60e215a84c",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S60e215a84c",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S60e215a84c",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd02dec49a8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd02dec49a8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd02dec49a8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S6d1a411c6a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6d1a411c6a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6d1a411c6a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa739269407",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa739269407",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa739269407",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S175e1f8af5",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S175e1f8af5",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S175e1f8af5",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sb9872f2ca9",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb9872f2ca9",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb9872f2ca9",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S71949d7947",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S71949d7947",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S71949d7947",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S3f069ef096",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3f069ef096",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S3f069ef096",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S353020d238",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S353020d238",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S353020d238",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sba5a9413f1",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sba5a9413f1",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sba5a9413f1",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S4b3f09e61b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "80"
+    },
+    {
+      "orgUnit": "S4b3f09e61b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "11"
+    },
+    {
+      "orgUnit": "S4b3f09e61b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "83"
+    },
+    {
+      "orgUnit": "S0b6b91450d",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "40"
+    },
+    {
+      "orgUnit": "S0b6b91450d",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "12"
+    },
+    {
+      "orgUnit": "S0b6b91450d",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "46"
+    },
+    {
+      "orgUnit": "Sb770730d19",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb770730d19",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sb770730d19",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "Sdf9f6544af",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sdf9f6544af",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sdf9f6544af",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S45f2abdfdc",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S45f2abdfdc",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S45f2abdfdc",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S310a7230ef",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S310a7230ef",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S310a7230ef",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S413ed7f92e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S413ed7f92e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S413ed7f92e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S3803bfdb4b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3803bfdb4b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S3803bfdb4b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S1bf80ce015",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S1bf80ce015",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S1bf80ce015",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S32e315b489",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S32e315b489",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "S32e315b489",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S3cbde9c379",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S3cbde9c379",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S3cbde9c379",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S801111be26",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S801111be26",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S801111be26",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S0b2b47930f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0b2b47930f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0b2b47930f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S142c989f30",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S142c989f30",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S142c989f30",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S41a1ea8225",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S41a1ea8225",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S41a1ea8225",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "Sa931726bab",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa931726bab",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Sa931726bab",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "8"
+    },
+    {
+      "orgUnit": "Scb73356e46",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Scb73356e46",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Scb73356e46",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Scbdab33720",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Scbdab33720",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Scbdab33720",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "8"
+    },
+    {
+      "orgUnit": "Se35aa2c394",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Se35aa2c394",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Se35aa2c394",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S0b72e7c3e8",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S0b72e7c3e8",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S0b72e7c3e8",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S41a9e0880e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S41a9e0880e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S41a9e0880e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "6"
+    },
+    {
+      "orgUnit": "Saddfb2fe05",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Saddfb2fe05",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "3"
+    },
+    {
+      "orgUnit": "Saddfb2fe05",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S160af44986",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S160af44986",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S160af44986",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S047c93e2c0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S047c93e2c0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S047c93e2c0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb2dded0402",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sb2dded0402",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sb2dded0402",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S75df84d336",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S75df84d336",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S75df84d336",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sbc2367339e",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sbc2367339e",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sbc2367339e",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sf82c0b3bed",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "55"
+    },
+    {
+      "orgUnit": "Sf82c0b3bed",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "13"
+    },
+    {
+      "orgUnit": "Sf82c0b3bed",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "51"
+    },
+    {
+      "orgUnit": "S906cabeede",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S906cabeede",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S906cabeede",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "Sa8dfac160f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sa8dfac160f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sa8dfac160f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S9634f7d076",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S9634f7d076",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S9634f7d076",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "5"
+    },
+    {
+      "orgUnit": "S683531a4de",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S683531a4de",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S683531a4de",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sd1d71688cc",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd1d71688cc",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd1d71688cc",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "Sffe49e0238",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sffe49e0238",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sffe49e0238",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S4e9759d452",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4e9759d452",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4e9759d452",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "4"
+    },
+    {
+      "orgUnit": "S81e9d1e402",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S81e9d1e402",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S81e9d1e402",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S4975a9215b",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4975a9215b",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S4975a9215b",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf750330b6a",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf750330b6a",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf750330b6a",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S8c8d4a070f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S8c8d4a070f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S8c8d4a070f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S770176fba7",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S770176fba7",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S770176fba7",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sf60e511b01",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sf60e511b01",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sf60e511b01",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S1306d7894f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S1306d7894f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S1306d7894f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S2cdd72fdd3",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S2cdd72fdd3",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S2cdd72fdd3",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "S54fcaf9818",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S54fcaf9818",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S54fcaf9818",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd2b02ac9b0",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sd2b02ac9b0",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sd2b02ac9b0",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    },
+    {
+      "orgUnit": "Sdadb59dc32",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "Sdadb59dc32",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "Sdadb59dc32",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S6576dda67f",
+      "period": "20260101",
+      "dataElement": "S3bd372d43c",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S6576dda67f",
+      "period": "20260101",
+      "dataElement": "Sa7836aa19c",
+      "value": "1"
+    },
+    {
+      "orgUnit": "S6576dda67f",
+      "period": "20260101",
+      "dataElement": "S370a5e3986",
+      "value": "2"
+    }
+  ]
+}

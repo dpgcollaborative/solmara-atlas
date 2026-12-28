@@ -1,0 +1,45 @@
+{
+  "rows": 64,
+  "revisedTimed": 20,
+  "timed": 24,
+  "conflicts": 6,
+  "homeConflicts": 6,
+  "testDeparture": "11:45",
+  "site": "HF-005",
+  "door": "D-040105-03-100191",
+  "example": {
+    "original": {
+      "status": "unknown",
+      "reason": "Regional paths, boarding and transfers remain unverified.",
+      "arrival": 55579.21107798687,
+      "seconds": 13279.211077986867,
+      "window": "in_session",
+      "visitFits": true,
+      "via": "published",
+      "returnArrival": 70654.47549465779,
+      "returnStatus": "unknown"
+    },
+    "stop": {
+      "status": "unknown",
+      "reason": "Regional paths, boarding and transfers remain unverified.",
+      "arrival": 55874.88747023656,
+      "seconds": 13574.887470236557,
+      "window": "in_session",
+      "visitFits": false,
+      "via": "stop",
+      "returnArrival": 71245.77181708434,
+      "returnStatus": "unknown"
+    },
+    "best": {
+      "status": "unknown",
+      "reason": "Regional paths, boarding and transfers remain unverified.",
+      "arrival": 55517.015824189075,
+      "seconds": 13217.015824189075,
+      "window": "in_session",
+      "visitFits": true,
+      "via": "approach",
+      "returnArrival": 70530.02839237782,
+      "returnStatus": "unknown"
+    }
+  }
+}

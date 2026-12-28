@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Work and trade</title>
+<style>
+:root{--ink:#153c3c;--jade:#146653;--muted:#506967;--orange:#ab4427;--gold:#edb464;--paper:#fffdf6;--line:#d5dbcf;--text:#203936;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2e8;color:var(--text);font:15px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-rendering:optimizeLegibility}
+h1,h2,h3,strong,b,button,label,summary{color:var(--ink)}
+h1,h2,h3,.metric,.title,.serif{font:normal 30px/1.07 Georgia,serif;margin:0;letter-spacing:-.04em}
+h2{font-size:clamp(30px,2.8vw,44px);margin:6px 0 8px}
+h3{font-size:24px;line-height:1.16}
+p{margin:8px 0}
+button,select,input{font:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;border-radius:6px;background:none}
+button:hover{background:#d5e6de}
+:focus-visible{outline:3px solid #e98635;outline-offset:2px}
+header{background:#103b38;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 3.8%;min-height:78px;border-bottom:1px solid #0a3431}
+.brand{display:flex;align-items:center;gap:13px}
+.title{color:#fff6df;font-size:34px;display:block}
+.kicker,.tag,.over,.caption,th{font:650 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.115em;text-transform:uppercase}
+.brand .kicker{color:#b3cdc3;font-size:10px}
+nav{display:flex;align-self:stretch;gap:clamp(7px,1vw,18px);align-items:stretch}
+nav button{position:relative;border-radius:0;padding:3px 9px 0;font-weight:600;color:#c9ded6;font-size:15px}
+nav button:hover,nav button[aria-current=true]{color:white;background:#23514a}
+nav button[aria-current=true]::after{position:absolute;content:"";height:4px;background:var(--gold);bottom:0;left:0;right:0}
+#export{background:#f6edcf;font-weight:650;font-size:13px;padding:10px 14px;white-space:nowrap}
+#export:hover{background:#ffdf9d}
+main{margin:auto;max-width:1740px;padding:0 3.8%}
+.mast{display:flex;align-items:center;justify-content:space-between;margin:22px 0 18px;gap:12px}
+.mast h1{font-size:clamp(26px,2.8vw,42px)}
+.mast p{margin:4px 0 0;color:#536c68}
+.toolbar{display:flex;gap:10px;max-width:48%;flex-shrink:0}
+label{font-weight:650;font-size:13px;display:block;flex:1;min-width:0}
+select,input{border-radius:6px;border:1px solid #a8bbb1;background:var(--paper);padding:10px 28px 10px 11px;color:#143f3d;width:100%;min-width:0;font-weight:500;font-size:14px;margin-top:4px;text-overflow:ellipsis}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#14554a 50%),linear-gradient(135deg,#14554a 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.place{width:clamp(180px,21vw,330px);flex:auto}.toolbar .season{width:145px;flex:none}.row+label{margin-top:10px}
+h2 .muted{font:500 14px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:normal}
+.line b{white-space:normal;text-align:right}
+#mapNote small{font-size:12px}
+#streetMap [data-site]{cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(402px,1fr);gap:19px;align-items:start}
+.map{background:#c8e0e2;border:1px solid #aac2bb;border-radius:12px;position:sticky;top:12px;overflow:hidden}
+.map-head,.map-foot{position:absolute;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;left:16px;right:16px;pointer-events:none}
+.map-head{top:15px;align-items:flex-start}
+.map-foot{bottom:15px;align-items:flex-end}
+#mapNote{max-width:70%;background:#fffdf3f5;box-shadow:0 2px 6px #15333314;padding:11px 14px;border-radius:7px;font-size:13px;color:var(--muted);pointer-events:auto}
+#mapNote b{display:block;font-size:16px;margin-bottom:2px;line-height:1.25}
+.map-tools{display:flex;gap:3px;background:#fffdf3f5;box-shadow:0 2px 6px #15333314;border-radius:7px;pointer-events:auto;padding:3px}
+.map-tools button{height:33px;width:33px;font-size:21px}
+#drawing{display:block;width:100%;max-height:calc(100dvh - 155px);min-height:480px;touch-action:pan-y;background:radial-gradient(ellipse at 20% 0%,#d8e9e6 8%,#c6dfe1 70%,#bad8dd);user-select:none}
+#drawing.zoom{cursor:grab;touch-action:none}
+#drawing .dot{cursor:pointer;stroke:#fffdf0;stroke-width:1.15;paint-order:stroke;transition:fill-opacity .2s}
+#drawing .dot:hover{stroke-width:3;stroke:#ffdd84}
+.maplabel{pointer-events:none;fill:#1b403d;font-weight:680;font-family:-apple-system,BlinkMacSystemFont,sans-serif;paint-order:stroke;stroke:#fffbea;stroke-linejoin:round}
+#legend{background:#fffdf3f2;border-radius:7px;padding:9px 12px;font-weight:520;line-height:1.6;font-size:12px;max-width:82%;display:flex;gap:3px 14px;flex-wrap:wrap;align-items:center}
+#legend span{display:inline-flex;align-items:center}
+#legend i,.dotkey{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;flex-shrink:0}
+#scale{margin-right:3px;font:600 11px/1.4 -apple-system,sans-serif;color:#255859;flex-shrink:0;text-align:center}
+#scale div{border:1.5px solid;border-top:0;height:6px}
+#report{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 8px #022c2105;overflow:hidden;min-width:0}
+section{padding:20px 24px;overflow-wrap:anywhere}
+section+section{border-top:1px solid var(--line)}
+.over{color:#397768}.tag{display:inline-block;border-radius:4px;font-size:10px;padding:3px 6px;letter-spacing:.065em;background:#eff1e3;color:var(--ink);white-space:normal}
+.sub,.detail,small,.muted{font-size:13px;color:var(--muted);line-height:1.42}
+.sub{margin:4px 0 13px;font-size:14px}
+.decision{background:#164e45;color:#fff8e6}
+.decision h3,.decision strong,.decision b{color:#fff7dd}
+.decision .over{color:#ecbd77}.decision .detail{color:#c8e1d7;margin-bottom:0}
+.decision h3{font-size:clamp(19px,1.7vw,26px);letter-spacing:-.024em;margin:7px 0}
+.stats,.row{display:flex;gap:12px;flex-wrap:wrap}.stats{margin-top:15px;gap:0}
+.stats>div{flex:1;min-width:0;padding:2px 8px 0 0}.stats>div+div{border-left:1px solid var(--line);padding-left:15px}
+.metric{color:var(--ink);font-size:clamp(22px,2.05vw,34px);display:block;font-variant-numeric:tabular-nums}
+.stats small{display:block;font-size:12px;margin-top:5px}
+label+label{margin-top:11px}.row label+label,.toolbar label+label{margin:0}
+.accent,.warn{color:var(--orange)}
+.fold{padding:12px 24px;border-top:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer}
+.list{margin:10px 0 4px}
+.line,.bar{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:14px;padding:6px 0;border-bottom:1px solid #e4e7dc}
+.line:last-child{border-bottom:0}
+.line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:grid;grid-template-columns:1.6fr 1.3fr .65fr;border:0;line-height:1.2}
+.bar b{text-align:right}.rail{border-radius:3px;background:#e7eae1;height:9px;position:relative;overflow:hidden}
+.rail i{display:block;background:#33806c;height:100%}
+.selectbar{background:#e7f1e5;border-radius:4px}
+.cells{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:3px;margin-top:16px;text-align:center}
+.cells i{display:block;border-radius:3px 3px 0 0;background:#39837b}.cells small{font-size:11px}
+.switch,.next{margin-top:13px;padding:10px 13px;background:var(--jade);color:white;font-weight:600;font-size:14px;text-align:left}
+.switch[aria-pressed=true],.switch:hover,.next:hover{background:#a7462f;color:white}
+.box{border-radius:6px;padding:12px 14px;background:#f4ebd9;margin:12px 0 0;font-size:14px}
+.box.good{background:#e2efe1}
+.route{position:relative;padding-left:20px;border-left:2px solid #b7c7b2;margin:18px 8px 12px}
+.route div+div{margin-top:17px}.route div{position:relative}
+.route div:before{content:"";position:absolute;left:-27px;top:5px;width:10px;height:10px;border:1px solid #fff;border-radius:100%;background:#126250}
+.route div:last-child:before{background:#ba572d}
+.route time{float:right;font-variant-numeric:tabular-nums;color:#923c22;font-weight:650}
+#matches{max-height:154px;overflow:auto;margin-top:5px}
+#matches button{display:block;width:100%;padding:5px 8px;text-align:left}
+#matches button[aria-pressed=true]{background:#e4eee2}
+#matches button small{display:block}
+#find{padding-right:8px}
+footer{display:flex;justify-content:space-between;gap:24px;align-items:center;margin:20px 0 30px;color:#4d6864;font-size:13px}
+footer button{font-weight:600;padding:6px 8px;border:1px solid #b4c1b6}
+dialog{width:min(560px,93vw);background:var(--paper);color:var(--text);border:0;border-radius:12px;padding:26px;line-height:1.55}
+dialog::backdrop{background:#102d2f77}
+#exercise{font-weight:600;color:#fcf5e7;padding:9px 12px;border:1px solid #759393;font-size:13px}
+#exercise:hover{background:#23514a}
+.actions{display:flex;gap:10px;align-items:center}
+#lesson{width:min(665px,94vw);max-height:86dvh;padding:0;scrollbar-gutter:stable}
+#lesson h3{font-size:28px}
+#lesson .box{font:normal 23px/1.24 Georgia,serif;padding:17px}
+#lesson strong{color:var(--jade)}
+#lesson label{margin-bottom:15px}
+#lesson .close{float:right;font-size:23px}
+#lesson table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+#lesson td,#lesson th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;letter-spacing:0}
+#lesson code{font:12.5px ui-monospace,monospace;background:#eeeada;padding:1px 3px}
+#lesson a{color:var(--jade)}
+#lesson .over{margin-bottom:13px}
+#lesson .row{align-items:baseline}
+#lesson .muted{font-weight:500}
+@media(max-width:1150px){
+  #exercise{padding:9px 7px}.actions{gap:6px}
+  .brand svg{width:36px}
+}
+@media(max-width:1100px){
+  header{gap:13px;padding:0 2.2%}main{padding:0 2.2%}nav{gap:0}nav button{font-size:14px}
+  .brand .kicker{font-size:9px}.layout{grid-template-columns:minmax(0,1.3fr) minmax(345px,1fr);gap:13px}
+  section{padding:17px}.mast h1{font-size:29px}.mast p{font-size:13px}#drawing{min-height:430px}
+  .map-head,.map-foot{left:9px;right:9px}.map-head{top:9px}.map-foot{bottom:9px}
+}
+@media(max-width:925px){
+  header{flex-wrap:wrap;gap:8px;padding:11px 3% 0}
+  .title{font-size:28px}.brand svg{width:40px}.brand{gap:8px}nav{width:100%;order:3;min-height:42px;overflow-x:auto}
+  nav button{padding:4px 8px 8px;flex:1;white-space:nowrap}
+  .layout{grid-template-columns:1fr}.map{position:relative;top:0}main{padding:0 3%}
+  .mast{display:block;margin:17px 0 12px}.toolbar{max-width:100%;margin-top:10px}
+  .place{flex:1;min-width:0}.toolbar .season{width:127px}#drawing{max-height:none;min-height:0}
+  #report{border-radius:9px}.metric{font-size:29px}section{padding:18px}
+  #mapNote{padding:7px 9px;font-size:11px;max-width:62%}#mapNote b{font-size:14px}
+  #legend{font-size:11px;padding:6px 8px;gap:0 7px}
+  .map-tools button{height:26px;width:26px;font-size:18px;line-height:1}
+  #scale{font-size:10px}.map-tools{gap:0}.decision h3{font-size:23px}
+}
+@media(max-width:500px){
+  body{font-size:14px}#exercise{font-size:12px;padding:8px}#export{font-size:12px;padding:9px 10px}.brand .kicker{font-size:8px}
+  nav button{font-size:12px;padding:4px 5px 9px}#drawing{min-height:335px}
+  .mast h1{font-size:28px}.mast p{font-size:13px}.stats small{font-size:11.5px}
+  #mapNote small{display:none}.map-head{top:7px}#legend{max-width:83%;font-size:10px}
+  .metric{font-size:25px}footer{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#efc983"/><path d="M6 29L16 20L20 23L28 10L42 29L30 24L26 28L17 25Z" fill="#efc983"/><path d="M9 32Q16 29 24 32T39 32M14 36Q20 34 25 36T34 36" fill="none" stroke="#f4f6d9" stroke-width="1.8" stroke-linecap="round"/></svg>
+<div><span class="title">Solmara</span><div class="kicker">National field atlas · I1</div></div>
+</div>
+<nav aria-label="Field studies">
+<button data-view="economy">Livelihoods</button><button data-view="markets">Markets</button><button data-view="services">Services</button><button data-view="payday">Payday</button><button data-view="accounts">Households</button>
+</nav>
+<div class="actions"><button id="exercise">Workshop</button><button id="export" title="Download this comparison as JSON">Save case ↓</button></div>
+</header>
+<main>
+<div class="mast"><div><h1 id="headline"></h1><p id="intro"></p></div><div class="toolbar" id="toolbar"></div></div>
+<div class="layout">
+<div class="map">
+<div class="map-head"><div id="mapNote"></div><div class="map-tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="reset" aria-label="Show all islands">⌂</button></div></div>
+<svg id="drawing" role="img" aria-label="Map of Solmara. Choose a place from the list for a keyboard alternative." viewBox="0 0 748 668" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="map-foot"><div id="legend"></div><div id="scale"></div></div>
+</div>
+<article id="report"></article>
+</div>
+<footer><span>Fictional country · 2026 planning exercise · G2 geography, P1 residents and M2 walking alternatives</span><button id="help">How to read the atlas</button></footer>
+</main>
+<dialog id="lesson" aria-label="Choose a facilitated exercise"><section>
+<button id="exitLesson" class="close" aria-label="Close workshop">×</button>
+<div class="over">Workshop · Two players · Five minutes</div>
+<label>Choose a decision<select id="task"></select></label>
+<div id="prompt"></div>
+<button class="next" id="reveal" aria-expanded="false" aria-controls="answers">Show the evidence</button>
+<div id="answers" hidden></div>
+<div class="row"><button class="next" id="try">Try it on the map →</button><button id="nextLesson">Next exercise</button></div>
+</section></dialog>
+<dialog id="method"><h3>Reading the scenarios</h3>
+<p>All data describe a fictional country. The 70 original examples have registered entrances. Additional financial outlets use candidate shop or office doors. Most other new services show only a settlement centre.</p>
+<p>One hour measures travel from occupied doors, weighted by residents. Mixed journeys use paths, roads and ferry waits. The regional model ends at a G2 stop. A local M2 walk can instead end at the entrance. Neither verifies an accessible path, a vehicle, a staffed desk or a seat.</p>
+<p>Livelihood profiles suggest exercises. They cannot establish a resident’s job, holdings, income, eligibility or vulnerability. Save case downloads the current selection and its figures. The full package contains sources, tables, maps and the assumptions behind each comparison.</p>
+<form method="dialog"><button class="next">Return to map</button></form></dialog>
+<script type="application/json" id="atlas">/*DATA*/</script><script>/*PROGRAM*/</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "area_ha": 3656.73728994,
+  "as_of": "2026-01-01",
+  "candidates": 707,
+  "economy": "2026.8-I1",
+  "fields": 844,
+  "households": 313233,
+  "i1_evidence": {
+    "candidate": 1588,
+    "example": 21
+  },
+  "mapped_places": 14,
+  "places": 415,
+  "population": "2026.8-P2",
+  "residents": 1318200,
+  "scope": "Whole outlines grouped by nearby place in the largest commune share. Unmapped places may have farms. I1 activities describe examples and scenarios. No count of farmers, holdings, crops or animals is inferred.",
+  "sha256": {
+    "infrastructure/SHA256SUMS": "dccf89ca77fbfb6b5cf6c101627fec0b6c50c1718ac4988b7ab954a82c6a9c0c",
+    "infrastructure/economy/activities.csv": "75c18ac59a5c80399152d0de44623f585bc08f51c36f5ce8f4f4ba1f79a4434c",
+    "infrastructure/economy/places.csv": "1f129b6b09f500c9dae36feb05f6262a2f07451cf3db165e5a1e14a08371de35",
+    "land/fields.csv": "172f86a0eda51c3483a7fa3321aadf9b614417079364b676b1832a1c7cba7b1c",
+    "reconciled/SHA256SUMS": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+    "reconciled/population/places.csv": "e29a3c2f175772e154cfb4d6abf2d9708c7db05a885a99636fa10251277c7b6c"
+  },
+  "unmapped_places": 401
+}

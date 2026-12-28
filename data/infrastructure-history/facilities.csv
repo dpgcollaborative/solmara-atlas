@@ -1,0 +1,262 @@
+site_id,name,place_id,district_code,category,opening_year,location_as_of,position,longitude,latitude
+HF-056,Salvet District Hospital,ST-0208,XS-0201,hospitals,1965,2026-01-01,register point,79.084072,-10.448318
+HF-001,Navaro National Referral Hospital,ST-0649,XS-0402,hospitals,1966,2026-01-01,entrance,80.15669364,-10.10712973
+HF-002,Marindi District Hospital,ST-0516,XS-0202,hospitals,1967,2026-01-01,entrance,79.1959934,-10.32518774
+HF-188,Vellano Hospital,ST-0908,XS-0401,hospitals,1967,2026-01-01,register point,79.758076,-9.922729
+HF-006,Lydessa Health Centre,ST-0238,XS-0301,centres,1968,2026-01-01,entrance,79.58614623,-10.51876966
+HF-058,Salvet Quay Lantern Street Health Centre,ST-0208,XS-0201,centres,1968,2026-01-01,register point,79.105567,-10.450115
+HF-213,Navaro Harbour Hospital,ST-0649,XS-0402,hospitals,1968,2026-01-01,register point,80.139314,-10.133919
+HF-078,Strenga Health Centre,ST-0384,XS-0202,centres,1969,2026-01-01,register point,79.206186,-10.217427
+HF-189,Eastmere Banyan Health Centre,ST-0012,XS-0401,centres,1969,2026-01-01,register point,80.0329,-9.969594
+HF-194,Albrena Health Centre,ST-0906,XS-0401,centres,1969,2026-01-01,register point,79.954447,-9.878084
+HF-195,Marovel Health Centre,ST-0907,XS-0401,centres,1970,2026-01-01,register point,79.857788,-9.882402
+HF-244,Vestrel Mill Lane Health Centre,ST-0272,XS-0403,centres,1970,2026-01-01,register point,80.014195,-10.179854
+HF-005,Eastmere Health Centre,ST-0012,XS-0401,centres,1971,2026-01-01,entrance,80.02427108,-9.94737101
+HF-108,Velcor Health Centre,ST-0566,XS-0203,centres,1972,2026-01-01,register point,79.390555,-10.388805
+HF-129,Turga Health Centre,ST-0721,XS-0301,centres,1972,2026-01-01,register point,79.608048,-10.654698
+HF-224,Navaro Fountain Health Centre,ST-0649,XS-0402,centres,1972,2026-01-01,register point,80.161149,-10.090724
+HF-171,Corga Health Centre,ST-0737,XS-0303,centres,1973,2026-01-01,register point,79.97524,-10.632983
+HF-187,Eastmere District Hospital,ST-0012,XS-0401,hospitals,1973,2026-01-01,register point,80.050206,-9.957383
+HF-017,Grenem Nursing Station,LC-010102-02,XS-0101,stations,1974,2026-01-01,register point,79.131111,-10.06068
+HF-073,Varen Hospital,ST-0014,XS-0202,hospitals,1974,2026-01-01,register point,79.257658,-10.339132
+HF-075,Varen Health Centre,ST-0014,XS-0202,centres,1974,2026-01-01,register point,79.259432,-10.351874
+HF-095,Vescale Nursing Station,LC-020202-01,XS-0202,stations,1974,2026-01-01,register point,79.149964,-10.222226
+HF-125,Lydessa Long Wall Health Centre,ST-0238,XS-0301,centres,1974,2026-01-01,register point,79.592162,-10.526382
+HF-209,Talina Nursing Station,LC-040104-02,XS-0401,stations,1974,2026-01-01,register point,79.705839,-9.986062
+HF-014,Falyr Health Centre,ST-0911,XS-0101,centres,1975,2026-01-01,register point,79.151657,-10.036949
+HF-044,Belina Nursing Station,LC-010302-06,XS-0103,stations,1975,2026-01-01,register point,79.613239,-10.046705
+HF-048,Ormor Nursing Station,LC-010302-03,XS-0103,stations,1975,2026-01-01,register point,79.635877,-10.053533
+HF-062,Belano Nursing Station,LC-020101-03,XS-0201,stations,1975,2026-01-01,register point,79.021527,-10.450985
+HF-068,Lesmara Nursing Station,ST-0463,XS-0201,stations,1975,2026-01-01,register point,79.08446,-10.399202
+HF-071,Solina Nursing Station,LC-020107-04,XS-0201,stations,1975,2026-01-01,register point,79.192392,-10.417528
+HF-089,Valera Nursing Station,LC-020201-01,XS-0202,stations,1975,2026-01-01,register point,79.311634,-10.221406
+HF-124,Lydessa District Hospital,ST-0238,XS-0301,hospitals,1975,2026-01-01,register point,79.584042,-10.531861
+HF-144,Orivale Cistern Square Health Centre,ST-0107,XS-0302,centres,1975,2026-01-01,register point,79.641162,-10.799369
+HF-206,Alvina Nursing Station,LC-040104-04,XS-0401,stations,1975,2026-01-01,register point,79.754482,-9.944927
+HF-015,Balna Nursing Station,LC-010101-05,XS-0101,stations,1976,2026-01-01,register point,79.195992,-10.112052
+HF-042,Ormem Health Centre,LC-010303-06,XS-0103,centres,1976,2026-01-01,register point,79.469565,-10.093198
+HF-057,Salvet Quay Cinnamon Health Centre,ST-0208,XS-0201,centres,1976,2026-01-01,register point,79.096386,-10.446947
+HF-066,Savale Nursing Station,LC-020104-03,XS-0201,stations,1976,2026-01-01,register point,79.050277,-10.398328
+HF-138,Kelyr Nursing Station,ST-0529,XS-0301,stations,1976,2026-01-01,register point,79.603967,-10.683486
+HF-016,Ulmor Nursing Station,LC-010101-03,XS-0101,stations,1977,2026-01-01,register point,79.155601,-10.114759
+HF-034,Tamek Nursing Station,LC-010202-07,XS-0102,stations,1977,2026-01-01,register point,79.396058,-9.957161
+HF-069,Vescano Nursing Station,ST-0524,XS-0201,stations,1977,2026-01-01,register point,79.114426,-10.398441
+HF-145,Orivale Health Centre,ST-0107,XS-0302,centres,1977,2026-01-01,register point,79.640582,-10.799353
+HF-031,Montora Nursing Station,LC-010202-04,XS-0102,stations,1978,2026-01-01,register point,79.428064,-9.970338
+HF-051,Corek Nursing Station,LC-010303-01,XS-0103,stations,1978,2026-01-01,register point,79.460724,-10.186764
+HF-079,Strenga Long Wall Health Centre,ST-0384,XS-0202,centres,1978,2026-01-01,register point,79.18868,-10.222411
+HF-123,Lunaro Nursing Station,ST-0711,XS-0203,stations,1978,2026-01-01,register point,79.374649,-10.257985
+HF-136,Yorek Nursing Station,LC-030101-01,XS-0301,stations,1978,2026-01-01,register point,79.565646,-10.459015
+HF-070,Edor Nursing Station,ST-0542,XS-0201,stations,1979,2026-01-01,register point,79.204669,-10.477419
+HF-127,Lydessa Schoolhouse Health Centre,ST-0238,XS-0301,centres,1979,2026-01-01,register point,79.584873,-10.525581
+HF-157,Taryr Nursing Station,LC-030203-02,XS-0302,stations,1979,2026-01-01,register point,79.721678,-10.929179
+HF-223,Navaro Copper Gate Health Centre,ST-0649,XS-0402,centres,1979,2026-01-01,register point,80.132283,-10.121228
+HF-246,Vestrel Weavers Row Health Centre,ST-0272,XS-0403,centres,1979,2026-01-01,register point,80.023053,-10.177257
+HF-047,Lunera Nursing Station,LC-010302-05,XS-0103,stations,1980,2026-01-01,register point,79.645736,-10.023354
+HF-064,Vanel Nursing Station,LC-020102-01,XS-0201,stations,1980,2026-01-01,register point,79.15181,-10.421673
+HF-094,Nerale Nursing Station,LC-020202-05,XS-0202,stations,1980,2026-01-01,register point,79.12574,-10.200167
+HF-163,Turor Nursing Station,LC-030205-03,XS-0302,stations,1980,2026-01-01,register point,79.84584,-10.758538
+HF-203,Holva Nursing Station,LC-040103-05,XS-0401,stations,1980,2026-01-01,register point,79.83899,-9.911926
+HF-218,Navaro Almond Walk Health Centre,ST-0649,XS-0402,centres,1980,2026-01-01,register point,80.179123,-10.092397
+HF-009,Salvet Quay Health Centre,ST-0208,XS-0201,centres,1981,2026-01-01,entrance,79.09966561,-10.45768707
+HF-036,Leveta Nursing Station,LC-010203-07,XS-0102,stations,1981,2026-01-01,register point,79.400408,-10.133196
+HF-046,Edva Nursing Station,LC-010302-04,XS-0103,stations,1981,2026-01-01,register point,79.670586,-10.023243
+HF-061,Ravessa Health Centre,ST-0361,XS-0201,centres,1981,2026-01-01,register point,79.081463,-10.401604
+HF-076,Varen Orchard Health Centre,ST-0014,XS-0202,centres,1981,2026-01-01,register point,79.246554,-10.337202
+HF-085,Odrena Health Centre,ST-0692,XS-0202,centres,1981,2026-01-01,register point,79.143257,-10.37941
+HF-112,Balek Nursing Station,LC-020301-03,XS-0203,stations,1981,2026-01-01,register point,79.464894,-10.244736
+HF-159,Esteta Nursing Station,LC-030204-04,XS-0302,stations,1981,2026-01-01,register point,79.618894,-10.729134
+HF-192,Eastmere Orchard Health Centre,ST-0012,XS-0401,centres,1981,2026-01-01,register point,80.023236,-9.959887
+HF-241,Tesaro Health Centre,ST-0060,XS-0403,centres,1981,2026-01-01,register point,80.087351,-10.311831
+HF-008,Velcor District Hospital,ST-0566,XS-0203,hospitals,1982,2026-01-01,entrance,79.39567718,-10.380011
+HF-135,Sivera Nursing Station,LC-030101-05,XS-0301,stations,1982,2026-01-01,register point,79.545988,-10.447949
+HF-181,Calen Nursing Station,LC-030310-01,XS-0303,stations,1982,2026-01-01,register point,80.01925,-10.785445
+HF-229,Navaro Pepper Lane Health Centre,ST-0649,XS-0402,centres,1982,2026-01-01,register point,80.140873,-10.115887
+HF-247,Alvero Health Centre,ST-0455,XS-0403,centres,1982,2026-01-01,register point,80.069218,-10.231603
+HF-011,Nor Nursing Station,ST-0187,XS-0201,stations,1983,2026-01-01,entrance,79.04653525,-10.47538564
+HF-059,Salvet Quay Tamarind Health Centre,ST-0208,XS-0201,centres,1983,2026-01-01,register point,79.092724,-10.452006
+HF-141,Talora Nursing Station,LC-030104-01,XS-0301,stations,1983,2026-01-01,register point,79.600133,-10.624957
+HF-146,South Cape Pepper Lane Health Centre,ST-0703,XS-0302,centres,1983,2026-01-01,register point,79.753446,-10.903911
+HF-176,Havyr Nursing Station,ST-0701,XS-0303,stations,1983,2026-01-01,register point,80.054953,-10.449429
+HF-214,Navaro Mother and Child Hospital,ST-0649,XS-0402,hospitals,1983,2026-01-01,register point,80.149233,-10.089959
+HF-220,Navaro Bellfield Health Centre,ST-0649,XS-0402,centres,1983,2026-01-01,register point,80.142241,-10.09289
+HF-029,Hesan Nursing Station,LC-010202-05,XS-0102,stations,1984,2026-01-01,register point,79.200844,-9.996631
+HF-041,Brenholm Quay Lantern Street Health Centre,ST-0511,XS-0103,centres,1984,2026-01-01,register point,79.528994,-10.035202
+HF-054,Serindi Nursing Station,LC-010303-08,XS-0103,stations,1984,2026-01-01,register point,79.434538,-10.032005
+HF-097,Solvena Nursing Station,ST-0500,XS-0202,stations,1984,2026-01-01,register point,79.270051,-10.372827
+HF-208,Drenan Nursing Station,LC-040104-07,XS-0401,stations,1984,2026-01-01,register point,79.824873,-9.930423
+HF-018,Havga Nursing Station,LC-010102-01,XS-0101,stations,1985,2026-01-01,register point,79.166233,-10.089056
+HF-038,Grenan Nursing Station,LC-010204-02,XS-0102,stations,1985,2026-01-01,register point,79.23159,-10.162368
+HF-065,Linano Nursing Station,LC-020103-01,XS-0201,stations,1985,2026-01-01,register point,79.141562,-10.470441
+HF-087,Riveta Nursing Station,LC-020201-05,XS-0202,stations,1985,2026-01-01,register point,79.322601,-10.253645
+HF-105,Belmaro Health Centre,ST-0447,XS-0203,centres,1985,2026-01-01,register point,79.400877,-10.242659
+HF-109,Velcor Ropewalk Health Centre,ST-0566,XS-0203,centres,1985,2026-01-01,register point,79.403165,-10.380074
+HF-120,Lodem Nursing Station,LC-020303-03,XS-0203,stations,1985,2026-01-01,register point,79.358358,-10.289335
+HF-205,Verara Nursing Station,LC-040103-04,XS-0401,stations,1985,2026-01-01,register point,79.901721,-9.86951
+HF-254,Lorera Nursing Station,LC-040303-03,XS-0403,stations,1985,2026-01-01,register point,80.00659,-10.075429
+HF-256,Linel Nursing Station,LC-040304-02,XS-0403,stations,1985,2026-01-01,register point,80.03385,-10.269571
+HF-067,Talano Nursing Station,LC-020104-04,XS-0201,stations,1986,2026-01-01,register point,79.047058,-10.381839
+HF-027,Sivano Nursing Station,LC-010201-03,XS-0102,stations,1987,2026-01-01,register point,79.306247,-10.197271
+HF-115,Yorna Nursing Station,LC-020301-04,XS-0203,stations,1987,2026-01-01,register point,79.440833,-10.206667
+HF-169,Telga Health Centre,ST-0282,XS-0303,centres,1988,2026-01-01,register point,80.049535,-10.417529
+HF-025,Calvera Health Centre,ST-0544,XS-0102,centres,1989,2026-01-01,register point,79.361417,-10.172932
+HF-060,Vandora Health Centre,ST-0292,XS-0201,centres,1989,2026-01-01,register point,79.121041,-10.463898
+HF-142,Ulmek Nursing Station,ST-0902,XS-0301,stations,1989,2026-01-01,register point,79.638984,-10.554485
+HF-170,Cala Harbour Health Centre,ST-0615,XS-0303,centres,1989,2026-01-01,register point,80.079773,-10.341375
+HF-183,Drenyr Nursing Station,LC-030310-03,XS-0303,stations,1989,2026-01-01,register point,80.079877,-10.773882
+HF-219,Navaro Banyan Health Centre,ST-0649,XS-0402,centres,1989,2026-01-01,register point,80.130644,-10.106399
+HF-004,Carrowen District Hospital,ST-0271,XS-0303,hospitals,1990,2026-01-01,entrance,80.0558208,-10.46465003
+HF-121,Mogva Nursing Station,LC-020303-02,XS-0203,stations,1990,2026-01-01,register point,79.382205,-10.30042
+HF-190,Eastmere Bellfield Health Centre,ST-0012,XS-0401,centres,1990,2026-01-01,register point,80.01255,-9.962769
+HF-210,Galora Nursing Station,LC-040105-02,XS-0401,stations,1990,2026-01-01,register point,79.996892,-10.045577
+HF-242,Onvera Health Centre,ST-0115,XS-0403,centres,1990,2026-01-01,register point,79.992132,-10.169405
+HF-148,South Cape Schoolhouse Health Centre,ST-0703,XS-0302,centres,1991,2026-01-01,register point,79.740204,-10.922749
+HF-156,Osem Nursing Station,LC-030203-01,XS-0302,stations,1991,2026-01-01,register point,79.766599,-10.855387
+HF-162,Murek Nursing Station,ST-0903,XS-0302,stations,1991,2026-01-01,register point,79.856837,-10.690686
+HF-164,Carrowen Harbour Bellfield Health Centre,ST-0271,XS-0303,centres,1991,2026-01-01,register point,80.06434,-10.483659
+HF-177,Boran Nursing Station,LC-030309-01,XS-0303,stations,1991,2026-01-01,register point,80.000557,-10.685273
+HF-185,Orvan Nursing Station,ST-0904,XS-0303,stations,1991,2026-01-01,register point,79.945981,-10.531692
+HF-196,Solaro Health Centre,LC-040104-03,XS-0401,centres,1991,2026-01-01,register point,79.797762,-9.913572
+HF-132,Hesga Nursing Station,LC-030101-07,XS-0301,stations,1992,2026-01-01,register point,79.576845,-10.572646
+HF-013,Vestrel Health Centre,ST-0272,XS-0403,centres,1993,2026-01-01,entrance,80.02296421,-10.16762868
+HF-093,Hesem Nursing Station,LC-020202-09,XS-0202,stations,1993,2026-01-01,register point,79.118501,-10.179748
+HF-099,Falga Nursing Station,LC-020205-05,XS-0202,stations,1993,2026-01-01,register point,79.203201,-10.314612
+HF-100,Fioresa Nursing Station,LC-020206-04,XS-0202,stations,1993,2026-01-01,register point,79.261376,-10.229123
+HF-116,Holur Nursing Station,LC-020302-02,XS-0203,stations,1993,2026-01-01,register point,79.491584,-10.386077
+HF-139,Toryr Nursing Station,LC-030103-02,XS-0301,stations,1993,2026-01-01,register point,79.603788,-10.670978
+HF-174,Casteno Nursing Station,ST-0478,XS-0303,stations,1993,2026-01-01,register point,80.083275,-10.365865
+HF-186,Vesca Nursing Station,LC-030311-03,XS-0303,stations,1993,2026-01-01,register point,79.984324,-10.530331
+HF-193,Eastmere Pepper Lane Health Centre,ST-0012,XS-0401,centres,1993,2026-01-01,register point,80.016267,-9.935805
+HF-045,Corur Nursing Station,LC-010302-09,XS-0103,stations,1994,2026-01-01,register point,79.544151,-10.029764
+HF-098,Davano Nursing Station,LC-020205-03,XS-0202,stations,1994,2026-01-01,register point,79.209148,-10.344996
+HF-117,Renva Nursing Station,LC-020302-05,XS-0203,stations,1994,2026-01-01,register point,79.426512,-10.402726
+HF-131,Dunyr Nursing Station,LC-030101-04,XS-0301,stations,1994,2026-01-01,register point,79.564836,-10.577442
+HF-140,Dolva Nursing Station,LC-030104-02,XS-0301,stations,1994,2026-01-01,register point,79.591313,-10.588591
+HF-143,Orivale District Hospital,ST-0107,XS-0302,hospitals,1994,2026-01-01,register point,79.642081,-10.7985
+HF-233,Navaro Tamarind Health Centre,ST-0649,XS-0402,centres,1994,2026-01-01,register point,80.16449,-10.108353
+HF-240,Vestrel District Hospital,ST-0272,XS-0403,hospitals,1994,2026-01-01,register point,80.029788,-10.181872
+HF-255,Solera Nursing Station,LC-040303-04,XS-0403,stations,1994,2026-01-01,register point,80.029891,-10.105449
+HF-052,Muryr Nursing Station,LC-010303-03,XS-0103,stations,1995,2026-01-01,register point,79.486721,-9.995179
+HF-102,Grenga Nursing Station,LC-020208-08,XS-0202,stations,1995,2026-01-01,register point,79.052719,-10.201349
+HF-152,Edan Nursing Station,LC-030202-05,XS-0302,stations,1995,2026-01-01,register point,79.632205,-10.8165
+HF-197,Vellano Health Centre,ST-0908,XS-0401,centres,1995,2026-01-01,register point,79.758402,-9.923882
+HF-198,Olvessa Health Centre,ST-0909,XS-0401,centres,1995,2026-01-01,register point,80.004641,-10.017906
+HF-040,Brenholm Quay Health Centre,ST-0511,XS-0103,centres,1996,2026-01-01,register point,79.530222,-10.034391
+HF-049,Seresa Nursing Station,LC-010302-01,XS-0103,stations,1996,2026-01-01,register point,79.55605,-10.029382
+HF-080,Marindi Copper Gate Health Centre,ST-0516,XS-0202,centres,1996,2026-01-01,register point,79.203431,-10.336459
+HF-130,Dunan Nursing Station,LC-030101-06,XS-0301,stations,1996,2026-01-01,register point,79.614054,-10.537252
+HF-133,Lurva Nursing Station,LC-030101-02,XS-0301,stations,1996,2026-01-01,register point,79.587092,-10.494527
+HF-217,Esmera Health Centre,ST-0562,XS-0402,centres,1996,2026-01-01,register point,80.125717,-10.171034
+HF-083,Marindi Schoolhouse Health Centre,ST-0516,XS-0202,centres,1997,2026-01-01,register point,79.178568,-10.322791
+HF-107,Velcor Fountain Health Centre,ST-0566,XS-0203,centres,1997,2026-01-01,register point,79.406619,-10.38948
+HF-113,Kelan Nursing Station,LC-020301-01,XS-0203,stations,1997,2026-01-01,register point,79.422233,-10.256709
+HF-178,Dagna Nursing Station,LC-030309-03,XS-0303,stations,1997,2026-01-01,register point,80.036394,-10.609935
+HF-003,Mero Quay District Hospital,ST-0013,XS-0102,hospitals,1998,2026-01-01,entrance,79.3502952,-10.20199418
+HF-161,Sutan Nursing Station,LC-030204-03,XS-0302,stations,1998,2026-01-01,register point,79.659809,-10.65386
+HF-020,Mero Quay Cistern Square Health Centre,ST-0013,XS-0102,centres,1999,2026-01-01,register point,79.347441,-10.220592
+HF-023,Ovasse Coopers Health Centre,ST-0408,XS-0102,centres,1999,2026-01-01,register point,79.337225,-9.938643
+HF-035,Balga Nursing Station,LC-010203-01,XS-0102,stations,1999,2026-01-01,register point,79.388261,-10.125067
+HF-039,Brenholm Quay Fountain Health Centre,ST-0511,XS-0103,centres,1999,2026-01-01,register point,79.529805,-10.035266
+HC-001,Marindi Community Health Centre,ST-0516,XS-0202,centres,2000,2026-01-01,entrance,79.18888834,-10.32833956
+HC-002,Ketterin Health Centre,ST-0370,XS-0101,centres,2000,2026-01-01,entrance,79.16033476,-10.1462842
+HF-021,Mero Quay Health Centre,ST-0013,XS-0102,centres,2000,2026-01-01,register point,79.34103,-10.20954
+HF-030,Lodor Nursing Station,LC-010202-08,XS-0102,stations,2000,2026-01-01,register point,79.456658,-9.975539
+HF-086,Arindel Health Centre,ST-0722,XS-0202,centres,2000,2026-01-01,register point,79.031757,-10.141847
+HF-091,Estora Nursing Station,LC-020202-07,XS-0202,stations,2000,2026-01-01,register point,79.210973,-10.247029
+HF-149,Mirga Health Centre,ST-0730,XS-0302,centres,2000,2026-01-01,register point,79.612645,-10.740636
+HF-175,Selvano Nursing Station,ST-0604,XS-0303,stations,2000,2026-01-01,register point,80.040117,-10.398484
+HF-191,Eastmere Fountain Health Centre,ST-0012,XS-0401,centres,2000,2026-01-01,register point,80.011917,-9.946054
+HF-228,Navaro Orchard Health Centre,ST-0649,XS-0402,centres,2000,2026-01-01,register point,80.171947,-10.100501
+HF-245,Vestrel Orchard Health Centre,ST-0272,XS-0403,centres,2000,2026-01-01,register point,80.031626,-10.170389
+HF-251,Miran Nursing Station,LC-040302-01,XS-0403,stations,2000,2026-01-01,register point,79.999481,-10.142661
+HF-032,Nerindi Nursing Station,LC-010202-02,XS-0102,stations,2001,2026-01-01,register point,79.28969,-9.921815
+HF-033,Sivina Nursing Station,LC-010202-03,XS-0102,stations,2001,2026-01-01,register point,79.440103,-9.977198
+HF-096,Talmera Nursing Station,ST-0486,XS-0202,stations,2001,2026-01-01,register point,79.18098,-10.349749
+HF-103,Nerina Nursing Station,LC-020208-06,XS-0202,stations,2001,2026-01-01,register point,79.042941,-10.16952
+HF-114,Kerek Nursing Station,LC-020301-02,XS-0203,stations,2001,2026-01-01,register point,79.445877,-10.23324
+HF-128,Osnor Health Centre,ST-0325,XS-0301,centres,2001,2026-01-01,register point,79.643384,-10.652734
+HF-184,Siven Nursing Station,LC-030310-05,XS-0303,stations,2001,2026-01-01,register point,80.050528,-10.824774
+HF-204,Solesa Nursing Station,LC-040103-02,XS-0401,stations,2001,2026-01-01,register point,79.840481,-9.886534
+HF-216,Serano Health Centre,ST-0555,XS-0402,centres,2001,2026-01-01,register point,80.056071,-10.064973
+HF-230,Navaro Potters Health Centre,ST-0649,XS-0402,centres,2002,2026-01-01,register point,80.130426,-10.130558
+HF-074,Varen Cistern Square Health Centre,ST-0014,XS-0202,centres,2003,2026-01-01,register point,79.251252,-10.325729
+HF-235,Pelano Nursing Station,LC-040201-03,XS-0402,stations,2003,2026-01-01,register point,80.109894,-10.079406
+HF-239,Pelara Nursing Station,ST-0713,XS-0402,stations,2003,2026-01-01,register point,80.054398,-10.086731
+HF-243,Vestrel Lantern Street Health Centre,ST-0272,XS-0403,centres,2003,2026-01-01,register point,80.010668,-10.16573
+HF-259,Yoryr Nursing Station,LC-040304-05,XS-0403,stations,2003,2026-01-01,register point,80.041851,-10.222734
+HF-022,Mero Quay Schoolhouse Health Centre,ST-0013,XS-0102,centres,2004,2026-01-01,register point,79.354214,-10.21204
+HF-134,Rudva Nursing Station,LC-030101-03,XS-0301,stations,2004,2026-01-01,register point,79.588704,-10.506879
+HF-172,Peira Nursing Station,ST-0149,XS-0303,stations,2004,2026-01-01,register point,80.070434,-10.374939
+HF-182,Dolur Nursing Station,LC-030310-07,XS-0303,stations,2004,2026-01-01,register point,80.089777,-10.840642
+HF-237,Rava Nursing Station,LC-040204-05,XS-0402,stations,2004,2026-01-01,register point,80.125479,-10.121127
+HF-077,Strenga Bellfield Health Centre,ST-0384,XS-0202,centres,2005,2026-01-01,register point,79.196029,-10.220568
+HF-151,Savindi Nursing Station,LC-030201-03,XS-0302,stations,2005,2026-01-01,register point,79.62656,-10.755129
+HF-158,Belora Nursing Station,LC-030204-05,XS-0302,stations,2005,2026-01-01,register point,79.619917,-10.712941
+HF-200,Feleta Nursing Station,LC-040101-05,XS-0401,stations,2005,2026-01-01,register point,80.053257,-9.981115
+HF-227,Navaro Mill Lane Health Centre,ST-0649,XS-0402,centres,2005,2026-01-01,register point,80.143964,-10.104547
+HF-084,Davesa Health Centre,ST-0526,XS-0202,centres,2006,2026-01-01,register point,79.194074,-10.175983
+HF-179,Edek Nursing Station,LC-030309-04,XS-0303,stations,2006,2026-01-01,register point,80.007371,-10.617824
+HF-207,Dolyr Nursing Station,LC-040104-06,XS-0401,stations,2006,2026-01-01,register point,79.726372,-9.941914
+HF-225,Navaro Health Centre,ST-0649,XS-0402,centres,2006,2026-01-01,register point,80.162669,-10.117293
+HF-010,Ridgegate Nursing Station,ST-0457,XS-0103,stations,2007,2026-01-01,entrance,79.5137568,-10.0508053
+HF-050,Serora Nursing Station,LC-010302-08,XS-0103,stations,2007,2026-01-01,register point,79.598891,-10.02989
+HF-055,Fenyr Nursing Station,ST-0901,XS-0103,stations,2007,2026-01-01,register point,79.706702,-10.12289
+HF-154,Kerur Nursing Station,LC-030202-01,XS-0302,stations,2007,2026-01-01,register point,79.649168,-10.844005
+HF-168,Carrowen Harbour Ropewalk Health Centre,ST-0271,XS-0303,centres,2007,2026-01-01,register point,80.063111,-10.461601
+HF-173,Tamor Nursing Station,ST-0210,XS-0303,stations,2007,2026-01-01,register point,80.041903,-10.35717
+HF-212,Osna Nursing Station,LC-040106-05,XS-0401,stations,2007,2026-01-01,register point,79.952087,-10.027944
+HF-226,Navaro Long Wall Health Centre,ST-0649,XS-0402,centres,2007,2026-01-01,register point,80.155937,-10.094431
+HF-234,Navaro Weavers Row Health Centre,ST-0649,XS-0402,centres,2007,2026-01-01,register point,80.150047,-10.114712
+HF-238,Rivesa Nursing Station,LC-040204-03,XS-0402,stations,2007,2026-01-01,register point,80.154457,-10.089434
+HF-088,Selale Nursing Station,LC-020201-06,XS-0202,stations,2008,2026-01-01,register point,79.294352,-10.271386
+HF-101,Levina Nursing Station,LC-020206-02,XS-0202,stations,2008,2026-01-01,register point,79.223999,-10.19044
+HF-249,Vanaro Nursing Station,LC-040301-04,XS-0403,stations,2008,2026-01-01,register point,80.031385,-10.289538
+HF-026,Lindara Health Centre,ST-0657,XS-0102,centres,2009,2026-01-01,register point,79.257664,-10.140973
+HF-160,Falna Nursing Station,LC-030204-02,XS-0302,stations,2009,2026-01-01,register point,79.637365,-10.695126
+HF-232,Navaro Ropewalk Health Centre,ST-0649,XS-0402,centres,2009,2026-01-01,register point,80.14682,-10.13097
+HF-258,Teseta Nursing Station,LC-040304-01,XS-0403,stations,2009,2026-01-01,register point,80.058305,-10.21127
+HF-081,Marindi Mill Lane Health Centre,ST-0516,XS-0202,centres,2010,2026-01-01,register point,79.190711,-10.314909
+HF-119,Torna Nursing Station,LC-020302-04,XS-0203,stations,2010,2026-01-01,register point,79.451412,-10.387761
+HF-126,Lydessa Orchard Health Centre,ST-0238,XS-0301,centres,2010,2026-01-01,register point,79.57831,-10.523997
+HF-166,Carrowen Harbour Lantern Street Health Centre,ST-0271,XS-0303,centres,2010,2026-01-01,register point,80.047104,-10.468462
+HF-199,Dormela Health Centre,ST-0910,XS-0401,centres,2010,2026-01-01,register point,79.917685,-10.035042
+HF-248,Arnek Nursing Station,LC-040301-05,XS-0403,stations,2010,2026-01-01,register point,80.056451,-10.331871
+HF-257,Rivel Nursing Station,LC-040304-04,XS-0403,stations,2010,2026-01-01,register point,80.029814,-10.254131
+HF-111,Meriso Health Centre,ST-0582,XS-0203,centres,2011,2026-01-01,register point,79.380018,-10.318346
+HF-155,Ulmyr Nursing Station,LC-030202-02,XS-0302,stations,2011,2026-01-01,register point,79.649463,-10.821544
+HF-110,Velcor Weavers Row Health Centre,ST-0566,XS-0203,centres,2012,2026-01-01,register point,79.398277,-10.387674
+HF-202,Leva Nursing Station,LC-040102-02,XS-0401,stations,2012,2026-01-01,register point,79.986368,-9.922465
+HF-221,Navaro Cinnamon Health Centre,ST-0649,XS-0402,centres,2012,2026-01-01,register point,80.173102,-10.111818
+HF-082,Marindi Pepper Lane Health Centre,ST-0516,XS-0202,centres,2013,2026-01-01,register point,79.185233,-10.338568
+HF-104,Solindi Nursing Station,LC-020208-01,XS-0202,stations,2013,2026-01-01,register point,79.059016,-10.115163
+HF-201,Merel Nursing Station,LC-040101-02,XS-0401,stations,2013,2026-01-01,register point,80.005001,-9.979116
+HF-231,Navaro Quarry Road Health Centre,ST-0649,XS-0402,centres,2013,2026-01-01,register point,80.133643,-10.09813
+HF-250,Daven Nursing Station,LC-040302-03,XS-0403,stations,2013,2026-01-01,register point,79.98704,-10.112775
+HF-252,Monteta Nursing Station,LC-040302-04,XS-0403,stations,2013,2026-01-01,register point,79.985305,-10.129552
+HF-019,Nesna Nursing Station,LC-010102-05,XS-0101,stations,2014,2026-01-01,register point,79.093393,-10.062049
+HF-043,Sorva Health Centre,ST-0640,XS-0103,centres,2014,2026-01-01,register point,79.475651,-10.173408
+HF-092,Fiorindi Nursing Station,LC-020202-06,XS-0202,stations,2014,2026-01-01,register point,79.131429,-10.16842
+HF-118,Tesale Nursing Station,LC-020302-06,XS-0203,stations,2014,2026-01-01,register point,79.522699,-10.408227
+HF-147,South Cape Ropewalk Health Centre,ST-0703,XS-0302,centres,2014,2026-01-01,register point,79.751224,-10.921659
+HF-153,Felen Nursing Station,LC-030202-04,XS-0302,stations,2014,2026-01-01,register point,79.627904,-10.786637
+HF-215,Torreval Health Centre,ST-0392,XS-0402,centres,2014,2026-01-01,register point,80.068496,-10.082128
+HF-024,Ovasse Health Centre,ST-0408,XS-0102,centres,2015,2026-01-01,register point,79.336011,-9.939558
+HF-028,Felo Nursing Station,LC-010202-01,XS-0102,stations,2015,2026-01-01,register point,79.238929,-9.96173
+HF-137,Mirem Nursing Station,LC-030102-03,XS-0301,stations,2015,2026-01-01,register point,79.627718,-10.623994
+HF-211,Garna Nursing Station,LC-040106-09,XS-0401,stations,2015,2026-01-01,register point,79.941807,-10.046628
+HF-236,Lorel Nursing Station,LC-040204-02,XS-0402,stations,2015,2026-01-01,register point,80.135766,-10.063447
+HF-007,South Cape Health Centre,ST-0703,XS-0302,centres,2016,2026-01-01,entrance,79.7418441,-10.9119137
+HF-037,Edga Nursing Station,LC-010204-05,XS-0102,stations,2016,2026-01-01,register point,79.24129,-10.133819
+HF-106,Velcor Almond Walk Health Centre,ST-0566,XS-0203,centres,2016,2026-01-01,register point,79.396231,-10.397366
+HF-165,Carrowen Harbour Health Centre,ST-0271,XS-0303,centres,2016,2026-01-01,register point,80.054137,-10.477593
+HF-167,Carrowen Harbour Pepper Lane Health Centre,ST-0271,XS-0303,centres,2016,2026-01-01,register point,80.065582,-10.474783
+HF-222,Navaro Cistern Square Health Centre,ST-0649,XS-0402,centres,2016,2026-01-01,register point,80.150667,-10.122822
+HF-253,Verale Nursing Station,LC-040302-05,XS-0403,stations,2016,2026-01-01,register point,79.985926,-10.072027
+HF-090,Alvara Nursing Station,LC-020202-08,XS-0202,stations,2018,2026-01-01,register point,79.097942,-10.246496
+HF-150,Sarga Nursing Station,ST-0102,XS-0302,stations,2018,2026-01-01,register point,79.617599,-10.774415
+HF-012,Pyr Nursing Station,ST-0739,XS-0303,stations,2019,2026-01-01,entrance,80.1094769,-10.8353195
+HF-072,Verora Nursing Station,LC-020107-03,XS-0201,stations,2019,2026-01-01,register point,79.227717,-10.42093
+HF-180,Vanindi Nursing Station,LC-030309-02,XS-0303,stations,2021,2026-01-01,register point,80.019029,-10.567037
+HF-053,Selora Nursing Station,LC-010303-02,XS-0103,stations,2022,2026-01-01,register point,79.450848,-10.195844
+HF-063,Balan Nursing Station,LC-020102-02,XS-0201,stations,2022,2026-01-01,register point,79.108665,-10.429959
+HF-122,Telor Nursing Station,LC-020303-04,XS-0203,stations,2022,2026-01-01,register point,79.369297,-10.308641

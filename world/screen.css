@@ -1,0 +1,223 @@
+:root{color-scheme:dark;--cream:#fff8e4;--pine:#152e2b;--gold:#ffcb6b;--gap:clamp(20px,3vw,52px);--low:max(30px,env(safe-area-inset-bottom));font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--cream)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;overscroll-behavior:none;background:#172b2e}
+button,input{font:inherit;color:inherit}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;line-height:1.15;font-weight:550;padding:0;transition:background .16s,opacity .2s,box-shadow .16s;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid #ffc96c;outline-offset:3px}
+svg{display:block;flex-shrink:0;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[hidden],#error:empty{display:none!important}
+#view,.shade,#load,#hud{position:fixed;inset:0;width:100%;height:100%}
+#view{outline:0;cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#load{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at center,#305b50,#0e2527)}
+#load strong{font:48px Georgia,serif;margin:14px}
+#load small{text-transform:uppercase;animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.42}}
+#error{position:fixed;left:8%;top:30%;width:84%;padding:20px;background:#321f18;color:white;overflow-wrap:anywhere}
+#hud{pointer-events:none}
+#hud button,#hud input,#drawer,.pop,#player,#modes,.tools,#move{pointer-events:auto}
+.shade{background:linear-gradient(180deg,rgba(8,24,24,.4),transparent 16%,transparent 62%,rgba(9,24,22,.55) 100%),radial-gradient(ellipse 42% 34% at 0 100%,#05151187,transparent)}
+header{display:flex;justify-content:space-between;align-items:center;margin:max(23px,env(safe-area-inset-top)) var(--gap)}
+.brand,.tools,.row,#choices,#modes,#player,#move,.search{display:flex;align-items:center}
+.brand{filter:drop-shadow(0 1px 5px #12201f55)}
+.brand span{font:normal 30px Georgia,serif;letter-spacing:-1.35px;margin:0 12px 0 10px}
+.brand em{margin-top:5px;border-left:1px solid #fff9;padding-left:13px;font:650 10px/16px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:3.3px}
+.crest svg{width:37px;height:37px;stroke:var(--gold);stroke-width:1.5}
+.glass,#map{background:rgba(12,31,29,.80);-webkit-backdrop-filter:blur(19px);backdrop-filter:blur(19px);box-shadow:0 5px 25px #0e171630,inset 0 0 0 1px #fff3;color:var(--cream)}
+.tools,#move{border-radius:26px;padding:4px;gap:1px}
+.tools button,#restore,#player button,#move button,#close{border-radius:50%;width:40px;height:40px}
+.tools button:hover,.pop button:hover,.tools button[aria-expanded=true],#player button:hover,#move button:active{background:#fffae91e}
+.tools button[aria-pressed=true],.pop button[aria-pressed=true],.tools button[aria-expanded=true]{color:var(--gold)}
+#restore{position:fixed;top:24px;right:var(--gap);opacity:0}
+#restore:hover,#restore:focus-visible{opacity:1}
+#caption{position:absolute;left:var(--gap);bottom:var(--low);max-width:calc(50vw - 215px);text-shadow:0 1px 9px #0a161852}
+small{font-size:10px;font-weight:700;letter-spacing:2.1px;line-height:1.45}
+#district{display:flex;gap:10px;align-items:center;color:#fff4d6}
+#district:before{content:"";display:inline-block;width:25px;height:2px;background:var(--gold)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.06}
+h1{font-size:clamp(39px,4.35vw,73px);letter-spacing:-.05em;margin:8px 0 19px -.035em;text-wrap:balance}
+h1.long{font-size:clamp(31px,3vw,52px)}
+#choices{gap:9px}
+#choices button,#destination button{border-radius:24px;height:45px;padding:0 18px;font-size:14px;white-space:nowrap}
+.gold{background:var(--gold);color:#182a27;box-shadow:0 2px 10px #0001}
+.gold:hover{background:#ffda8a}
+#routes:hover,.glass button:hover:not([aria-pressed=true]){background-color:#2b423e}
+#tour svg{fill:currentColor;height:16px;width:16px}
+#modes,#player{position:absolute;bottom:var(--low);left:50%;transform:translateX(-50%);border-radius:33px;padding:5px;gap:2px}
+#modes button{font-size:13px;height:44px;padding:0 15px;border-radius:26px;gap:7px;transition:none}
+#modes button[aria-pressed=true]{color:var(--pine);background:var(--cream)}
+#modes svg{height:19px;width:19px}
+#player{gap:7px;width:min(456px,42vw);padding-right:7px}
+#player button{flex-shrink:0}
+#player output{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scrub{flex:1;min-width:42px;width:100%;height:4px;accent-color:var(--gold);cursor:pointer}
+#pause{color:var(--gold)}
+#map{display:block;position:absolute;right:var(--gap);bottom:var(--low);overflow:hidden;border-radius:17px;border:2px solid #fff9daeb;box-shadow:0 5px 18px #02191057}
+#map:hover{border-color:var(--gold)}
+#mini{display:block;width:178px;height:139px;pointer-events:none}
+#map span{position:absolute;right:6px;bottom:6px;border-radius:17px;background:#152e2bea;display:flex;align-items:center;gap:5px;font-size:11px;padding:7px 10px}
+#map span svg{width:14px;height:14px}
+#move{display:none;position:absolute;right:var(--gap);bottom:calc(var(--low) + 78px)}
+#move button{touch-action:none}
+.pop{position:absolute;right:var(--gap);top:82px;padding:8px;border-radius:19px;min-width:173px;max-height:calc(100% - 100px);z-index:5;overflow:auto;background:#102925f2}
+.pop button{height:43px;display:flex;justify-content:flex-start;padding:0 12px;width:100%;border-radius:11px;gap:13px}
+#guide{padding:21px 24px;width:min(326px,92vw);font-size:13px}
+#guide small,#trips small{color:var(--gold)}
+#guide dl{display:grid;grid-template-columns:30% auto;gap:7px}
+dd{margin:0}
+dt{color:#ffe09f;font-weight:600}
+#edition,#guide p:last-child{font-size:12px;color:#d0d5ca;margin-bottom:0}
+#trips{left:var(--gap);right:auto;top:auto;bottom:calc(var(--low) + 59px);min-width:300px;max-height:calc(100% - 130px)}
+#trips small{display:block;margin:11px 13px}
+#trips span{margin-left:auto;font-size:12px;font-weight:400;color:#ffe9bb}
+#drawer{position:absolute;inset:var(--gap) var(--gap) auto auto;width:min(470px,calc(100% - 2*var(--gap)));max-height:calc(100% - 2*var(--gap));overflow:auto;overscroll-behavior:contain;color:#152f2b;background:#fffaed;border-radius:25px;padding:18px 22px 22px;box-shadow:0 12px 65px #0f201d52}
+.row{justify-content:space-between;gap:12px}
+h2{font-size:32px;letter-spacing:-1.3px;margin:0}
+#close{background:#eae7d8}
+.search{margin:15px 0 14px;background:white;border-radius:13px;padding:0 13px;border:1px solid #d5dacd;gap:11px}
+.search input{flex:1;padding:13px 0;font-size:16px;outline:none;border:none;background:none;color-scheme:light;min-width:0}
+.search:focus-within{border-color:#6e9488}
+#full{width:100%;height:clamp(195px,38vh,388px);display:block;border-radius:14px;cursor:crosshair}
+.survey{position:relative}
+#magnify{position:absolute;right:9px;bottom:9px;border-radius:13px;background:#fffbed;box-shadow:0 2px 6px #152e2b2e}
+#magnify button{width:38px;height:38px;display:block;font:22px/1 system-ui}
+#magnify button+button{border-top:1px solid #183f362b}
+#magnify button:disabled{opacity:.34}
+#stops{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}
+#stops button,#matches button{padding:13px 12px;border-radius:11px;background:#eeeede;justify-content:flex-start;font-size:13px;text-align:left}
+#stops svg{color:#4b6a60}
+#signal,#marked{font-size:12px;color:#48645b}
+#matches{max-height:52vh;overflow:auto}
+#matches button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;font-size:15px;margin-bottom:5px;background:none;border-bottom:1px solid #152e2b22}
+#stops button:hover,#matches button:hover,#close:hover{background:#e3ddc6}
+#matches span{font-weight:400;color:#526960;font-size:12px}
+#matches .result{display:flex;align-items:center;gap:4px}
+#matches button.directions{flex:none;display:flex;width:80px;text-align:center;align-items:center;justify-content:center;gap:6px;border:none;padding:10px 4px;font-size:11px;color:#24564c}
+#matches button.directions svg{width:21px;height:21px}
+#destination{margin-top:16px}
+#endpoint{font:normal 23px/1.12 Georgia,serif;letter-spacing:-.02em;margin:0 0 11px}
+#profile{font-size:12px;line-height:1.55;color:#48645b;margin:-5px 0 12px}
+#transport{display:flex;border-radius:14px;background:#efefdd;margin:0 0 12px;padding:3px}
+#destination #transport button{width:33%;height:39px;border-radius:11px;padding:0 5px}
+#transport button[aria-pressed=true]{background:#fffdf6;box-shadow:0 1px 5px #183f362d}
+#transport button[aria-pressed=false]:hover{background:#e5e5d3}
+#destination small{display:block;letter-spacing:0;font-size:13px;margin:0 0 11px}
+#destination button{flex-grow:1}
+#follow{background:#1b4840;color:var(--cream)}
+#follow:disabled{opacity:.45}
+#note{position:absolute;top:25px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:25px;background:#102925de;max-width:85vw;text-align:center}
+@media (max-width:1100px){
+  #modes button{flex-direction:column;font-size:11px;gap:3px;width:65px;height:49px}
+  #caption{max-width:calc(50vw - 171px)}
+  #choices button{padding:0 13px;font-size:13px}
+  #mini{width:150px;height:124px}
+}
+@media (pointer:coarse),(max-width:800px){
+  #move{display:flex;flex-direction:column-reverse}
+  #move button{width:43px;height:44px}
+  #map{bottom:auto;top:91px}
+  #mini{width:113px;height:100px}
+  #map span{font-size:0;gap:0;padding:6px}
+  #restore{opacity:.36}
+}
+@media (max-width:880px){
+  :root{--gap:16px;--low:max(17px,env(safe-area-inset-bottom))}
+  header{margin-top:max(16px,env(safe-area-inset-top))}
+  .brand span{font-size:25px;margin-left:6px}
+  .brand em{display:none}
+  .crest svg{width:29px;height:29px}
+  .tools button{width:35px;height:35px}
+  .tools{padding:3px}
+  .tools svg{width:18px;height:18px}
+  #caption{max-width:calc(100% - 95px);bottom:calc(var(--low) + 76px)}
+  #choices button{height:40px}
+  h1{margin:5px 0 13px;font-size:39px}
+  h1.long{font-size:30px}
+  #district{font-size:9px;letter-spacing:1.6px}
+  #map{top:74px}
+  #mini{width:103px;height:90px}
+  #trips{bottom:calc(var(--low) + 125px);min-width:min(294px,91vw);max-height:calc(100% - 165px)}
+  #player{width:calc(100% - 32px);max-width:440px;gap:4px}
+  .pop{top:68px}
+  #modes{width:min(360px,calc(100% - 32px))}
+  #modes button{flex-grow:1}
+  #drawer{padding:14px;width:min(450px,calc(100% - 32px));border-radius:19px}
+  h2{font-size:27px}
+  #stops button{padding:11px 8px;gap:7px;font-size:12px}
+  #note{top:85px;width:52%;left:var(--gap);transform:none;padding:10px;border-radius:15px;font-size:12px}
+}
+@media(max-height:520px){
+  :root{--gap:12px;--low:10px}
+  header{margin-top:10px}
+  #caption{bottom:var(--low);max-width:34vw}
+  h1,h1.long{font-size:26px;margin:0 0 7px}
+  #district{display:none}
+  #choices button{height:35px;font-size:12px;padding:0 10px}
+  #modes,#player{width:36vw;left:55%}
+  #modes button{width:22%;height:41px;padding:3px}
+  #move{bottom:var(--low)}
+  #map{top:65px}
+  #trips{bottom:51px;max-height:calc(100% - 65px)}
+  .pop{max-height:calc(100% - 76px)}
+}
+/* The trail is optional. Its stamps belong to this visit only. */
+#trail{position:absolute;left:var(--gap);top:94px;max-width:min(310px,calc(100vw - 2*var(--gap)))}
+#trailStart{height:44px;padding:0 19px;border-radius:26px;box-shadow:0 3px 20px #02191020}
+#trailCard{border-radius:20px;padding:13px 17px 15px;background:#0d2b28eb}
+#score{font-size:11px;color:var(--gold);letter-spacing:1.55px;white-space:pre}
+#trailClose{width:31px;height:31px;margin:-5px -5px 0 0;border-radius:50%}
+#trailStamps,#bearing{display:flex;align-items:center;gap:7px}
+#trailStamps{margin:8px 0 13px}
+#trailStamps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px dashed #fff8e472;color:#fff8e499}
+#trailStamps .won{color:var(--pine);background:#8ee2c0;border:1px solid #caffdc}
+#trailStamps .aim{color:var(--gold);border:1px solid var(--gold);box-shadow:0 0 0 3px #ffd7611a}
+#trailStamps svg{width:18px;height:18px}
+#trailTitle{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.6px}
+#clue span{display:block;font-size:14px;line-height:1.38;margin-top:6px}
+#clue #hint{font-size:12px;color:#bfdbce}
+#trailGo{font-size:13px;padding:0 15px;height:36px;border-radius:24px;transition:none}
+#trailGo:not(.gold){background:#ffffff1a}
+#trailGo.gold:hover{background:#ffda8a}
+#trailCard .row:last-child{margin-top:14px}
+#bearing{font-size:14px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+#steer,#altitude{display:flex;align-items:center;position:absolute;padding:4px;border-radius:26px;gap:1px;left:var(--gap);bottom:calc(var(--low) + 77px)}
+#steer button,#altitude button{touch-action:none;width:43px;height:44px;border-radius:50%}
+#steer button:active,#altitude button:active{background:#fffae92b}
+#steerLeft svg{transform:rotate(-90deg)}
+#steerRight svg{transform:rotate(90deg)}
+#altitude{left:auto;right:calc(var(--gap) + 56px);flex-direction:column;font-size:22px}
+#boost{color:var(--gold);font-size:12px}
+#hud:has(#trailCard:not([hidden])) #note{top:26px;white-space:normal}
+@media (pointer:coarse),(max-width:800px){
+  #caption:has(~ #steer:not([hidden])){bottom:calc(var(--low) + 142px);max-width:calc(100% - 146px)}
+  #caption h1,#caption h1.long{font-size:clamp(23px,6.6vw,35px)}
+  #choices{gap:4px}
+  #choices button{padding:0 11px;font-size:12px;gap:4px}
+  #trail{top:74px;width:calc(100vw - 149px);min-width:177px}
+  #trailCard{padding:10px 12px;border-radius:15px}
+  #trailClose{margin:0 -4px 0 0}
+  #trailStamps{margin:4px 0 10px;gap:4px}
+  #trailStamps span{width:min(7vw,28px);height:min(7vw,28px)}
+  #trailStamps svg,#needle svg{width:15px;height:15px}
+  #trailTitle{font-size:20px}
+  #score{font-size:9px;letter-spacing:.9px}
+  #trailGo{font-size:12px;padding:0 11px}
+  #clue span,#bearing{font-size:12px}
+  #trailCard .row:last-child{margin-top:9px}
+  #hud:has(#trailCard:not([hidden])) #note{top:auto;bottom:40%;left:50%;transform:translateX(-50%);width:max-content}
+  #hud:has(#trailCard:not([hidden])) #choices{display:none}
+}
+@media (max-width:1024px){
+  #hud:has(#reelBar:not([hidden])) #trail{top:127px}
+}
+@media (max-height:590px){
+  #trail{top:63px;max-width:230px}
+  #trailCard{padding:7px 12px}
+  #trailClose{width:26px;height:26px}
+  #trailStamps,#clue #hint,#hud:has(#trailCard:not([hidden])) #caption{display:none}
+  #trailTitle{font-size:18px}
+  #altitude{right:calc(var(--gap) + 57px)}
+}
+@media (max-height:520px) and (min-width:540px){
+  #steer,#altitude,#move{bottom:var(--low)}
+}

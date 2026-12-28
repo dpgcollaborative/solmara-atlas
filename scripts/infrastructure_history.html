@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure history · Solmara Atlas</title>
+<style>
+:root{color-scheme:light;--ink:#152f39;--ocean:#0b5056;--teal:#086760;--paper:#f9f8f2;--line:#d3dcd6;--mute:#50656a;--rust:#9c4529;--cream:#f8ecd5;--mint:#e2f1e9;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid #aebeb8;border-radius:6px;background:#fff;padding:8px 13px}
+button,select,input[type=range],summary{cursor:pointer}
+button{font-weight:600;line-height:1.35}
+button:hover,select:hover{background:#e5efeb}
+:focus-visible{outline:3px solid #c86227;outline-offset:3px}
+a{color:var(--teal)}
+main,.wrap{width:min(1210px,93%);margin:auto}
+header{background:#113941;color:white}
+.brand,.row,.tools,nav,.legend,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{padding:18px 0;justify-content:space-between}
+.brand h1{font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:12px;line-height:1.22;margin:0}
+.brand span{color:#c4e0db;font-weight:450}
+.brand small{color:#d7ebe9;font-size:13px}
+nav{gap:22px}
+nav button{background:transparent;color:#d4ede8;padding:11px 1px 14px;border:none;border-bottom:4px solid transparent;border-radius:0;font-size:15px}
+nav button:hover{background:transparent;color:white;border-color:#76b9ad}
+nav button[aria-pressed=true]{color:white;border-color:#f6c075}
+.intro{display:grid;grid-template-columns:1fr minmax(210px,29%);gap:28px;align-items:center;padding:30px 0 25px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--teal);font-weight:750}
+h2,h3,h4,p{margin:0}
+h2{font:normal clamp(30px,3.8vw,50px)/1.1 var(--serif);letter-spacing:-.035em;margin:8px 0 10px;text-wrap:balance}
+h3{font:normal 26px/1.2 var(--serif);letter-spacing:-.4px}
+h4{font-size:16px;line-height:1.36}
+.intro p{max-width:73ch;color:var(--mute)}
+#sketch{align-self:stretch;display:grid;align-items:center}
+#sketch svg{width:100%;max-height:147px}
+.frame{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);align-items:start;gap:22px}
+.swipe{display:none}
+aside h3{padding:18px 18px 6px;font-size:23px}
+.steps{padding:9px 10px 12px}
+.steps button{display:block;width:100%;text-align:left;background:transparent;border:none;border-left:3px solid transparent;padding:10px 12px;font-size:15px;font-weight:560}
+.steps button:hover{background:#f2f6f2}
+.steps time{display:block;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:2px}
+.steps button[aria-pressed=true]{border-left-color:var(--teal);background:var(--mint);color:#094d4d}
+aside p{padding:14px 18px 18px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.tools{background:#edf1ec;padding:16px 21px;border-bottom:1px solid var(--line);gap:12px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:14px;flex:1}
+input,select{font-size:16px;font-weight:normal;min-height:42px}
+input{font-variant-numeric:tabular-nums}
+.switch{display:flex;gap:6px;flex-wrap:wrap}
+.switch button{font-size:14px;padding:10px 12px;min-height:42px}
+.switch [aria-pressed=true],.solid{background:var(--ocean);border-color:var(--ocean);color:white}
+.solid:hover{background:#083e45}
+.record-tools{display:flex;padding:5px 20px 14px;align-items:center;gap:12px;flex-wrap:wrap}
+.record-tools label{flex:1 1 270px;display:block;font-weight:600}
+.record-tools select{margin-top:5px;max-width:100%;width:100%}
+.record-tools .phase{font-size:13px;font-weight:650;letter-spacing:.1px;padding:4px 10px;border-radius:4px;background:var(--mint);max-width:100%}
+.phase.scenario{background:var(--cream)}
+#prompt{padding:20px 21px;line-height:1.46}
+#prompt p{margin-top:5px;max-width:76ch}
+#prompt strong{color:var(--teal)}
+#prompt a{color:inherit}
+#prompt .row{margin-top:13px}
+#prompt button{font-size:14px;color:var(--teal)}
+#prompt button[aria-pressed=true]{background:var(--mint);border-color:#49928c}
+#triage{padding:0 20px 20px;max-height:none}
+#triage table{border:1px solid var(--line)}
+#triage caption{text-align:left;color:var(--mute);font-size:13px;margin:0 0 7px}
+#triage th,#triage td{padding:8px 10px}
+#triage .flag{color:var(--rust);font-weight:bold}
+#triage .good{color:var(--teal);font-weight:bold}
+#triage button{color:var(--teal);text-underline-offset:3px;text-decoration:underline;border:0;padding:2px 3px}
+#triage button[aria-pressed=true]{background:var(--mint)}
+#operator{font-size:14px;color:var(--mute);padding:0 20px 14px;overflow-wrap:anywhere}
+#operator strong{color:var(--ink)}
+.change-note{padding:7px 10px;background:var(--cream);border-radius:4px;color:#774212;font-size:13px}
+#expandFacts{margin:0 20px 16px;font-size:14px;color:var(--teal)}
+#durations{border-top:1px solid var(--line)}
+#durations summary{color:var(--teal);font-size:15px}
+#periods small{overflow-wrap:anywhere}
+#periods b{white-space:nowrap}
+#tryCounter{margin-top:12px;padding:8px 12px;font-size:14px;color:var(--ocean);background:#fffaf0;border-color:#c99553}
+#tryCounter:hover{background:#ffefcd}
+#exercise .tools{align-items:center;justify-content:space-between}
+#exercise .tools label{flex:1 1 270px;display:block}
+#stageIndex{display:block;width:100%;padding:0;accent-color:var(--teal)}
+#stage{padding:24px;min-height:180px}
+#stage h3{margin:8px 0}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.panel>div{background:white;padding:15px 20px;overflow-wrap:anywhere}
+.panel small{color:var(--mute);font-size:14px}
+.panel strong{display:block;font:normal 24px/1.2 var(--serif);margin:7px 0 3px}
+#exercise .flag{color:var(--rust)}
+#tickets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+#tickets span{display:grid;place-items:center;min-height:56px;color:var(--ink);font-weight:600;background:#eff2ed;border:1px dashed #82948c;border-radius:6px}
+#tickets .rebooked{background:#cee8e0;border:1px solid #609888}
+#tickets .new{background:#fce4b5;border:1px solid #cc9345}
+#tickets .available{background:#fff;border:2px solid var(--teal)}
+.decision{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:14px}
+.decision small{color:var(--mute)}
+#exercise details p{padding:16px 20px;max-width:90ch}
+#exercise .supplement{margin:0;border-top:1px solid var(--line)}
+#tables .tools{background:white;border:none}
+#tables p{padding:14px 20px 0}
+#result{color:var(--mute);font-size:14px;font-weight:500;line-height:1.4}
+.cards{padding:0 20px 18px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{border:1px solid var(--line);background:#fff;border-radius:7px;overflow-wrap:anywhere;padding:14px 16px}
+.card.event{background:#f4faf7;border-top:3px solid #48857d}
+.card .kicker{color:var(--mute);font-size:13px;margin:6px 0}
+.card .value{font:normal 24px/1.2 var(--serif);color:var(--ocean)}
+.card .unit{font-size:14px;color:var(--mute)}
+.card p{font-size:14px;margin:7px 0}
+.card .proof{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:640;color:var(--teal);background:var(--mint);padding:2px 6px;border-radius:4px}
+.tag.assumption{color:#7b4316;background:var(--cream)}
+.tag.snapshot{color:#3a5781;background:#e8eef9}
+.empty{grid-column:1/-1;background:var(--cream);padding:16px;border-radius:6px}
+.bar{justify-content:space-between;padding:15px 20px;border-top:1px solid var(--line);font-size:14px}
+.supplement{margin-top:20px}
+summary{font-weight:650;padding:16px 20px}
+details[open] summary{border-bottom:1px solid var(--line)}
+.scroll{overflow:auto;max-height:590px}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{background:#eff3ef;position:sticky;top:0;white-space:nowrap}
+td small{display:block;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+tr.replaced{background:#fcf4e7}
+.tablenote,.hint{font-size:14px;padding:12px 19px;color:var(--mute)}
+#network .grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+#map{background:#dcebed}
+#map svg{width:100%;display:block}
+#network .tools{border-radius:10px;margin-bottom:16px}
+#year{width:100%;padding:0;accent-color:var(--teal)}
+#yearLabel{font-size:20px;color:var(--ocean)}
+.numbers{display:flex;gap:20px;flex-wrap:wrap;padding:16px 20px}
+.numbers b{display:block;font:normal 32px var(--serif)}
+.numbers span{font-size:14px}
+.legend{padding:12px 16px;font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#facilityList{max-height:382px}
+#district{width:100%}
+#profile{margin:8px 20px 16px}
+#profile button{display:inline-block;padding:0;border:none;border-radius:1px;flex:1;background:#c9d9d4;min-height:3px}
+#profile button.before{background:#44847c}
+#profile button[aria-pressed=true]{background:var(--rust)}
+#profile div{display:flex;align-items:end;gap:2px;height:55px}
+#profile span{font-size:12px;color:var(--mute)}
+#profile .axis{height:auto;justify-content:space-between}
+.notes{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr));margin:32px 0 22px}
+.notes article{border-top:2px solid #9dbbb5;padding:12px 0}
+.notes h4{margin-bottom:5px}
+.notes p,footer{font-size:14px;color:var(--mute)}
+footer{padding:14px 0 30px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:850px) and (min-width:761px){nav{gap:12px}nav button{font-size:14px}}
+@media(max-width:980px){
+ .grid{grid-template-columns:230px minmax(0,1fr);gap:14px}
+ .cards{grid-template-columns:1fr}
+ .tools{align-items:flex-start}
+ .switch{flex-basis:100%}
+ .intro{gap:12px}
+}
+@media(max-width:760px){
+ main,.wrap{width:94%}
+ .brand h1{font-size:17px}
+ .brand small{display:none}
+ nav{gap:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button{font-size:14px;text-align:left;padding:9px 3px}
+ nav button:last-child{grid-column:span 2}
+ .record-tools{padding:0 12px 12px}
+ .intro{display:block;padding:20px 0}
+ #sketch{display:none}
+ .grid,#network .grid,.notes{grid-template-columns:1fr}
+ .steps{display:flex;overflow:auto;scroll-snap-type:x proximity}
+ .steps button{min-width:145px;scroll-snap-align:start}
+ aside h3{font-size:20px;padding:12px 14px 2px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .swipe{display:block;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--mute)}
+ aside p{display:none}
+ .tools,#prompt,.bar{padding:13px}
+ .tools{gap:9px}
+ label{min-width:142px}
+ .switch button{padding:9px 10px}
+ .cards{padding:0 12px 12px}
+ .notes{gap:6px;margin-top:22px}
+ .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel strong{font-size:20px}
+ .panel>div,#stage{padding:14px}
+ .decision{grid-template-columns:minmax(0,1fr)}
+ #tickets{gap:5px}
+ #tickets span{min-height:40px}
+ #network .tools label{flex:1 1 100%}
+}
+@media(max-width:950px){
+ #triage{padding:0 12px 14px}
+ #triage table,#triage tbody,#triage caption{display:block;border:0}
+ #triage thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ #triage tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);align-items:center;padding:5px 0}
+ #triage td{border:0;padding:3px 6px;font-size:14px}
+ #triage td:before{display:block;content:attr(data-label);font-size:12px;color:var(--mute);font-weight:400}
+ #triage td:nth-child(5){grid-column:span 2}
+ #triage td:nth-child(5):before{display:inline;margin-right:8px}
+}
+@media print{.tools,.steps,nav,.bar button,#sketch,aside,#expandFacts{display:none}.grid{display:block}.scroll{max-height:none}.card{display:block!important;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><h1><svg aria-hidden="true" width="36" height="35" viewBox="0 0 38 36" fill="none" stroke="#f3c384" stroke-width="2"><path d="M1 22L10 12L15 17L23 7L37 22M2 27Q7 24 12 27T22 27T32 27L37 27M2 33Q7 30 12 33T22 33T32 33L37 33"/><circle cx="7" cy="6" r="3"/></svg> Solmara Atlas <span>Infrastructure history</span></h1>
+<small>Fictional country &nbsp; / &nbsp; G2 geography &nbsp; · &nbsp; P2 services</small></div>
+<nav aria-label="Studies">
+<button data-case="pyr">Carrowen &amp; Pyr</button><button data-case="marindi">Marindi</button>
+<button data-case="cyclone">2025 cyclone</button><button data-case="network">Health network</button>
+<button data-case="buildings">Buildings &amp; entrances</button>
+</nav></div></header>
+<main>
+<noscript>Enable JavaScript to explore this offline page. The accompanying CSV files are readable without JavaScript.</noscript>
+<section class="intro"><div><div class="eyebrow" id="topic"></div><h2 id="title"></h2><p id="lead"></p>
+<button id="tryCounter" hidden>Try a separate exercise · Cancel the civil visit</button></div><div id="sketch" aria-hidden="true"></div></section>
+<section id="exercise" class="frame" aria-label="Alternative civil visit" hidden>
+<div class="tools"><div class="switch" role="group" aria-label="Choose an ending">
+<button data-branch="resumed">Approve and resume</button><button data-branch="refused">Refuse the proposal</button></div>
+<button id="backToVisit">Return to the original visit</button></div>
+<div id="stage" class="decision" aria-live="polite">
+<div><div id="stamp" class="eyebrow"></div>
+<h3 id="role"></h3><p id="action"></p></div>
+<div><strong id="proposal"></strong><div id="tickets" aria-hidden="true"></div>
+<small id="places"></small></div>
+</div>
+<div class="panel">
+<div><small>Original date</small><strong class="flag" id="cancelDate"></strong>Cancelled</div>
+<div><small>Review</small><strong id="review"></strong></div>
+<div><small>Directory</small><strong id="published"></strong></div>
+<div><small>Booking</small><strong id="supply"></strong></div>
+<div><small>Open to new requests</small><strong id="free"></strong></div>
+<div><small>Staff follow-up</small><strong id="follow"></strong></div>
+</div>
+<div class="tools"><button id="previousStage">Previous</button><label>
+<span id="stepLabel">Step</span><input id="stageIndex" type="range" min="1" value="1"></label>
+<button id="nextStage" class="solid">Next step</button></div>
+<div class="bar"><span id="requests"></span><button id="saveExercise">Save steps so far · CSV</button></div>
+<details class="supplement"><summary>How to rehearse this with Registry Stack</summary>
+<p>Give Casework the proposal, BReg the published service dates and Scheduling the places. Stop after approval and check all three. If publication stops between the directory and the booking service, resume from the last confirmed step. Recover a lost receipt before offering another place.</p>
+<p>This is a fictional staff exercise using PS-008 and the civil office at PS-004. Five earlier bookings and the proposed date are assumptions. This page sends no messages and runs no live product. A confirmed booking leaves travel, attendance and registration unknown.</p>
+</details>
+</section>
+<div id="cases"><div class="grid">
+<aside class="frame"><h3>Choose a moment<span class="swipe">Scroll for more dates</span></h3><div class="steps" id="steps"></div><p>Change the report date to see what the office learned later. Each date uses Solmara local time.</p></aside>
+<section class="frame" aria-label="Evidence">
+<div class="tools"><label>Day in question<input type="date" id="on"></label>
+<label>Records available by<input type="date" id="known"></label>
+<div class="switch"><button id="then">On the day</button><button id="latest">Latest review</button></div></div>
+<div id="prompt"></div>
+<div id="triage" class="scroll" tabindex="0" role="region" aria-label="Clinic reporting" hidden></div>
+<div class="record-tools"><label>Filter evidence by site<select id="site"></select></label>
+<span class="phase" id="phase"></span></div>
+<div id="operator" hidden></div>
+<div class="cards" id="facts"></div>
+<button id="expandFacts" aria-controls="facts" aria-expanded="false" hidden>Show more records</button>
+<div class="bar"><span id="result" role="status"></span><button class="solid" id="download">Save this view · CSV</button></div>
+<details id="durations">
+<summary>How long did each status last?</summary>
+<p class="tablenote" id="spanNote"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Status periods"><table><thead><tr><th>Site and status</th><th>From</th><th>Until, exclusive</th><th>Calendar days</th></tr></thead><tbody id="periods"></tbody></table></div>
+<div class="bar"><span>Events have no duration. Gaps mean unknown.</span><button class="solid" id="savePeriods">Save periods · CSV</button></div>
+</details>
+</section>
+</div>
+<details class="frame supplement" id="audit"><summary>See the records behind this view</summary>
+<div class="tablenote">Earlier versions remain visible here. A correction applies from its effective day once the office has recorded it. Site names are from the 2026 directory.</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Evidence history"><table><thead><tr><th>Effective</th><th>Recorded</th><th>Site</th><th>Record</th><th>Evidence</th></tr></thead><tbody id="trail"></tbody></table></div></details>
+</div>
+<section id="network" hidden aria-label="Current infrastructure by year">
+<div class="tools"><label><span><span id="verb">Opened</span> by the end of <strong id="yearLabel"></strong></span><input id="year" type="range" min="1965" max="2025" value="2025"></label>
+<label>Present district<select id="district"></select></label><button id="saveNetwork" class="solid">Save selection · CSV</button></div>
+<div class="grid"><div class="frame"><div id="map"></div><div id="legend" class="legend"></div>
+<p id="mapHint" class="hint"></p></div>
+<div class="frame"><div id="totals" class="numbers" role="status"></div>
+<div id="profile"></div><div id="facilityList" class="scroll" tabindex="0" role="region" aria-label="Matching records"><table><thead><tr id="columns"></tr></thead><tbody id="stock"></tbody></table></div></div></div>
+</section>
+<details class="frame supplement" id="tables">
+<summary>Download complete datasets</summary>
+<p>These files contain all reporting dates, including later corrections and scenario outcomes. For a filtered export, use the save buttons in the view above.</p>
+<div class="tools"><label>Table<select id="dataset"></select></label><button class="solid" id="saveTable">Download CSV</button></div>
+</details>
+<section class="notes" id="readingNotes">
+<article><h4>What is sourced?</h4><p>Timeline entries come from fictional Atlas events. P2 describes 1 January 2026. Amber labels identify added assumptions. Dates of recording are illustrative.</p></article>
+<article><h4>What is unknown?</h4><p>Silence can mean a missing report. A visit supplies no evidence of take-up by itself. A site's capacity does not tell us how many people arrived.</p></article>
+<article><h4>What can I replay?</h4><p>Choose any date from January 2015 to April 2026. Keep the day fixed and move the reporting cutoff. Use the national maps for earlier building and facility dates.</p></article>
+</section>
+<footer>Solmara &nbsp; / &nbsp; Fictional infrastructure history &nbsp; · &nbsp; Offline edition &nbsp; · &nbsp; Review cutoff 30 April 2026</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+@@SCRIPT@@
+</script>
+</body></html>

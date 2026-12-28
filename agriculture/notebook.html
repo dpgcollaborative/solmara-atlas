@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Field register</title>
+<style>
+:root{--ink:#123b32;--muted:#48635a;--paper:#f6f4eb;--border:#c5cec0;--accent:#a43914;--alert:#f8dfc7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:1450px;margin:auto;padding:20px 4vw}
+header,.mast,.links,.toolbar,.legend,.docket,.counts,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.mast,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:14px}
+.brand{font:600 23px Georgia,serif;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.tag,dt,label,.status,.date,.eyebrow,header small{font-size:11.5px;text-transform:uppercase;letter-spacing:1.35px;font-weight:650}
+.tag{color:#7d461c}.eyebrow,dt,.date,header small{color:var(--muted)}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2,h3{font:400 1em/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,64px)}h2{font-size:clamp(32px,3vw,48px)}
+.mast{padding:27px 0 23px}.mast p{margin:7px 0 0;color:var(--muted);max-width:55ch}
+.counts{gap:25px}.counts strong{display:block;font:32px Georgia,serif;font-variant-numeric:lining-nums}.counts div+div{padding-left:22px;border-left:1px solid var(--border)}
+.counts small{font-size:13px;color:var(--muted)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent}
+button{border:1px solid var(--border);border-radius:7px;padding:8px 13px;font-size:14px;font-weight:500}
+button:hover,select:hover{background:#e2eadf}button:focus-visible,select:focus-visible{outline:3px solid #cc641b;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.links{gap:7px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:1.32fr 1fr;border:1px solid #b4c3b4;border-radius:12px;overflow:hidden;background:#fffef9}
+figure{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--border)}
+.chart{position:relative;min-height:450px;flex:1;background:#e6ecd9}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.maptools{display:flex;position:absolute;top:15px;right:15px;border-radius:8px;background:#fffef9;box-shadow:0 1px 5px #163c3022}
+.maptools button{font-size:18px;line-height:1;min-width:43px;min-height:43px}
+.legend{font-size:12px;padding:12px 18px;line-height:1.2;background:#f8faf2;border-top:1px solid var(--border);gap:10px 18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+i{width:12px;height:12px;display:inline-block;background:var(--color);border-radius:2px}
+aside{min-width:0;display:flex;flex-direction:column;padding:23px clamp(18px,2.2vw,36px) 25px}
+.toolbar{gap:6px;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.toolbar button{font-size:13px;padding:7px 10px}.date{margin-right:auto}
+.docket{justify-content:space-between;margin-bottom:13px}.status{border-radius:4px;padding:4px 8px;background:#d9ebd8}
+.hold{color:var(--accent);background:var(--alert)}
+#case p{margin-top:13px;font-size:16px}#case{overflow-wrap:anywhere}
+dl{margin-top:18px;border-top:1px solid var(--border)}dl div{display:grid;grid-template-columns:minmax(104px,32%) 1fr;gap:13px;align-items:baseline;border-bottom:1px solid #dfe5da;padding:9px 0}
+dt{letter-spacing:.7px}dd{font-size:15px;font-variant-numeric:tabular-nums}
+#case .next{border-left:3px solid #bd6229;background:#faf5eb;margin:18px 0 0;padding:12px 15px;font-size:14px}
+#later{margin-top:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:19px 0}
+select{display:block;width:100%;font-size:15px;background:#fffef9;padding:11px 9px;border-radius:5px;border:1px solid var(--border);margin-top:6px;min-width:0}
+label{min-width:0}
+footer{border-top:1px solid var(--border);font-size:13px;padding:14px 0;color:var(--muted)}
+a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:1060px){.layout{grid-template-columns:1fr 1fr}.counts{gap:12px}.counts div+div{padding-left:12px}.counts strong{font-size:26px}}
+@media(max-width:850px){.layout,.filters{grid-template-columns:1fr}.chart{min-height:clamp(270px,67vw,425px)}figure{border-right:none;border-bottom:1px solid var(--border)}.mast{padding:19px 0 16px}.counts{width:100%;justify-content:space-between}.counts div+div{border:0;padding:0}.counts small{font-size:12px}body{font-size:15px}.mast p{font-size:14px}.links button{font-size:13px;padding:7px 9px}.filters{gap:12px}header{gap:5px}.brand{font-size:21px}.date{width:100%}aside{padding:17px}.maptools{right:7px;top:8px}main{padding-top:12px}.legend{gap:7px 12px}.tag,header small{font-size:10px}.docket{gap:6px}dl div{grid-template-columns:96px 1fr}dd{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path fill="#174c3b" d="M1 30 Q1 7 19 2 Q12 18 1 30 M8 30 Q17 10 34 8 L36 15 Q21 17 8 30"/><path fill="#ae4a21" d="M16 30 Q23 21 36 20 L36 30Z"/></svg>Solmara <span class="tag">Field register</span></div>
+<small>Fictional country · Agriculture pilot · AG1</small>
+</header>
+<div class="mast">
+<div><h1>Who farms the valley?</h1><p>Follow a field through two reporting dates. See what changes when a second cultivator comes forward.</p></div>
+<div class="counts"><div><strong>844</strong><small>field outlines</small></div><div><strong>6</strong><small>pilot fields</small></div><div><strong>415</strong><small>places to explore</small></div></div>
+</div>
+<nav class="links" aria-label="Field stories" id="nav"></nav>
+<section class="layout" aria-label="Field evidence">
+<figure>
+<div class="chart">
+<canvas aria-label="Selected field and nearby mapped plots. Use the field and settlement selectors below for accessible details." role="img"></canvas>
+<div class="maptools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+</div><figcaption class="legend" id="legend"></figcaption>
+</figure>
+<aside>
+<div class="toolbar"><span class="date">Known by</span><button id="early">12 Dec 2025</button><button id="current">1 Jan 2026</button></div>
+<article id="case" aria-live="polite"></article>
+</aside>
+</section>
+<div class="filters">
+<label>Inspect an outline<select id="field"><option value="">All 844 mapped fields</option></select></label>
+<label>Look up a settlement<select id="place"><option value="">All 415 places</option></select></label>
+</div>
+<footer><span>G2 geography · P2 population · I1 livelihoods. Field reports and claims are simulated. No title or benefit decision.</span>
+<a href="AGRICULTURE.md">Field guide</a> <a href="registers/review.csv" download>Review queue ↓</a> <a href="land/fields.geojson" download>Fields ↓</a></footer>
+</main>
+<script type="application/json" id="source">AGRICULTURE_DATA</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("source").textContent),canvas=document.querySelector("canvas");
+const cases={
+  challenge:["Two claims","MV-0169"],harvest:["Partial harvest","MV-0373"],amendment:["Correction","MV-0373"],
+  fallow:["No water","MV-0034"],extent:["Area mismatch","MV-0145"],transfer:["New tenant","MV-0168"],osnor:["Unmapped farm",null]
+};
+const fmt=v=>Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const area=v=>fmt(v)+" m²";
+let early=false, later=false, selected="challenge",fid="",pid="",scale=1;
+function render(){
+  const knowledge=early?"2025-12-12":"2026-01-01";
+  const list=early?db.history:db.ledger;
+  const r=id=>list.find(x=>x.statement===id), raw=id=>db.statements.find(x=>x.statement===id&&x.recorded<=knowledge);
+  const parcel=db.fields[fid],place=db.places[pid];
+  const point=parcel?parcel.field_id+" · "+parcel.place_name:place.name;
+  let serial=point,status="On file",title,text,next,facts=[],caution=false;
+  switch(selected){
+    case "challenge":{
+      const a=raw("S05"),challenge=db.claims.find(x=>x.claim==="C06"&&x.recorded<=knowledge);
+      caution=Boolean(challenge);
+      status=caution?"Review needed":"Report on file";
+      title=caution?"One paddy field, two claims":"A tenant reports a rice crop";
+      text=caution?"F04 reported planting rice. On 18 December, F05 also claimed use of this field from 1 November. The dates overlap.":"The office has received a seasonal report for holding H03. One operating interest covers the observation date.";
+      facts=[["Field area",area(Math.floor(+parcel.area_ha*10000))],["Reported sown",area(a.sown_m2)+" · "+a.statement],["Tenant","F04 · C05 · from 1 Apr 2025"]];
+      if(caution)facts.push(["Occupier","F05 · "+challenge.claim+" · from 1 Nov 2025"]);
+      next=caution?"Keep both claims. Hold the seasonal report and hear both cultivators before using it. Compare 12 December.":"Inspect the information received by 1 January. A recorded tenancy alone cannot establish title.";
+      break;}
+    case "harvest":{
+      const s=r("S01");title="Count the field once";status="Joint cultivation";
+      text="F01 and F02 work one paddy field under customary arrangements. Only part of the crop was harvested.";
+      facts=[["Sown",area(s.sown_m2)],["Harvested",area(s.harvested_m2)+" gross · "+area(s.net_m2)+" net"],["Unharvested",area(s.unharvested_m2)],["Paddy estimate",fmt(s.estimate_kg)+" kg"]];
+      next="A sample yield of "+fmt(s.sample_kg_ha)+" kg/ha × "+fmt(s.net_m2/10000)+" net ha estimates output. An assessor would still need evidence of the cause of loss.";break;}
+    case "amendment":{
+      const s=r("S09")||r("S07");status=s.replaces?"Corrected":"First report";title="A second count of the same field";
+      text="The growers reported the area sown in the rainy season. A correction belongs to the same field and season.";
+      facts=[["Current",s.statement+" · "+area(s.sown_m2)],["Observed",s.observed],["Received",s.recorded]];
+      if(s.replaces)facts.push(["Earlier report",s.replaces+" · "+area(raw(s.replaces).sown_m2)]);
+      next=s.replaces?"Use the corrected area once. Keep the earlier receipt to explain the change.":"Compare 1 January to see whether this figure changed.";break;}
+    case "fallow":{
+      const s=r("S03");title="A field can sit out a season";status="Fallow";
+      text="A water shortage prevented planting at Valara. The field stays on the register and the dry season report remains useful.";
+      facts=[["Field area",area(s.area_m2)],["Sown",area(s.sown_m2)],["Harvest","No crop to measure"],["Report",s.statement+" · "+s.recorded]];
+      next="Keep an explicit zero for planting. A blank harvest value cannot tell us whether water was supplied.";break;}
+    case "extent":{
+      const s=raw("S06");caution=!!s;
+      title=s?"The report exceeds the outline":"An outline awaits a report";status=s?"Check extent":"Awaiting report";
+      text=s?"The reported prepared area is larger than the mapped field. Its sown area alone would have passed the check.":"No seasonal report has reached the office for this field as of this date.";
+      const size=Math.floor(+parcel.area_ha*10000);facts=[["Mapped",area(size)]];
+      if(s)facts.push(["Prepared",area(s.prepared_m2)],["Sown",area(s.sown_m2)],["Difference",area(s.prepared_m2-size)+" above mapped area"]);
+      next=s?"Check the boundary, unit and neighbouring field with the cultivator. Preserve the original value.":"Compare 1 January. Absence of a report tells us nothing about planting.";break;}
+    case "transfer":{
+      const a=r("S08"),b=r("S04");title="A new tenant takes over";status="Two seasons";
+      text="A lease ended on 31 October. A new holding took over on 1 November. The change concerns the operator. The field ID stays the same.";
+      facts=[["Dry season",a.operators+" · "+a.holding+" · "+area(a.sown_m2)],["Rainy season",b.operators+" · "+b.holding+" · "+area(b.sown_m2)],["Latest crop","Beans · growing"]];
+      next="Keep the earlier harvest with the earlier holding. This season’s harvest is still unknown.";break;}
+    case "osnor":{
+      const available=!early;
+      status=later?"April scenario":"No field outline";title="The farm outside the map";
+      text=available?"Orra and Aurin Salvane are partners in a bean and vegetable business in Osnor. The Atlas identifies their premises. It has no boundary for their hillside plot.":"The pilot has no registration on file for this business yet. The inventory assigns no field outline to Osnor. The national map is held fixed across dates.";
+      facts=available?[["Business","B-002 · Salvane Family Farm"],["Premises","PR-002 · Osnor"],["Field ID","Unknown"]]:[["Place","ST-0325"],["January outlines","None assigned"]];
+      next="Record the business separately. Offer a field visit before requesting a parcel reference.";
+      if(later){
+        title="Beans reach Marindi";text="The April storyline follows the cooperative. The January registration remains unchanged.";
+        facts=db.beans.map(e=>[e.date,e.id+" · "+e.event]);
+        next="The purchase has no lot identifier. The purchase record alone cannot identify the consignment.";
+      }break;}
+    case "place":{
+      title=place.name;serial=place.place_id+" · "+place.district_name;
+      status=+place.fields?"Mapped context":"Coverage gap";
+      text=place.zone_livelihoods+" This describes the wider livelihood zone.";
+      facts=[["Commune",place.commune_name],["Residents",fmt(place.residents)+" · January"],["Nearby fields",place.fields+" · "+fmt(place.area_ha)+" ha"],["Screened",place.candidates+" candidates"]];
+      next="We group outlines by the nearest centre in their main commune. The remaining places may also have farms. No farmer count can be derived here.";break;}
+    case "field":{
+      status=+parcel.candidate?"Mapped outline":"Check map";caution=!+parcel.candidate;title=parcel.name;
+      text="The nearest settlement centre in this commune is "+parcel.place_name+", "+fmt(Math.round(parcel.place_distance_m))+" m from the field sample point.";
+      facts=[["Area",fmt(parcel.area_ha)+" ha"],["Slope",fmt(parcel.grade_pct)+"% at 100 m resolution"],["Road distance",fmt(Math.round(parcel.road_m))+" m to centreline"],["Review",parcel.flags.replaceAll("_"," ").replaceAll("|"," · ")||"No geometry flags"]];
+      next="The map alone cannot identify the operator, water rights, crop or route to the field.";break;}
+  }
+  $("case").dataset.key=selected;
+  $("case").innerHTML='<div class="docket"><span class="eyebrow">'+esc(serial)+'</span><span class="status '+(caution?'hold':'')+'">'+esc(status)+'</span></div><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p><dl>'+facts.map(([name,value])=>'<div><dt>'+esc(name)+'</dt><dd>'+esc(value)+'</dd></div>').join("")+'</dl><p class="next">'+esc(next)+'</p>';
+  if(selected==="osnor"&&!early){
+    const button=document.createElement("button");button.id="later";button.textContent=later?"Back to January":"Follow the April consignment →";button.onclick=()=>{later=!later;render();$("later").focus()};$("case").append(button);
+  }
+  $("field").value=fid;$("place").value=pid;
+  $("early").setAttribute("aria-pressed",early);$("current").setAttribute("aria-pressed",!early);
+  for(const b of document.querySelectorAll("[data-case]"))b.setAttribute("aria-pressed",b.dataset.case===selected);
+  const items=parcel?[["#b14b26","Selected"],["#85a573","Outline"],["#d7ad64","Map review"],["#579eaf","River"],["#91c7c9","Seasonal stream"],["#877c67","Trail"],["#987659","Buildings"]]:[["#b14b26","Selected place"],["#2e6d4d","Nearby fields"],["#758681","No field inventory"]];
+  $("legend").innerHTML=items.map(([t,l])=>'<span><i style="--color:'+t+'"></i>'+l+'</span>').join("");
+  draw();
+}
+function select(key,value){
+  selected=key;scale=1;later=false;fid="";pid="";
+  if(key==="place")pid=value;
+  else if(key==="field")fid=value;
+  else if(key==="osnor")pid="ST-0325";
+  else fid=cases[key][1];
+  render();
+}
+for(const [id,[name]] of Object.entries(cases)){
+  const b=document.createElement("button");b.textContent=name;b.dataset.case=id;
+  b.onclick=()=>{select(id);history.replaceState(null,"","#"+id)};$("nav").append(b);
+}
+for (const p of Object.values(db.places).sort((a,b)=>a.name.localeCompare(b.name)))$("place").add(new Option(p.name+" · "+p.commune_name+" · "+p.place_id,p.place_id));
+for (const f of Object.values(db.fields))$("field").add(new Option(f.field_id+" · "+f.place_name+" · "+fmt(f.area_ha)+" ha",f.field_id));
+function inspect(k,id){
+  select(k,id);history.replaceState(null,"","#"+k+"/"+id);
+}
+for (const k of ["place","field"])$(k).onchange=e=>{if(e.target.value)inspect(k,e.target.value)};
+$("early").onclick=()=>{early=true;later=false;render()};
+$("current").onclick=()=>{early=false;later=false;render()};
+$("plus").onclick=()=>{scale=Math.min(5,scale*1.6);draw()};
+$("minus").onclick=()=>{scale=Math.max(.35,scale/1.6);draw()};
+function start(){
+  const [k,v]=location.hash.slice(1).split("/");
+  if((k==="place"&&Object.hasOwn(db.places,v))||(k==="field"&&Object.hasOwn(db.fields,v)))select(k,v);
+  else select(Object.hasOwn(cases,k)?k:"challenge");
+}
+let targets=[];
+function draw(){
+  targets=[];
+  const W=canvas.clientWidth,H=canvas.clientHeight,r=devicePixelRatio;
+  canvas.width=Math.round(W*r);canvas.height=Math.round(H*r);
+  const c=canvas.getContext("2d");c.scale(r,r);
+  const [west,south,east,north]=db.bounds;
+  const f=db.fields[fid],p=db.places[pid],local=!!f;
+  const base=local?Math.min(W,H)/1850:Math.min((W-50)/(east-west),(H-58)/(north-south));
+  const z=base*scale;
+  const cx=local?Number(f.easting_m):scale===1?(east+west)/2:p.x;
+  const cy=local?Number(f.northing_m):scale===1?(south+north)/2:p.y;
+  const X=x=>(x-cx)*z+W/2,Y=y=>(cy-y)*z+H/2;
+  const path=lines=>{
+    const d=new Path2D();
+    for(const line of lines){
+      let move=true;
+      for(const [x,y] of line){if(move)d.moveTo(X(x),Y(y));else d.lineTo(X(x),Y(y));move=false}
+    }
+    return d;
+  };
+  const stroke=(d,color,size)=>{c.lineWidth=size;c.strokeStyle=color;c.stroke(d)};
+  const fill=(d,color)=>{c.fillStyle=color;c.fill(d,"evenodd")};
+  const circle=(x,y,radius,bg,outline,width=1)=>{const d=new Path2D();d.arc(x,y,radius,0,Math.PI*2);fill(d,bg);if(outline)stroke(d,outline,width);return d};
+  const label=(x,y,text,bg,fg)=>{
+    c.font="600 13px -apple-system, sans-serif";c.textAlign="center";
+    const w=c.measureText(text).width+18;x=Math.max(w/2+5,Math.min(W-w/2-5,x));
+    y=Math.min(H-20,Math.max(18,y));
+    c.beginPath();c.roundRect(x-w/2,y-14,w,27,6);c.fillStyle=bg;c.fill();
+    c.fillStyle=fg;c.fillText(text,x,y+4);
+  };
+  c.lineCap=c.lineJoin="round";c.fillStyle="#bbdce0";c.fillRect(0,0,W,H);
+  const coast=path(local?db.coast:db.country);
+  fill(coast,local?"#e6ead4":"#e7ebd8");stroke(coast,"#689ba1",1);
+  if(local){
+    c.save();c.clip(coast,"evenodd");
+    c.fillStyle="#6a794712";for(let x=3;x<W;x+=6)for(let y=3;y<H;y+=6)c.fillRect(x,y,1,1);
+    const water=path(db.rivers);
+    stroke(water,"#719f8880",Math.max(7,78*z));stroke(water,"#78b3bf",Math.max(4,58*z));
+    const intermittent=path(db.intermittent);
+    stroke(intermittent,"#9bc7c3",Math.max(3,40*z));
+    c.setLineDash([6,5]);stroke(intermittent,"#428999",Math.max(1.3,9*z));c.setLineDash([]);
+    stroke(path(db.lanes),"#baac94",Math.max(1.2,z*5));
+    const b=Math.max(1.6,z*10);
+    for(const [a,d] of db.roofs){
+      const x=X(a),y=Y(d);
+      if(x<0||x>W||y<0||y>H)continue;
+      c.fillStyle="#876747b5";c.fillRect(x-b/2,y-b*.37,b,b*.74);
+    }
+    const road=path(db.roads);stroke(road,"#b8986e",5);stroke(road,"#fff9e4",3);
+    const swatches=["#95b079","#adbf84","#749d76","#b5c990","#7ba47e","#8aa875","#b5c39c"];
+    for(const [i,t] of Object.values(db.fields).entries()){
+      const x=X(t.easting_m),y=Y(t.northing_m);
+      if(x<-600*z||x>W+600*z||y<-600*z||y>H+600*z)continue;
+      const d=path(t.outline);
+      fill(d,t.flags?"#dcb576":swatches[i%swatches.length]);
+      stroke(d,"#f8f6df",1);targets.push([d,"field",t.field_id]);
+      if(z>.18){
+        c.save();c.clip(d);c.beginPath();
+        for(let l=-315*z;l<315*z;l+=Math.max(3,10*z)){c.moveTo(x+l-75*z,y+280*z);c.lineTo(x+l+75*z,y-280*z)}
+        c.strokeStyle="#fffbe636";c.lineWidth=.85;c.stroke();c.restore();
+      }
+    }
+    c.setLineDash([6,6]);stroke(path(db.trails),"#856b53",1.65);
+    c.setLineDash([10,4,2,4]);stroke(path(db.borders),"#756e9d8c",1.3);c.setLineDash([]);
+    c.restore();
+    for(const t of Object.values(db.places)){
+      const x=X(t.x),y=Y(t.y);
+      if(x<12||x>W-12||y<28||y>H-42)continue;
+      targets.push([circle(x,y,5,"#2d4d43","#fff",1.5),"place",t.place_id]);
+      if(Math.hypot(x-W/2,y-H/2)>50)label(x,y+21,t.name,"#fffdf3e8","#25473c");
+    }
+    const focus=path(f.outline);
+    fill(focus,"#c8552a");stroke(focus,"#fffdf4",4);stroke(focus,"#9f3615",1.7);
+    const x=W/2,y=H/2;
+    const dy=Math.min(H*.31,Math.max(54,Math.sqrt(f.area_ha)*z*63+33));
+    stroke(path([[[cx,cy],[cx,cy+dy/z]]]),"#813617",1.4);
+    circle(x,y,4.2,"#fff","#8b350f",2);label(x,y-dy,f.field_id,"#853818","#fff");
+  } else {
+    for(const t of Object.values(db.places)){
+      const x=X(t.x),y=Y(t.y),mapped=+t.fields>0;
+      targets.push([circle(x,y,mapped?4:2.1,mapped?"#286947":"#667e73a6","#ffffec",.55),"place",t.place_id]);
+    }
+    const x=X(p.x),y=Y(p.y);
+    circle(x,y,8,"#b64f22","#fff",2);
+    label(x,y<60?y+26:y-26,p.name,"#86351b","#fff");
+  }
+  c.fillStyle="#244c40";c.font="600 11px -apple-system, sans-serif";c.textAlign="center";c.fillText("N",25,25);
+  c.beginPath();c.moveTo(25,29);c.lineTo(31,49);c.lineTo(25,44);c.lineTo(19,49);c.fill();
+  const bar=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000].filter(n=>n*z<Math.min(115,W/3)).pop()||10;
+  c.fillStyle="#fffef2ee";c.fillRect(12,H-41,bar*z+18,31);
+  c.fillStyle="#25473c";c.fillText(bar<1000?bar+" m":bar/1000+" km",21+bar*z/2,H-25);
+  c.fillRect(21,H-20,bar*z,2);
+  $("minus").disabled=scale<=.35;$("plus").disabled=scale>=5;
+}
+function target(e){
+  const c=canvas.getContext("2d"),r=devicePixelRatio;
+  return targets.find(([d])=>c.isPointInPath(d,e.offsetX*r,e.offsetY*r));
+}
+canvas.onpointermove=e=>{canvas.style.cursor=target(e)?"pointer":"default"};
+canvas.onclick=e=>{const t=target(e);if(t)inspect(t[1],t[2])};
+new ResizeObserver(draw).observe(canvas);
+window.addEventListener("hashchange",start);
+start();
+</script>
+</body></html>

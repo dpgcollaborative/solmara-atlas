@@ -1,0 +1,106 @@
+{
+  "purpose": "Tabletop rehearsal only. Do not import as event data.",
+  "marindi": {
+    "case_ref": "NELA-01",
+    "birth_ref": "BIRTH-01",
+    "mother_id": "P-001",
+    "birth": {
+      "date": "2026-03-12",
+      "place": "HEALTH_FACILITY",
+      "site_id": "HF-002",
+      "source_ids": [
+        "E-012",
+        "E-159"
+      ],
+      "child": "Nela Corgan",
+      "person_id": null,
+      "sex": null
+    },
+    "notification": {
+      "sent": "2026-03-12",
+      "received": null
+    },
+    "registration": {
+      "date": "2026-03-17",
+      "source_id": "E-013",
+      "office": "PS-002",
+      "registrar": "STF-24",
+      "number": null
+    }
+  },
+  "pyr": {
+    "case_ref": "PYR-01",
+    "fictional": true,
+    "place": "PRIVATE_HOME",
+    "commune_code": "XS-030310",
+    "visiting_site": "PS-008",
+    "worker": "STF-55",
+    "registrar": "STF-26",
+    "office": "PS-004",
+    "steps": [
+      {
+        "action": "draft_offline",
+        "actor": "STF-55",
+        "result": "Save one local draft at the visit.",
+        "version": 1,
+        "declarations": 0,
+        "registered": false
+      },
+      {
+        "action": "submit",
+        "actor": "STF-55",
+        "result": "Assume one declaration arrives after reconnecting. The reply is lost.",
+        "version": 1,
+        "declarations": 1,
+        "registered": false,
+        "operation": "PYR-01-A"
+      },
+      {
+        "action": "retry",
+        "actor": "STF-55",
+        "result": "Match the existing declaration. Confirm once.",
+        "version": 1,
+        "declarations": 1,
+        "registered": false,
+        "operation": "PYR-01-A"
+      },
+      {
+        "action": "check_role",
+        "actor": "STF-55",
+        "result": "record.register denied",
+        "version": 1,
+        "declarations": 1,
+        "registered": false
+      },
+      {
+        "action": "edit",
+        "actor": "STF-55",
+        "result": "The informant corrects the spelling. Retain the first version.",
+        "version": 2,
+        "declarations": 1,
+        "registered": false,
+        "operation": "PYR-01-B",
+        "field": "child.name",
+        "before": "Liora",
+        "after": "Leora"
+      },
+      {
+        "action": "retry_edit",
+        "actor": "STF-55",
+        "result": "Confirm version 2 without another edit.",
+        "version": 2,
+        "declarations": 1,
+        "registered": false,
+        "operation": "PYR-01-B"
+      },
+      {
+        "action": "review",
+        "actor": "STF-26",
+        "result": "Check the declaration, both versions and jurisdiction. Stop before a decision.",
+        "version": 2,
+        "declarations": 1,
+        "registered": false
+      }
+    ]
+  }
+}

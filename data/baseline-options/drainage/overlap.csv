@@ -1,0 +1,9 @@
+sample,screen,current_doors,current_residents,current_cells,terrain_doors,terrain_residents,terrain_cells,added_doors,added_residents,added_cells,removed_doors,removed_residents,removed_cells
+entrance,channel,0,0,0,4136,21059,381,4136,21059,381,0,0,0
+entrance,dry_5,1731,8195,160,1470,7351,152,1014,5169,104,1275,6013,112
+entrance,dry_10,224,1007,21,319,1416,33,279,1212,29,184,803,17
+entrance,dry_20,0,0,0,0,0,0,0,0,0,0,0,0
+building,channel,0,0,0,4140,21063,389,4140,21063,389,0,0,0
+building,dry_5,1737,8239,162,1448,7235,154,998,5086,105,1287,6090,113
+building,dry_10,228,1024,21,305,1364,34,269,1180,30,192,840,17
+building,dry_20,0,0,0,0,0,0,0,0,0,0,0,0

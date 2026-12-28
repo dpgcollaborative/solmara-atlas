@@ -1,0 +1,437 @@
+{
+  "dataSet": "S0adc0427ef",
+  "dataValues": [
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20150101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20150101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20150101",
+      "dataElement": "S0dde057064",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20160101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20160101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20160101",
+      "dataElement": "S0dde057064",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20170101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20170101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20170101",
+      "dataElement": "S0dde057064",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20180101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20180101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20180101",
+      "dataElement": "S0dde057064",
+      "value": "6"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20190101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20190101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20190101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20200101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20200101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20200101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20210101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20210101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20210101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20220101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20220101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20220101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20230101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20230101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20230101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20240101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20240101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20240101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20250101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20250101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20250101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20260101",
+      "dataElement": "Safa704208d",
+      "value": "0"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20260101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S4c707fb065",
+      "period": "20260101",
+      "dataElement": "S0dde057064",
+      "value": "7"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20150101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20150101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20150101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20160101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20160101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20160101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20170101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20170101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20170101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20180101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20180101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20180101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20190101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20190101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20190101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20200101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20200101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20200101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20210101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20210101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20210101",
+      "dataElement": "S0dde057064",
+      "value": "8"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20220101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20220101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20220101",
+      "dataElement": "S0dde057064",
+      "value": "9"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20230101",
+      "dataElement": "Safa704208d",
+      "value": "60"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20230101",
+      "dataElement": "S68e1076ff2",
+      "value": "210"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20230101",
+      "dataElement": "S0dde057064",
+      "value": "9"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20240101",
+      "dataElement": "Safa704208d",
+      "value": "90"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20240101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20240101",
+      "dataElement": "S0dde057064",
+      "value": "9"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20250101",
+      "dataElement": "Safa704208d",
+      "value": "90"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20250101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20250101",
+      "dataElement": "S0dde057064",
+      "value": "9"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20260101",
+      "dataElement": "Safa704208d",
+      "value": "90"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20260101",
+      "dataElement": "S68e1076ff2",
+      "value": "180"
+    },
+    {
+      "orgUnit": "S6074ea0be0",
+      "period": "20260101",
+      "dataElement": "S0dde057064",
+      "value": "9"
+    }
+  ]
+}

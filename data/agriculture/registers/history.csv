@@ -1,0 +1,8 @@
+statement,field,holding,season,state,crop,water,prepared_m2,sown_m2,harvested_m2,net_m2,sample_kg_ha,observed,recorded,replaces,operators,claims,area_m2,unharvested_m2,estimate_kg
+S01,MV-0373,H01,dry-2025,partial,rice,scheme,12500,12000,7800,7500,3520,2025-09-25,2025-10-08,,F01|F02,C01|C02,13176,4200,2640
+S02,MV-0372,H01,dry-2025,harvested,maize,scheme,9600,9500,9500,,,2025-09-26,2025-09-27,,F01,C03,10584,0,
+S03,MV-0034,H02,dry-2025,fallow,,shortage,0,0,,,,2025-10-30,2025-10-31,,F03,C04,9905,,
+S04,MV-0168,H02,rains-2025,growing,beans,rainfed,3200,3100,,,,2025-12-10,2025-12-12,,F03,C08,3929,,
+S05,MV-0169,H03,rains-2025,growing,rice,scheme,5100,5000,,,,2025-12-01,2025-12-11,,F04,C05,5821,,
+S07,MV-0373,H01,rains-2025,growing,rice,scheme,12000,10500,,,,2025-12-01,2025-12-03,,F01|F02,C01|C02,13176,,
+S08,MV-0168,H03,dry-2025,harvested,beans,scheme,2850,2600,2600,,,2025-09-23,2025-10-02,,F04,C07,3929,0,

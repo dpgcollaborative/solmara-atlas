@@ -1,0 +1,1084 @@
+apiVersion: id.registrystack.org/formats/breg/journeys/v1
+kind: BRegJourneys
+journeys:
+- id: land-register
+  steps:
+  - id: create-mv-0373
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    capture: mv-0373
+  - id: read-mv-0373
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0373
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+  - id: outside-mv-0373
+    actor: lydessa
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: get
+      recordCapture: mv-0373
+    expect:
+      outcome: refusal
+      status: 404
+      problemCode: resource.not-found
+  - id: duplicate-mv-0373
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0373
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 13176
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    expect:
+      outcome: refusal
+      status: 409
+      problemCode: mutation.conflict
+  - id: create-mv-0372
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0372
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 10584
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0372
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 10584
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+    capture: mv-0372
+  - id: read-mv-0372
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0372
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0372
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 10584
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-12'
+        sourceRecorded: '2025-03-13'
+  - id: create-mv-0034
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0034
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 9905
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-13'
+        sourceRecorded: '2025-03-14'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0034
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 9905
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-13'
+        sourceRecorded: '2025-03-14'
+    capture: mv-0034
+  - id: read-mv-0034
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0034
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0034
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 9905
+        commune: XS-020205
+        district: XS-0202
+        observedOn: '2025-03-13'
+        sourceRecorded: '2025-03-14'
+  - id: create-mv-0168
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0168
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 3929
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0168
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 3929
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    capture: mv-0168
+  - id: read-mv-0168
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0168
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0168
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 3929
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+  - id: create-mv-0169
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0169
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 5821
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0169
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 5821
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+    capture: mv-0169
+  - id: read-mv-0169
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0169
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0169
+        geometryEdition: 2026.8-G2
+        landClass: paddy
+        areaM2: 5821
+        commune: XS-020207
+        district: XS-0202
+        observedOn: '2025-03-14'
+        sourceRecorded: '2025-03-16'
+  - id: create-mv-0145
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        fieldId: MV-0145
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 5117
+        commune: XS-020203
+        district: XS-0202
+        observedOn: '2025-03-15'
+        sourceRecorded: '2025-03-17'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        fieldId: MV-0145
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 5117
+        commune: XS-020203
+        district: XS-0202
+        observedOn: '2025-03-15'
+        sourceRecorded: '2025-03-17'
+    capture: mv-0145
+  - id: read-mv-0145
+    actor: marindi
+    recordType: parcel
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: mv-0145
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        fieldId: MV-0145
+        geometryEdition: 2026.8-G2
+        landClass: non-paddy
+        areaM2: 5117
+        commune: XS-020203
+        district: XS-0202
+        observedOn: '2025-03-15'
+        sourceRecorded: '2025-03-17'
+  - id: create-c01
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C01
+        parcelId:
+          recordCapture: mv-0373
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C01
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture: c01
+  - id: read-c01
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c01
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C01
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+  - id: outside-c01
+    actor: lydessa
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: get
+      recordCapture: c01
+    expect:
+      outcome: refusal
+      status: 404
+      problemCode: resource.not-found
+  - id: duplicate-c01
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: ALT-C01
+        parcelId:
+          recordCapture: mv-0373
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    expect:
+      outcome: refusal
+      status: 409
+      problemCode: mutation.conflict
+  - id: create-c02
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C02
+        parcelId:
+          recordCapture: mv-0373
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F02
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C02
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F02
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture: c02
+  - id: read-c02
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c02
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C02
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F02
+        relationship: customary
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+  - id: create-c03
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C03
+        parcelId:
+          recordCapture: mv-0372
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-08'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C03
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-08'
+        district: XS-0202
+    capture: c03
+  - id: read-c03
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c03
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C03
+        holdingId: H01
+        producerAuthority: solmara-producers
+        producerId: F01
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-08'
+        district: XS-0202
+  - id: create-c04
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C04
+        parcelId:
+          recordCapture: mv-0034
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C04
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    capture: c04
+  - id: read-c04
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c04
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C04
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+  - id: create-c05
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C05
+        parcelId:
+          recordCapture: mv-0169
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-05'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C05
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-05'
+        district: XS-0202
+    capture: c05
+  - id: read-c05
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c05
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C05
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-05'
+        district: XS-0202
+  - id: create-c06
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C06
+        parcelId:
+          recordCapture: mv-0169
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: disputed
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-12-18'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C06
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: disputed
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-12-18'
+        district: XS-0202
+    capture: c06
+  - id: read-c06
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c06
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C06
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: disputed
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-12-18'
+        district: XS-0202
+  - id: create-c07
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C07
+        parcelId:
+          recordCapture: mv-0168
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C07
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+    capture: c07
+  - id: read-c07
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c07
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C07
+        holdingId: H03
+        producerAuthority: solmara-producers
+        producerId: F04
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2025-10-31'
+        sourceRecorded: '2025-04-07'
+        district: XS-0202
+  - id: create-c08
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C08
+        parcelId:
+          recordCapture: mv-0168
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-11-05'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C08
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-11-05'
+        district: XS-0202
+    capture: c08
+  - id: read-c08
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c08
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C08
+        holdingId: H02
+        producerAuthority: solmara-producers
+        producerId: F03
+        relationship: tenant
+        standing: recorded
+        validFrom: '2025-11-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-11-05'
+        district: XS-0202
+  - id: create-c09
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        claimId: C09
+        parcelId:
+          recordCapture: mv-0145
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        claimId: C09
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202
+    capture: c09
+  - id: read-c09
+    actor: marindi
+    recordType: interest
+    accessProfile: land-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:land:register
+      purpose: land-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: c09
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        claimId: C09
+        holdingId: H04
+        producerAuthority: solmara-producers
+        producerId: F05
+        relationship: occupier
+        standing: recorded
+        validFrom: '2025-04-01'
+        validThrough: '2026-04-30'
+        sourceRecorded: '2025-04-03'
+        district: XS-0202

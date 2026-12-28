@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marindi · Solmara Atlas</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="../miniature/vendor/three/three.min.js"></script>
+<script defer src="../data/reference/explorer/marindi/kit.js"></script>
+<script defer src="../data/reference/explorer/marindi/flight.js"></script>
+<script defer src="../data/reference/explorer/marindi/palm.js"></script>
+<script defer src="../data/reference/explorer/marindi/truck.js"></script>
+<script defer src="../data/reference/explorer/marindi/houses.js"></script>
+<script defer src="../data/reference/explorer/marindi/square.js"></script>
+<script defer src="../data/reference/explorer/marindi/hall.js"></script>
+<script defer src="../data/reference/explorer/marindi/stall.js"></script>
+<script defer src="../data/reference/explorer/marindi/people.js"></script>
+<script defer src="../data/reference/explorer/marindi/vehicles.js"></script>
+<script defer src="../data/reference/explorer/marindi/flock.js"></script>
+<script defer src="../data/reference/explorer/district.js"></script>
+<script defer src="../data/reference/explorer/navigation.js"></script>
+<script defer src="../data/reference/explorer/surface.js"></script>
+<script defer src="../data/reference/explorer/frontage.js"></script>
+<script defer src="../data/reference/explorer/groves.js"></script>
+<script defer src="../data/reference/explorer/atmosphere.js"></script>
+<script defer src="../data/reference/explorer/life.js"></script>
+<script defer src="../orchard/route.js"></script>
+<script defer src="../orchard/gardens.js"></script>
+<script defer src="../orchard/life.js"></script>
+<script defer src="../orchard/clips.js"></script>
+<script defer src="../orchard/sound.js"></script>
+<script defer src="../orchard/houses.js"></script>
+<script defer src="../orchard/street.js"></script>
+<script defer src="../orchard/public.js"></script>
+<script defer src="../orchard/finish.js"></script>
+<script defer src="../orchard/walk.js"></script>
+<script defer src="plan.js"></script>
+<script defer src="driving.js"></script>
+<script defer src="flying.js"></script>
+<script defer src="travel.js"></script>
+<script defer src="directions.js"></script>
+<script defer src="mobility.js"></script>
+<script defer src="stream.js"></script>
+<script defer src="architecture.js"></script>
+<script defer src="hospital.js"></script>
+<script defer src="corridor.js"></script>
+<script defer src="thresholds.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="verges.js"></script>
+<script defer src="film.js"></script>
+<script defer src="discovery.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="wheel.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="view" aria-label="Three-dimensional Marindi. Drag to look, move with W A S D, or choose a route." tabindex="0"></canvas>
+<div id="load"><div class="crest"></div><strong>Marindi</strong><small>Preparing the district</small></div>
+<main id="hud" hidden>
+  <div class="shade"></div>
+  <header>
+    <div class="brand"><div class="crest"></div><span>Solmara</span><em>ATLAS</em></div>
+    <nav class="glass tools" aria-label="Scene settings">
+      <button id="weather" aria-label="Change the weather" data-icon="sun" aria-expanded="false"></button>
+      <button id="sound" aria-label="Enable sound" data-icon="mute" aria-pressed="false"></button>
+      <button id="focus" aria-label="Hide controls" data-icon="focus"></button>
+      <button id="help" aria-label="Movement and map details" data-icon="help" aria-expanded="false"></button>
+    </nav>
+  </header>
+  <div id="trail">
+    <button id="trailStart" class="gold" data-icon="route">Play the trail</button>
+    <section id="trailCard" class="glass" hidden aria-label="Marindi trail">
+      <div class="row"><small id="score">MARINDI TRAIL</small><button id="trailClose" data-icon="close" aria-label="Pause the trail"></button></div>
+      <div id="trailStamps" aria-hidden="true"></div>
+      <div id="clue" aria-live="polite">
+        <strong id="trailTitle"></strong>
+        <span id="trailTask"></span><span id="hint"></span>
+      </div>
+      <div class="row">
+        <button id="trailGo"></button>
+        <span id="bearing"><span id="needle" data-icon="up"></span><span id="metres"></span></span>
+      </div>
+    </section>
+  </div>
+  <section id="skies" class="glass pop" hidden aria-label="Lighting">
+    <button id="day" data-icon="sun">Morning</button>
+    <button id="sunset" data-icon="horizon">Golden hour</button>
+    <button id="rain" data-icon="cloud">Rain</button>
+  </section>
+  <section id="guide" class="glass pop" hidden>
+    <small>EXPLORING MARINDI</small>
+    <p>Drag the view to look around. Scroll to change altitude or zoom. Tap the map to find an address or choose a place.</p>
+    <p id="aerialHelp" hidden>In flight, tap a roof to identify the building. Choose Visit to see its entrance or follow a route. Walking uses registered gates where the local path is clear. Bikes and cars use nearby street points.</p>
+    <dl><dt>W S</dt><dd>Forward and back</dd><dt>A D</dt><dd>Turn or steer</dd><dt>Q E</dt><dd>Step sideways</dd><dt>+ −</dt><dd>Fly up and down</dd><dt>Shift</dt><dd>Move faster</dd><dt>Space</dt><dd>Brake or pause a trip</dd><dt>H</dt><dd>Hide or show controls</dd><dt>Esc</dt><dd>Back to free movement</dd></dl>
+    <p>Play the trail to collect six stamps. Hold ↑ or W to move through a ring. Start nearby puts you on course. Use R to try that approach again.</p>
+    <p>Press 1 to fly, 2 to walk, 3 to cycle or 4 to drive. Fly forward to bring the plane into view. The car follows bends. Press left or right just before a junction to choose a turn.</p>
+    <p id="edition"></p>
+    <p>Atlas streets and registered doors. People, traffic, planting and weather are illustrative. Tours compress time. Some routes leave the district and are unavailable here.</p>
+  </section>
+  <div id="caption">
+    <small id="district">MARINDI VALLEY &nbsp; / &nbsp; 1 KM²</small>
+    <h1 id="place">Marindi</h1>
+    <div id="choices">
+      <button id="tour" class="gold" data-icon="play">Take the tour</button>
+      <button id="routes" class="glass" data-icon="route" aria-expanded="false">Routes</button>
+    </div>
+  </div>
+  <section id="trips" class="glass pop" hidden>
+    <small>GUIDED JOURNEYS</small>
+    <button data-tour="valley" data-icon="drive" hidden>Valley to market</button>
+    <button data-tour="hospital" data-icon="bike" hidden>Orchard to hospital</button>
+    <button data-tour="orchard" data-icon="walk">Orchard Lane</button>
+    <button data-tour="ride" data-icon="bike">Cycle to the river</button>
+    <button data-tour="drive" data-icon="drive">Both bridges</button>
+    <button data-tour="crossing" data-icon="drive">Island Road to market</button>
+    <button data-tour="walk" data-icon="walk">Home to Stall 12</button>
+  </section>
+  <nav class="glass" id="modes" aria-label="Choose movement">
+    <button data-mode="fly" data-icon="fly">Fly</button>
+    <button data-mode="walk" data-icon="walk">Walk</button>
+    <button data-mode="bike" data-icon="bike">Bike</button>
+    <button data-mode="drive" data-icon="drive">Drive</button>
+  </nav>
+  <aside id="player" class="glass" hidden>
+    <button id="pause" data-icon="pause" aria-label="Pause"></button>
+    <input id="scrub" aria-label="Journey position" type="range" min="0" max="1" step=".0001" value="0">
+    <output id="time"></output>
+    <button id="speed" aria-label="Playback speed">1×</button>
+    <button id="leave" data-icon="close" aria-label="Leave tour"></button>
+  </aside>
+  <button id="map" aria-label="Open district map and find an address" aria-expanded="false"><canvas id="mini"></canvas><span data-icon="search">Explore</span></button>
+  <div id="steer" class="glass" hidden>
+    <button id="steerLeft" data-icon="up" aria-label="Turn left"></button>
+    <button id="steerRight" data-icon="up" aria-label="Turn right"></button>
+    <button id="boost" aria-label="Hold to go faster">Fast</button>
+  </div>
+  <div id="altitude" class="glass" hidden>
+    <button id="climb" aria-label="Fly higher">+</button>
+    <button id="descend" aria-label="Fly lower">−</button>
+  </div>
+  <div id="move" class="glass">
+    <button id="brake" aria-label="Brake">Ⅱ</button>
+    <button id="reverse" data-icon="down" aria-label="Back"></button>
+    <button id="forward" data-icon="up" aria-label="Forward"></button>
+  </div>
+  <div id="note" role="status" hidden></div>
+  <aside id="drawer" hidden>
+    <div class="row"><h2>Explore Marindi</h2><button id="close" aria-label="Close map" data-icon="close"></button></div>
+    <label class="search" data-icon="search"><input id="find" type="search" autocomplete="off" placeholder="Find a place or address" aria-label="Search addresses"></label>
+    <div id="matches" hidden></div>
+    <div id="destinations">
+      <div class="survey">
+        <canvas id="full" aria-label="North-up map. Tap to explore a point."></canvas>
+        <div id="magnify" hidden>
+          <button id="closer" aria-label="Zoom in on the selected point or your location">+</button>
+          <button id="further" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <div id="stops">
+        <button data-spot="air" data-icon="fly">Above the river</button>
+        <button data-spot="bend" data-icon="horizon" hidden>River bend</button>
+        <button data-spot="hospital" data-icon="hospital" hidden>District Hospital</button>
+        <button data-spot="river" data-icon="fly" hidden>Over the bridges</button>
+        <button data-spot="bridge" data-icon="bridge">Island Road</button>
+        <button data-spot="orchard" data-icon="tree">Orchard Lane</button>
+        <button data-spot="home" data-icon="house">Number 4</button>
+        <button data-spot="square" data-icon="market">Market Square</button>
+        <button data-spot="stall" data-icon="fruit">Stall 12</button>
+        <button data-spot="bay" data-icon="house" hidden>Veranda</button>
+      </div>
+      <div id="signal"></div>
+    </div>
+    <section id="destination" hidden>
+      <h3 id="endpoint" hidden></h3>
+      <p id="profile" hidden></p>
+      <div id="transport" role="group" aria-label="Route mode" hidden>
+        <button data-transport="walk" data-icon="walk">Walk</button>
+        <button data-transport="bike" data-icon="bike">Bike</button>
+        <button data-transport="drive" data-icon="drive">Drive</button>
+      </div>
+      <small id="marked" role="status"></small>
+      <div class="row"><button id="go" class="gold" data-icon="fly">Fly here</button><button id="follow" data-icon="walk">Walk here</button></div>
+    </section>
+  </aside>
+</main>
+<button id="restore" class="glass" aria-label="Show controls" data-icon="focus" hidden></button>
+<p id="error" role="alert"></p>
+<audio id="ambience" loop preload="none" src="../orchard/day.mp3"></audio>
+<audio id="shower" loop preload="none" src="../orchard/shower.mp3"></audio>
+</body>
+</html>

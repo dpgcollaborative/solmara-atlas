@@ -1,0 +1,21 @@
+{
+  "as_of": "2026-01-01",
+  "edition": "2026.8-Q1",
+  "emergency": {
+    "access.csv": "614426799281af38d8eb73a6d5a8a8469dee2544864a282d96b8c8272cd6ff45",
+    "access.json": "a5619a7c15ef44decec0b21ff7901777f4415181e170338a9d9a5e23824f82bd"
+  },
+  "open": "index.html",
+  "parents": {
+    "infrastructure": "dccf89ca77fbfb6b5cf6c101627fec0b6c50c1718ac4988b7ab954a82c6a9c0c",
+    "journey-costs": "a1e5067817f642335b1a557d13b29121172eb2ceced50d9edf63a6e928b817a9",
+    "mobility-national": "dfb0c21503c4706165e51fc5d9d6fd954fe9ffe7e586c1055bc0e5b74756cf43",
+    "national": "27e37d30b358dad14b20af15dcd381007de576a836db5bde4140d90a331859f1",
+    "population": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f",
+    "reconciled": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+    "reference": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+    "regional-access": "047f22e69ec6c06124a9354654ff4cdfd7ece8ebbde2f8245cfd5172437991f7",
+    "service-journeys": "89a57c7d1ea4d761b23f85bb7c0ebc3f36b5b731c97fcdbb3b7c3b9da3511ba9"
+  },
+  "scope": "Fictional alternatives on G2 and P2. No change to geography, policy or service rosters."
+}

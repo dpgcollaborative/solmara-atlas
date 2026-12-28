@@ -1,0 +1,860 @@
+{
+  "events": [
+    {
+      "corrects": null,
+      "effective": "2026-02-18",
+      "household": null,
+      "id": "E1",
+      "kind": "move",
+      "people": [
+        "QUAY-01/P01",
+        "QUAY-01/P02",
+        "QUAY-01/P03",
+        "QUAY-01/P04",
+        "QUAY-01/P05"
+      ],
+      "recorded": "2026-02-19",
+      "series": "QUAY-01",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "corrects": "E1",
+      "effective": "2026-02-12",
+      "household": null,
+      "id": "E2",
+      "kind": "move",
+      "people": [
+        "QUAY-01/P01",
+        "QUAY-01/P02",
+        "QUAY-01/P03",
+        "QUAY-01/P04",
+        "QUAY-01/P05"
+      ],
+      "recorded": "2026-02-25",
+      "series": "QUAY-01",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "corrects": null,
+      "effective": "2026-03-01",
+      "household": "QUAY-01/H3",
+      "id": "E3",
+      "kind": "split",
+      "people": [
+        "QUAY-01/P03",
+        "QUAY-01/P04"
+      ],
+      "recorded": "2026-03-02",
+      "series": "QUAY-01",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "corrects": null,
+      "effective": "2026-03-12",
+      "household": "QUAY-01/H3",
+      "id": "E4",
+      "kind": "birth",
+      "people": [
+        "QUAY-01/P12"
+      ],
+      "recorded": "2026-04-08",
+      "series": "QUAY-01",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "corrects": null,
+      "effective": "2026-04-12",
+      "household": null,
+      "id": "E5",
+      "kind": "death",
+      "people": [
+        "QUAY-01/P06"
+      ],
+      "recorded": "2026-04-14",
+      "series": "QUAY-01",
+      "unit": null
+    }
+  ],
+  "opening": [
+    {
+      "age_open": 7,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000076",
+      "person": "QUAY-01/P01",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "age_open": 46,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000076",
+      "person": "QUAY-01/P02",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "age_open": 46,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000076",
+      "person": "QUAY-01/P03",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "age_open": 10,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000076",
+      "person": "QUAY-01/P04",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "age_open": 6,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000076",
+      "person": "QUAY-01/P05",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+      "unit": "U-D-010101-01-100543-1"
+    },
+    {
+      "age_open": 51,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P06",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "age_open": 14,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P07",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "age_open": 1,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P08",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "age_open": 8,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P09",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "age_open": 6,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P10",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+      "unit": "U-D-010101-01-100543-2"
+    },
+    {
+      "age_open": 34,
+      "door": "D-010101-01-100543",
+      "household": "HH-1000077",
+      "person": "QUAY-01/P11",
+      "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+      "unit": "U-D-010101-01-100543-2"
+    }
+  ],
+  "series": "QUAY-01",
+  "snapshots": [
+    {
+      "births": 0,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        }
+      ],
+      "recorded": "2026-01-01",
+      "vacant": [],
+      "valid": "2026-01-01"
+    },
+    {
+      "births": 0,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        }
+      ],
+      "recorded": "2026-02-16",
+      "vacant": [],
+      "valid": "2026-02-16"
+    },
+    {
+      "births": 0,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        }
+      ],
+      "recorded": "2026-02-25",
+      "vacant": [
+        "U-D-010101-01-100543-1"
+      ],
+      "valid": "2026-02-16"
+    },
+    {
+      "births": 0,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        }
+      ],
+      "recorded": "2026-03-02",
+      "vacant": [],
+      "valid": "2026-03-01"
+    },
+    {
+      "births": 0,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        }
+      ],
+      "recorded": "2026-03-20",
+      "vacant": [],
+      "valid": "2026-03-12"
+    },
+    {
+      "births": 1,
+      "deaths": 0,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 51,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P06",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": null,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P12",
+          "source_key": null,
+          "unit": "U-D-010101-01-100543-1"
+        }
+      ],
+      "recorded": "2026-04-08",
+      "vacant": [],
+      "valid": "2026-03-12"
+    },
+    {
+      "births": 1,
+      "deaths": 1,
+      "people": [
+        {
+          "age_open": 7,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P01",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/1",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P02",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 46,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P03",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/3",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 10,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P04",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/4",
+          "unit": "U-D-010101-01-100543-1"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000076",
+          "person": "QUAY-01/P05",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000076/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 14,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P07",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/2",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 1,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P08",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/3",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 8,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P09",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/4",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 6,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P10",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/5",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": 34,
+          "door": "D-010101-01-100543",
+          "household": "HH-1000077",
+          "person": "QUAY-01/P11",
+          "source_key": "2026.8-P2/2026-01-01/HH-1000077/6",
+          "unit": "U-D-010101-01-100543-2"
+        },
+        {
+          "age_open": null,
+          "door": "D-010101-01-100543",
+          "household": "QUAY-01/H3",
+          "person": "QUAY-01/P12",
+          "source_key": null,
+          "unit": "U-D-010101-01-100543-1"
+        }
+      ],
+      "recorded": "2026-04-30",
+      "vacant": [],
+      "valid": "2026-04-30"
+    }
+  ]
+}

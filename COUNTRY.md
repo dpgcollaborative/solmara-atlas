@@ -6,11 +6,14 @@ Use [the families](data/country/households.csv) to choose a story, [the service 
 
 ## The country in brief
 
-The Republic of Solmara occupies three volcanic islands in the Indian Ocean. Navaro is the capital and main port. The main island has an irrigated farming valley, a coastal industrial corridor and a mountainous interior. Ferries connect Nor and Pyr to the main island.
+The Republic of Solmara occupies three volcanic islands in the Indian Ocean. Navaro is the capital and main port. Ferries connect Nor and Pyr to the main island. A chain of summits runs south from Vestrel (2,470 m) into Lydessa (3,000 m and 2,410 m).
+
+South-east trade winds bring more rain to the eastern slopes. In the north, water from the hills around Fenyr reaches Lake Brenna in Eastmere and flows out along the Brenna River. On the drier north-west side, the Marindi River passes the town market and enters Lake Indara amid irrigated fields. Both [rivers](RIVERS.md) reach the sea.
 
 | Measure | Baseline |
 | --- | --- |
-| Population | 1,318,200 across 7,631 km², about 173 people per km² |
+| Population | 1,318,200 across 7,631 km² of administrative area including the lakes, about 173 people per km² |
+| Land and water | 7,616 km² of land. Lake Brenna covers 9.51 km² and Lake Indara 4.86 km². National totals are rounded independently |
 | Households | 313,233, averaging 4.2 people |
 | Urban and rural | 630,600 urban (47.8%) and 687,600 rural |
 | Age | 425,397 under 18, including 116,312 under five. 91,283 aged 65 or over |
@@ -32,21 +35,31 @@ For a certificate or notice in a scenario, offer any of the four official langua
 
 **Marindi** has 62,800 people in town, 69,944 in its commune and 194,400 in its district. Use the town for a school walk, the commune for a flood response and the district for a hospital referral area. The town serves growers from outside its district too. The cooperative collects produce in Osnor for onward sale in Marindi.
 
-The Corgans live north of the river, west of the market. The fields extend beyond the town. From the same home, Lina can walk up the street to school while Elvessa crosses town to the hospital. Rain slows both walks. On market days it also changes the quickest route because the footpath slows more than the road.
+The Corgans live north of the river, west of the market. The fields extend beyond the town. From the same home, Lina can walk up the street to school while Elvessa crosses town to the hospital. Rain slows both walks.
+
+**Use [G2 facility trips](data/reference/facility-travel.csv) in new demos.** The route to the market now follows the same streets in both seasons. The other two examples below start at the settlement centre and end at a specific service entrance.
+
+| Current journey | Dry season | Rainy season |
+| --- | ---: | ---: |
+| G2 · Corgan home to Market Hall `MK-001`, on foot | 709 m, 11.5 min | 709 m, 15.9 min |
+| G2 · Orvan to Carrowen District Hospital `HF-004`, on foot | 343.6 min | 514.4 min |
+| G2 · Pyr Village to Carrowen Civil Registration Office `PS-004`, mixed with ferry | 240.0 min | 372.3 min |
+
+**Replaying the original service story map** uses the earlier street layout. In that edition the quickest route to market changes with the rain.
 
 | Walk from the Corgans’ home | Dry season | Rainy season |
 | --- | --- | --- |
 | Lina to Marindi Primary | 201 m, 3 min | 201 m, 4 min |
 | Elvessa to Marindi District Hospital | 1.46 km, 21 min | 1.46 km, 27 min |
-| Elvessa to Marindi Market Hall | 575 m, 9 min | 654 m, 13 min |
+| Elvessa to Marindi Market Hall | 574 m, 9 min | 654 m, 13 min |
 
 The [trip estimates](DATA.md#facility-trips-and-land-use) use a common walking pace for everyone on each type of road. Allow extra time in a story where a child needs company or a patient needs assistance.
 
 **Navaro** has 247,200 people in the city. A bank teller can work at the central branch, have a son leaving secondary school in the capital and support a daughter living with her grandmother on Pyr. The family spans two households.
 
-**Pyr Village** has 3,780 residents. Its commune has 10,218. The nursing station has radio and battery power. A ferry trip from the village to the Carrowen registration office takes about four hours in the dry season and six in the rains, including waiting and walking. The [travel table](data/context/travel-times.csv) models this one-way trip. Rough seas can cancel a visit entirely.
+**Pyr Village** has 3,780 residents. Its commune has 10,218. The nursing station has radio and battery power. In the original regional model, a trip from the village centre to the Carrowen registration office takes 3 h 59 min in the dry season and 6 h 10 min in the rains, including the ferry wait and walking. Rough seas can cancel a visit entirely.
 
-**Fenyr** has 1,380 residents and no road or mobile signal. Its primary school combines grades. A visiting team brings supplies on foot. A coastal location can be hard to reach too, as the trail into Edor illustrates.
+**Fenyr** has 1,380 residents and no road or mobile signal. Its primary school combines grades. A visiting team brings supplies on foot. The other four highland seats also rely on trails. The original regional estimate from **Orvan** to the hospital town takes 5 h 58 min in the dry season and 8 h 54 min in the rains. The original [travel table](data/context/travel-times.csv) leaves the coastal villages Edor and Corga without a mapped hospital route. In the [G2 walks](data/reference/walks/places.csv) all 701 occupied entrances across those two villages have a mixed route. Even the shortest takes more than 438 minutes in rain.
 
 ## How many services fit?
 
@@ -73,6 +86,8 @@ These are counts of services. A school used as a cyclone shelter is still one sc
 **Schools.** Solmara’s five-year age bands contain 118,766 children aged 5–9, 120,238 aged 10–14 and 116,802 aged 15–19. Assuming even ages within each band gives about 143,108 children aged 6–11 and 142,224 aged 12–17. Planning for 97% and 80% respectively gives about 224 primary and 470 secondary pupils per school. Those percentages are scenario choices. They allow for lower participation at secondary age.
 
 For comparison, [Fiji’s national plan](https://www.finance.gov.fj/wp-content/uploads/2024/09/NPDF_final.pdf#page=112) implies about 210 and 418 pupils per school. [Mauritius in 2024, table 1](https://statsmauritius.govmu.org/Documents/Statistics/ESI/2024/EI1815/Edu_Yr24_230924.pdf#page=11) gives about 246 and 541. The countries cover different grades. School size gives a useful check on the scale. Solmara gives rural districts more schools per resident to shorten trips. Brenholm has one primary school per 1,431 residents and Navaro one per 3,240.
+
+**Hospital access.** The current [service atlas](maps/coverage.html#mode=access&area=XS) uses the [14 hospitals](HEALTH.md) and 890 inpatient beds from the national register. Five hospitals have linked doors. For the other nine, the model ends the journey at the settlement stop. The [earlier G2 simulation](SIMULATIONS.md) compares five named hospitals with a hypothetical expansion. Keep its candidate sites and assumed beds in that exercise.
 
 **Health.** [Timor-Leste’s 2022 census](https://timor-leste.unfpa.org/sites/default/files/pub-pdf/final-main-report_tlphc-census_2022.pdf#page=39) counted 1,341,737 residents. Its [health strategy](https://cdn.who.int/media/docs/default-source/timor-leste-docs/6_national-strategic-plan-for-leprosy_clean_03apri2023.pdf?download=true#page=11) describes six hospitals, 70 community health centres and 309 active health posts. [Fiji’s fiscal review](https://www.fiji.gov.fj/getattachment/834ca037-330c-4eb7-816b-cb41c5c61fcd/Fiscal-Review-Committee-Report.aspx#page=41) describes a network including 19 subdivisional hospitals, 89 health centres and 100 nursing stations. Solmara uses the Fijian service names and keeps a substantial network of small posts for the rural half of its population. All 261 facilities are in the [health network](HEALTH.md).
 

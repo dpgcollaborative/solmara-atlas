@@ -1,0 +1,64 @@
+{
+  "above_places": {
+    "source": 11,
+    "zone": 21
+  },
+  "addresses": "2026.8-A4",
+  "interpretation": "Positive gaps put modelled building ground above full tank water. The source maximum ignores zone connections. Neither comparison estimates household pressure. Candidates retain static grades and storage only.",
+  "manifest": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "outlets": 176,
+  "outlets_min_15m": 176,
+  "reference": "2026.8-G2",
+  "residents": {
+    "doors": 201462,
+    "households": 261597,
+    "in_scope": 1082851,
+    "source_above": 42708,
+    "source_above_10m": 33098,
+    "source_above_grid": 42742,
+    "source_above_homes": 11125,
+    "source_under_10m_head": 57198,
+    "source_under_15m_head": 71142,
+    "unknown": 0,
+    "zone_above": 204460,
+    "zone_above_10m": 159312,
+    "zone_above_grid": 204817,
+    "zone_above_homes": 53458,
+    "zone_under_10m_head": 291514,
+    "zone_under_15m_head": 367822
+  },
+  "scope": {
+    "local-source": {
+      "places": 227,
+      "residents": 216755
+    },
+    "piped": {
+      "places": 176,
+      "residents": 1082851
+    },
+    "rain-storage": {
+      "places": 12,
+      "residents": 18594
+    }
+  },
+  "siting": {
+    "actions": {
+      "candidate": 33,
+      "retain": 64,
+      "unresolved": 1
+    },
+    "buffer_m": 20,
+    "buffer_sites": 28,
+    "candidate_channel_routes": 4,
+    "candidates_for_buffer_sites": 27,
+    "covered_centres": 3,
+    "occupied": 24,
+    "overlapping_sites": 15,
+    "residents": 107,
+    "sites_under_15m": 27,
+    "structures": 27,
+    "tanks": 98,
+    "unresolved_overlaps": 0
+  },
+  "sources": 59
+}

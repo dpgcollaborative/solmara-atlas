@@ -1,0 +1,63 @@
+{
+  "edition": "2026.8-G2",
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "exercises": {
+    "cyclone": {
+      "id": "eastmere-01",
+      "title": "The last truck to Olvessa",
+      "unit": "households",
+      "files": {
+        "incident": "incident.json",
+        "geography": "geography.json",
+        "comparisons": "comparisons.csv",
+        "ledger": "ledger.csv",
+        "timeline": "timeline.csv"
+      }
+    },
+    "drought": {
+      "id": "drought",
+      "title": "Before the planting window closes",
+      "unit": "households",
+      "files": {
+        "incident": "drought/incident.json",
+        "geography": "drought/geography.json",
+        "comparisons": "drought/comparisons.csv",
+        "ledger": "drought/ledger.csv",
+        "timeline": "drought/timeline.csv"
+      }
+    },
+    "ash": {
+      "id": "ash",
+      "title": "The return list at Pyr Landing",
+      "unit": "travellers",
+      "files": {
+        "incident": "ash/incident.json",
+        "geography": "ash/geography.json",
+        "comparisons": "ash/comparisons.csv",
+        "ledger": "ash/ledger.csv",
+        "timeline": "ash/timeline.csv"
+      }
+    },
+    "slope": {
+      "id": "slope",
+      "title": "One roof, two returns",
+      "unit": "households",
+      "files": {
+        "incident": "slope/incident.json",
+        "geography": "slope/geography.json",
+        "comparisons": "slope/comparisons.csv",
+        "ledger": "slope/ledger.csv",
+        "timeline": "slope/timeline.csv"
+      }
+    }
+  },
+  "access": {
+    "cases": "access.json",
+    "journeys": "access.csv"
+  },
+  "affordability": {
+    "snapshot": "affordability.json",
+    "comparisons": "affordability.csv"
+  },
+  "evidence": "evidence.csv"
+}

@@ -1,0 +1,19 @@
+{
+  "annual_calendar": false,
+  "controlled": 2334,
+  "edition": "2026.8-I1",
+  "missing_hours": 16,
+  "offerings": 2394,
+  "positions": {
+    "centre": 1187,
+    "entrance": 70,
+    "office": 74,
+    "shop": 1062
+  },
+  "sites": 2393,
+  "sources": {
+    "authored": 70,
+    "scenario": 2323
+  },
+  "wet_road_gaps": 0
+}

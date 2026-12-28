@@ -1,0 +1,10 @@
+apiVersion: id.registrystack.org/formats/rstack/service/v1alpha1
+kind: RStackService
+roles:
+  producers-registrar:
+    actorKind: human
+    claims:
+    - district
+    accessProfiles:
+      breg:
+      - producers-registrar

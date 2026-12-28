@@ -72,7 +72,7 @@
       onEachFeature(feature, layer) {
         if (fields) {
           const p = feature.properties;
-          layer.bindPopup(() => detail(p.name ?? p.settlementName, fields(p)));
+          layer.bindPopup(() => detail(p.name ?? p.settlementName ?? p.reach_id, fields(p)));
         }
       },
     });
@@ -233,7 +233,11 @@
       geo(atlas.ferries, "transport", { color: "#166677", weight: 1.6, dashArray: "5 5" }, (p) => [`${p.origin} ${t("to")} ${p.destination}`, `${fmt.format(p.lengthKm)} ${t("km")} · ${p.code}`]),
     ]),
     water: L.layerGroup([
-      geo(atlas.rivers, "water", ({ properties: p }) => ({ color: "#39869b", weight: (p.importance ?? 1) / 2 + 0.5, opacity: 0.72 })),
+      geo(atlas.rivers, "water", ({ properties: p }) => ({
+        color: "#297c96", weight: p.importance === 1 ? 1.8 : 0.9, opacity: 0.8,
+        dashArray: p.season === "intermittent" ? "3 3" : null,
+        className: "stream " + (p.importance === 1 ? "principal" : "minor"),
+      }), (p) => [t(p.season === "intermittent" ? "seasonalFlow" : p.season), t("basin") + " · " + p.basin_id]),
       geo(atlas.lakes, "water", { color: "#488ca1", fillColor: "#9dcbd3", fillOpacity: 1, weight: 1.2 }, () => [t("lake")]),
     ]),
     built,
@@ -243,7 +247,7 @@
         return L.circleMarker(latlng, { pane: "places", radius: 2.8, color: "#31453b", weight: 1, fillColor: "#fcf9ed", fillOpacity: 1 });
       },
       onEachFeature({ properties: p }, marker) {
-        marker.bindPopup(() => detail(p.name, [`${t(p.place_type)} · ${p.place_id}`, `${p.commune_name} · ${p.commune_code}`, `${fmt.format(p.residents)} ${t("residents")}`]));
+        marker.bindPopup(() => detail(p.name, [`${t(p.place_type)} · ${p.place_id}`, `${p.commune_name} · ${p.commune_code}`, `${fmt.format(p.residents)} ${t("residents")}`, `${fmt.format(p.elevation_m)} m · ${t(p.mobile)}`, `${t("basin")} · ${p.basin_id}`]));
       },
     }),
   };

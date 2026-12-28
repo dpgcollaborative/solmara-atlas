@@ -1,0 +1,222 @@
+header #example {
+  max-width: 270px;
+}
+header #compare {
+  background: #ffcf71;
+  color: #153e3b;
+  border-color: #ffcf71;
+}
+aside details {
+  margin-top: 14px;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  color: #08665b;
+}
+aside select:disabled,
+aside input:disabled {
+  color: #486361;
+  background: #eeefe9;
+  opacity: 1;
+}
+#account {
+  font-variant-numeric: tabular-nums;
+}
+.big {
+  font: 600 42px/1.15 Georgia;
+  letter-spacing: -1px;
+}
+.big span {
+  font: 600 15px system-ui;
+  letter-spacing: 0;
+}
+.negative {
+  color: #a53916;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  margin: 7px 0;
+  font-size: 14px;
+}
+.row b {
+  white-space: nowrap;
+}
+.rule {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin: 10px 0 6px;
+  font-weight: 650;
+}
+#account h2:not(:first-child) {
+  margin-top: 21px;
+}
+#account details {
+  margin: 12px 0;
+}
+#account small {
+  display: block;
+}
+#account table {
+  font-size: 13px;
+}
+.bar {
+  display: flex;
+  border-radius: 4px;
+  height: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+.badge {
+  display: inline-block;
+  background: #f8e6ba;
+  color: #704116;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+#account .cash {
+  margin: 0 0 20px;
+  padding: 16px;
+  background: #113f40;
+  color: #fff;
+  border-radius: 7px;
+}
+.cash h2,
+.cash small {
+  color: #deeee9;
+}
+.cash .big {
+  color: #ffda88;
+  margin: 4px 0;
+}
+.cash .row {
+  margin-bottom: 0;
+}
+#account .cash.risk {
+  background: #743319;
+}
+#detail {
+  min-height: 176px;
+}
+#detail p {
+  line-height: 1.42;
+}
+#detail button {
+  font-weight: 600;
+}
+#account .fine {
+  margin: 10px 0 0;
+}
+#save {
+  margin-top: 10px;
+}
+#error {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  max-width: min(90vw, 420px);
+  border: 1px solid #b97026;
+  border-radius: 6px;
+}
+#busy {
+  pointer-events: none;
+  z-index: 3;
+}
+dialog {
+  width: min(880px, 96vw);
+}
+#report h1 {
+  margin-right: 32px;
+}
+#report .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+#report .filters label {
+  flex: auto;
+  min-width: 120px;
+}
+#list {
+  max-height: 39vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+#list th {
+  background: #e8efe7;
+  position: sticky;
+  top: 0;
+}
+#list button {
+  padding: 5px 9px;
+  text-align: left;
+}
+#report table td:not(:first-child),
+#list th:not(:first-child) {
+  text-align: right;
+}
+#report td {
+  font-variant-numeric: tabular-nums;
+}
+#report td small {
+  display: block;
+}
+@media (max-width: 940px) {
+  #detail {
+    min-height: 0;
+  }
+  #account .big {
+    font-size: 34px;
+  }
+  dialog {
+    padding: 14px;
+  }
+  #report table {
+    font-size: 13px;
+  }
+  .cash .row {
+    justify-content: start;
+    gap: 18px;
+  }
+}
+@media (max-width: 440px) {
+  header button {
+    width: 85px;
+  }
+  header select {
+    width: 115px;
+  }
+  header b {
+    font-size: 20px;
+  }
+  #list button {
+    padding: 3px;
+  }
+  #report th,
+  #report td {
+    padding: 6px 3px;
+  }
+}
+#options {
+  margin-top: 10px;
+  font-size: 14px;
+  background: #e6f1e8;
+  width: 100%;
+}
+#options:hover {
+  background: #d8e8dc;
+}

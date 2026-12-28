@@ -1,0 +1,167 @@
+# Solmara Maps
+
+[Open the public map](https://dpgcollaborative.github.io/solmara-atlas/) · [Open the offline Atlas](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Pyr Island](../../index.html#pyr/1) · [Fenyr](../../index.html#fenyr/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
+
+## Public website
+
+[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement tiles as the offline Atlas. It includes the three base maps, eight layers, address search and seven local guides. Case histories, workshop pages, downloads and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
+
+[GitHub Pages](../../.github/workflows/maps.yml) publishes only the generated map folder on pushes to `main`. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
+
+```sh
+node --test maps/explore/public.test.mjs
+node maps/explore/public.mjs ../solmara-public
+```
+
+Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. The public build reads the committed files in `maps/tiles/` and needs no research archive.
+
+## Present offline
+
+Open `index.html` in a recent browser with JavaScript and gzip support through DecompressionStream. The opening map reads only the overview. It loads street geometry by settlement and the address index on demand. Keep the folder together. The 3D views require WebGL 2.
+
+Use **Demos** to move between guided stories, workshops, maps and the archive. The back button returns from a companion page. Bookmarks such as `index.html?view=marindi#map` retain the original interactive service map and language. Open [the story page](../../stories.html) directly for its original downloads.
+
+To take all the presentation views to another computer, run the following command at the checkout root with Python 3.11 or later. Pick a new output file. This works from a compact checkout and omits the specialist studies.
+
+```sh
+python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip
+```
+
+Extract the entire archive and open its `index.html`. The seven place guides, two guided stories, country, addresses, workshops, maps and older downloads run without a server. Background readings and external references may need internet access or the research data.
+
+## Restore the research files
+
+The [data manifest](../../data/atlas-pack.json) records the relative path, size and SHA-256 digest of each large input. Use the matching **Solmara-Atlas-Data.zip** with a trusted checkout. Leave the ZIP outside the checkout. Allow at least 8 GB of free space on a filesystem that supports hard links. From the checkout root, run the following commands.
+
+```sh
+python3 -B scripts/atlas_data_pack.py restore --manifest data/atlas-pack.json --archive ../Solmara-Atlas-Data.zip
+python3 -B scripts/atlas_data_pack.py check --manifest data/atlas-pack.json
+python3 -B scripts/reference_release.py current
+python3 -B scripts/reconcile_release.py current
+```
+
+The installer stages missing files and checks every archive entry before it installs them. Matching files stay in place. If it reports a conflict, keep the current file and compare the editions in separate folders. The data manifest covers the additional research files. The checkout includes the Marindi scene, the G2 checksum list and the earlier district with its two version files. These let the street tests compare both editions. The archive verifies the same four inputs during a restore. The presence of a checksum list alone does not mean every research file is installed.
+
+With a compact checkout, run the following checks before sharing a new demo. The full map build and the complete geography checks require the restored data.
+
+```sh
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+node --test tests/*.js tests/test_river_names.mjs world/*.test.mjs maps/explore/{core,entry,thematic}.test.mjs
+```
+
+## Build the map
+
+Use Node 24, GDAL with matching PROJ data (`ogr2ogr`, `gdalwarp` and `gdal_translate` on PATH), the restored research files, the partner exercises, national pedestrian mobility (M2) and Journey Costs. Run from the checkout root. Choose unused output paths.
+
+```sh
+node --test maps/explore/*.test.mjs
+node maps/explore/build.mjs --site ../map-output
+node maps/explore/build.mjs ../Solmara-Maps.html
+```
+
+The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a compact offline checkout. The public website uses the separate command above.
+
+The second build makes a single HTML file with the same map data, seven place guides and two stories, suitable for a presentation without the companion applications.
+
+Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PLAYWRIGHT` to an installed Playwright ES module path if needed. Run these after installing the generated files. Use `full` in place of `site` for a research installation.
+
+```sh
+node tests/maps_entry.mjs
+node tests/maps_layers.mjs index.html
+node tests/maps_navaro.mjs index.html
+node tests/maps_navaro.mjs ../Solmara-Maps.html
+node tests/maps_urban.mjs index.html
+node tests/maps_urban.mjs ../Solmara-Maps.html
+node tests/maps_villages.mjs index.html
+node tests/maps_villages.mjs ../Solmara-Maps.html
+node tests/maps_settlements.mjs index.html --all
+node tests/maps_settlements.mjs ../Solmara-Maps.html
+node tests/maps_demos.mjs index.html site
+node tests/maps_companions.mjs index.html site
+node maps/explore/offline.mjs index.html
+node maps/explore/offline.mjs ../Solmara-Maps.html
+```
+
+The optional `--all` flag on `maps_settlements.mjs` opens the street view for all 415 places offline. Its second argument can be a screenshot directory.
+
+The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted ZIP’s homepage with `site`, or the single file with `portable`. Supply a screenshot directory as the last argument to `maps_demos.mjs`, `maps_layers.mjs`, `maps_navaro.mjs` or `offline.mjs`.
+
+## Run a demonstration
+
+- Start with Halvi. Compare dry and rainy days. Look at the 13:45 check-in, then the cash required before collection. The final choice compares a single successful collection with a return trip a week later.
+- Switch to Nela. Pause on 16 March and ask which organisation has evidence of receipt. Advance to 24 March and vary the authorised civil response. Neither the notification nor any check awards a grant.
+- Open [Age 65+](../../index.html#explore/1?layer=older). Compare **Share** and **People**, then select Marindi district, Marindi commune and Marindi town in turn. Use the layer menu to compare the same place with hospital access. Use the globe for a national comparison.
+- Open [Hospital access](../../index.html#explore/1?layer=access). Compare dry and rainy journeys, then add 15 minutes at settlement proxies. Follow **Show travel times on roads and trails** or zoom into a commune. Search for **4 Orchard Lane, Marindi** for a journey that includes the walk to the network.
+- Select a service layer. Each number counts directory entries in a district, commune or settlement. A double ring groups nearby locations. At street scale, select a location to see which entries share it. A listing may represent a proposal, a scenario or a visiting service.
+
+Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
+
+## From a country to a doorstep
+
+| Start here | What to try |
+| --- | --- |
+| [Eastmere](../../index.html#eastmere/1) | Find the cranes at the quay. Compare two addresses in New Gardens, then see where the paths to the ID centre and civil registration office meet Island Road. |
+| [Marindi](../../index.html#marindi/1) | Select the south door and the east wall ATM. The market has one roof and two different approaches. Compare that with [4 Orchard Lane](../../index.html#marindi/2) and the [district hospital](../../index.html#marindi/3). |
+| [Odrena](../../index.html#odrena/1) | Trace water from a pond to the flooded beds. Find the irrigation store set back from the coast road, then compare a numbered address and a house name. |
+| [Orvan](../../index.html#orvan/1) | Look for the bends in the terraces. Compare the entrances of the two Nutmeg houses before following the trail downhill. |
+
+Use **Explore** and select a settlement. **Zoom to streets** opens the registered centre. In the capital, use **Inside Navaro**. Compare **Raised roofs** with **Street plan**. Try [Falem](../../index.html#explore/1?view=streets&pick=LC-010101-01) outside the guided examples. Choose a roof with a registered entrance, then **See the full path**. Select the end of the path for a closer view or use the target to see the whole walk again. The length follows the A4 plan from door to gate and along the shared path. A path alone says nothing about an accessible crossing, walking speed or service availability.
+
+The build joins the [national settlement patterns](../../data/growth/national/settlements.csv) by place ID. The 412 settlements outside the three earlier guides use the same local drawing rules, with colours, street edges and planting drawn from eleven settings. The 415 address tiles keep their original coordinates, buildings, entrances and travel bands. Trees and yards are generated from the local plan. The four guides add landmarks, vehicles and people for illustration. The [quay and market](quays.md) and [farm landscapes](fields.md) have separate design notes. These layers do not change the service directory, farm studies or travel models.
+
+The verandas and shopfronts draw on [Singapore’s shophouses](https://www.ura.gov.sg/conservation/conservation-resources/understanding-the-shophouse/) and [houses on Réunion](https://www.reunion.fr/decouvrez/le-patrimoine-reunionnais/la-reunion-rurale-urbaine-et-son-architecture/). The street planting draws on [UN-Habitat’s guidance on shade](https://unhabitat.org/sites/default/files/2020/06/streets-for-walking-and-cycling.pdf#page=18). These references inform details across different places in the fictional country.
+
+## Two kinds of distance
+
+Start on [Pyr Island](../../index.html#pyr/1). Select one of the eight settlements, then follow the 5.4 km walk from Pyr Village to the ferry. Switch to rain and open [Pyr Landing](../../index.html#pyr/2?view=landing) to compare the walk with Halvi’s check-in deadline. The assumed K1 sailing and the average wait in the G2 trip to the mainland office answer different questions. Back in the village, find the two visiting teams, open a registered door and compare a local visit with travelling to the mainland.
+
+In [Fenyr](../../index.html#fenyr/1), follow the 240 m school trail and compare it with the 13.1 km walk to the assumed B04 stop. Drag the profile to trace either route. The short trail uses the 2 m terrain grid. Both long walks use the 100 m grid. The bus example covers walking time only. Neither the route nor the elevation profile establishes step-free access. School-age residents and potential pupils are separate estimates. Neither measures attendance.
+
+The guides share the Atlas geography and service records. The nursing station in Fenyr has a point but no registered entrance. Trees, gardens and the ferry illustration are scenery. The story choices draw on [WHO’s account of island outreach in Fiji](https://www.who.int/westernpacific/newsroom/feature-stories/item/going-the-extra-mile-to-deliver-vaccines-in-fiji) and [UNICEF’s account of mountain schools in Timor-Leste](https://www.unicef.org/timorleste/stories/shifting-education-paradigms-mountains). All Solmara places and journeys are fictional.
+
+## Inside Navaro
+
+Start with [the capital](../../index.html#navaro/1). Switch from **City** to **Commune** to **District**. All three are called Navaro. The city has 247,200 residents. Five more settlements bring the commune to 262,200. The district has 307,800. The registration share uses resident children under five. The city count is a [P2 estimate](../../CIVIL-RECONCILED.md) within its commune. These figures cannot tell you how many people used a particular counter.
+
+Try [Old Olive Road](../../index.html#navaro/1?block=olive&layout=compare). Drag the handle across the street plan or use the arrow keys while the handle has focus. Compare the same entrance in both layouts. The guide shows a proposed street design. Explore, Delmira’s walk and the shelter exercise use the registered positions. [Read about the reference cities and how to rebuild the proposal](streets.md).
+
+Select a neighbourhood on the map or step through the guide.
+
+- In [Port centre](../../index.html#navaro/2), select **50 Old Myrtle Grove**. One door serves 25 flats. Switch between raised roofs and the street plan, then select a nearby building.
+- In the [civic quarter](../../index.html#navaro/3), find the right counter for a birth, an ID or a benefits enquiry. Select an entrance to see its service record.
+- [Play Delmira’s walk](../../index.html#navaro/4) from 2 Market footway to the bank. The dry-weather M2 model follows 206 links over 1.23 km, about 16 minutes 40 seconds. Playback follows distance. The journey is illustrative.
+- From the [referral hospital](../../index.html#navaro/5), open the rainy-day access layer. The regional hour threshold comes from a different model than the walk.
+- In [North east](../../index.html#navaro/6), compare the four stages of the H3 housing exercise. In [South west](../../index.html#navaro/7), compare storeys with the number of flats.
+- In the [western hills](../../index.html#navaro/8), try to deliver something to **7 Customs Lane**. Two doors share that alternative name. Ask which current street the sender meant.
+
+For another address, search for **4 Finch Road, Navaro** and choose **See this block**. A city bookmark records the A4 door ID. The guide uses the selected base map and supports the same direct links on the single-file edition.
+
+Neighbourhood colours follow registered addresses. Only the commune and district views draw administrative outlines. The detailed city tile carries the A4 and H3 records and a separate proposal for streets, gardens and the positions of buildings. Façade heights, windows, colours and trees illustrate the street. The browser draws raised buildings on the map without a 3D engine. The H3 exercise is separate from the resident totals.
+
+## Reading the colours
+
+Districts and communes use their own population totals. The Age 65+ key spans 5.5% to 8% at every scale. The end colours include lower and higher values. Read the actual share and counts on the label or in the list. A small settlement can have a high share with few people aged 65 or older. In **People**, circle area follows the count, with a size key for the current zoom.
+
+The age layer marks occupied blocks with the **settlement** share. Starting at 150 metres, the builder divides blocks with entrances from multiple settlements until each block has one settlement. These are display footprints. They provide no information on the ages of individuals or households.
+
+The hospital layer maps the share of residents who can reach a stop within 60 minutes. At close range the colours switch to travel time bands. Every threshold includes its upper limit. Time on a road or trail uses the faster direction along its length. Ferry journeys count in the model and the dashed sailing lines stay neutral. A coloured home includes the initial walk. Pale buildings have no resident time. The 14 hospitals use 13 stops, including eight settlement proxies. The optional delay applies only to those proxies and can change which destination is fastest. Reaching a stop does not establish admission or treatment.
+
+## Refreshing the map
+
+The builder reads [G2](../../data/atlas.json) and [P2](../../data/services.json), verifies the relevant checksums and matches the [partner exercises](../../PARTNER-DEMOS.md) and [Journey Costs](../../JOURNEY-COSTS.md). It never writes to those packages. When an edition changes, review the affected stories, location joins and test expectations before changing the version checks. Local layers are compressed per settlement and loaded on demand, separate from the address search index. Route and story coordinates use UTM zone 44S metres. The national chart is simplified at small scale for display only.
+
+Aerial is illustrative relief, roof colour and terrain texture. It supplies no imagery observations or land use survey. Street approaches are the modelled walks from the address package. The K1 ferry exercise has its own travel model. Nela’s checkpoints establish agency events, with no derived route between them. The viewer performs no live product queries.
+
+[Apache 2.0](../../LICENSE) · [Azgaar notice](../../licenses/Azgaar-MIT.txt) · [Leaflet licence](../../licenses/Leaflet-BSD-2-Clause.txt)
+
+## Check alignment before publishing
+
+Use [the selected geography](../../REFERENCE.md) with [the selected population and services](../../RECONCILED.md). Keep the original 2026.5 service stories for historical playback. A confirmed match checks data provenance only. It cannot certify that two viewers or their travel models agree.
+
+To check the 29 original inputs to P2, compare the preserved files with the Git tree of the published 2026.5 baseline. This read-only check requires the restored research files. The current Atlas intentionally updates [four tables](../../RECONCILED.md#what-changed-from-the-published-atlas). Comparing with the moving `main` branch instead will report those differences.
+
+```sh
+gh api 'repos/dpgcollaborative/solmara-atlas/git/trees/e9eb97770435f9eb7b28723b692ee70e7402056a?recursive=1' | node maps/explore/published.mjs
+```
+
+On macOS, if using a QGIS bundle with command-line GDAL, set `QGIS_ROOT` to the installed application's Contents folder, then prefix the build and test commands with `PATH="$QGIS_ROOT/MacOS:$PATH" PROJ_DATA="$QGIS_ROOT/Resources/qgis/proj"` when those are the bundle's binary and projection folders.

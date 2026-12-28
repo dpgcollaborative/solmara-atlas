@@ -1,0 +1,17 @@
+{
+  "adult_diff": 556236,
+  "age_diff": 1298302,
+  "alternative_same_entrance": true,
+  "as_of": "2026-01-01",
+  "communes_under18_excess": 15,
+  "editions": [
+    "2026.8-P1",
+    "2026.8-P2"
+  ],
+  "households_affected": 312945,
+  "minimum_mismatch": 1220213,
+  "named": 24,
+  "older_diff": 165450,
+  "one_adult_four_minors": 0,
+  "paired_rows": 1318200
+}

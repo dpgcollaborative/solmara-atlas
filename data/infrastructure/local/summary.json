@@ -1,0 +1,32 @@
+{
+  "destinations": {
+    "cash": 1141,
+    "signal_loss": 574,
+    "wallet": 635
+  },
+  "edition": "2026.8-I1",
+  "interpretation": "Same-settlement M2 baseline distances. Private legs only at either endpoint. No accessibility or operating-status test.",
+  "matches": {
+    "cash": 149305,
+    "signal_loss": 127273,
+    "wallet": 149305
+  },
+  "mobility_manifest_sha256": "dfb0c21503c4706165e51fc5d9d6fd954fe9ffe7e586c1055bc0e5b74756cf43",
+  "places": {
+    "cash": 77,
+    "signal_loss": 39,
+    "wallet": 77
+  },
+  "population_manifest_sha256": "c80531499d261f941900c0b3e1e7dd3276d4780afefec58f318eba93da5c203f",
+  "reference_manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "same_door": {
+    "cash": 992,
+    "signal_loss": 572,
+    "wallet": 633
+  },
+  "sites_sha256": "b600fb8bfc1f44ffb96ef9e34a778fd7ab3aabf7378eaef73e650d1e248cac43",
+  "speeds_kmh": {
+    "dry": 3,
+    "rainy": 2
+  }
+}

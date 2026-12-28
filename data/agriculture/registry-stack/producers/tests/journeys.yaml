@@ -1,0 +1,396 @@
+apiVersion: id.registrystack.org/formats/breg/journeys/v1
+kind: BRegJourneys
+journeys:
+- id: producers-register
+  steps:
+  - id: create-f01
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    capture: f01
+  - id: read-f01
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: f01
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+  - id: outside-f01
+    actor: lydessa
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: get
+      recordCapture: f01
+    expect:
+      outcome: refusal
+      status: 404
+      problemCode: resource.not-found
+  - id: duplicate-f01
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: ALT-F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    expect:
+      outcome: refusal
+      status: 409
+      problemCode: mutation.conflict
+  - id: create-f02
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: F02
+        partyAuthority: exercise
+        partyKey: PARTY-02
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-04'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F02
+        partyAuthority: exercise
+        partyKey: PARTY-02
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-04'
+    capture: f02
+  - id: read-f02
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: f02
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F02
+        partyAuthority: exercise
+        partyKey: PARTY-02
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-04'
+  - id: create-f03
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: F03
+        partyAuthority: exercise
+        partyKey: PARTY-03
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F03
+        partyAuthority: exercise
+        partyKey: PARTY-03
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    capture: f03
+  - id: read-f03
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: f03
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F03
+        partyAuthority: exercise
+        partyKey: PARTY-03
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+  - id: create-f04
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: F04
+        partyAuthority: exercise
+        partyKey: PARTY-04
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-08'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F04
+        partyAuthority: exercise
+        partyKey: PARTY-04
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-08'
+    capture: f04
+  - id: read-f04
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: f04
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F04
+        partyAuthority: exercise
+        partyKey: PARTY-04
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-08'
+  - id: create-f05
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        producerId: F05
+        partyAuthority: exercise
+        partyKey: PARTY-05
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-03'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F05
+        partyAuthority: exercise
+        partyKey: PARTY-05
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-03'
+    capture: f05
+  - id: read-f05
+    actor: marindi
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: f05
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F05
+        partyAuthority: exercise
+        partyKey: PARTY-05
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-03'
+  - id: create-f06
+    actor: lydessa
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: create
+      data:
+        producerId: F06
+        partyAuthority: p2-business
+        partyKey: B-002
+        form: partnership
+        district: XS-0301
+        validFrom: '2026-01-01'
+        sourceRecorded: '2026-01-01'
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        producerId: F06
+        partyAuthority: p2-business
+        partyKey: B-002
+        form: partnership
+        district: XS-0301
+        validFrom: '2026-01-01'
+        sourceRecorded: '2026-01-01'
+    capture: f06
+  - id: read-f06
+    actor: lydessa
+    recordType: producer
+    accessProfile: producers-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:producers:register
+      purpose: producers-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: get
+      recordCapture: f06
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        producerId: F06
+        partyAuthority: p2-business
+        partyKey: B-002
+        form: partnership
+        district: XS-0301
+        validFrom: '2026-01-01'
+        sourceRecorded: '2026-01-01'

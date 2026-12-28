@@ -1,0 +1,49 @@
+as_of,known,site_id,aspect,value,unit,change_from_previous,key,effective,recorded,basis
+2015-01-01,2026-01-01,HF-002,beds,87,beds,,MA-001,2015-01-01,2015-01-01,assumption
+2015-01-01,2026-01-01,HF-002,appointment_slots,16,illustrative front desk slots per staffed day,,MA-004,2015-01-01,2015-01-01,assumption
+2015-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,,MA-006,2015-01-01,2015-01-01,assumption
+2015-01-01,2026-01-01,PS-002,appointment_slots,6,illustrative front desk slots per staffed day,,MA-008,2015-01-01,2015-01-01,assumption
+2016-01-01,2026-01-01,HF-002,beds,87,beds,0,MA-001,2015-01-01,2015-01-01,assumption
+2016-01-01,2026-01-01,HF-002,appointment_slots,16,illustrative front desk slots per staffed day,0,MA-004,2015-01-01,2015-01-01,assumption
+2016-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-006,2015-01-01,2015-01-01,assumption
+2016-01-01,2026-01-01,PS-002,appointment_slots,6,illustrative front desk slots per staffed day,0,MA-008,2015-01-01,2015-01-01,assumption
+2017-01-01,2026-01-01,HF-002,beds,87,beds,0,MA-001,2015-01-01,2015-01-01,assumption
+2017-01-01,2026-01-01,HF-002,appointment_slots,16,illustrative front desk slots per staffed day,0,MA-004,2015-01-01,2015-01-01,assumption
+2017-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-006,2015-01-01,2015-01-01,assumption
+2017-01-01,2026-01-01,PS-002,appointment_slots,6,illustrative front desk slots per staffed day,0,MA-008,2015-01-01,2015-01-01,assumption
+2018-01-01,2026-01-01,HF-002,beds,99,beds,12,MA-002,2017-08-14,2017-08-18,assumption
+2018-01-01,2026-01-01,HF-002,appointment_slots,16,illustrative front desk slots per staffed day,0,MA-004,2015-01-01,2015-01-01,assumption
+2018-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-006,2015-01-01,2015-01-01,assumption
+2018-01-01,2026-01-01,PS-002,appointment_slots,6,illustrative front desk slots per staffed day,0,MA-008,2015-01-01,2015-01-01,assumption
+2019-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2019-01-01,2026-01-01,HF-002,appointment_slots,16,illustrative front desk slots per staffed day,0,MA-004,2015-01-01,2015-01-01,assumption
+2019-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-006,2015-01-01,2015-01-01,assumption
+2019-01-01,2026-01-01,PS-002,appointment_slots,9,illustrative front desk slots per staffed day,3,MA-009,2018-01-15,2018-01-15,assumption
+2020-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2020-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,8,MA-005,2019-04-08,2019-04-08,assumption
+2020-01-01,2026-01-01,HC-001,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-006,2015-01-01,2015-01-01,assumption
+2020-01-01,2026-01-01,PS-002,appointment_slots,9,illustrative front desk slots per staffed day,0,MA-009,2018-01-15,2018-01-15,assumption
+2021-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2021-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-005,2019-04-08,2019-04-08,assumption
+2021-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,12,MA-007,2020-07-06,2020-07-06,assumption
+2021-01-01,2026-01-01,PS-002,appointment_slots,9,illustrative front desk slots per staffed day,0,MA-009,2018-01-15,2018-01-15,assumption
+2022-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2022-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-005,2019-04-08,2019-04-08,assumption
+2022-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-007,2020-07-06,2020-07-06,assumption
+2022-01-01,2026-01-01,PS-002,appointment_slots,9,illustrative front desk slots per staffed day,0,MA-009,2018-01-15,2018-01-15,assumption
+2023-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2023-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-005,2019-04-08,2019-04-08,assumption
+2023-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-007,2020-07-06,2020-07-06,assumption
+2023-01-01,2026-01-01,PS-002,appointment_slots,9,illustrative front desk slots per staffed day,0,MA-009,2018-01-15,2018-01-15,assumption
+2024-01-01,2026-01-01,HF-002,beds,99,beds,0,MA-002,2017-08-14,2017-08-18,assumption
+2024-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-005,2019-04-08,2019-04-08,assumption
+2024-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-007,2020-07-06,2020-07-06,assumption
+2024-01-01,2026-01-01,PS-002,appointment_slots,12,illustrative front desk slots per staffed day,3,MA-011,2023-12-18,2024-01-16,assumption
+2025-01-01,2026-01-01,HF-002,beds,115,beds,16,MA-003,2024-06-03,2024-06-05,assumption
+2025-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-005,2019-04-08,2019-04-08,assumption
+2025-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-007,2020-07-06,2020-07-06,assumption
+2025-01-01,2026-01-01,PS-002,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-011,2023-12-18,2024-01-16,assumption
+2026-01-01,2026-01-01,HF-002,beds,115,beds,0,MA-017,2026-01-01,2026-01-01,snapshot
+2026-01-01,2026-01-01,HF-002,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-018,2026-01-01,2026-01-01,snapshot
+2026-01-01,2026-01-01,HC-001,appointment_slots,24,illustrative front desk slots per staffed day,0,MA-019,2026-01-01,2026-01-01,snapshot
+2026-01-01,2026-01-01,PS-002,appointment_slots,12,illustrative front desk slots per staffed day,0,MA-020,2026-01-01,2026-01-01,snapshot

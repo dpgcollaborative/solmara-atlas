@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Islands under pressure</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#142f34;--muted:#516567;--paper:#fbfaf4;--sea:#d8e9e9;--line:#c8d1c9;--accent:#006751}
+body{margin:0;color:var(--text);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.brand,nav,#badge,.entry,#scale{display:flex;align-items:center}
+header{height:78px;border-bottom:1px solid var(--line);padding:0 2.4vw;gap:3vw;background:#fffef9}
+.brand{font:30px Georgia,serif;gap:11px;letter-spacing:-.7px}
+.brand svg{height:39px;width:39px}
+.brand span{display:block;color:var(--muted);font:600 10px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:1.55px;text-transform:uppercase}
+nav{height:100%;gap:2.1vw}
+button,select{cursor:pointer;color:inherit;font:inherit;border:0;background:transparent}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #218574;outline-offset:-2px}
+button:hover{color:var(--accent)}
+nav button{font-weight:550;white-space:nowrap;position:relative;padding:0 2px;height:100%;color:#526566}
+nav button[aria-pressed=true]{color:var(--accent)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;height:3px;bottom:0;background:var(--accent)}
+#notes{margin-left:auto;border:1px solid #aebdb6;padding:7px 14px;white-space:nowrap;border-radius:20px;font-size:13px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,30.5vw,456px);height:calc(100dvh - 78px)}
+#figure{position:relative;overflow:hidden;background:var(--sea);min-height:0}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+#badge,#zoom,#legend,#tools,#scale,#north,#tooltip{position:absolute}
+#mapTitle{font:25px/1.08 Georgia,serif;letter-spacing:-.4px;margin-top:3px}
+#badge{left:24px;top:21px;align-items:start;gap:10px;pointer-events:none;text-shadow:0 1px 5px white}
+.tag,#badge small{font-size:10px;line-height:1.6;font-weight:700;text-transform:uppercase;letter-spacing:1.45px;color:#355b58}
+#zoom{right:18px;top:72px;display:grid;border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 1px 6px #172f3425}
+#zoom button{font:23px/1 system-ui;width:38px;height:38px}
+#zoom button+button{border-top:1px solid var(--line)}
+#north{right:27px;top:18px;width:19px;color:#30575a;text-align:center;font-size:11px;font-weight:700}
+#north svg{display:block;margin:auto;width:17px}
+#legend{bottom:22px;left:22px;padding:12px 16px;font-size:12px;background:#fffef7f5;box-shadow:0 1px 8px #2c444722;border-radius:8px;max-width:calc(100% - 155px);pointer-events:none}
+#swatches{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:4px}
+.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.key i{height:10px;width:10px;border-radius:50%;box-shadow:0 0 0 1px #163c3c25}
+#scale{bottom:23px;right:20px;align-items:flex-end;flex-direction:column;gap:2px;color:#264e52;font-size:11px;font-weight:600;pointer-events:none}
+#bar{height:6px;border:solid currentColor;border-width:0 1px 2px;max-width:110px}
+#tooltip{display:none;pointer-events:none;font-size:12px;font-weight:600;background:#12353afa;color:#fff;padding:6px 10px;border-radius:5px;max-width:230px}
+#side{overflow-y:auto;border-left:1px solid var(--line);padding:clamp(22px,2.4vw,36px);scrollbar-width:thin}
+h1,h2,p{margin:0}
+h1{font:normal clamp(27px,2.3vw,34px)/1.07 Georgia,serif;letter-spacing:-.9px;margin:6px 0 19px;text-wrap:balance}
+label{display:block}
+label span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 5px}
+select{display:block;max-width:100%;width:100%;font-size:14px;padding:10px 24px 10px 11px;background:#fffefa;border:1px solid #a9bbb3;border-radius:6px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#24534f 50%),linear-gradient(135deg,#24534f 50%,transparent 50%);background-size:5px 5px,5px 5px;background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-repeat:no-repeat;text-overflow:ellipsis}
+#metric{font:normal clamp(45px,4vw,57px)/1 Georgia,serif;letter-spacing:-1.6px;color:#075b50;margin:20px 0 4px;overflow-wrap:anywhere}
+#metric small{font:500 19px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0}
+#caption{font-size:15px;font-weight:550;line-height:1.35}
+#insight,#foot{font-size:13px;line-height:1.48;color:var(--muted);margin-top:11px}
+#insight strong{color:var(--text)}
+#pair{color:#075b50;font-weight:600;font-size:13px;border:1px solid #90baae;border-radius:20px;padding:8px 14px;margin-top:12px}
+#pair:hover{background:#e8f4ec}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0 16px}
+#detail h2{font:normal 24px/1.2 Georgia,serif;letter-spacing:-.3px;margin:16px 0 1px}
+#detail p{font-size:13px;color:var(--muted);margin-bottom:10px}
+#detail dl{margin:0}
+.entry{justify-content:space-between;align-items:baseline;gap:7px;border-top:1px solid #dfe4dc;padding:6px 0;font-size:13px}
+dt{color:#455f5d}
+dd{margin:0;text-align:right;font-weight:600;max-width:63%}
+#stamp{display:block;color:#567069;font-size:11px;margin-top:19px}
+[hidden]{display:none!important}
+dialog{background:var(--paper);color:inherit;max-width:min(580px,94%);border:none;box-shadow:0 15px 40px #173a3740;border-radius:16px;padding:30px}
+dialog::backdrop{background:#102e36a1}
+dialog h2{font:28px Georgia,serif;margin:3px 0 12px}
+dialog p{margin:12px 0;font-size:14px}
+dialog button{background:var(--text);color:white;border-radius:22px;padding:9px 24px;margin-top:8px}
+dialog button:hover{color:#b9e6d9}
+@media(max-width:1130px){header{height:68px;gap:2.8vw}main{height:calc(100dvh - 68px)}nav{gap:1.9vw;font-size:14px}.brand{font-size:26px}.brand span{font-size:9px}#legend{max-width:calc(100% - 128px)}#badge{top:14px;left:16px}#mapTitle{font-size:21px}}
+@media(max-width:855px){
+header{display:grid;grid-template-columns:1fr auto;grid-template-rows:58px 42px;gap:0;padding:0 15px;height:100px}
+.brand{font-size:25px;gap:7px}.brand svg{height:32px;width:32px}.brand span{display:inline-block;font-size:8px;margin-left:10px;letter-spacing:1px}
+nav{grid-column:1/3;grid-row:2;justify-content:space-between;gap:0;font-size:clamp(12px,3.55vw,15px)}
+#notes{grid-column:2;grid-row:1;padding:5px 12px}
+main{height:auto;display:flex;flex-direction:column}
+#figure{height:clamp(360px,54svh,570px)}
+#legend{left:8px;bottom:8px;padding:7px 10px;max-width:calc(100% - 16px);font-size:11px}
+#legend .tag{font-size:9px;letter-spacing:.9px}
+#swatches{gap:3px 9px;margin-top:1px}.key{gap:4px}.key i{width:8px;height:8px}
+#zoom{top:53px;right:8px}#zoom button{width:33px;height:34px}#north{top:8px;right:15px}#scale{display:none}
+#badge{left:11px;top:8px}#badge small{font-size:9px;letter-spacing:.8px}#mapTitle{font-size:19px;margin-top:0}
+#side{padding:21px 22px 28px;border:none;overflow:visible}
+h1{margin-bottom:15px;font-size:27px}#metric{margin-top:16px;font-size:44px}
+}
+@media(max-width:360px){.brand span{display:none}header{padding:0 10px}#side{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21.5" fill="#075145"/><g stroke="#fffcea" stroke-width="1.45" fill="none" stroke-linecap="round"><path d="M7 25l9-10 4 4 6-10 10 16M14 24l4-4 3 3 5-7 5 8M9 29q5-2 12 0t14 0M14 34q5-2 9 0t7 0"/></g><circle cx="13.5" cy="10" r="2" fill="#f3c775"/></svg><div>Solmara<span>National atlas</span></div></div>
+<nav aria-label="Studies"><button id="runoff">Runoff</button><button id="water">Water</button><button id="radio">Mobile</button><button id="care">Hospitals</button><button id="routes">Routes</button></nav>
+<button id="notes">Methods</button>
+</header>
+<main>
+<section id="figure" aria-label="National map">
+<canvas id="map" aria-label="Select a place on the map or in the place list. Use arrow keys to pan." tabindex="0"></canvas>
+<div id="badge"><div><small id="agency">Solmara</small><div id="mapTitle"></div></div></div>
+<div id="north" aria-hidden="true">N<svg viewBox="0 0 18 27"><path d="M9 1L1 26 9 21 17 26Z" fill="#f8f6e8" stroke="currentColor"/><path d="M9 1L1 26 9 21Z" fill="currentColor"/></svg></div>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Fit country"><svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button></div>
+<aside id="legend"><div id="legendTitle" class="tag"></div><div id="swatches"></div></aside>
+<div id="scale"><span id="distance"></span><div id="bar"></div></div>
+<div id="tooltip"></div>
+</section>
+<section id="side">
+<div class="tag" id="engine"></div>
+<h1 id="question"></h1>
+<label id="tileWrap"><span>Area and duration</span><select id="tile"><option value="national">All islands · 24 hours</option><option value="marindi">Marindi · 30-minute pulse</option><option value="orvan">Orvan · 30-minute pulse</option></select></label>
+<label id="surfaceWrap" hidden><span>Severe pulse · 25 m grid</span><select id="surface"><option value="depth">Depth at 30 minutes</option><option value="simwe">GRASS flow concentration</option><option value="overlap">Highest 1% in both models</option></select></label>
+<label id="layoutWrap" hidden><span>Hospital network</span><select id="layout"><option value="named">5 named hospitals</option><option value="max_60">5 named + 9 possible sites</option></select></label>
+<label id="caseWrap"><span id="scenarioLabel">Scenario</span><select id="scenario"></select></label>
+<div id="restore" hidden>
+<label><span>Reopen a first link</span><select id="first"></select></label>
+<label id="secondWrap" hidden><span>Reopen another link</span><select id="second"></select></label>
+</div>
+<section aria-live="polite"><div id="metric"></div><p id="caption"></p><p id="insight"></p></section>
+<button id="pair" hidden>Try this pair</button>
+<hr>
+<label id="placeWrap"><span>Inspect a place</span><select id="place"></select></label>
+<section id="detail" aria-live="polite"></section>
+<p id="foot"></p>
+<small id="stamp"></small>
+</section>
+</main>
+<dialog id="method"><div class="tag">Reading the atlas</div><h2>Four studies, one geography</h2>
+<p>Solmara is fictional. Every scenario starts with the same 415 locations and 1,318,200 residents. The date describes the population snapshot. The exercises are hypothetical.</p>
+<p><strong>Runoff.</strong> Rain varies with relief and wind exposure. A soil-loss model gives direct runoff. National drainage routes it to the sea. GRASS GIS provides separate watershed tests and two local surface-flow experiments. The bank check uses assumed sections.</p>
+<p><strong>Local surface water.</strong> In Marindi and Orvan, a separate conservative solver follows a half-hour pulse with no upstream inflow. GRASS SIMWE provides relative flow concentration. The two maps answer different questions. Their darkest cells need not coincide.</p>
+<p><strong>Water.</strong> EPANET simulates pressure-dependent delivery at 176 piped places, with a reference demand of 200 litres per resident per day and no leakage. The working centre target is 15–40 m. Other supply types stay outside the calculation.</p>
+<p><strong>Mobile.</strong> ITU-R P.1812 estimates outdoor signal at the place centre. Disagreement across two sample spacings or a nearby ineligible LTE mast gives an uncertain result. An upgrade is a modelled carrier on one existing voice mast.</p>
+<p><strong>Hospitals.</strong> AccessMod supplies travel times over land. The atlas allocates homes to hospitals, allowing a second choice within 60 minutes and estimating annual workload from beds, occupancy and length of stay. This is a planning threshold.</p>
+<p><strong>Routes.</strong> Here journeys start at place centres. The rainy transport graph permits walking, driving and scheduled ferries. Closures are tests of precautionary pauses. Reopening benefits overlap.</p>
+<form method="dialog"><button>Return to map</button></form></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent),places=Object.values(db.places).sort((a,b)=>a.name.localeCompare(b.name,"en")||a.id.localeCompare(b.id));
+const canvas=$("map"),ctx=canvas.getContext("2d"),fmt=n=>n.toLocaleString("en-US"),num=(x,p=1)=>Number(x).toLocaleString("en-US",{minimumFractionDigits:p,maximumFractionDigits:p});
+const text=(id,v)=>$(id).textContent=v, escapeHTML=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const good="#006958",mid="#dda03d",low="#b84121",gray="#868e91",uncertain="#674988",ink="#123b44",aqua="#187f96",blank="#fffdf4";
+const sky="#d4e6e8",river="#337795";
+const sea=Object.fromEntries(["coast","lakes"].map(k=>[k,new Path2D(db[k])])),streams=db.streams.map(s=>new Path2D(s)),roads=db.roads.map(s=>new Path2D(s)),feeds=new Path2D(db.feeders);
+const nameFor=x=>x?.replaceAll("-"," ")||"Unknown";
+const trips=m=>m===null?"No route":num(m)+" min";
+const nsum=f=>places.reduce((sum,p)=>sum+f(p),0),plain=(id,msg)=>$(id).innerHTML=msg;
+const prime=Object.entries(db.towers).filter(([,t])=>t.service==="voice-only").sort(([a],[b])=>nsum(p=>+p.radio.includes(b))-nsum(p=>+p.radio.includes(a))||a.localeCompare(b));
+const study={
+runoff:["Event runoff","SCS losses + GRASS GIS","Where does the rain run off?","24-hour rainfall and soil",{"cyclone":"130 mm · slower infiltration","drained":"130 mm · faster infiltration","rainy":"50 mm · faster infiltration"}],
+water:["Water pressure","EPANET · pressure-dependent demand","Where can the pipes keep up?","Piped supply",{"peak":"30% higher demand","outage":"Four-hour grid interruption","adjusted":"Adjusted network","initial":"Original pipe layout","elevation":"Terrain heights · revised pump duty"}],
+radio:["Outdoor signal","ITU-R P.1812-8 · 942.5 MHz","Where might an upgrade help?","LTE carrier",Object.fromEntries([["paired","Current sites · two spacings"],...prime.map(([id,t])=>[id,"Add LTE at "+t.name])])],
+care:["Hospital catchments","AccessMod 5 · capacity model","Who can reach a hospital with capacity?","Travel over land",{"rainy_drive":"Rainy season · walk and drive","dry_drive":"Dry season · walk and drive","rainy_walk":"Rainy season · on foot","dry_walk":"Dry season · on foot"}],
+routes:["Interrupted journeys","Atlas road, footpath and ferry network","Which links keep care in reach?","Rainy season · pause for inspections",{"combined":"Both ferries + 7 crossings","expanded":"Both ferries + 16 crossings","inspect":"7 crossings only","sailings_paused":"Both ferries only"}]
+};
+function options(el,items){
+  el.replaceChildren(...items.map(([id,name])=>new Option(name,id)));
+}
+const counts={};
+for(const p of places)counts[p.name]=(counts[p.name]||0)+1;
+options($("place"),places.map(p=>[p.id,p.name+" · "+(counts[p.name]>1||p.name===p.district?p.id:p.district)]));
+$("place").value="ST-0516";
+$("notes").onclick=()=>$("method").showModal();
+text("stamp","Synthetic national model  /  "+db.release+"  /  1 Jan 2026");
+let mode="runoff",run="cyclone",home=$("place").value,layout="named",colour,label,reopened=[];
+let localKey=null,surface="depth";
+let zoom=1,cx=720,cy=720,scale=1,W=0,H=0,ox=0,oy=0,drag=null,ready=false;
+const remembered={};
+function navigate(key){
+  remembered[mode]=run;
+  if(localKey){$("tile").value="national";zoom=1;cx=cy=720}
+  mode=key;
+  for(const name in study)$(name).setAttribute("aria-pressed",String(name===key));
+  const [title,engine,q,tag,cases]=study[key];
+  text("mapTitle",title);text("agency","Solmara  /  Map 0"+(Object.keys(study).indexOf(key)+1));text("engine",engine);text("question",q);text("scenarioLabel",tag);
+  $("layoutWrap").hidden=mode!=="care";
+  options($("scenario"),Object.entries(cases));
+  $("scenario").value=remembered[mode]||Object.keys(cases)[0];
+  $("side").scrollTop=0;clearLinks();update();
+}
+for(const name in study)$(name).onclick=()=>navigate(name);
+function clearLinks(){
+  const name=$("scenario").value;
+  $("restore").hidden=mode!=="routes"||!["combined","expanded"].includes(name);
+  reopened=[];
+  $("pair").hidden=$("restore").hidden;
+  if($("restore").hidden)return;
+  $("secondWrap").hidden=true;
+  const items=db.closed[name].map(k=>[k,linkLabel(k,name)]).sort((a,b)=>a[1].localeCompare(b[1],"en"));
+  options($("first"),[["","Keep all pauses"],...items]);
+  function next(){
+    const a=$("first").value;
+    $("secondWrap").hidden=!a;
+    options($("second"),[["","Keep other pauses"],...items.filter(([k])=>k!==a)]);
+  }
+  next();
+  $("first").onchange=()=>{next();update()};
+  $("pair").onclick=()=>{
+    const choice=reopened.length?null:rankPairs(name)[0];
+    $("first").value=choice?.asset_a||"";
+    next();
+    $("second").value=choice?.asset_b||"";
+    update();
+  };
+}
+$("scenario").onchange=()=>{clearLinks();update()};
+$("layout").onchange=$("second").onchange=()=>update();
+$("tile").onchange=()=>{zoom=1;cx=cy=720;update()};
+$("surface").onchange=()=>update();
+$("place").onchange=()=>choose($("place").value,true);
+function choose(id,centre){
+  home=id;$("place").value=home;
+  if(centre&&zoom>1)[cx,cy]=db.places[id].xy;
+  update();
+}
+function stats(n,unit,caption,insight){
+  plain("metric",n+(unit?" <small>"+unit+"</small>":""));text("caption",caption);plain("insight",insight);
+}
+function details(p,rows,note){
+  let html="<h2>"+escapeHTML(p.name)+"</h2><p>"+fmt(p.residents)+" residents · "+num(p.elevation_m)+" m elevation</p><dl>";
+  for(const [name,value] of rows)html+='<div class="entry"><dt>'+escapeHTML(name)+'</dt><dd>'+escapeHTML(value)+'</dd></div>';
+  plain("detail",html+"</dl>");text("foot",note);
+}
+function legend(title,keys){
+  text("legendTitle",title);
+  plain("swatches",keys.map(([c,k])=>'<span class="key"><i style="background:'+c+'"></i>'+k+'</span>').join(""));
+}
+function linkLabel(id,scenario){
+  function short(k){
+    const f=db.crossing[k];
+    const label=f.label===f.near?f.kind+" near "+f.near:f.label+" "+f.kind;
+    return label+(k.startsWith("SC-")?" · local":"");
+  }
+  const label=short(id),same=db.closed[scenario].filter(k=>short(k)===label);
+  if(same.length<2)return label;
+  const x=k=>db.crossing[k].xy[0];
+  if(same.length===2&&x(same[0])!==x(same[1])){
+    return label+(x(id)===Math.min(...same.map(x))?" · west":" · east");
+  }
+  return label+" · "+id;
+}
+function rankPairs(scenario){
+  return db.restore.filter(r=>r.scenario===scenario&&r.asset_b)
+    .sort((a,b)=>b.reconnected-a.reconnected||b.new_within_hour-a.new_within_hour);
+}
+function localDetail(){
+  const item=db.local[localKey],a=item.audit,b=a.balance.severe;
+  const place=localKey==="marindi"?"Marindi":"Orvan";
+  const overlap=num(a.method_top_jaccard*100);
+  text("mapTitle",place+" · local surface");
+  text("engine",surface==="depth"?"Conservative surface routing":surface==="simwe"?"GRASS GIS · SIMWE":"Comparison · severe pulse");
+  text("question",surface==="depth"?"Where does water collect?":surface==="simwe"?"Where does flow concentrate?":"Where do both models agree?");
+  if(surface==="depth"){
+    stats(fmt(a.severe_ge_10cm),"cells","reach 10 cm of water after 30 minutes","The same <strong>"+fmt(a.both_ge_10cm)+"</strong> cells reach 10 cm when the time step falls from one second to half a second.");
+    legend("Depth at 30 min · mm",[["#faf5df","0"],["#cce6df","5"],["#77c9c4","15"],["#339fae","30"],["#147fad","100"],["#213468","300+"]]);
+  }else if(surface==="simwe"){
+    stats(num(100*a.walker_top_jaccard),"%","overlap of the highest 1% in two GRASS runs","Changing the random seed tests repeatability. Darker cells show a stronger response within this tile. The scale cannot tell you a flood depth.");
+    legend("GRASS response · percentile",[["#f4eddd","<50"],["#fad69d","50+"],["#f3a567","75+"],["#dc633c","90+"],["#a63541","95+"],["#59244b","99+"]]);
+  }else{
+    stats(overlap,"%","overlap of the top 1% of cells","Of all cells in the highest 1% for either method, <strong>"+overlap+"%</strong> qualify in both. Concentrated flow and water remaining after 30 minutes can occur in different places.");
+    legend("Highest 1% · compare methods",[["#006eb0","Depth only"],["#df531e","GRASS only"],["#50134e","Both"]]);
+  }
+  plain("detail","<h2>"+place+"</h2><p>30-minute water balance · "+fmt(a.cells)+" cells</p><dl>"+
+    [["Rainfall excess",fmt(Math.round(b.input_m3))+" m³"],["Water leaving the tile",fmt(Math.round(b.outflow_m3))+" m³"],["Water remaining",fmt(Math.round(b.stored_m3))+" m³"],["99th percentile depth",num(a.severe_p99_m*1000)+" mm"]].map(([k,v])=>'<div class="entry"><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("")+"</dl>");
+  if(localKey==="marindi")$("swatches").insertAdjacentHTML("beforeend",'<span class="key"><i style="background:#d0d5d3"></i>No data</span>');
+  text("foot","The tile starts dry and receives no upstream flow. Some block edges follow the coarser land-cover grid. This experiment cannot predict flooding at a property.");
+}
+function update(){
+  localKey=mode==="runoff"&&$("tile").value!=="national"?$("tile").value:null;
+  $("tileWrap").hidden=mode!=="runoff";
+  $("surfaceWrap").hidden=!localKey;
+  $("placeWrap").hidden=$("caseWrap").hidden=!!localKey;
+  $("tooltip").style.display="none";
+  if(localKey){surface=$("surface").value;localDetail();draw();return}
+  text("mapTitle",study[mode][0]);text("engine",study[mode][1]);text("question",study[mode][2]);
+  run=$("scenario").value;layout=$("layout").value;
+  const p=db.places[home];
+  if(mode==="runoff"){
+    const raster=db.events[run],all=Object.values(db.crossing).filter(c=>c.flags[run]==="all").length;
+    const central=Object.values(db.crossing).filter(c=>["all","central"].includes(c.flags[run])).length;
+    legend("Direct runoff · mm",[["#eed99b","<10"],["#b0cb8d","10–40"],["#60b89e","40–80"],["#27899c","80–120"],["#1d4f84","120+"],[low,"Bank flag"]]);
+    stats(num(raster.outflow_m3/1e6),"million m³","of direct runoff across the islands",
+      "Water rises above the assumed bank at <strong>"+central+" of 171 crossings</strong> in the middle test. "+all+" exceed it under all three tests, shown in red.");
+    const rain=p.storm[run],alt=p.storm[run==="drained"?"cyclone":"drained"];
+    details(p,[["Local rain",num(rain[0])+" mm"],["Direct runoff",num(rain[1])+" mm"],["Share running off",num(100*rain[1]/rain[0])+"%"],[run==="drained"?"Slower infiltration":run==="rainy"?"130 mm event, same soil":"Faster infiltration",num(alt[1])+" mm"]],
+      "The 100 m grid shows water generated by rainfall. Local flooding also depends on inflow, channel geometry and drainage.");
+    colour=()=>blank;label=q=>num(q.storm[run][1])+" mm";
+  }else if(mode==="water"){
+    const demand=q=>q.waterRun[run];
+    const lowCount=nsum(q=>+(!!demand(q)&&demand(q)[0]<15));
+    const highCount=nsum(q=>+(!!demand(q)&&demand(q)[1]>40.001));
+    const deficit=nsum(q=>demand(q)?Math.max(0,demand(q)[3]-demand(q)[4]):0);
+    const served=places.filter(demand).length;
+    stats(fmt(lowCount),"of "+served,"piped centres dip below 15 m",
+      "<strong>"+fmt(highCount)+"</strong> exceed 40 m at some point. Modelled shortfall is <strong>"+fmt(Math.round(deficit))+" m³</strong> on the reporting day. "+(run==="elevation"?"Keeping the original pump curves emptied three tanks. This run adjusts pump duty.":run==="initial"?"A separate starting layout uses storage at each supply seat.":"Diamonds mark tank sites."));
+    const z=demand(p);
+    details(p,z?[["Lowest pressure",num(z[0],2)+" m"],["Highest pressure",num(z[1],2)+" m"],["Below 15 m",num(z[2],2)+" h"],["Delivered",num(z[4],1)+" m³"]]:[["Water source",nameFor(p.water)],["Pipe simulation","Outside study"]],
+        "Pressure is measured in metres of water head at the centre. Household plumbing, leakage and water quality are outside the study.");
+    colour=q=>!demand(q)?gray:demand(q)[0]<15?low:demand(q)[1]>40.001?uncertain:good;
+    label=q=>demand(q)?num(demand(q)[0],2)+" m minimum":nameFor(q.water);
+    legend("Pressure through the day",[[low,"Low"],[good,"15–40 m"],[uncertain,"High"],[gray,"Other supply"]]);
+  }else if(mode==="radio"){
+    const paired=run==="paired",n=nsum(q=>+(paired?q.assessment==="uncertain":q.radio.includes(run)));
+    const target=db.towers[run];
+    stats(fmt(n),"centres",paired?"have uncertain outdoor LTE estimates":"cross −115 dBm at both spacings",
+      paired?"<strong>65 stronger</strong> and <strong>38 marginal</strong> results agree at both spacings. Another 218 fall below −115 dBm in both.":"The "+escapeHTML(target.name)+" voice site has "+nameFor(target.power)+" power and "+nameFor(target.backhaul)+" backhaul. The map highlights only gains reproduced at both spacings.");
+    const format=v=>v==null?"Excluded":num(v)+" dBm";
+    details(p,[["Atlas reception",nameFor(p.mobile)],["Current · 100 m",format(p.rsrp_100m_dbm)],["Current · 50 m",format(p.rsrp_50m_dbm)],["Paired result",p.assessment],...paired?[]:[["New threshold crossing",p.radio.includes(run)?"Both runs":"Unconfirmed"]]],
+      "An outdoor downlink estimate cannot guarantee a working connection. Both profiles sample the same terrain. Triangles mark mast sites.");
+    const colours={stronger:good,marginal:mid,below:low,uncertain};
+    colour=q=>paired?colours[q.assessment]:q.radio.includes(run)?good:gray;
+    label=q=>paired?q.assessment:q.radio.includes(run)?"Crosses twice":"No paired gain";
+    legend(paired?"Paired outdoor signal":"One carrier added",paired?[[good,"Stronger"],[mid,"Marginal"],[low,"Below"],[uncertain,"Uncertain"]]:[[good,"Paired gain"],[gray,"Other centres"]]);
+  }else if(mode==="care"){
+    const row=q=>q.care[layout+"/"+run],served=nsum(q=>row(q)[1]),gap=nsum(q=>row(q)[2]);
+    const total=served+gap,cap=db.capacity[layout+"/"+run];
+    stats(fmt(served),"","resident equivalents within one hour and allocated capacity",
+      "<strong>"+fmt(total)+"</strong> can reach a hospital from home in an hour. Of those, <strong>"+fmt(gap)+"</strong> remain unallocated when the shortest trips take priority. "+(cap.allocation_gap?"A different assignment could reach <strong>"+fmt(cap.allocation_gap)+"</strong> more.":"Crosses mark hospitals."));
+    const r=row(p);
+    details(p,[["From the centre",r[0]===null?nameFor(r[6]):trips(r[0])],["From homes · within 1 h",fmt(r[1]+r[2])],...layout==="named"&&run==="rainy_drive"?[["With crossing checks",fmt(p.screened_homes)]]:[],["Allocated",fmt(r[1])],["Capacity gap",fmt(r[2])],["Beyond 1 h",fmt(r[3])],["No land route",fmt(r[4])],...r[5]?[["Unknown",fmt(r[5])]]:[]],
+      "Within 55 minutes, "+fmt(cap.homes_55)+" residents could reach a site. At 65 minutes, "+fmt(cap.homes_65)+". Land travel excludes ferries. "+(layout==="named"&&run==="rainy_drive"?"Excluding 88 possible unmapped crossings gives "+fmt(nsum(q=>q.screened_homes))+" residents within an hour.":"Bed and admission counts are assumptions."));
+    const pct=q=>100*row(q)[1]/q.residents;
+    colour=q=>row(q)[4]===q.residents?gray:pct(q)>=90?good:pct(q)>=50?aqua:pct(q)>0?mid:low;
+    label=q=>num(pct(q))+"% allocated";
+    legend("Residents within 1 h and allocated",[[good,"90%+"],[aqua,"50–90%"],[mid,"Under 50%"],[low,"None"],[gray,"No route"]]);
+  }else{
+    reopened=$("restore").hidden?[]:[$("first").value,$("second").value].filter(Boolean).sort();
+    const changes=db.changes[[run,...reopened].join("/")]||{};
+    const route=q=>changes[q.id]||q.routes[run];
+    const t=q=>route(q)[0],cut=nsum(q=>t(q)===null?q.residents:0);
+    const delayed=q=>t(q)!==null&&t(q)>q.hospital_min+.001;
+    const pairs=rankPairs(run),pair=pairs[0];
+    const choice=db.restore.find(r=>r.scenario===run&&r.asset_a===reopened[0]&&(r.asset_b||undefined)===reopened[1]);
+    let note="Journeys use the rainy road, trail and ferry network. Every crossing pause is precautionary.";
+    text("pair",choice?"Reset pauses":"Try this pair");
+    if(choice){
+      note="<strong>"+fmt(choice.reconnected)+"</strong> residents regain a route. <strong>"+fmt(choice.new_within_hour)+"</strong> more are within one hour. These groups may overlap.";
+    }else if(pair){
+      const ties=pairs.filter(r=>r.reconnected===pair.reconnected).length;
+      const link=k=>escapeHTML(linkLabel(k,run));
+      note=(ties>1?ties+" pairs tie for the largest gain in connections. ":"")+
+        "Reopening the "+link(pair.asset_a)+" and the "+link(pair.asset_b)+" reconnects <strong>"+fmt(pair.reconnected)+"</strong> residents and brings <strong>"+fmt(pair.new_within_hour)+"</strong> more within one hour.";
+    }
+    stats(fmt(cut),"residents","have no mapped route to a hospital",note);
+    const t0=p.hospital_min;
+    details(p,[["Normal rainy journey",trips(t0)],["With pauses",trips(t(p))],["New destination",db.hospitals[route(p)[1]]||"None"],["Extra time",t(p)===null?"No route":trips(Math.max(0,t(p)-t0))]],
+      "These journeys start at place centres. The red crosses are paused links. Capacity, road damage and actual safety are outside this calculation.");
+    colour=q=>t(q)===null?low:delayed(q)?mid:good;
+    label=q=>trips(t(q));
+    legend("Hospital route from the centre",[[good,"Same time"],[mid,"Longer"],[low,"No route"]]);
+  }
+  draw();
+}
+
+let relief=new Image(),rainImages={},localImages={};
+function screen(pos){return [pos[0]*scale+ox,pos[1]*scale+oy]}
+function line(path,c,w,alpha=1,dash=[]){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);ctx.strokeStyle=c;ctx.globalAlpha=alpha;ctx.lineWidth=w/scale;
+  ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(dash.map(d=>d/scale));ctx.stroke(path);ctx.restore();
+}
+function point(pos,colour,size,shape="circle",border=blank,width=1){
+  const [x,y]=screen(pos);
+  if(x<-10||y<-10||x>W+10||y>H+10)return;
+  ctx.beginPath();ctx.fillStyle=colour;ctx.strokeStyle=border;ctx.lineWidth=width;
+  if(shape==="circle")ctx.arc(x,y,size,0,Math.PI*2);
+  if(shape==="triangle"){
+    ctx.moveTo(x,y-size-1);ctx.lineTo(x-size,y+size*.7);ctx.lineTo(x+size,y+size*.7);ctx.closePath();
+  }
+  if(shape==="diamond"){
+    ctx.moveTo(x,y-size);ctx.lineTo(x-size,y);ctx.lineTo(x,y+size);ctx.lineTo(x+size,y);ctx.closePath();
+  }
+  if(shape==="pause"||shape==="hospital"){
+    ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();
+    ctx.save();ctx.translate(x,y);
+    if(shape==="pause")ctx.rotate(Math.PI/4);
+    ctx.strokeStyle=blank;ctx.lineWidth=size*.35;ctx.moveTo(-size*.59,0);ctx.lineTo(size*.59,0);ctx.moveTo(0,-size*.59);ctx.lineTo(0,size*.59);ctx.stroke();ctx.restore();return;
+  }
+  ctx.fill();if(width)ctx.stroke();
+}
+function draw(){
+  if(!ready||!colour)return;
+  const dpr=window.devicePixelRatio||1;
+  W=canvas.clientWidth;H=canvas.clientHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const small=W<600,padT=small?45:44,padB=small?62:67;
+  scale=Math.min((W-(small?32:95))/1310,(H-padT-padB)/1210)*zoom;
+  ox=W/2-scale*cx;oy=(H+padT-padB)/2-scale*cy;
+  const size=1441*scale;
+  ctx.save();
+  const seaColour=ctx.createLinearGradient(0,0,W,H);
+  seaColour.addColorStop(0,"#dfeded");seaColour.addColorStop(1,"#b7d7db");
+  ctx.fillStyle=seaColour;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#779da533";ctx.lineWidth=.65;ctx.beginPath();
+  for(let n=-1600;n<3100;n+=200){const [x,y]=screen([n,n]);ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.stroke();ctx.restore();
+  if(localKey){
+    const sheet=db.local[localKey],img=localImages[localKey+surface];
+    const top=small?58:86,bottom=small?76:109;
+    const span=Math.min(W-(small?22:78),H-top-bottom)*zoom;
+    scale=span/1441;ox=W/2-scale*cx;oy=(H+top-bottom)/2-scale*cy;
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle="#d0d5d3";ctx.fillRect(ox,oy,span,span);
+    ctx.drawImage(img,ox,oy,span,span);ctx.strokeStyle="#3458599e";ctx.strokeRect(ox,oy,span,span);ctx.restore();
+    const [u,v]=sheet.anchor;
+    const pos=[1441*u/sheet.width,1441*v/sheet.height];
+    point(pos,"#00000000",7,"circle",blank,4);point(pos,"#00000000",7,"circle",ink,1.8);
+    const [x,y]=screen(pos),l=localKey==="marindi"?"Marindi":"Orvan";
+    ctx.font="600 13px -apple-system, system-ui";ctx.strokeStyle=blank;ctx.lineWidth=3.5;ctx.fillStyle=ink;
+    ctx.strokeText(l,x+13,y+4);ctx.fillText(l,x+13,y+4);
+    const km=zoom>6?.1:zoom>2?.25:zoom>1?.5:1;
+    text("distance",km<1?km*1000+" m":"1 km");$("bar").style.width=1000*km*span/sheet.cell_m/sheet.width+"px";
+    canvas.dataset.zoom=zoom;canvas.dataset.ready="yes";return;
+  }
+  line(sea.coast,"#edf7f6",10,.32);line(sea.coast,"#ecf7f3",4,.82);
+  ctx.save();ctx.imageSmoothingQuality="high";
+  ctx.drawImage(relief,ox,oy,size,size);
+  if(mode==="runoff"){
+    ctx.globalAlpha=.73;ctx.drawImage(rainImages[run],ox,oy,size,size);
+  }else{
+    ctx.translate(ox,oy);ctx.scale(scale,scale);ctx.fillStyle="#fffbe4";ctx.globalAlpha=.43;ctx.fill(sea.coast,"evenodd");
+  }
+  ctx.restore();line(sea.coast,"#30575d",.85,.85);
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);ctx.fillStyle=sky;ctx.fill(sea.lakes,"evenodd");ctx.restore();line(sea.lakes,river,.65);
+  const heavier=mode==="runoff";
+  line(streams[0],heavier?"#f7f2ce":river,heavier?.65:.42,heavier?.65:.35);
+  line(streams[1],heavier?"#e8ffff":river,heavier?1.1:.7,heavier?.88:.7);
+  if(mode==="routes"||mode==="care"||zoom>1.8){
+    line(roads[0],"#8b7250",.64,.74);
+    line(roads[1],"#fcf9e3",2.4,.85);
+    line(roads[1],"#6e563b",1.3,.9);
+  }
+  if(mode==="routes")line(roads[2],ink,1.5,.95,[4,4]);
+  if(mode==="water"&&run!=="initial")line(feeds,"#536b73",.92,.8);
+  const factor=Math.min(1.7,(small?.83:1)*zoom**.25);
+  const points=mode==="radio"&&run!=="paired"?[...places].sort((a,b)=>a.radio.includes(run)-b.radio.includes(run)):places;
+  for(const p of points){
+    const c=colour(p);
+    if(heavier&&zoom<1.6&&p.residents<8000)continue;
+    const r=heavier?2.45:c===gray?2.55:mode==="radio"&&run!=="paired"?5.7:Math.min(5.8,3+Math.sqrt(p.residents)/99);
+    point(p.xy,c,r*factor,"circle",heavier?ink:blank,heavier?1.15:.85);
+  }
+  if(mode==="water"&&run!=="initial")for(const t of db.tanks)point(t,ink,3.8*factor,"diamond",blank,.8);
+  if(mode==="radio")for(const [id,t] of Object.entries(db.towers)){
+    const selected=id===run;
+    if(run==="paired"||selected)point(t.xy,selected?"#f6ce53":ink,(selected?10:4.7)*factor,"triangle",selected?ink:blank,selected?2:1);
+  }
+  if(mode==="care")for(const f of db.sites)if(f.layout===layout&&f.scenario===run)point(f.xy,f.status==="named"?ink:uncertain,7.2*factor,"hospital");
+  if(mode==="runoff"||mode==="routes")for(const [k,q] of Object.entries(db.crossing)){
+    if(heavier?q.flags[run]==="all":db.closed[run].includes(k)&&!reopened.includes(k))point(q.xy,"#b73b1f",(heavier?4.7:7.6)*factor,heavier?"circle":"pause",blank,1.4);
+  }
+  if(mode==="routes")for(const k of reopened)point(db.crossing[k].xy,good,8*factor,"diamond",blank,1.8);
+  const p=db.places[home],focus=screen(p.xy);
+  const drawn=[];
+  function annotate(q,active){
+    const [x,y]=screen(q.xy);
+    if(x<0||x>W||y<0||y>H)return;
+    const h=active?25:16;
+    ctx.font=active?"600 14px -apple-system, system-ui":"600 "+(small?10:11.5)+"px -apple-system, system-ui";
+    const tw=ctx.measureText(q.name).width,w=tw+(active?18:4);
+    const controls=y<205?55:5;
+    let left=x+11+w>W-controls?x-w-12:x+11,top=y-h/2-(active?7:2);
+    if(!active&&(left<0||drawn.some(b=>!(b[0]+b[2]<left-8||b[0]>left+w+8||b[1]+b[3]<top-2||b[1]>top+h+2))||top<48||top+h>H-padB))return;
+    left=Math.max(2,Math.min(W-w-3,left));top=Math.max(2,Math.min(H-h-2,top));
+    drawn.push([left,top,w,h]);ctx.textAlign="left";ctx.textBaseline="middle";
+    if(active){
+      ctx.fillStyle="#0c333a";ctx.beginPath();ctx.roundRect(left,top,w,h,4);ctx.fill();
+      ctx.fillStyle=blank;ctx.fillText(q.name,left+9,top+h/2);
+    }else{
+      ctx.lineWidth=3.1;ctx.strokeStyle="#fffef2ee";ctx.lineJoin="round";
+      ctx.strokeText(q.name,left+2,top+h/2);ctx.fillStyle="#16383e";ctx.fillText(q.name,left+2,top+h/2);
+    }
+  }
+  point(p.xy,"#00000000",10,"circle","#fffdf1",4);
+  point(p.xy,"#00000000",10,"circle","#0a3139",2.1);
+  annotate(p,true);
+  for(const q of [...places].sort((a,b)=>b.residents-a.residents)){
+    if(q.id!==home&&(q.residents>(small?45000:21500)/zoom**2||["ST-0904","ST-0271"].includes(q.id))&&Math.hypot(...screen(q.xy).map((v,i)=>v-focus[i]))>24)annotate(q,false);
+  }
+  const km=[50,20,10,5,2,1].find(n=>10*n*scale<109)||1;
+  text("distance",km+" km");$("bar").style.width=10*km*scale+"px";
+  canvas.dataset.zoom=zoom;
+  for(let i=0;i<places.length;i++)$("place").options[i].dataset.pixel=JSON.stringify(screen(places[i].xy));
+  canvas.dataset.ready="yes";
+}
+function changeZoom(f,x=W/2,y=H/2){
+  const z=Math.max(1,Math.min(12,zoom*f));
+  if(z===1){cx=cy=720}
+  else{
+    cx+=(x-W/2)*(1-zoom/z)/scale;cy+=(y-H/2+11)*(1-zoom/z)/scale;
+  }
+  zoom=z;draw();
+}
+$("plus").onclick=()=>{if(!localKey)[cx,cy]=db.places[home].xy;changeZoom(1.65,W/2,H/2-11)};
+$("minus").onclick=()=>changeZoom(1/1.65);
+$("reset").onclick=()=>changeZoom(0);
+function nearest(x,y){
+  if(localKey)return null;
+  let dist=15,hit;
+  for(const p of places){const q=screen(p.xy),d=Math.hypot(q[0]-x,q[1]-y);if(d<dist){dist=d;hit=p}}
+  return hit;
+}
+function hover(e){
+  const tip=$("tooltip"),x=e.offsetX,y=e.offsetY;
+  if(drag||e.pointerType==="touch"){tip.style.display="none";return}
+  const hit=nearest(x,y);
+  tip.style.display=hit?"block":"none";
+  if(hit){
+    text("tooltip",hit.name+" · "+label(hit));
+    tip.style.left=Math.max(6,Math.min(x+12,W-tip.offsetWidth-5))+"px";
+    tip.style.top=Math.max(5,y-tip.offsetHeight-9)+"px";
+  }
+}
+canvas.addEventListener("pointerdown",e=>{
+  if(!ready)return;
+  drag={x:e.offsetX,y:e.offsetY,cx,cy,moved:false};canvas.setPointerCapture(e.pointerId);hover(e);
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!drag){hover(e);return}
+  const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;
+  if(Math.hypot(dx,dy)>4)drag.moved=true;
+  if(drag.moved&&zoom>1){cx=Math.max(0,Math.min(1441,drag.cx-dx/scale));cy=Math.max(0,Math.min(1441,drag.cy-dy/scale));draw()}
+});
+canvas.addEventListener("pointerup",e=>{
+  if(drag&&!drag.moved){const p=nearest(e.offsetX,e.offsetY);if(p)choose(p.id,false)}
+  drag=null;
+});
+canvas.onpointercancel=()=>{drag=null};
+canvas.onpointerleave=()=>{$("tooltip").style.display="none"};
+canvas.addEventListener("wheel",e=>{
+  if(!ready||W<600&&!e.ctrlKey)return;
+  e.preventDefault();changeZoom(Math.exp(-e.deltaY*.002),e.offsetX,e.offsetY);
+},{passive:false});
+canvas.onkeydown=e=>{
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(delta&&zoom>1){e.preventDefault();cx+=delta[0]*38/scale;cy+=delta[1]*38/scale;draw()}
+  if(e.key==="+")changeZoom(1.6);
+  if(e.key==="-")changeZoom(.625);
+};
+new ResizeObserver(draw).observe(canvas);
+relief.src="__RELIEF__";
+for(const [name,url] of Object.entries(db.excess)){const image=new Image();image.src=url;rainImages[name]=image}
+for(const [site,item] of Object.entries(db.local))for(const method of ["depth","simwe","overlap"]){const image=new Image();image.src=item[method];localImages[site+method]=image}
+function preset(){
+  const [key,which,option]=location.hash.slice(1).split("/");
+  const valid=Object.hasOwn(study,key)?key:"runoff";
+  zoom=1;cx=cy=720;
+  navigate(valid);
+  if(valid==="runoff"&&Object.hasOwn(db.local,which)){
+    $("tile").value=which;
+    $("surface").value=["depth","simwe","overlap"].includes(option)?option:"depth";
+  }else if(Object.hasOwn(study[valid][4],which)){
+    $("scenario").value=which;
+    if(valid==="care")$("layout").value=option==="max_60"?option:"named";
+    clearLinks();
+  }
+  update();
+}
+window.addEventListener("hashchange",preset);
+preset();
+Promise.all([relief,...Object.values(rainImages),...Object.values(localImages)].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(e=>{text("mapTitle","Could not load the terrain");throw e});
+</script>
+</body>
+</html>

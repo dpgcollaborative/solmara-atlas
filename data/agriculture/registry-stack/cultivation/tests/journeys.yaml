@@ -1,0 +1,528 @@
+apiVersion: id.registrystack.org/formats/breg/journeys/v1
+kind: BRegJourneys
+journeys:
+- id: cultivation-register
+  steps:
+  - id: create-s01
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+    capture: s01
+  - id: read-s01
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s01
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+  - id: outside-s01
+    actor: lydessa
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-lydessa
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0301
+    request:
+      type: get
+      recordCapture: s01
+    expect:
+      outcome: refusal
+      status: 404
+      problemCode: resource.not-found
+  - id: duplicate-s01
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: ALT-S01
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: dry-2025
+        stage: partial
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-25'
+        sourceRecorded: '2025-10-08'
+        crop: rice
+        preparedM2: 12500
+        sownM2: 12000
+        harvestedM2: 7800
+        netM2: 7500
+        sampleKgHa: 3520
+    expect:
+      outcome: refusal
+      status: 409
+      problemCode: mutation.conflict
+  - id: create-s02
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S02
+        landAuthority: solmara-land
+        fieldId: MV-0372
+        holdingId: H01
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-26'
+        sourceRecorded: '2025-09-27'
+        crop: maize
+        preparedM2: 9600
+        sownM2: 9500
+        harvestedM2: 9500
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S02
+        landAuthority: solmara-land
+        fieldId: MV-0372
+        holdingId: H01
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-26'
+        sourceRecorded: '2025-09-27'
+        crop: maize
+        preparedM2: 9600
+        sownM2: 9500
+        harvestedM2: 9500
+    capture: s02
+  - id: read-s02
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s02
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S02
+        landAuthority: solmara-land
+        fieldId: MV-0372
+        holdingId: H01
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-26'
+        sourceRecorded: '2025-09-27'
+        crop: maize
+        preparedM2: 9600
+        sownM2: 9500
+        harvestedM2: 9500
+  - id: create-s03
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S03
+        landAuthority: solmara-land
+        fieldId: MV-0034
+        holdingId: H02
+        season: dry-2025
+        stage: fallow
+        district: XS-0202
+        waterReport: shortage
+        observedOn: '2025-10-30'
+        sourceRecorded: '2025-10-31'
+        preparedM2: 0
+        sownM2: 0
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S03
+        landAuthority: solmara-land
+        fieldId: MV-0034
+        holdingId: H02
+        season: dry-2025
+        stage: fallow
+        district: XS-0202
+        waterReport: shortage
+        observedOn: '2025-10-30'
+        sourceRecorded: '2025-10-31'
+        preparedM2: 0
+        sownM2: 0
+    capture: s03
+  - id: read-s03
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s03
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S03
+        landAuthority: solmara-land
+        fieldId: MV-0034
+        holdingId: H02
+        season: dry-2025
+        stage: fallow
+        district: XS-0202
+        waterReport: shortage
+        observedOn: '2025-10-30'
+        sourceRecorded: '2025-10-31'
+        preparedM2: 0
+        sownM2: 0
+  - id: create-s04
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S04
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H02
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: rainfed
+        observedOn: '2025-12-10'
+        sourceRecorded: '2025-12-12'
+        crop: beans
+        preparedM2: 3200
+        sownM2: 3100
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S04
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H02
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: rainfed
+        observedOn: '2025-12-10'
+        sourceRecorded: '2025-12-12'
+        crop: beans
+        preparedM2: 3200
+        sownM2: 3100
+    capture: s04
+  - id: read-s04
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s04
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S04
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H02
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: rainfed
+        observedOn: '2025-12-10'
+        sourceRecorded: '2025-12-12'
+        crop: beans
+        preparedM2: 3200
+        sownM2: 3100
+  - id: create-s08
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S08
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H03
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-23'
+        sourceRecorded: '2025-10-02'
+        crop: beans
+        preparedM2: 2850
+        sownM2: 2600
+        harvestedM2: 2600
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S08
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H03
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-23'
+        sourceRecorded: '2025-10-02'
+        crop: beans
+        preparedM2: 2850
+        sownM2: 2600
+        harvestedM2: 2600
+    capture: s08
+  - id: read-s08
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s08
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S08
+        landAuthority: solmara-land
+        fieldId: MV-0168
+        holdingId: H03
+        season: dry-2025
+        stage: harvested
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-09-23'
+        sourceRecorded: '2025-10-02'
+        crop: beans
+        preparedM2: 2850
+        sownM2: 2600
+        harvestedM2: 2600
+  - id: create-s09
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: create
+      data:
+        statementId: S09
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-12-09'
+        sourceRecorded: '2025-12-15'
+        crop: rice
+        replaces: S07
+        preparedM2: 12000
+        sownM2: 11500
+    expect:
+      outcome: success
+      status: 201
+      fields:
+        statementId: S09
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-12-09'
+        sourceRecorded: '2025-12-15'
+        crop: rice
+        replaces: S07
+        preparedM2: 12000
+        sownM2: 11500
+    capture: s09
+  - id: read-s09
+    actor: marindi
+    recordType: statement
+    accessProfile: cultivation-registrar
+    claims:
+      principal: synthetic-marindi
+      scopes:
+      - agriculture:cultivation:register
+      purpose: cultivation-registration
+      directClaims:
+        district: XS-0202
+    request:
+      type: get
+      recordCapture: s09
+    expect:
+      outcome: success
+      status: 200
+      fields:
+        statementId: S09
+        landAuthority: solmara-land
+        fieldId: MV-0373
+        holdingId: H01
+        season: rains-2025
+        stage: growing
+        district: XS-0202
+        waterReport: scheme
+        observedOn: '2025-12-09'
+        sourceRecorded: '2025-12-15'
+        crop: rice
+        replaces: S07
+        preparedM2: 12000
+        sownM2: 11500

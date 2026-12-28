@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara · Access to services</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123b40;--teal:#026c65;--muted:#55716f;--sea:#c8e3e3;--line:#cbd6cc;--paper:#fcfbf5}
+body{margin:0;color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",sans-serif;background:var(--paper)}
+header{height:64px;background:#113c40;color:#fff;display:flex;align-items:center;padding:0 28px;gap:15px}
+header strong{font:600 25px Georgia,serif;letter-spacing:-.3px}header span{font-size:13px;border-left:1px solid #678887;padding:2px 0 2px 15px;color:#c2dcd5}
+header small{margin-left:auto;color:#c2dcd5}header svg{height:34px;width:36px}
+main{display:grid;grid-template-columns:clamp(345px,30vw,440px) 1fr;height:calc(100dvh - 64px);min-height:640px}
+aside{padding:24px clamp(22px,2.2vw,36px);overflow:auto;border-right:1px solid #b1c6be;scrollbar-width:thin}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,2.4vw,36px)/1.13 Georgia,serif;letter-spacing:-1px;margin-bottom:20px}
+label,.cap{font-weight:650;font-size:12px;letter-spacing:.045em;display:block;margin:11px 0 4px;color:#3b625f}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bbccc4;border-radius:7px;padding:8px 10px}
+select{max-width:100%;width:100%;font-weight:550;font-size:14px;min-height:40px}
+button:hover,select:hover{border-color:var(--teal);background:#eff7ef}select:disabled{color:#5c7677;background:#eff1eb;cursor:auto}
+:focus-visible{outline:3px solid #b86917;outline-offset:3px}
+#counts,#planNote,#firstMile,details{font-size:13px;line-height:1.45;color:var(--muted)}
+#firstMile{font-size:12px;background:#edf1e8;padding:8px 10px;margin-bottom:12px;border-radius:4px}
+#overlay{width:auto;max-width:202px;font-size:13px;border:0;background:#fdfbf4ef;box-shadow:0 2px 6px #25444118;min-height:36px}
+.over{position:absolute;right:72px;top:17px;margin:0;font-size:12px}
+#planNote{margin:6px 0 11px}
+.measure{margin:18px 0 14px;padding:15px 0 16px;border-block:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row label{margin:0}.row select{width:auto;min-height:30px;font-size:13px;padding:4px 8px}
+#indicator{font-weight:600;letter-spacing:-1.9px;line-height:1.25;font-size:clamp(32px,3vw,44px);color:var(--teal);font-variant-numeric:tabular-nums}
+#share{font-size:18px;font-weight:650;color:var(--teal)}
+.bar{height:7px;border-radius:4px;margin:6px 0 8px;background:#e6e9df;overflow:hidden}.bar div{height:100%;background:#08796f;border-radius:4px}
+#journey{margin:15px 0 12px;border-left:3px solid #146d66;padding-left:13px}
+#journey strong{font-size:21px;letter-spacing:-.35px;display:block;line-height:1.3}
+#journey b{font-size:14px;line-height:1.35;display:block;margin:5px 0}
+#journey span{font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:650}details p{margin:8px 0}
+#geo{position:relative;background:var(--sea);overflow:hidden;isolation:isolate}
+#sheet{height:100%;width:100%;display:block;touch-action:none;cursor:grab}
+#sheet:active{cursor:grabbing}
+#places circle{cursor:pointer;stroke:#fffaf0;stroke-width:1.6;transition:fill .1s}
+#places circle:hover{stroke:#162f40;stroke-width:3}
+#labels,#trace,#casing,#stops,#selection{pointer-events:none}
+#labels text{fill:#13363b;font:600 21px "Avenir Next","Segoe UI",sans-serif;stroke:#f6f3de;stroke-width:4;stroke-linejoin:round;paint-order:stroke;letter-spacing:-.5px}
+#labels .selected{font-weight:750;fill:#0c294d;stroke:white}
+#geo .tools{position:absolute;top:17px;right:17px;display:grid;box-shadow:0 2px 10px #0f45471a;border-radius:8px;overflow:hidden}
+.tools button{width:42px;height:40px;border:none;border-radius:0;font:22px system-ui}
+.tools button+button{border-top:1px solid #d5dfd9}
+#key{position:absolute;left:2%;bottom:3%;max-width:240px;background:#fffcf0f0;border-radius:9px;box-shadow:0 2px 8px #0f454718;padding:14px 18px;font-size:13px;pointer-events:none}
+#key b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+#key div{display:flex;align-items:center;gap:9px;margin:4px 0}
+#key i{width:11px;height:11px;border:1px solid #fff9eb;box-shadow:0 0 0 1px #334e4830;border-radius:50%}
+#key .pin{border-radius:1px;display:inline-grid;place-content:center;background:#0d3458;color:white;font:600 13px/1 Arial;width:13px;height:13px;font-style:normal}
+#key .alt{background:#713761;transform:rotate(45deg);width:11px;height:11px}
+#key .route{height:4px;background:#113a64;width:18px;border:0;border-radius:1px}
+.mapTitle{position:absolute;top:19px;left:22px;color:#335f61;pointer-events:none;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
+#tip{position:absolute;display:none;background:#12373df2;color:white;font-size:13px;border-radius:5px;max-width:225px;padding:7px 10px;pointer-events:none}
+@media(min-width:801px) and (max-height:840px){header{height:52px}main{height:calc(100dvh - 52px)}aside{padding-block:14px}h1{font-size:27px;margin-bottom:11px}label{margin-top:7px}select{min-height:36px;padding:6px 8px}.measure{padding:10px 0;margin:12px 0}.mapTitle{font-size:10px}#key{padding:9px 13px;font-size:12px}}
+@media(max-width:800px){header{height:51px;gap:10px;padding:0 15px}header strong{font-size:22px}header small{font-size:11px}header span{display:none}header svg{width:29px}main{display:flex;flex-direction:column;height:auto}#geo{order:-1;height:min(95vw,62vh);min-height:330px}aside{overflow:visible;padding:18px 20px 30px;border:none}h1{font-size:27px;margin-bottom:12px}#overlay{font-size:11px;max-width:153px;min-height:27px;padding:4px}.over{top:8px;right:auto;left:8px}#key{max-width:none;width:100%;position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:3px 11px;font-size:11px;padding:6px;border-radius:0;box-shadow:none;background:#f0f4e9}#key div{margin:0;gap:5px}#key b,#key .extra,.mapTitle{display:none}#geo .tools{top:7px;right:6px}.tools button{width:33px;height:34px;font-size:18px}#sheet{height:calc(100% - 34px)}#geo{display:flex;flex-direction:column}#key{margin-top:auto}#labels text{font-size:29px;stroke-width:5}.measure{margin:13px 0}#places circle{stroke-width:1}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="#f4d790" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 6 22 17 26 12 34 23M4 28Q10 25 17 28T32 28"/><circle cx="26" cy="5" r="2" fill="#f4d790"/></svg><strong>Solmara</strong><span>National atlas</span><small>Fictional geography &nbsp; / &nbsp; 2026.6</small></header>
+<main>
+<aside>
+<h1>Reaching public services</h1>
+<label for="service">Destination</label>
+<select id="service"><option value="hospital">Hospital</option><option value="health">Permanent health facility</option><option value="primary">Primary school</option><option value="civil">Civil registration office</option><option value="identity">National ID centre</option><option value="welfare">Welfare office</option><option value="bank">Bank branch</option><option value="shelter">Cyclone shelter</option></select>
+<label for="scenario">Travel conditions</label>
+<select id="scenario"><option value="dry_mixed">Dry season · roads, paths and ferries</option><option value="rainy_mixed" selected>Rainy season · roads, paths and ferries</option><option value="pyr_suspended">Rainy season · Pyr ferry suspended</option><option value="nor_suspended">Rainy season · Nor ferry suspended</option><option value="bridge_closed">Dry season · valley bridge closed</option><option value="dry_walk">Dry season · walking only</option><option value="rainy_walk">Rainy season · walking only</option></select>
+<label for="plan">Hospital locations</label>
+<select id="plan"><option value="named">Five mapped hospitals</option><option value="min_time">14 hospitals · shortest mean journey</option><option value="max_60">14 hospitals · most within an hour</option></select>
+<p id="planNote"></p>
+<div class="measure" aria-live="polite">
+<div class="row"><label for="threshold">Residents within</label><select id="threshold"><option value="30">30 min</option><option value="60" selected>60 min</option><option value="120">2 hours</option></select></div>
+<div class="row"><strong id="indicator"></strong><b id="share"></b></div>
+<div class="bar"><div id="fill"></div></div><p id="counts"></p>
+</div>
+<label for="origin">Choose a place or select a dot on the map</label>
+<select id="origin"></select>
+<div id="journey" aria-live="polite"></div>
+<p id="firstMile"></p>
+<details><summary>How to read this map</summary>
+<p>Each dot represents one of 415 place centres. The total counts every resident at their centre. The residential walking study in the national model measures the effect of this assumption.</p>
+<p>The route follows the fastest permitted links to a mapped site. Times include sailing waits and walking approaches. They exclude service queues and capacity. Vehicle access assumes a vehicle is available.</p>
+<p>District totals include sites without known addresses. A missing route means that the graph cannot connect this place to the selected sites. It says nothing about service eligibility.</p>
+<p>The hospital plans add nine hypothetical locations. Both use the same district totals and give the two seasons equal weight. The coverage plan always optimises for one hour.</p>
+</details></aside>
+<section id="geo" aria-label="Interactive travel map">
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1441 1441" aria-label="Solmara settlements, terrain and travel network">
+<defs><clipPath id="shore"><path id="cut" clip-rule="evenodd"/></clipPath></defs>
+<path id="land" fill="#e1dfc0" stroke="#648f8c" stroke-width="3" fill-rule="evenodd"/>
+<image href="%%RELIEF%%" x="0" y="0" width="1441" height="1441" clip-path="url(#shore)" opacity=".84"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="rills" stroke="#418992" stroke-width="1.45" opacity=".8"/><path id="rivers" stroke="#3e8495" stroke-width="2.7"/>
+<path id="lakes" fill="#82bfca" stroke="#5296a0" stroke-width="2"/>
+<path id="local" stroke="#fff9e2" stroke-width="1.7"/><path id="main" stroke="#fff6dc" stroke-width="3.1"/><path id="ferry" stroke="#528390" stroke-dasharray="7 7" stroke-width="2.3"/>
+<path id="casing" stroke="#fff" stroke-width="10"/><path id="trace" stroke="#113a64" stroke-width="5.3"/>
+</g><g id="places"></g><g id="stops"></g><g id="selection"></g><g id="labels"></g>
+<g id="scale" transform="translate(1165 1350)" stroke="#427074" fill="none" stroke-width="2"><path d="M0 0v9h200v-9M100 0v9"/><text x="100" y="-8" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#335f61" stroke="none">20 km</text></g>
+</svg>
+<div class="mapTitle">Republic of Solmara &nbsp; · &nbsp; Indian Ocean</div>
+<label class="over"><select id="overlay" aria-label="Map colours"><option value="minutes">Journey time</option><option value="mobile">Outdoor mobile</option><option value="supply">Power supply</option><option value="water">Water supply</option></select></label>
+<div class="tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="reset" aria-label="Show entire country">⌂</button></div>
+<div id="key"><b>Journey time</b><div><i style="background:#006456"></i>Up to 30 min</div><div><i style="background:#419e82"></i>30–60 min</div><div><i style="background:#dc9226"></i>1–2 h</div><div><i style="background:#b33d30"></i>Over 2 h</div><div id="gap"><i style="background:#65566a"></i>No route</div><div class="extra"><i class="pin">+</i>Mapped destination</div><div class="extra" id="possible"><i class="pin alt"></i>Hypothetical site</div><div class="extra"><i class="route"></i>Selected journey</div></div>
+<div id="tip"></div></section>
+</main>
+<script type="application/json" id="model">%%ATLAS%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("model").textContent), locations=Object.entries(data.places);
+const fmt=n=>n.toLocaleString("en-US");
+const time=t=>{const m=Math.round(t);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
+const path=(id,d)=>$(id).setAttribute("d",d);
+const make=(id,name,attrs,text)=>{const o=document.createElementNS("http://www.w3.org/2000/svg",name);for(const [k,v] of Object.entries(attrs))o.setAttribute(k,v);if(text!=null)o.textContent=text;$(id).append(o);return o};
+for(const [k,d] of Object.entries({land:data.coasts,cut:data.coasts,lakes:data.lakes,rills:data.streams[0],rivers:data.streams[1],local:data.roads[0],main:data.roads[1],ferry:data.roads[2]}))path(k,d);
+let view=[0,0,1441,1441],drag=null,run,skippedClick=false;
+const drawView=()=>{$("sheet").setAttribute("viewBox",view.join(" "));$("scale").style.display=view[2]===1441?"":"none"};
+function zoom(z){
+  const w=Math.min(1441,Math.max(145,view[2]*z)),[x,y]=data.places[$("origin").value].xy;
+  view=[Math.max(0,Math.min(1441-w,x-w/2)),Math.max(0,Math.min(1441-w,y-w/2)),w,w];drawView();
+}
+$("zoomIn").onclick=()=>zoom(.63);$("zoomOut").onclick=()=>zoom(1/.63);$("reset").onclick=()=>zoom(10);
+const svg=$("sheet");
+svg.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,...view];skippedClick=false});
+svg.addEventListener("pointerup",()=>drag=null);
+svg.addEventListener("pointercancel",()=>drag=null);
+svg.addEventListener("pointerleave",()=>drag=null);
+svg.addEventListener("pointermove",e=>{
+  if(!drag||!e.buttons)return;
+  const [x,y,a,b,w]=drag;if(Math.hypot(x-e.clientX,y-e.clientY)<4)return;
+  skippedClick=true;
+  const k=w/Math.min(svg.clientWidth,svg.clientHeight);
+  view=[Math.min(1441-w,Math.max(0,a+(x-e.clientX)*k)),Math.min(1441-w,Math.max(0,b+(y-e.clientY)*k)),w,w];drawView();
+});
+const dots={},originalKey=$("key").innerHTML;
+const categories={
+  mobile:{"reliable-4g":["#056054","Reliable 4G"],"patchy-4g":["#519d82","Patchy 4G"],"voice-only":["#e0a13c","Voice and SMS"],"none":["#a93530","No service"],"unknown":["#787989","Unknown"]},
+  supply:{grid:["#096762","Grid"],"local-solar":["#b87510","Local solar"]},
+  water:{piped:["#17618c","Piped"],"rain-storage":["#814595","Rain storage"],"local-source":["#b87510","Local source"]}
+};
+for(const [k,p] of [...locations].sort((a,b)=>a[1].name.localeCompare(b[1].name))){
+  $("origin").add(new Option(p.name+" · "+p.district,k));
+  const [x,y]=p.xy;
+  const dot=make("places","circle",{cx:x,cy:y,r:p.residents>=10000?7:4.7,"data-id":k});
+  dots[k]=dot;
+  dot.onclick=()=>{if(!skippedClick){$("origin").value=k;update()}};
+  dot.onpointerenter=()=>{const t=run.trips[k],r=dot.getBoundingClientRect(),box=$("geo").getBoundingClientRect();
+    $("tip").textContent=p.name+" · "+(t?time(t[0]):"No route");Object.assign($("tip").style,{display:"block",left:Math.max(6,Math.min(r.x-box.x-30,box.width-205))+"px",top:Math.max(8,r.y-box.y-42)+"px"})};
+  dot.onpointerleave=()=>{$("tip").style.display="none"};
+}
+$("origin").value="ST-0739";
+function update(){
+  const place=$("origin").value,p=data.places[place],service=$("service").value,scenario=$("scenario").value,cutoff=+$("threshold").value;
+  const plans=service==="hospital"&&scenario.endsWith("_mixed");
+  $("plan").disabled=!plans;
+  if(!plans)$("plan").value="named";
+  const plan=$("plan").value;
+  run=data.runs[[service,plan,scenario].join("/")];
+  $("planNote").textContent=service!=="hospital"?run.targets.length+" mapped destinations. Visiting teams are excluded.":plan!=="named"?"Nine hypothetical locations supplement the five mapped hospitals.":plans?"The district register counts 14 hospitals. Five have mapped addresses.":"Hospital plans use normal road and ferry operations.";
+  if(service!=="hospital")$("plan").selectedOptions[0].textContent="Available for hospital journeys";
+  else $("plan").options[0].textContent="Five mapped hospitals";
+  let all=0,near=0,none=0,residential=0,unknown=0;
+  const overlay=$("overlay").value,palette=categories[overlay],season=scenario.split("_")[0],idx=[30,60,120].indexOf(cutoff);
+  if(palette){
+    $("key").replaceChildren();
+    const label=document.createElement("b");label.textContent="Modelled "+$("overlay").selectedOptions[0].textContent.toLowerCase();$("key").append(label);
+    for(const [color,text] of Object.values(palette)){
+      const line=document.createElement("div"),swatch=document.createElement("i");swatch.style.background=color;
+      line.append(swatch,document.createTextNode(text));$("key").append(line);
+    }
+  }else $("key").innerHTML=originalKey;
+  for(const [k,o] of locations){
+    const t=run.trips[k]?.[0];all+=o.residents;
+    if(t==null)none+=o.residents;else if(t<=cutoff)near+=o.residents;
+    if(plans&&plan==="named"){residential+=o[season][idx];unknown+=o[season][3]}
+    dots[k].setAttribute("fill",palette?palette[o[overlay]][0]:t==null?"#65566a":t<=30?"#006456":t<=60?"#419e82":t<=120?"#dc9226":"#b33d30");
+  }
+  $("indicator").textContent=fmt(near);
+  $("share").textContent=(100*near/all).toFixed(1)+"%";
+  $("fill").style.width=$("share").textContent;
+  $("counts").textContent=none?"Of "+fmt(all)+" residents, "+fmt(none)+" have no route to a mapped destination.":"All "+fmt(all)+" residents have a route from their place centre.";
+  if(!palette){$("gap").style.display=none?"":"none";$("possible").style.display=plan!=="named"?"":"none"}
+  $("firstMile").hidden=!(plans&&plan==="named");
+  if(!$("firstMile").hidden)$("firstMile").textContent="Starting near homes, "+fmt(residential)+" residents are within "+cutoff+" min nationwide, including "+fmt(p[season][idx])+" in "+p.name+". "+fmt(unknown)+" residents have no estimate.";
+  for(const id of ["labels","stops","journey","selection"])$(id).replaceChildren();
+  const t=run.trips[place];
+  let route="", target=t?.[3];
+  if(t){
+    let u=p.stop;
+    for(let i=0;run.links[u]&&i<run.links.length;i++){
+      const leg=run.links[u],[a,b,points]=data.edges[Math.abs(leg)-1];
+      const coords=leg>0?points:[...points].reverse();
+      route+=(route?"L":"M")+coords.map(x=>x.join(",")).join(" ");
+      u=leg>0?b:a;
+    }
+  }
+  path("trace",route);path("casing",route);
+  for(const id of run.targets){
+    const site=data.services[id]||data.places[id],[x,y]=site.xy;
+    const g=make("stops","g",{transform:"translate("+x+" "+y+")"});
+    g.id="dst"+id;
+    const alt=!!data.places[id];
+    make(g.id,"rect",{x:-9,y:-9,width:18,height:18,rx:2,fill:alt?"#713761":"#0d3458",transform:alt?"rotate(45)":"",stroke:"white","stroke-width":2});
+    if(!alt)make(g.id,"path",{d:"M-5 0H5 M0 -5V5",stroke:"white","stroke-width":3});
+  }
+  const [x,y]=p.xy;
+  make("selection","circle",{cx:x,cy:y,r:13,stroke:"white","stroke-width":7,fill:"none"});
+  make("selection","circle",{cx:x,cy:y,r:13,stroke:"#133a5b","stroke-width":4,fill:"none"});
+  const names=[place,...[...locations].sort((a,b)=>b[1].residents-a[1].residents).filter(([k,v])=>v.residents>=24000||["ST-0904","ST-0739","ST-0187"].includes(k)).map(([k])=>k)];
+  const occupied=[];
+  for(const k of new Set(names)){
+    const o=data.places[k],[cx,cy]=o.xy;
+    if(occupied.some(([a,b])=>Math.abs(a-cx)<146&&Math.abs(b-cy)<44))continue;
+    const left=cx>1120;
+    make("labels","text",{x:cx+(left?-17:17),y:cy-12,"text-anchor":left?"end":"start",class:k===place?"selected":""},o.name);
+    occupied.push([cx,cy]);
+  }
+  const destination=t?(data.services[target]?.name||data.places[target].name+" · hypothetical hospital"):"";
+  for(const [tag,text] of [["strong",t?time(t[0]):"No route"],["b",p.name+(t?" → "+destination:"")],["span",t?(t[1]/1000).toFixed(1)+" km"+(t[2]?" · includes "+t[2]+" min ferry wait":"")+" · one way":scenario.endsWith("_suspended")?"The suspended ferry disconnects this island from the selected service.":"This journey needs a crossing unavailable in this mode."]]){
+    const node=document.createElement(tag);node.textContent=text;$("journey").append(node);
+  }
+  if(palette){
+    const note=document.createElement("b");
+    note.textContent=palette[p[overlay]][1]+(overlay==="mobile"?" · "+p.visible+" visible mast"+(p.visible===1?"":"s"):" · modelled supply");$("journey").append(note);
+  }
+  if(view[2]<1441)zoom(1);
+}
+for (const k of ["service","scenario","origin","plan","threshold","overlay"])$(k).addEventListener("change",update);
+update();
+</script>
+</body></html>

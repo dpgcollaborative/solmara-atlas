@@ -1,0 +1,252 @@
+apiVersion: id.registrystack.org/formats/rstack/journeys/v1alpha1
+kind: RStackJourneys
+journeys:
+- id: producers-register-1
+  steps:
+  - id: create-f01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f01
+    body:
+      data:
+        producerId: F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    capture:
+      f01:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f01
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/producers/{{f01}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F01
+        /data/domainData/partyAuthority: exercise
+        /data/domainData/partyKey: PARTY-01
+        /data/domainData/form: individual
+        /data/domainData/district: XS-0202
+        /data/domainData/validFrom: '2025-03-01'
+        /data/domainData/sourceRecorded: '2025-03-02'
+  - id: outside-f01
+    product: breg
+    as: lydessa
+    method: GET
+    path: /v1/records/producers/{{f01}}
+    expect:
+      status: 404
+  - id: duplicate-f01
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 409
+    headers:
+      Idempotency-Key: duplicate-f01
+    body:
+      data:
+        producerId: ALT-F01
+        partyAuthority: exercise
+        partyKey: PARTY-01
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+  - id: create-f02
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f02
+    body:
+      data:
+        producerId: F02
+        partyAuthority: exercise
+        partyKey: PARTY-02
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-04'
+    capture:
+      f02:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f02
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/producers/{{f02}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F02
+        /data/domainData/partyAuthority: exercise
+        /data/domainData/partyKey: PARTY-02
+        /data/domainData/form: individual
+        /data/domainData/district: XS-0202
+        /data/domainData/validFrom: '2025-03-01'
+        /data/domainData/sourceRecorded: '2025-03-04'
+  - id: create-f03
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f03
+    body:
+      data:
+        producerId: F03
+        partyAuthority: exercise
+        partyKey: PARTY-03
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-02'
+    capture:
+      f03:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f03
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/producers/{{f03}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F03
+        /data/domainData/partyAuthority: exercise
+        /data/domainData/partyKey: PARTY-03
+        /data/domainData/form: individual
+        /data/domainData/district: XS-0202
+        /data/domainData/validFrom: '2025-03-01'
+        /data/domainData/sourceRecorded: '2025-03-02'
+  - id: create-f04
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f04
+    body:
+      data:
+        producerId: F04
+        partyAuthority: exercise
+        partyKey: PARTY-04
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-08'
+    capture:
+      f04:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f04
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/producers/{{f04}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F04
+        /data/domainData/partyAuthority: exercise
+        /data/domainData/partyKey: PARTY-04
+        /data/domainData/form: individual
+        /data/domainData/district: XS-0202
+        /data/domainData/validFrom: '2025-03-01'
+        /data/domainData/sourceRecorded: '2025-03-08'
+  - id: create-f05
+    product: breg
+    as: marindi
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f05
+    body:
+      data:
+        producerId: F05
+        partyAuthority: exercise
+        partyKey: PARTY-05
+        form: individual
+        district: XS-0202
+        validFrom: '2025-03-01'
+        sourceRecorded: '2025-03-03'
+    capture:
+      f05:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f05
+    product: breg
+    as: marindi
+    method: GET
+    path: /v1/records/producers/{{f05}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F05
+        /data/domainData/partyAuthority: exercise
+        /data/domainData/partyKey: PARTY-05
+        /data/domainData/form: individual
+        /data/domainData/district: XS-0202
+        /data/domainData/validFrom: '2025-03-01'
+        /data/domainData/sourceRecorded: '2025-03-03'
+  - id: create-f06
+    product: breg
+    as: lydessa
+    method: POST
+    path: /v1/records/producers
+    expect:
+      status: 201
+    headers:
+      Idempotency-Key: create-f06
+    body:
+      data:
+        producerId: F06
+        partyAuthority: p2-business
+        partyKey: B-002
+        form: partnership
+        district: XS-0301
+        validFrom: '2026-01-01'
+        sourceRecorded: '2026-01-01'
+    capture:
+      f06:
+        type: pointer
+        pointer: /data/recordId
+  - id: read-f06
+    product: breg
+    as: lydessa
+    method: GET
+    path: /v1/records/producers/{{f06}}
+    expect:
+      status: 200
+      json:
+        /data/domainData/producerId: F06
+        /data/domainData/partyAuthority: p2-business
+        /data/domainData/partyKey: B-002
+        /data/domainData/form: partnership
+        /data/domainData/district: XS-0301
+        /data/domainData/validFrom: '2026-01-01'
+        /data/domainData/sourceRecorded: '2026-01-01'

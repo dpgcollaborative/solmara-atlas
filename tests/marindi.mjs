@@ -1,0 +1,71 @@
+import {stat} from "node:fs/promises";
+import assert from "node:assert/strict";
+const url=new URL(process.argv[2]||"../marindi/index.html",import.meta.url);
+await stat(url);
+const {chromium}=await import(process.env.SOLMARA_PLAYWRIGHT||"playwright");
+const browser=await chromium.launch(process.env.SOLMARA_BROWSER_CHANNEL?
+  {channel:process.env.SOLMARA_BROWSER_CHANNEL}:{});
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const failures=[];
+  page.on("pageerror",error=>failures.push(error.message));
+  page.on("requestfailed",r=>failures.push(r.url()));
+  page.on("request",r=>{if(/^https?:/.test(r.url())) failures.push(r.url());});
+  page.on("console",msg=>{if(msg.type()==="error")failures.push(msg.text())});
+  page.setDefaultTimeout(15000);
+  await page.goto(url.href);
+  assert.deepEqual(failures,[]);
+  const get=selector=>page.locator(selector);
+  await get("canvas[data-ready]").waitFor();
+  const shot=async label=>{if(process.env.SOLMARA_VIEWS)await page.screenshot({path:process.env.SOLMARA_VIEWS+"/"+label+".png"})};
+  await shot("valley");
+  await page.keyboard.press("w");
+  assert.ok(await get("#return").isVisible());
+  await get("#play").click();
+  await page.waitForFunction(()=>Number(document.querySelector("#time").value)>.1);
+  assert.ok(await get("#return").isHidden(),"Playing a tour should discard free-camera offsets");
+  await get("#play").click();
+  await page.mouse.move(400,270);
+  await page.mouse.down();
+  await page.mouse.move(630,260);
+  await page.mouse.up();
+  await get("#return").click();
+  assert.equal(await get("#play").getAttribute("aria-label"),"Pause");
+  await get("#play").click();
+  for (const [t,name] of [[5,"lake"],[10,"town"],[15,"river"],[20,"square"],[24,"front"],[28,"entrance"],[32,"aisle"],[36,"counter"],[40,"elvessa"]]) {
+    await get("#time").fill(String(t));
+    await shot(name);
+  }
+  assert.equal(await get("h1").textContent(),"Elvessa Corgan");
+  await get("#time").fill("42.6");
+  await get("#play").click();
+  await page.waitForFunction(()=>document.querySelector("#time").valueAsNumber===43);
+  assert.equal(await get("#play").getAttribute("aria-label"),"Replay");
+  await page.mouse.click(485,510);
+  await get("dialog").waitFor();
+  assert.match(await get("dialog").innerText(),/Corgan Produce/);
+  assert.match(await get("dialog").innerText(),/Osnor Collection Point/);
+  assert.match(await get("dialog").innerText(),/Marindi Santos/);
+  await shot("beans");
+  await page.keyboard.press("Escape");
+  await get("#chapters button").first().click();
+  assert.equal(await get("#time").inputValue(),"0");
+  assert.equal(await get("#play").getAttribute("aria-label"),"Play");
+  await get("#notes").click();
+  await get("dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>document.querySelector("canvas").width===390);
+  await shot("mobile");
+  await get("#chapters button").last().click();
+  await get("#time").fill("40");
+  await shot("portrait");
+  await get("#notes").click();
+  assert.ok(await get("dialog").isVisible());
+  await page.keyboard.press("Escape");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+  assert.deepEqual(failures,[]);
+  console.log("Marindi worked offline, including play, seek, chapters, stall details and portrait view.");
+} finally {
+  await browser.close();
+}

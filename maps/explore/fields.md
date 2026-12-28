@@ -1,0 +1,9 @@
+# Fields around Odrena and Orvan
+
+[Odrena’s northern fields](../../index.html#odrena/1) · [Orvan’s western terraces](../../index.html#orvan/1)
+
+In **Odrena**, follow a blue channel from a small pond to the narrower branches between the beds. Some plots show standing water, others have rows of seedlings or a full crop. Zoom out to see the gaps between groups of fields and the houses along the coast. The mix of lowland plots and tree belts draws on [Sri Lanka’s village irrigation landscapes](https://www.fao.org/giahs/giahs-around-the-world/sri-lanka-cascaded-tank-village-system/sri-lanka-among-globally-important-agricultural-heritage-systems/en). The short channels and banks follow the layout principles in [FAO’s guide to basin irrigation](https://www.fao.org/4/s8684e/s8684e03.htm).
+
+In **Orvan**, follow a dark stone edge around a bend. The planted rows curve with it. Benches narrow on steeper ground, with trees in the gaps. The width of the benches and the stone faces draw on [FAO’s examples of slope conservation](https://www.fao.org/4/i1861e/i1861e07.pdf#page=2). The [Ifugao landscape in the Philippines](https://www.fao.org/giahs/giahs-around-the-world/philippines-ifugao-rice-terraces-system/en) shows how terraces, settlements and woodlots can fit together on a mountainside.
+
+Both views are illustrations. Solmara’s 100 m elevation grid sets the direction of the fields. Orvan’s shading and fine contour lines blend the [local walking surface](../../MOBILITY-NATIONAL.md) into that national grid. The local model interpolates coarser ground, so the 2 m spacing of its samples does not imply measured heights. The map draws smaller details in open space around the existing plots, roads and paths. A blue channel shows a possible arrangement of fields. It gives no evidence of water supply, ownership or crop production. The illustrated plots have no land records and do not enter the agriculture or access studies.

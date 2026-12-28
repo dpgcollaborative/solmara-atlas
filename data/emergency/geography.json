@@ -1,0 +1,2498 @@
+{
+  "edition": "2026.8-G2",
+  "approaches": {
+    "EM-001": {
+      "id": "NE-1f2e7ba6cd7cddf1",
+      "class": "local road",
+      "length_m": 249.836247,
+      "rainy_vehicle": 0,
+      "rainy_mixed_min": 4.996724939
+    },
+    "LC-040105-02": {
+      "id": "NP-LC-040105-02-4aaf0ce571275a31",
+      "class": "trail",
+      "length_m": 35.2617899024811,
+      "rainy_vehicle": 0,
+      "rainy_mixed_min": 1.062834356492658
+    },
+    "LC-040105-03": {
+      "id": "NP-LC-040105-03-06d316902851f7af",
+      "class": "trail",
+      "length_m": 2665.6665180145837,
+      "rainy_vehicle": 0,
+      "rainy_mixed_min": 87.35633811718178
+    }
+  },
+  "manifest_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "places": [
+    {
+      "id": "ST-0012",
+      "name": "Eastmere",
+      "commune_code": "XS-040101",
+      "commune_name": "Eastmere",
+      "households": 20308,
+      "residents": 79200,
+      "mobile": "reliable-4g",
+      "lon": 80.031314,
+      "lat": -9.951123,
+      "rain_mm": 116.64,
+      "hospital_id": "HF-003",
+      "base_minutes": 162.08872642199998,
+      "storm_minutes": 162.08872642199998
+    },
+    {
+      "id": "LC-040101-02",
+      "name": "Merel",
+      "commune_code": "XS-040101",
+      "commune_name": "Eastmere",
+      "households": 610,
+      "residents": 2380,
+      "mobile": "reliable-4g",
+      "lon": 80.005275,
+      "lat": -9.979671,
+      "rain_mm": 154.85,
+      "hospital_id": "HF-003",
+      "base_minutes": 203.101739273211,
+      "storm_minutes": null
+    },
+    {
+      "id": "LC-040101-03",
+      "name": "Valindi",
+      "commune_code": "XS-040101",
+      "commune_name": "Eastmere",
+      "households": 253,
+      "residents": 987,
+      "mobile": "patchy-4g",
+      "lon": 80.085297,
+      "lat": -9.960783,
+      "rain_mm": 109.8,
+      "hospital_id": "HF-003",
+      "base_minutes": 343.45352273853143,
+      "storm_minutes": null
+    },
+    {
+      "id": "ST-0909",
+      "name": "Olvessa",
+      "commune_code": "XS-040105",
+      "commune_name": "Olvessa",
+      "households": 848,
+      "residents": 3476,
+      "mobile": "reliable-4g",
+      "lon": 80.004387,
+      "lat": -10.017815,
+      "rain_mm": 143.39,
+      "hospital_id": "HF-003",
+      "base_minutes": 175.30539023699995,
+      "storm_minutes": null
+    },
+    {
+      "id": "LC-040105-02",
+      "name": "Galora",
+      "commune_code": "XS-040105",
+      "commune_name": "Olvessa",
+      "households": 678,
+      "residents": 2780,
+      "mobile": "reliable-4g",
+      "lon": 79.996102,
+      "lat": -10.045422,
+      "rain_mm": 136.9,
+      "hospital_id": "HF-003",
+      "base_minutes": 181.46584937478426,
+      "storm_minutes": null
+    },
+    {
+      "id": "LC-040105-03",
+      "name": "Fioreta",
+      "commune_code": "XS-040105",
+      "commune_name": "Olvessa",
+      "households": 31,
+      "residents": 127,
+      "mobile": "none",
+      "lon": 79.991705,
+      "lat": -9.978638,
+      "rain_mm": 165.34,
+      "hospital_id": "HF-003",
+      "base_minutes": 255.76005136670608,
+      "storm_minutes": null
+    }
+  ],
+  "services": [
+    {
+      "id": "EM-001",
+      "name": "Eastmere Emergency Supply Store",
+      "kind": "emergency-store",
+      "lon": 80.032529,
+      "lat": -9.960458,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "HF-005",
+      "name": "Eastmere Health Centre",
+      "kind": "health-centre",
+      "lon": 80.024319,
+      "lat": -9.947391,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "BK-003",
+      "name": "Solmara National Bank Eastmere",
+      "kind": "bank-branch",
+      "lon": 80.03073,
+      "lat": -9.95204,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "PS-010",
+      "name": "Eastmere Civil Registration Office",
+      "kind": "cr-office",
+      "lon": 80.028693,
+      "lat": -9.949576,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "ID-005",
+      "name": "Eastmere National ID Centre",
+      "kind": "id-centre",
+      "lon": 80.027707,
+      "lat": -9.950251,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "SC-008",
+      "name": "Eastmere Technical College",
+      "kind": "technical-college",
+      "lon": 80.030519,
+      "lat": -9.957436,
+      "place_id": "ST-0012"
+    },
+    {
+      "id": "HF-003",
+      "name": "Mero Quay District Hospital",
+      "kind": "district-hospital",
+      "lon": 79.350145,
+      "lat": -10.201927,
+      "place_id": "ST-0013"
+    }
+  ],
+  "map": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "commune",
+          "id": "XS-040101",
+          "name": "Eastmere"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  80.0208039,
+                  -9.9869172
+                ],
+                [
+                  80.0245991,
+                  -9.9931005
+                ],
+                [
+                  80.0335236,
+                  -9.9932139
+                ],
+                [
+                  80.0335408,
+                  -9.9932308
+                ],
+                [
+                  80.046509,
+                  -9.9944736
+                ],
+                [
+                  80.0512089,
+                  -9.9889309
+                ],
+                [
+                  80.0623074,
+                  -9.9907617
+                ],
+                [
+                  80.0680407,
+                  -9.9864721
+                ],
+                [
+                  80.0736628,
+                  -9.9864125
+                ],
+                [
+                  80.0782278,
+                  -9.9808829
+                ],
+                [
+                  80.0787981,
+                  -9.9746853
+                ],
+                [
+                  80.0940772,
+                  -9.9656596
+                ],
+                [
+                  80.094193,
+                  -9.963245
+                ],
+                [
+                  80.0897607,
+                  -9.9533453
+                ],
+                [
+                  80.0807262,
+                  -9.9494601
+                ],
+                [
+                  80.0801475,
+                  -9.9496196
+                ],
+                [
+                  80.0693091,
+                  -9.948165
+                ],
+                [
+                  80.0663878,
+                  -9.9490494
+                ],
+                [
+                  80.0631106,
+                  -9.9484235
+                ],
+                [
+                  80.0511112,
+                  -9.9519137
+                ],
+                [
+                  80.0481755,
+                  -9.9560082
+                ],
+                [
+                  80.0355013,
+                  -9.9580141
+                ],
+                [
+                  80.0295753,
+                  -9.9458772
+                ],
+                [
+                  80.0296386,
+                  -9.9454712
+                ],
+                [
+                  80.0272513,
+                  -9.9367538
+                ],
+                [
+                  80.0196947,
+                  -9.9328259
+                ],
+                [
+                  80.018201,
+                  -9.9301503
+                ],
+                [
+                  80.0083993,
+                  -9.9242387
+                ],
+                [
+                  80.0051297,
+                  -9.9148567
+                ],
+                [
+                  79.9984977,
+                  -9.913095
+                ],
+                [
+                  79.9905096,
+                  -9.9252285
+                ],
+                [
+                  79.9807855,
+                  -9.92921
+                ],
+                [
+                  79.9762071,
+                  -9.9266243
+                ],
+                [
+                  79.9712352,
+                  -9.9260839
+                ],
+                [
+                  79.9595389,
+                  -9.937966
+                ],
+                [
+                  79.9499685,
+                  -9.9348355
+                ],
+                [
+                  79.9387867,
+                  -9.9491895
+                ],
+                [
+                  79.9459185,
+                  -9.9637199
+                ],
+                [
+                  79.9452523,
+                  -9.965658
+                ],
+                [
+                  79.9522058,
+                  -9.9745403
+                ],
+                [
+                  79.9670017,
+                  -9.9740333
+                ],
+                [
+                  79.9732717,
+                  -9.981141
+                ],
+                [
+                  79.9811064,
+                  -9.9785739
+                ],
+                [
+                  79.9849916,
+                  -9.9647659
+                ],
+                [
+                  80.0018206,
+                  -9.978627
+                ],
+                [
+                  80.0008829,
+                  -9.9818965
+                ],
+                [
+                  80.0069157,
+                  -9.9865446
+                ],
+                [
+                  80.0208039,
+                  -9.9869172
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "commune",
+          "id": "XS-040105",
+          "name": "Olvessa"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  79.9749487,
+                  -10.0526676
+                ],
+                [
+                  79.97648,
+                  -10.0531052
+                ],
+                [
+                  79.9878451,
+                  -10.0450385
+                ],
+                [
+                  80.0016334,
+                  -10.0459987
+                ],
+                [
+                  80.004295,
+                  -10.0345608
+                ],
+                [
+                  80.0112278,
+                  -10.0292506
+                ],
+                [
+                  80.010264,
+                  -10.0257876
+                ],
+                [
+                  80.0135324,
+                  -10.0144676
+                ],
+                [
+                  80.0150063,
+                  -10.0140499
+                ],
+                [
+                  80.021901,
+                  -10.0049388
+                ],
+                [
+                  80.0206161,
+                  -9.9990261
+                ],
+                [
+                  80.0245991,
+                  -9.9931005
+                ],
+                [
+                  80.0208039,
+                  -9.9869172
+                ],
+                [
+                  80.0069157,
+                  -9.9865446
+                ],
+                [
+                  80.0008829,
+                  -9.9818965
+                ],
+                [
+                  80.0018206,
+                  -9.978627
+                ],
+                [
+                  79.9849916,
+                  -9.9647659
+                ],
+                [
+                  79.9811064,
+                  -9.9785739
+                ],
+                [
+                  79.9732717,
+                  -9.981141
+                ],
+                [
+                  79.9670017,
+                  -9.9740333
+                ],
+                [
+                  79.9522058,
+                  -9.9745403
+                ],
+                [
+                  79.9500442,
+                  -9.99246
+                ],
+                [
+                  79.9635745,
+                  -9.9995787
+                ],
+                [
+                  79.9647137,
+                  -10.0045818
+                ],
+                [
+                  79.9444054,
+                  -10.0170743
+                ],
+                [
+                  79.9565013,
+                  -10.0327717
+                ],
+                [
+                  79.9619487,
+                  -10.0324949
+                ],
+                [
+                  79.9654315,
+                  -10.0346406
+                ],
+                [
+                  79.9749487,
+                  -10.0526676
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-0086e4284dafbd46",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0152861613,
+              -9.9435872375
+            ],
+            [
+              80.014385,
+              -9.94265
+            ],
+            [
+              80.011962,
+              -9.94013
+            ],
+            [
+              80.009539,
+              -9.93761
+            ],
+            [
+              80.0085942258,
+              -9.9366274036
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-039c5440f0336f3a",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.030028494,
+              -9.9553367899
+            ],
+            [
+              80.0301127486,
+              -9.9573356154
+            ],
+            [
+              80.0301176782,
+              -9.9574525636
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-0999519f6350eb35",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0279245191,
+              -9.9497320184
+            ],
+            [
+              80.0255116,
+              -9.9487418
+            ],
+            [
+              80.0240109572,
+              -9.9481259633
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-15511078d10c14ee",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9889719424,
+              -9.9195682949
+            ],
+            [
+              79.9866217143,
+              -9.9180551429
+            ],
+            [
+              79.9839211429,
+              -9.9163164286
+            ],
+            [
+              79.9812205714,
+              -9.9145777143
+            ],
+            [
+              79.97852,
+              -9.912839
+            ],
+            [
+              79.9778034827,
+              -9.9106657406
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-1b3b4438dddc3ec9",
+          "name": "BK-003",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.03073,
+              -9.95204
+            ],
+            [
+              80.0307965743,
+              -9.9520754137
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-1e5765e5cfcc9f43",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.00817396,
+              -10.0129772473
+            ],
+            [
+              80.006416,
+              -10.015223
+            ],
+            [
+              80.004387,
+              -10.017815
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-1f2e7ba6cd7cddf1",
+          "name": "EM-001",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.032529,
+              -9.960458
+            ],
+            [
+              80.0302483311,
+              -9.960552129
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-2372239a98d2e1e1",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0289564618,
+              -9.9554624667
+            ],
+            [
+              80.0297072,
+              -9.9540806
+            ],
+            [
+              80.0307965743,
+              -9.9520754137
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-24d401138b2ceb24",
+          "name": "HF-005",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.024319,
+              -9.947391
+            ],
+            [
+              80.0240109572,
+              -9.9481259633
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-2548d829f8b409e4",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0151004242,
+              -9.9814869955
+            ],
+            [
+              80.015246,
+              -9.980699
+            ],
+            [
+              80.0168528,
+              -9.9777414
+            ],
+            [
+              80.0184596,
+              -9.9747838
+            ],
+            [
+              80.0200664,
+              -9.9718262
+            ],
+            [
+              80.0216732,
+              -9.9688686
+            ],
+            [
+              80.02328,
+              -9.965911
+            ],
+            [
+              80.0248868,
+              -9.9629534
+            ],
+            [
+              80.0264936,
+              -9.9599958
+            ],
+            [
+              80.0281004,
+              -9.9570382
+            ],
+            [
+              80.0289564618,
+              -9.9554624667
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-29b5f90adbcc0ece",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0301176782,
+              -9.9574525636
+            ],
+            [
+              80.0302424152,
+              -9.960411782
+            ],
+            [
+              80.0302483311,
+              -9.960552129
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-32dae5c378154b23",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0240109572,
+              -9.9481259633
+            ],
+            [
+              80.0226104,
+              -9.9475512
+            ],
+            [
+              80.0197092,
+              -9.9463606
+            ],
+            [
+              80.016808,
+              -9.94517
+            ],
+            [
+              80.0153243043,
+              -9.9436269075
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-3520ed2387707ba5",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9955142644,
+              -10.049235697
+            ],
+            [
+              79.9954058,
+              -10.0507978
+            ],
+            [
+              79.9951645,
+              -10.054273
+            ],
+            [
+              79.9949232,
+              -10.0577482
+            ],
+            [
+              79.9946819,
+              -10.0612234
+            ],
+            [
+              79.9944406,
+              -10.0646986
+            ],
+            [
+              79.9941993,
+              -10.0681738
+            ],
+            [
+              79.9939982304,
+              -10.0710696015
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-38c9c1ce42a99d9c",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9778034827,
+              -9.9106657406
+            ],
+            [
+              79.977573,
+              -9.9099666667
+            ],
+            [
+              79.976626,
+              -9.9070943333
+            ],
+            [
+              79.975679,
+              -9.904222
+            ],
+            [
+              79.9755531782,
+              -9.9038403716
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-3e6d347518b9f33a",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0285244237,
+              -9.9499782083
+            ],
+            [
+              80.0284128,
+              -9.9499324
+            ],
+            [
+              80.0279245191,
+              -9.9497320184
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-42876778bb41a426",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9957805852,
+              -10.0454001483
+            ],
+            [
+              79.9956471,
+              -10.0473226
+            ],
+            [
+              79.9955142644,
+              -10.049235697
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-45f6f1f025a01a83",
+          "name": "Dormela road",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9570865046,
+              -10.0351706965
+            ],
+            [
+              79.9607982857,
+              -10.0345667143
+            ],
+            [
+              79.9627350809,
+              -10.0349997533
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-4c50385b44864540",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0005240048,
+              -10.0270108176
+            ],
+            [
+              80.0003821796,
+              -10.027348431
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-5c70f6670a4640e8",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.019678209,
+              -9.9908977521
+            ],
+            [
+              80.018292,
+              -9.993749
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-5f9751876edcbea4",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0159656123,
+              -9.990209951
+            ],
+            [
+              80.0155177092,
+              -9.9882909965
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-621920e8eb79192c",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0153243043,
+              -9.9436269075
+            ],
+            [
+              80.0152861613,
+              -9.9435872375
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-6251bff055e1d29e",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0003821796,
+              -10.027348431
+            ],
+            [
+              80.000379,
+              -10.027356
+            ],
+            [
+              79.999043,
+              -10.0305363333
+            ],
+            [
+              79.997707,
+              -10.0337166667
+            ],
+            [
+              79.996371,
+              -10.036897
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-87b30223d1d23603",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0037335886,
+              -9.9315721804
+            ],
+            [
+              80.00227,
+              -9.93005
+            ],
+            [
+              79.999847,
+              -9.92753
+            ],
+            [
+              79.997424,
+              -9.92501
+            ],
+            [
+              79.9947234286,
+              -9.9232712857
+            ],
+            [
+              79.9920228571,
+              -9.9215325714
+            ],
+            [
+              79.9893222857,
+              -9.9197938571
+            ],
+            [
+              79.9889719424,
+              -9.9195682949
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-883d9d111c2450b9",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.996371,
+              -10.036897
+            ],
+            [
+              79.9961297,
+              -10.0403722
+            ],
+            [
+              79.9958884,
+              -10.0438474
+            ],
+            [
+              79.9957805852,
+              -10.0454001483
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-8eeb0b7aa7817537",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.031314,
+              -9.951123
+            ],
+            [
+              80.0299830819,
+              -9.9542594487
+            ],
+            [
+              80.030028494,
+              -9.9553367899
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-9023eec8f5bc9b75",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0155177092,
+              -9.9882909965
+            ],
+            [
+              80.0153446418,
+              -9.9875495227
+            ],
+            [
+              80.0145831418,
+              -9.9842870227
+            ],
+            [
+              80.0147771841,
+              -9.9832366803
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-94c5321cdaae3252",
+          "name": "SC-008",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.030519,
+              -9.957436
+            ],
+            [
+              80.0301176782,
+              -9.9574525636
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-95d4478314426ff1",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0307965743,
+              -9.9520754137
+            ],
+            [
+              80.031314,
+              -9.951123
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-9cb39f1ab1c1bd7a",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.032675,
+              -9.977674
+            ],
+            [
+              80.0313856667,
+              -9.9799326667
+            ],
+            [
+              80.0300963333,
+              -9.9821913333
+            ],
+            [
+              80.028807,
+              -9.98445
+            ],
+            [
+              80.02617825,
+              -9.98677475
+            ],
+            [
+              80.0235495,
+              -9.9890995
+            ],
+            [
+              80.0199466034,
+              -9.9903457004
+            ],
+            [
+              80.019678209,
+              -9.9908977521
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-a4a8647fd170ded4",
+          "name": "Dormela road",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9261865171,
+              -10.0343947312
+            ],
+            [
+              79.9270292291,
+              -10.0345303105
+            ],
+            [
+              79.9302865148,
+              -10.0337104533
+            ],
+            [
+              79.9335438005,
+              -10.0328905962
+            ],
+            [
+              79.9368010863,
+              -10.032070739
+            ],
+            [
+              79.939698,
+              -10.029849
+            ],
+            [
+              79.9428925234,
+              -10.0320462393
+            ],
+            [
+              79.9464092377,
+              -10.032832525
+            ],
+            [
+              79.9494573322,
+              -10.0335140342
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-a4edb69bb88b4eea",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0147771841,
+              -9.9832366803
+            ],
+            [
+              80.0151004242,
+              -9.9814869955
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-a9d079ca35caed00",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0319743008,
+              -9.9667877462
+            ],
+            [
+              80.032092,
+              -9.96958
+            ],
+            [
+              80.0322863333,
+              -9.972278
+            ],
+            [
+              80.0324806667,
+              -9.974976
+            ],
+            [
+              80.032675,
+              -9.977674
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-b02f8a833864a391",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.031314,
+              -9.951123
+            ],
+            [
+              80.0285244237,
+              -9.9499782083
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-bcb8ab45be77649a",
+          "name": "Dormela road",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9494573322,
+              -10.0335140342
+            ],
+            [
+              79.9499259519,
+              -10.0336188107
+            ],
+            [
+              79.9534426662,
+              -10.0344050965
+            ],
+            [
+              79.9569593805,
+              -10.0351913822
+            ],
+            [
+              79.9570865046,
+              -10.0351706965
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-be56e6b56fee6d55",
+          "name": "PS-010",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.028693,
+              -9.949576
+            ],
+            [
+              80.0285244237,
+              -9.9499782083
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-c1bb0acac152014b",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0302483311,
+              -9.960552129
+            ],
+            [
+              80.0303720819,
+              -9.9634879487
+            ],
+            [
+              80.0319623333,
+              -9.9665038333
+            ],
+            [
+              80.0319743008,
+              -9.9667877462
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-c736b42a008c268e",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.004387,
+              -10.017815
+            ],
+            [
+              80.003051,
+              -10.0209953333
+            ],
+            [
+              80.001715,
+              -10.0241756667
+            ],
+            [
+              80.0005240048,
+              -10.0270108176
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-cda154a71662d14b",
+          "name": "ID-005",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.027707,
+              -9.950251
+            ],
+            [
+              80.0279245191,
+              -9.9497320184
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-cda68591cd7549d9",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.018292,
+              -9.993749
+            ],
+            [
+              80.017352,
+              -9.9965255
+            ],
+            [
+              80.016412,
+              -9.999302
+            ],
+            [
+              80.015472,
+              -10.0020785
+            ],
+            [
+              80.014532,
+              -10.004855
+            ],
+            [
+              80.012503,
+              -10.007447
+            ],
+            [
+              80.010474,
+              -10.010039
+            ],
+            [
+              80.008445,
+              -10.012631
+            ],
+            [
+              80.00817396,
+              -10.0129772473
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-d6a440c8371d8fb6",
+          "name": "Dormela road",
+          "class": "local road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9627350809,
+              -10.0349997533
+            ],
+            [
+              79.964315,
+              -10.035353
+            ],
+            [
+              79.9680815878,
+              -10.0360565168
+            ],
+            [
+              79.9715509878,
+              -10.0353437168
+            ],
+            [
+              79.9750203878,
+              -10.0346309168
+            ],
+            [
+              79.9781926,
+              -10.0325018
+            ],
+            [
+              79.981662,
+              -10.031789
+            ],
+            [
+              79.9846038,
+              -10.0328106
+            ],
+            [
+              79.9875456,
+              -10.0338322
+            ],
+            [
+              79.9904874,
+              -10.0348538
+            ],
+            [
+              79.9934292,
+              -10.0358754
+            ],
+            [
+              79.996371,
+              -10.036897
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-e7aebee24a88c726",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.0085942258,
+              -9.9366274036
+            ],
+            [
+              80.007116,
+              -9.93509
+            ],
+            [
+              80.004693,
+              -9.93257
+            ],
+            [
+              80.0037335886,
+              -9.9315721804
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NE-f5c6835bf053c64a",
+          "name": "Island Road",
+          "class": "main road"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.018292,
+              -9.993749
+            ],
+            [
+              80.0161061418,
+              -9.9908120227
+            ],
+            [
+              80.0159656123,
+              -9.990209951
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-01-597719cb39aded41",
+          "name": "LC-040101-01",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.015389,
+              -9.943566
+            ],
+            [
+              80.0153243043,
+              -9.9436269075
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-02-c83d85f71b4e63b4",
+          "name": "LC-040101-02",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.005275,
+              -9.979671
+            ],
+            [
+              80.0060325405,
+              -9.9800656087
+            ],
+            [
+              80.0075476216,
+              -9.9808548262
+            ],
+            [
+              80.0100039777,
+              -9.9813088251
+            ],
+            [
+              80.0134016087,
+              -9.9814276054
+            ],
+            [
+              80.0151004242,
+              -9.9814869955
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-03-0c0e5245e31e8323",
+          "name": "LC-040101-03",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.085297,
+              -9.960783
+            ],
+            [
+              80.0788402694,
+              -9.9609271831
+            ],
+            [
+              80.0659268082,
+              -9.9612155493
+            ],
+            [
+              80.0576427593,
+              -9.9622638098
+            ],
+            [
+              80.0539881224,
+              -9.9640719646
+            ],
+            [
+              80.0480493376,
+              -9.9649760419
+            ],
+            [
+              80.0398264048,
+              -9.9649760419
+            ],
+            [
+              80.0347797789,
+              -9.965428968
+            ],
+            [
+              80.0329094602,
+              -9.9663348201
+            ],
+            [
+              80.0319743008,
+              -9.9667877462
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-04-ba4de73463392d2d",
+          "name": "LC-040101-04",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.991936,
+              -9.947662
+            ],
+            [
+              79.9928304833,
+              -9.9465660462
+            ],
+            [
+              79.99461945,
+              -9.9443741385
+            ],
+            [
+              79.9964275925,
+              -9.9414700298
+            ],
+            [
+              79.9982549109,
+              -9.9378537203
+            ],
+            [
+              80.0003098247,
+              -9.9349272192
+            ],
+            [
+              80.0025923339,
+              -9.9326905267
+            ],
+            [
+              80.0037335886,
+              -9.9315721804
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-05-5be0b55acac3e080",
+          "name": "LC-040101-05",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.053321,
+              -9.981091
+            ],
+            [
+              80.0502899734,
+              -9.9811306087
+            ],
+            [
+              80.0442279202,
+              -9.9812098262
+            ],
+            [
+              80.0393695751,
+              -9.9803453576
+            ],
+            [
+              80.0357149383,
+              -9.9785372028
+            ],
+            [
+              80.0335844649,
+              -9.977643344
+            ],
+            [
+              80.032978155,
+              -9.9776637813
+            ],
+            [
+              80.032675,
+              -9.977674
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040101-06-d9d18ab33a361770",
+          "name": "LC-040101-06",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.023266,
+              -9.934926
+            ],
+            [
+              80.0212710403,
+              -9.9370913094
+            ],
+            [
+              80.017281121,
+              -9.9414219281
+            ],
+            [
+              80.0152861613,
+              -9.9435872375
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040102-02-155910328e43ead0",
+          "name": "LC-040102-02",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.986914,
+              -9.922698
+            ],
+            [
+              79.9889719424,
+              -9.9195682949
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-01-5607685ab372ffd7",
+          "name": "LC-040105-01",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.005603,
+              -9.993538
+            ],
+            [
+              80.0076490294,
+              -9.9927260522
+            ],
+            [
+              80.0117410881,
+              -9.9911021566
+            ],
+            [
+              80.0143317411,
+              -9.9902701444
+            ],
+            [
+              80.0154209886,
+              -9.9902300155
+            ],
+            [
+              80.0159656123,
+              -9.990209951
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-02-4aaf0ce571275a31",
+          "name": "LC-040105-02",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.996102,
+              -10.045422
+            ],
+            [
+              79.9957805852,
+              -10.0454001483
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-03-06d316902851f7af",
+          "name": "LC-040105-03",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.991705,
+              -9.978638
+            ],
+            [
+              79.9931140629,
+              -9.9797428974
+            ],
+            [
+              79.9959321888,
+              -9.9819526923
+            ],
+            [
+              80.0017002348,
+              -9.9831023624
+            ],
+            [
+              80.010418201,
+              -9.9831919076
+            ],
+            [
+              80.0147771841,
+              -9.9832366803
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-04-a159282616559032",
+          "name": "LC-040105-04",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.964578,
+              -10.008986
+            ],
+            [
+              79.9654595393,
+              -10.0092844779
+            ],
+            [
+              79.9672226179,
+              -10.0098814336
+            ],
+            [
+              79.9690178164,
+              -10.0101799114
+            ],
+            [
+              79.9708451348,
+              -10.0101799114
+            ],
+            [
+              79.9726724532,
+              -10.0106319501
+            ],
+            [
+              79.9744997716,
+              -10.0115360275
+            ],
+            [
+              79.9767839196,
+              -10.0133441823
+            ],
+            [
+              79.9795248972,
+              -10.0160564144
+            ],
+            [
+              79.9847488468,
+              -10.0191817152
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-05-1a6730ee8f760cfb",
+          "name": "LC-040105-05",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.974981,
+              -10.014334
+            ],
+            [
+              79.9813667512,
+              -10.0175032044
+            ],
+            [
+              79.9847488468,
+              -10.0191817152
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040105-05-2b98101b679a3ef2",
+          "name": "LC-040105-05",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.9847488468,
+              -10.0191817152
+            ],
+            [
+              79.9941382536,
+              -10.0238416132
+            ],
+            [
+              80.0005240048,
+              -10.0270108176
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040106-03-998fb75ece5dd53c",
+          "name": "LC-040106-03",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.947421,
+              -9.997102
+            ],
+            [
+              79.9466530045,
+              -9.9976592457
+            ],
+            [
+              79.9451170134,
+              -9.998773737
+            ],
+            [
+              79.9388670626,
+              -10.0047554471
+            ],
+            [
+              79.9279031521,
+              -10.0156043757
+            ],
+            [
+              79.9219643673,
+              -10.0219329175
+            ],
+            [
+              79.9214146679,
+              -10.0230207866
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040106-05-5a8a97f652131dbf",
+          "name": "LC-040106-05",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.952159,
+              -10.02814
+            ],
+            [
+              79.9514835831,
+              -10.0294835086
+            ],
+            [
+              79.9501327492,
+              -10.0321705257
+            ],
+            [
+              79.9494573322,
+              -10.0335140342
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040106-06-c8f35d2a14532869",
+          "name": "LC-040106-06",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.947493,
+              -10.069639
+            ],
+            [
+              79.9480774933,
+              -10.0674313113
+            ],
+            [
+              79.9492464798,
+              -10.0630159339
+            ],
+            [
+              79.953057,
+              -10.0543561222
+            ],
+            [
+              79.9595090539,
+              -10.0414518763
+            ],
+            [
+              79.9627350809,
+              -10.0349997533
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040106-09-c5a69018e4bcf4e4",
+          "name": "LC-040106-09",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              79.941557,
+              -10.04689
+            ],
+            [
+              79.9431686637,
+              -10.0453971357
+            ],
+            [
+              79.946391991,
+              -10.042411407
+            ],
+            [
+              79.949830973,
+              -10.0400144652
+            ],
+            [
+              79.9534856099,
+              -10.0382063105
+            ],
+            [
+              79.9557563224,
+              -10.0367693489
+            ],
+            [
+              79.9566431105,
+              -10.0357035807
+            ],
+            [
+              79.9570865046,
+              -10.0351706965
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040202-02-3974530b61583c02",
+          "name": "LC-040202-02",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.035838,
+              -10.036333
+            ],
+            [
+              80.0357818689,
+              -10.0433081732
+            ],
+            [
+              80.0356696067,
+              -10.0572585197
+            ],
+            [
+              80.0356134756,
+              -10.0642336929
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "road",
+          "id": "NP-LC-040202-03-57f6fea1223bcb3d",
+          "name": "LC-040202-03",
+          "class": "trail"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.045229,
+              -10.05578
+            ],
+            [
+              80.0451287486,
+              -10.0580349288
+            ],
+            [
+              80.0449282457,
+              -10.0625447863
+            ],
+            [
+              80.0448279943,
+              -10.064799715
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

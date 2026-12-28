@@ -175,6 +175,9 @@ def build(locations):
                         "commune_code",
                     )
                 },
+                "elevation_m": float(p["elevation_m"]),
+                "basin_id": p["basin_id"],
+                "mobile": p["mobile"],
                 "residents": int(p["residents"]),
                 "households": int(p["households"]),
                 "longitude": float(p["longitude"]),

@@ -1,0 +1,161 @@
+run,round,time,choice,action,reveal,update
+00000,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00000,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00000,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+00000,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 26 were redeemed at first pickup."
+00000,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+00001,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00001,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00001,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+00001,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 26 were redeemed at first pickup."
+00001,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 10 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+00010,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00010,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00010,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+00010,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 10 were redeemed at first pickup."
+00010,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+00011,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00011,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00011,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+00011,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 10 were redeemed at first pickup."
+00011,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+00100,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00100,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00100,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+00100,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 22 were redeemed at first pickup."
+00100,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+00101,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00101,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00101,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+00101,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 22 were redeemed at first pickup."
+00101,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+00110,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00110,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00110,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+00110,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 14 were redeemed at first pickup."
+00110,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+00111,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+00111,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+00111,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+00111,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 14 were redeemed at first pickup."
+00111,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+01000,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01000,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01000,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+01000,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 26 were redeemed at first pickup."
+01000,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+01001,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01001,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01001,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+01001,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 26 were redeemed at first pickup."
+01001,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 10 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+01010,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01010,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01010,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+01010,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 10 were redeemed at first pickup."
+01010,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+01011,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01011,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01011,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+01011,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 10 were redeemed at first pickup."
+01011,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+01100,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01100,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01100,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+01100,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 22 were redeemed at first pickup."
+01100,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+01101,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01101,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01101,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+01101,4,16 November,A,Open the store,20 November,"Of 36 vouchers issued, 22 were redeemed at first pickup."
+01101,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+01110,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01110,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01110,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+01110,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 14 were redeemed at first pickup."
+01110,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+01111,1,2 November,A,Refill Casaro,9 November,Casaro had 7 service days in week one. The store reserved 36 packs.
+01111,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+01111,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+01111,4,16 November,B,Take stock to Galel,20 November,"Of 36 vouchers issued, 14 were redeemed at first pickup."
+01111,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+10000,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10000,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10000,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+10000,4,16 November,A,Open the store,20 November,"Of 40 vouchers issued, 30 were redeemed at first pickup."
+10000,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+10001,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10001,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10001,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+10001,4,16 November,A,Open the store,20 November,"Of 40 vouchers issued, 30 were redeemed at first pickup."
+10001,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 10 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+10010,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10010,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10010,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+10010,4,16 November,B,Take stock to Galel,20 November,"Of 40 vouchers issued, 10 were redeemed at first pickup."
+10010,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+10011,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10011,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10011,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+10011,4,16 November,B,Take stock to Galel,20 November,"Of 40 vouchers issued, 10 were redeemed at first pickup."
+10011,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+10100,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10100,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10100,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+10100,4,16 November,A,Open the store,20 November,"Of 46 vouchers issued, 22 were redeemed at first pickup."
+10100,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+10101,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10101,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10101,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+10101,4,16 November,A,Open the store,20 November,"Of 46 vouchers issued, 22 were redeemed at first pickup."
+10101,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+10110,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10110,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10110,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+10110,4,16 November,B,Take stock to Galel,20 November,"Of 46 vouchers issued, 24 were redeemed at first pickup."
+10110,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+10111,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+10111,2,9 November,A,Repair Galel,12 November,The repair brings Galel to 7 days in week two.
+10111,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+10111,4,16 November,B,Take stock to Galel,20 November,"Of 46 vouchers issued, 24 were redeemed at first pickup."
+10111,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+11000,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11000,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11000,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+11000,4,16 November,A,Open the store,20 November,"Of 40 vouchers issued, 30 were redeemed at first pickup."
+11000,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+11001,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11001,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11001,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+11001,4,16 November,A,Open the store,20 November,"Of 40 vouchers issued, 30 were redeemed at first pickup."
+11001,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 10 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+11010,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11010,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11010,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+11010,4,16 November,B,Take stock to Galel,20 November,"Of 40 vouchers issued, 10 were redeemed at first pickup."
+11010,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 22 tenant cases remain open. Check household collection and planting separately.
+11011,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11011,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11011,3,12 November,A,Hear Casaro,16 November,The panel approved 8 tenants. 4 need more evidence. 18 await review.
+11011,4,16 November,B,Take stock to Galel,20 November,"Of 40 vouchers issued, 10 were redeemed at first pickup."
+11011,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 22 tenant cases remain open. Check household collection and planting separately.
+11100,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11100,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11100,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+11100,4,16 November,A,Open the store,20 November,"Of 46 vouchers issued, 22 were redeemed at first pickup."
+11100,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+11101,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11101,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11101,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+11101,4,16 November,A,Open the store,20 November,"Of 46 vouchers issued, 22 were redeemed at first pickup."
+11101,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.
+11110,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11110,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11110,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+11110,4,16 November,B,Take stock to Galel,20 November,"Of 46 vouchers issued, 24 were redeemed at first pickup."
+11110,5,20 November,A,Keep water flowing,Debrief,The refill kept Galel open for three more days. 16 tenant cases remain open. Check household collection and planting separately.
+11111,1,2 November,B,Book extra seed,9 November,Casaro had 2 service days in week one. The store reserved 46 packs.
+11111,2,9 November,B,Repair Odrena,12 November,The repair brings Odrena to 6 days in week two.
+11111,3,12 November,B,Hear Galel,16 November,The panel approved 14 tenants. 4 need more evidence. 12 await review.
+11111,4,16 November,B,Take stock to Galel,20 November,"Of 46 vouchers issued, 24 were redeemed at first pickup."
+11111,5,20 November,B,Deliver missed packs,Debrief,The driver delivered 12 packs on 20 November. 16 tenant cases remain open. Check household collection and planting separately.

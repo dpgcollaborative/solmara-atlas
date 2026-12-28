@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182923">
+<title>Orchard Lane · Marindi, Solmara</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="../miniature/vendor/three/three.min.js"></script>
+<script defer src="../marindi/kit.js"></script>
+<script defer src="../explorer/navigation.js"></script>
+<script defer src="../explorer/atmosphere.js"></script>
+<script defer src="../explorer/frontage.js"></script>
+<script defer src="district.js"></script>
+<script defer src="route.js"></script>
+<script defer src="gardens.js"></script>
+<script defer src="life.js"></script>
+<script defer src="clips.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="houses.js"></script>
+<script defer src="street.js"></script>
+<script defer src="public.js"></script>
+<script defer src="neighbours.js"></script>
+<script defer src="finish.js"></script>
+<script defer src="walk.js"></script>
+<script defer src="map.js"></script>
+<script defer src="world.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="world" aria-label="Orchard Lane, Marindi. Drag to look around or press W to walk." tabindex="0"></canvas>
+<main id="hud">
+<header>
+<button id="home" title="Return to the mango tree" aria-label="Orchard Lane, Marindi. Return to the mango tree">
+<span class="kicker"><svg aria-hidden="true" viewBox="0 0 32 22"><path d="M2 14a14 14 0 0 1 28 0H2zm0 2h28v1.7H2zm4 4h20v1.5H6z" fill="currentColor" stroke="none"/></svg> Solmara <i></i> Marindi</span>
+<span class="title">Orchard Lane</span>
+</button>
+<nav aria-label="View controls">
+<div class="weather glass">
+<button id="sun" aria-pressed="true" aria-label="Sunny weather" title="Sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span>Sun</span></button>
+<button id="rain" aria-pressed="false" aria-label="Rainy weather" title="Rain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 1-7.9A6 6 0 0 1 17.3 7 3.7 3.7 0 1 1 19 14H5zM8 17l-1 2m6-2-2 4m7-4-1 2"/></svg><span>Rain</span></button>
+</div>
+<button id="sound" class="round glass" aria-label="Street sounds" aria-pressed="false" title="Street sounds"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+<button id="clean" class="round glass" aria-label="Hide controls" title="Hide controls (H)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+<button id="help" class="round glass" aria-label="How to explore" title="How to explore"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m-1-5h1.2m-1.7 5h3m-1.6-9h.2v.2h-.2z"/></svg></button>
+</nav>
+</header>
+<div id="touch">
+<button id="forward" data-key="KeyW" class="round glass" aria-label="Step forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+<button id="back" data-key="KeyS" class="round glass" aria-label="Step backwards"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="base">
+<div class="actions">
+<div id="tour">
+<button id="play" aria-pressed="false" title="Start the guided walk"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="off" d="M6.8 4 20 12 6.8 20Z" fill="currentColor"/><path class="on" stroke-width="4" d="M8 5v14m8-14v14"/></svg><span id="verb">Walk 200 m</span></button>
+<div id="transport" hidden>
+<span id="dist">0 / 200 m</span>
+<input id="progress" type="range" min="0" max="200" value="0" step=".1" aria-label="Position on the 200 metre walk">
+<button id="pace" aria-label="Walking speed">1×</button>
+<button id="end" aria-label="Leave the walk" title="Leave the walk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</div>
+<button id="compare" class="glass"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H4v14h5m6-14h5v14h-5"/><path fill="currentColor" stroke="none" d="M3 5h6v14H3z"/></svg><span>Compare</span></button>
+</div>
+<div id="cue">Drag to look <i></i> W A S D to walk</div>
+<div id="stops" class="glass">
+<button id="previous" class="round" aria-label="Previous viewpoint" title="Previous viewpoint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.7 5.3 8 12l6.7 6.7"/></svg></button>
+<button id="place" title="Open the walking map"><span id="label">Mango tree</span><span id="count">01 / 06</span></button>
+<button id="next" class="round" aria-label="Next viewpoint" title="Next viewpoint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.3 5.3 16 12l-6.7 6.7"/></svg></button>
+</div>
+</div>
+<button id="map" aria-label="Open the walking map" title="Walking map"><canvas id="mini" width="300" height="300"></canvas><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></svg></button>
+</main>
+<p id="status" role="status" hidden></p>
+<dialog id="instructions" class="sheet">
+<button id="closeHelp" class="close" aria-label="Close guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<span class="overline">Marindi · Solmara</span>
+<h1>Take a walk</h1>
+<p>Follow the 200 m route past number 4, down School Lane and along Market Street to the garden path at number 6.</p>
+<dl>
+<dt>Look around</dt><dd>Drag the view. Scroll or pinch to zoom.</dd>
+<dt>Move</dt><dd>Use W and S or the touch arrows. A and D turn. Q and E sidestep. Hold Shift to run.</dd>
+<dt>Explore</dt><dd>Tap the map to jump to a place. Take over the guided walk by moving or dragging.</dd>
+<dt>Listen</dt><dd>Turn on the speaker. Walk towards the neighbours or listen for the scooter on Market Street.</dd>
+<dt>Clear the view</dt><dd>Press H or choose the corner frame. Tap the view to return.</dd>
+</dl>
+<p class="fine">The Solmara Atlas supplies the terrain, buildings, gates and paths. This fictional street interprets the gardens, paving, weather and people. The tour includes a paved forecourt. Both Orchard Lane approaches are paths in the register.</p>
+<p class="edition" id="edition"></p>
+</dialog>
+<dialog id="atlas" class="sheet">
+<button id="closeMap" class="close" aria-label="Close map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<span class="overline">On foot · 200 m</span>
+<h1>Orchard Lane</h1>
+<canvas id="plan" width="960" height="720" aria-label="Walking map from the forecourt to number 6"></canvas>
+<div id="places"></div>
+<p class="fine">Choose a viewpoint or tap a section of the gold line to go there.</p>
+</dialog>
+<dialog id="comparison" aria-label="Compare the original district and the detailed street">
+<img src="explorer.webp" alt="The original Marindi Explorer at the same camera position">
+<div id="split"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7.5 8-4 4 4 4m9-8 4 4-4 4M12 5v14"/></svg></span></div>
+<input id="divider" type="range" min="0" max="100" step=".1" value="50" aria-label="Reveal original Marindi Explorer">
+<div class="captions"><span>Original explorer</span><span>Orchard Lane</span></div>
+<button id="closeCompare" class="glass"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg> Back to the street</button>
+</dialog>
+<audio id="day" loop preload="none" src="day.mp3"></audio>
+<audio id="shower" loop preload="none" src="shower.mp3"></audio>
+<div id="loading" role="status"><span>Orchard Lane</span><small>Opening Marindi…</small></div>
+</body></html>

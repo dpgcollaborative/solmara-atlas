@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solmara · Settlement histories</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#143e3d;--sea:#126c66;--paper:#fbfaf3;--line:#cbd6c9;--gold:#ffda8a}
+body{margin:0;color:var(--ink);font:15px/1.48 "Avenir Next","Segoe UI",sans-serif;background:var(--paper)}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button,select,input[type=search]{border:1px solid #aebfb4;background:white;border-radius:6px;padding:8px 12px;min-height:40px;font-weight:600}
+button:hover{border-color:var(--sea);background:#edf4e9}button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+:focus-visible{outline:3px solid #cd7624;outline-offset:2px}
+header{height:66px;background:#103b3b;color:white;padding:0 26px;display:flex;align-items:center;gap:14px}
+header b{font:700 29px Georgia,serif;letter-spacing:-.7px}header span{padding-left:17px;border-left:1px solid #72928b;font-weight:500}header small{margin-left:auto;color:#d4e4dd}
+main{display:grid;grid-template-columns:clamp(335px,26vw,412px) 1fr;height:calc(100dvh - 66px)}
+aside{padding:23px 24px;overflow:auto;box-shadow:2px 0 7px #233e371a;z-index:2}
+label,.over{font-size:11px;letter-spacing:1.55px;font-weight:750;text-transform:uppercase;color:#44655c}
+h1,h2,p{margin:0}h1{font:normal 35px/1.12 Georgia,serif;letter-spacing:-1px;margin:9px 0 12px}h2{font:normal 23px/1.22 Georgia,serif;margin:8px 0}
+#picker{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin-bottom:18px}
+#placeFilter,#place{grid-column:1/-1;width:100%;min-width:0}
+#placeFilter{font-weight:450}#place{font-size:17px}
+#matchCount,#context{font-size:12px;color:#4c645d}#context{border-left:2px solid #c5aa78;padding-left:9px;margin:12px 0}
+p{font-size:14px;color:#405c55}hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+#chapter{color:#97501e}#stats{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:#4c645d}
+#stats b{font:normal 29px Georgia,serif;display:block;color:var(--ink)}
+#compare,#example{width:100%;margin-bottom:8px}
+#example{background:#e8f0e5;border-color:#aec6b3}
+#uplands{background:#f2f1e4;border-radius:8px;padding:12px 14px;margin:6px 0 12px}
+#movement,#night{width:100%;margin:8px 0;accent-color:var(--sea)}
+#night{display:block;cursor:pointer}#distribution{font-weight:650}#shares{display:flex;height:9px;border-radius:3px;overflow:hidden;margin-top:8px}
+#shares i{height:100%;border-radius:0}#shares i:first-child{background:#287d73}#shares i:last-child{background:#bf742c}
+#search{width:100%;display:block;margin:6px 0;font-weight:450}
+#hits{display:grid;gap:3px;max-height:160px;overflow:auto}#hits button{text-align:left;font-size:13px}
+#card{padding:14px;border:1px solid #bacfc0;background:#f1f5ea;border-radius:8px;position:relative;margin:10px 0}#card h2{padding-right:12px}#card p{margin:7px 0}#card button{font-size:13px}
+#close{position:absolute;right:5px;top:3px;border:0;background:transparent;font-size:21px!important;padding:0 6px}
+details{margin-top:12px;font-size:13px}summary{font-weight:650;cursor:pointer}details p{margin-top:9px;font-size:13px}
+article{min-width:0;display:flex;flex-direction:column}
+#map{position:relative;flex:1;overflow:hidden;background:#e4e6d3;min-height:240px}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#tools,#legend,#title,#swipeBar,#scale,#divider,#loading{position:absolute}
+#tools{display:grid;top:18px;right:18px;box-shadow:0 2px 6px #19311f29;border-radius:8px;overflow:hidden}
+#tools button{border:none;border-radius:0;border-bottom:1px solid #ccd3cb;width:43px;padding:1px;font-size:22px}
+#title,#legend,#loading{left:18px;background:#fffdf6f7;box-shadow:0 2px 7px #19311f26;border-radius:7px;padding:10px 15px;pointer-events:none}
+#title{top:18px;font:normal 20px Georgia,serif;max-width:calc(100% - 88px)}#title span{color:#90502e}
+#empty{position:absolute;top:50%;left:44%;transform:translate(-50%,-50%);background:var(--paper);padding:10px 12px;border-radius:6px;font-size:13px;font-weight:600;pointer-events:none}
+#legend{bottom:18px;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;gap:7px 14px;max-width:78%}
+#legend:empty{display:none}
+#legend div{display:flex;align-items:center;gap:6px}i{display:inline-block;width:12px;height:12px;border-radius:2px}
+#scale{bottom:20px;right:18px;font-size:12px;text-align:right;font-weight:750;border:solid var(--ink);border-width:0 0 3px;text-shadow:0 0 3px white,0 0 6px white}
+#swipeBar{left:16%;width:68%;top:68px;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;color:white;padding:6px 12px;border-radius:7px;background:#113937ea}
+#swipe{flex:1;min-width:40px;accent-color:var(--gold)}#divider{height:100%;width:3px;top:0;background:white;box-shadow:0 0 6px #0f373699;pointer-events:none}
+#loading{top:46%;font-weight:650}
+footer{padding:14px 22px 18px;background:#143f3c;color:#fff}
+#dates{display:flex;gap:8px;align-items:center}#dates button{flex:1;color:white;background:transparent;border:1px solid #60817b;font-size:17px;min-width:0}
+#dates button[aria-pressed=true]{background:var(--gold);color:#163d3c;border-color:var(--gold)}
+#dates button:hover{border-color:#f5cd79}#dates #play{flex:0 0 49px}
+#era{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#c3d9ce;font-size:13px}
+#era b{color:#ffdc92}
+@media(max-width:850px){
+ header{height:52px;padding:0 14px;gap:9px}header b{font-size:22px}header span{font-size:13px;padding-left:9px}header small{display:none}
+ main{display:flex;flex-direction:column;height:auto}
+ aside{display:contents}#picker{order:-2;padding:7px 12px 9px;margin:0;grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+ #matchCount{text-align:right}#placeFilter,#place{grid-column:auto;min-height:38px;font-size:16px;padding:4px 6px}
+ #placeFilter:placeholder-shown::placeholder{font-size:13px}
+ article{order:-1}#map{height:47dvh;flex:none}#copy{padding:16px 18px}h1{font-size:28px}
+ #title{font-size:16px;left:8px;top:8px;padding:8px 10px}#tools{right:7px;top:8px}#tools button{width:36px;min-height:36px}
+ #legend{bottom:7px;left:7px;padding:6px 8px;font-size:10px;gap:5px 9px;max-width:72%}#scale{right:9px;bottom:9px}
+ #swipeBar{top:48px;left:1%;width:86%}footer{padding:9px 10px}#dates{gap:4px}
+ #dates button{font-size:14px;padding:4px 2px;min-height:37px}#dates #play{flex-basis:32px}
+ #era{font-size:11px;margin-bottom:6px}#stats{margin:10px 0}
+}
+</style></head>
+<body><header><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="#ffda8a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23L13 6 21 17 26 11 33 23M4 28C12 23 23 33 31 27"/><circle cx="25" cy="5" r="2" fill="#ffda8a"/></svg><b>Solmara</b><span>Settlement histories</span><small>Six fictional places　 /　 Offline study</small></header>
+<main><aside>
+<div id="picker"><label for="place">Settlement</label><span id="matchCount" role="status"></span>
+<input id="placeFilter" type="search" aria-label="Filter settlements by name, ID, commune or district" aria-controls="place" placeholder="Name, ID or area" autocomplete="off" hidden>
+<select id="place">
+<option value="ST-0907">Marovel</option><option value="ST-0904">Orvan</option><option value="ST-0739">Pyr Village</option><option value="ST-0516">Marindi</option><option value="ST-0649">Navaro</option><option value="ST-0012">Eastmere</option></select></div>
+<div id="copy"><div id="chapter" class="over"></div><h1 id="headline"></h1><p id="story"></p>
+<p id="context" hidden></p>
+<div id="stats"><div><b id="sites"></b>main sites</div><div><b id="length"></b>local routes</div></div>
+<button id="compare" aria-pressed="false">Compare 2026 layouts</button><button id="example">Visit a later yard</button>
+<details id="uplands" hidden><summary>When a hamlet moves</summary>
+<select id="movement" aria-label="Mobility scenario"><option value="field">Seasonal field stays</option><option value="shift">Four households relocate</option></select>
+<label for="night" id="nightLabel"></label><input id="night" type="range" min="4" max="19" value="6">
+<div id="shares" aria-hidden="true"><i></i><i></i></div>
+<p id="distribution"></p><p id="usual"></p><p id="gardens"></p>
+<p>Separate fictional exercises. Locations stay private. Neither exercise changes Orvan’s 1,020 residents.</p></details>
+<section id="card" hidden><button id="close" aria-label="Close site">×</button><div class="over" id="type"></div><h2 id="name"></h2><p id="description"></p><p id="address"></p><button id="parent">Earlier neighbour</button> <button id="showWalk">Show walk</button></section>
+<hr><label for="search">Find a register reference</label><input id="search" type="search" placeholder="Door ID or original address" autocomplete="off"><div id="hits"></div>
+<details><summary>How to read this map</summary><p>Choose a date or play the five scenes. Drag to pan and use the wheel or buttons to zoom. Select a roof to inspect its history. The comparison slider holds the viewpoint still.</p>
+<p>The scenarios keep the same building IDs. An earlier site is a possible predecessor. Some later homes face an older neighbour. The link implies no kinship or ownership.</p>
+<p>Regional routes, landmarks and landscape are present-day references. Only the local paths and streets change. Zoom in on 2026 to see the walk from each door to the nearest path it meets.</p>
+<p>Walks assume open ground between yards. They do not establish safe passage or rights of way. Street names and directions belong to the original register, so they may no longer locate a moved house.</p></details>
+</div></aside>
+<article><div id="map"><canvas id="sheet" tabindex="0" aria-label="Settlement map. Arrow keys pan, plus and minus zoom, Home fits the settlement."></canvas>
+<div id="divider" hidden></div><div id="title"></div><div id="empty" hidden>No sites yet</div>
+<div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Whole settlement" aria-label="Whole settlement">⛶</button><button id="near" title="Neighbourhood" aria-label="Neighbourhood">◎</button><button id="colour" title="Switch between construction years and roof materials" aria-label="Roof materials" aria-pressed="false">◩</button></div>
+<div id="legend"></div><div id="scale"></div><div id="swipeBar" hidden>Register<input id="swipe" aria-label="Compare layouts" type="range" min="2" max="98" value="50">Growth</div><div id="loading" role="status">Opening the atlas…</div>
+</div><footer><div id="era"><b id="timeTitle"></b><span id="edition">Simulated history · G1</span></div><div id="dates"><button id="play" aria-label="Play history">▶</button></div></footer></article></main>
+<!--DATA-->
+<script id="clock">
+function state(first,built,year){return year<first?"absent":year<built?"earlier":"standing"}
+function roadState(kind,first,upgrade,year){return first>year?"absent":kind==="lane"&&(!upgrade||upgrade>year)?"path":kind}
+function matchPlace(id,place,query){
+ const term=query.trim().toLowerCase();
+ return [id,place.name,place.commune,place.district].some(value=>value.toLowerCase().includes(term));
+}
+function routeLength(metres){
+ return metres<1000?Math.round(metres)+" m":(metres/1000).toFixed(1)+" km";
+}
+function roofKey(plots,year){
+ const built=new Set(),materials=new Set();
+ let earlier=false;
+ for(const p of plots){
+   if(p[3]>year)continue;
+   if(p[4]>year){earlier=true;continue}
+   built.add(p[4]);
+   materials.add(year<p[14]?p[13]:p[8]);
+ }
+ return {earlier,built,materials};
+}
+function historySummary(plots,year,previous,foot){
+ const main=plots.filter(p=>p[6]!=="store"),active=main.filter(p=>p[3]<=year);
+ if(!active.length){
+   const first=main.reduce((y,p)=>Math.min(y,p[3]),Infinity);
+   return main.length?"The first site appears in "+first+". The landscape and regional routes show the present day.":"No sites recorded.";
+ }
+ const standing=active.filter(p=>p[4]<=year).length,earlier=active.length-standing;
+ const yards=active.filter(p=>p[11]!=null).length;
+ const count=(n,label)=>n.toLocaleString("en-US")+" "+label+(n===1?"":"s");
+ const facts=[];
+ if(previous){
+   const recent=active.filter(p=>p[3]>previous).length;
+   facts.push((recent?count(recent,"new site"):"No new sites")+" since "+previous+".");
+ }
+ const stock=[];
+ if(standing)stock.push(count(standing,"standing building"));
+ if(earlier)stock.push(count(earlier,"earlier site"));
+ facts.push(stock.join(" and ")+" in "+year+".");
+ if(yards)facts.push(count(yards,"later yard")+(yards===1?" faces an older neighbour.":" face older neighbours."));
+ if(foot)facts.push("Local travel is on foot.");
+ return facts.join(" ");
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const catalog=/*GROWTH_CATALOG*/null;
+const years=[1949,1979,1999,2014,2026], colours=["#7b557c","#91483c","#d07143","#e9ac4b","#24877f"];
+const eras=["Early sites","First frontages","Lanes and courts","New districts","Recent infill"];
+const roofs={metal:"#6c959d",tile:"#b26449",thatch:"#c79744",concrete:"#bdb4a6"};
+const stories={
+ "ST-0907":["On the coast","Between the old paths","Four small centres grow together around Island Road. Look for houses facing older neighbours behind the first line of frontages.",-110,100,620],
+ "ST-0904":["Highland paths","Along the terraces","Footpaths follow the benches above the meeting ground. A later home can face an older yard instead of lining up with the trail. No motor roads appear.",0,0,660],
+ "ST-0739":["Outer island","From green to footpath","The meeting places draw the first clusters. Follow the branching footpaths through later gardens. The landing lies beyond the village map.",26,50,720],
+ "ST-0516":["Market town","Around the square","The square keeps its open apron. Older approaches draw frontages, then new courts fill the spaces behind them. The Orchard Lane study stays in place.",-60,61,810],
+ "ST-0649":["Port city","A city fills in","Older plots sit between the port approaches. Later homes close gaps and extend the edge of town. Select a building to see its current storeys.",-53,60,870],
+ "ST-0012":["Planned expansion","Two sides of Eastmere","Compare the branching lanes west of centre with New Gardens to the east. Its street plan opens in 2007, one year before its first buildings.",0,-230,1400]
+};
+const canvas=$("sheet"),ctx=canvas.getContext("2d");
+let data,key,year=2026,width,height,ratio,cx=0,cy=0,zoom=1,drawing=false,compare=false,materials=false,selected=null,following=false,serial=0,timer;
+const num=x=>x.toLocaleString("en-US");
+const X=x=>(x-cx)*zoom+width/2,Y=y=>(cy-y)*zoom+height/2;
+function box(xy){
+ let l=Infinity,b=Infinity,r=-Infinity,t=-Infinity;
+ for(let i=0;i<xy.length;i+=2){l=Math.min(l,xy[i]);b=Math.min(b,xy[i+1]);r=Math.max(r,xy[i]);t=Math.max(t,xy[i+1])}
+ return [l,b,r,t];
+}
+function center([a,b,c,d]){return [(a+c)/2,(b+d)/2]}
+function intersects([l,b,r,t],v){return l<v[2]&&b<v[3]&&r>v[0]&&t>v[1]}
+function redraw(){if(!drawing){drawing=true;requestAnimationFrame(()=>{drawing=false;draw()})}}
+function resize(){
+ const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
+ ratio=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ redraw();
+}
+function frame(x,y,span){
+ cx=x;cy=y;zoom=Math.min(width,height)/(span*10);redraw();
+}
+function fit(){
+ let [l,b,r,t]=data.bounds;
+ cx=(l+r)/2;cy=(t+b)/2;zoom=Math.min((width-65)/(r-l),(height-85)/(t-b));redraw();
+}
+function near(){
+ if(!data)return;
+ if(selected!==null)return frame(...center(data.plots[selected].box),130);
+ if(stories[key]){
+   const [,,,x,y,span]=stories[key];return frame(x*10,y*10,span);
+ }
+ // Keep a visible roof or earlier site in the centre, even for dispersed hamlets.
+ const active=data.plots.filter(p=>p[3]<=year&&p[6]!=="store");
+ if(!active.length)return fit();
+ const [x,y]=center(data.bounds);
+ let closest,distance=Infinity;
+ for(const p of active){
+   const point=center(p.box),d=Math.hypot(point[0]-x,point[1]-y);
+   if(d<distance){closest=point;distance=d}
+ }
+ frame(...closest,Math.max(145,Math.min(620,24*Math.sqrt(active.length))));
+}
+function changeZoom(f,x=width/2,y=height/2){
+ const z=Math.max(.002,Math.min(1.7,zoom*f));
+ cx+=(x-width/2)*(1/zoom-1/z);cy-=(y-height/2)*(1/zoom-1/z);zoom=z;redraw()
+}
+function inside(x,y,g){
+ let hit=false;
+ for(let i=0,j=g.length-2;i<g.length;j=i,i+=2)
+   if((g[i+1]>y)!==(g[j+1]>y)&&x<(g[j]-g[i])*(y-g[i+1])/(g[j+1]-g[i+1])+g[i])hit=!hit;
+ return hit
+}
+function line(g,close=false){
+ ctx.beginPath();ctx.moveTo(X(g[0]),Y(g[1]));
+ for(let i=2;i<g.length;i+=2)ctx.lineTo(X(g[i]),Y(g[i+1]));
+ if(close)ctx.closePath();
+}
+function fill(c){ctx.fillStyle=c;ctx.fill()}
+function stroke(c,w,d=[]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(d);ctx.stroke();ctx.setLineDash([])}
+function disc(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);fill(c)}
+function noise(a,b){const n=Math.sin(a*43.73+b*19.37)*13847.53;return n-Math.floor(n)}
+function treeLayer(v,paths,houses){
+ if(zoom<.046)return;
+ // Keep decorative vegetation out of roofs, roads and open water.
+ const taken=new Set(),step=83;
+ const k=(i,j)=>i*100000+j;
+ const reserve=(a,b,c,d)=>{
+  for(let i=Math.floor((a-24)/step);i<=Math.floor((c+24)/step);i++)
+    for(let j=Math.floor((b-24)/step);j<=Math.floor((d+24)/step);j++)taken.add(k(i,j));
+ };
+ for(const h of houses)reserve(...h.box);
+ for(const [,g] of paths){
+  for(let i=2;i<g.length;i+=2){
+    const dx=g[i]-g[i-2],dy=g[i+1]-g[i-1],n=Math.ceil(Math.hypot(dx,dy)/50);
+    for(let j=0;j<=n;j++){
+     const x=g[i-2]+j*dx/(n||1),y=g[i-1]+j*dy/(n||1);reserve(x-20,y-20,x+20,y+20);
+    }
+  }
+ }
+ for(let i=Math.floor(v[0]/step);i<=v[2]/step;i++)for(let j=Math.floor(v[1]/step);j<=v[3]/step;j++){
+    const u=noise(i,j),patch=noise(Math.floor(i/5),Math.floor(j/5));
+    if(taken.has(k(i,j))||u>.09+.48*patch)continue;
+    const a=step*(i+.1+.8*noise(j,i+3)),b=step*(j+.1+.8*noise(i,j+1));
+    if(data.land.length && !data.land.some(p=>inside(a,b,p[2])))continue;
+    if(data.water.some(p=>inside(a,b,p[2])))continue;
+    const x=X(a),y=Y(b),r=(16+noise(i-7,j)*19)*zoom;
+    disc(x+r*.27,y+r*.48,r,"#65643a3a");disc(x,y,r,u>.18?"#638561":"#72966e");
+    disc(x-r*.21,y-r*.22,r*.76,u>.18?"#93ad78":"#a8b879");
+    if(r>5)disc(x-r*.28,y-r*.44,r*.36,"#cad88a88");
+ }
+}
+function drawRoof(p,g,old){
+ const early=!old&&year<p[4];
+ if(early){
+   const [x,y]=center(p.box),r=Math.max(3,zoom*22);
+   ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(Math.PI/4);ctx.fillStyle=colours[0];ctx.fillRect(-r,-r,r*2,r*2);ctx.restore();return;
+ }
+ const current=old||year>=p[14],mat=current?p[8]:p[13];
+ const colour=materials?roofs[mat]:colours[years.findIndex(y=>p[4]<=y)];
+ if(zoom>.034){
+  ctx.save();ctx.translate(zoom*(6+p[7]*3),zoom*(10+p[7]*4));line(g,true);fill("#35382d38");ctx.restore();
+ }
+ line(g,true);fill(colour);
+ if(zoom>.035)stroke("#504637aa",Math.min(1.2,zoom*12));
+ if(zoom<.096)return;
+ ctx.save();ctx.clip();
+ // Ridge on the longest outer wall, clipped across recessed wings.
+ let best=0,angle=0;
+ for(let i=0,j=g.length-2;i<g.length;j=i,i+=2){
+   const dx=g[i]-g[j],dy=g[i+1]-g[j+1],l=Math.hypot(dx,dy);
+   if(l>best){best=l;angle=Math.atan2(-dy,dx)}
+ }
+ const [a,b]=center(old?p.old:p.box);
+ ctx.translate(X(a),Y(b));ctx.rotate(angle);
+ const w=best*zoom;
+ if(mat!=="concrete"){
+   ctx.fillStyle="#2a262438";ctx.fillRect(-2*w,0,w*4,2*w);
+   ctx.fillStyle="#fff6dba6";ctx.fillRect(-2*w,-.47,w*4,.94);
+   if(zoom>.22){
+     ctx.fillStyle="#fffcdd42";
+     for(let i=-1.5*w;i<w*1.5;i+=Math.max(3,zoom*5))ctx.fillRect(i,-w,.75,2*w);
+   }
+ }else{
+   ctx.fillStyle="#413e312b";ctx.fillRect(-w*.27,-w*.16,w*.15,w*.12);
+ }
+ ctx.restore()
+}
+function paintMap(old,v){
+ const visible=data.plots.filter(p=>(old||p[3]<=year)&&intersects(old?p.old:p.box,v));
+ const paths=[];
+ for(const a of data.axes)if(intersects(a.box,v))paths.push([a[0],a[2],a[1]]);
+ if(old){
+  for(const a of data.former)if(intersects(a.box,v))paths.push([a[0],a[2],a[1]]);
+ }else for(const a of data.lanes){
+    if(a[1]<=year&&intersects(a.box,v))paths.push([roadState(a[0],a[1],a[2],year),a[4],a[3]])
+ }
+ if(!old&&zoom>.042){
+   for(const p of visible){
+     if(!p[12].length||p[4]>year)continue;
+     line(p[12],true);fill(p[10]==="court"?"#d0d9b7":"#e6dfc7");stroke("#8e865f60",.65);
+   }
+ }
+ const approaches=[];
+ if(!old&&!compare&&year===2026&&zoom>.085){
+   for(const p of visible){
+     for(const v of p.doors||[]){
+       const g=walk(v,v[6]);approaches.push(["approach",g]);line(g);
+       stroke("#b2a380",zoom*9+1);stroke("#f9eacf",zoom*9);
+     }
+   }
+ }
+ if(!old&&!compare)treeLayer(v,paths.concat(approaches),visible);
+ for(const pass of [0,1])for(const [kind,g] of paths){
+    line(g);
+    if(kind==="road"||kind==="lane"){
+      const w=kind==="road"?Math.max(3,zoom*68):Math.max(1.8,zoom*40);
+      stroke(pass?(kind==="road"?"#ffedbe":"#fff7dd"):"#b1a184",w+(pass?0:1.75));
+    }else{
+      const w=Math.max(.95,zoom*(kind==="link"?10:17));
+      if(pass)stroke(kind==="trail"?"#8e6241":"#a08361",Math.max(.92,zoom*2.7),[4,3]);
+      else stroke("#f6efdb",w+1.6);
+    }
+ }
+ for(const p of visible)drawRoof(p,old&&p[2]?p[2]:p[1],old);
+ if(zoom>.17)for(const [,g] of approaches){
+   disc(X(g[0]),Y(g[1]),Math.min(4,zoom*6+1),"#173e40");stroke("#fff7e2",1);
+ }
+ if(zoom>.04&&!old&&!compare){
+   ctx.font='600 12px "Avenir Next",sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";
+   const busy=[];
+   function caption(text,x,y,colour){
+    const w=ctx.measureText(text).width+14;
+    if(x<w/2||x>width-w/2||y<30||y>height-36||busy.some(([j,k,l])=>Math.abs(k-y)<24&&Math.abs(j-x)<(l+w)/2))return;
+    busy.push([x,y,w]);ctx.strokeStyle="#fffbee";ctx.lineWidth=4;ctx.strokeText(text,x,y);
+    ctx.fillStyle=colour;ctx.fillText(text,x,y);
+   }
+   for(const [name,x,y] of data.marks){
+     disc(X(x),Y(y),4,"#22665c");stroke("#fff",1.3);
+     caption(name,X(x),Y(y)-13,"#164f47");
+   }
+   const named=new Set();
+   for(const [kind,g,name] of paths)if(name&&!/^[A-Z]{2,3}-\d/.test(name)&&!named.has(name)&&!compare){
+      const j=2*Math.floor(g.length/4);
+      const x=X((g[j-2]+g[j])/2),y=Y((g[j-1]+g[j+1])/2);
+      if(x>30&&x<width-30&&y>40&&y<height-55){caption(name,x,y,"#6e5635");named.add(name)}
+   }
+ }
+}
+function draw(){
+ if(!data)return;
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineJoin="round";ctx.lineCap="round";
+ const v=[cx-width/2/zoom-100,cy-height/2/zoom-100,cx+width/2/zoom+100,cy+height/2/zoom+100];
+ ctx.fillStyle="#b5d5cf";ctx.fillRect(0,0,width,height);
+ for(const [type,,g] of data.terrain){
+    line(g,type!=="river"&&type!=="contour");
+    if(type==="contour")stroke("#95805b32",.85);
+    else if(type==="river")stroke("#7ab0bd",Math.max(1.5,zoom*39));
+    else fill(({land:"#e3e6cf",park:"#c4d6af",field:"#d8cc99",lake:"#a4cdd3"})[type]||"#e2e7d4");
+ }
+ if(compare){
+   const x=width*Number($("swipe").value)/100;
+   for(const old of [true,false]){
+     ctx.save();ctx.beginPath();ctx.rect(old?0:x,0,old?x:width-x,height);ctx.clip();paintMap(old,v);ctx.restore()
+   }
+   $("divider").style.left=x+"px";
+ }else paintMap(false,v);
+ if(selected!==null&&!compare){
+   const p=data.plots[selected],visit=p.visit;
+   if(p[4]<=year){
+     line(p[1],true);stroke("white",6);stroke("#173d80",3);
+     if(p[11]!=null&&data.plots[p[11]][4]<=year){line(data.plots[p[11]][1],true);stroke("#24457c",2.4,[4,3])}
+   }
+   if(following&&year===2026&&visit){
+     const path=walk(visit);line(path);stroke("#fff",6);stroke("#173d80",3);
+     for(const i of [0,2,path.length-2]){disc(X(path[i]),Y(path[i+1]),5,i?"#fff":"#153c7a");stroke("#173d80",2)}
+   }
+ }
+ const m=[1,2,5,10,20,50,100,200,500,1000,2000].filter(n=>n*10*zoom<Math.min(105,width*.22)).at(-1)||1;
+ $("scale").textContent=m>=1000?m/1000+" km":m+" m";$("scale").style.width=m*10*zoom+"px";
+}
+function walk(visit,count=Infinity){
+ const xy=[];
+ for(let i=visit[3];i>=0&&xy.length<2*count;i=data.nodes[i][2])xy.push(data.nodes[i][0],data.nodes[i][1]);
+ return xy;
+}
+function status(){
+ $("card").hidden=selected===null;
+ if(selected===null)return;
+ const p=data.plots[selected],v=p.visit;
+ const process={anchor:"Retained site",subdivision:"Planned subdivision",court:"Later neighbouring yard",frontage:"Street frontage",backland:"Set back from the route"};
+ $("type").textContent=process[p[10]];
+ $("name").textContent=p[0];
+ const stage=state(p[3],p[4],year);
+ const earlier=p[11]===null?"":data.plots[p[11]][4]<=year?" The dashed outline marks the older yard’s building.":" The neighbouring site still has its earlier marker.";
+ $("description").textContent=stage==="absent"?"This site first appears in "+p[3]+".":stage==="earlier"?"Possible earlier site from "+p[3]+". The current building dates to "+p[4]+".":(p[3]<p[4]?"Possible site from "+p[3]+". ":"")+"Built "+p[4]+" · "+p[7]+" storey"+(p[7]===1?"":"s")+" · "+(year<p[14]?p[13]:p[8])+" roof."+earlier;
+ $("address").textContent=v?("Register reference · "+v[2]+" · "+v[1]+(year===2026?" · "+num(v[4])+" m to the network."+(v[5]===null?" Grade unknown.":v[5]>=12?" Check steep ground.":""):"")):"Detached store";
+ $("showWalk").hidden=year!==2026||!v;
+ $("showWalk").textContent=following?"Back to site":"Show walk";
+ $("parent").hidden=p[11]===null||p[3]>year;
+}
+function label(){
+ $("legend").replaceChildren();
+ const add=(name,c,stroke)=>{
+   const item=document.createElement("div"),icon=document.createElement("i");
+   if(stroke)icon.style.cssText="width:18px;height:0;border-top:"+stroke;
+   else icon.style.background=c;
+   item.append(icon,name);$("legend").append(item);
+ };
+ const symbols=roofKey(data.plots,year);
+ if(symbols.earlier)add("Earlier site",colours[0]);
+ if(materials){
+   for(const [mat,c] of Object.entries(roofs))if(symbols.materials.has(mat))add(mat==="concrete"?"Slab":mat[0].toUpperCase()+mat.slice(1),c);
+ }else{
+   const dates=[...symbols.built];
+   for(let i=1;i<=years.indexOf(year);i++){
+     if(dates.some(y=>y>years[i-1]&&y<=years[i]))add((years[i-1]+1)+"–"+years[i],colours[i]);
+   }
+ }
+ const kinds=new Set(data.lanes.map(a=>roadState(a[0],a[1],a[2],year)));
+ for(const a of data.axes)kinds.add(a[0]);
+ if(compare)for(const a of data.former)kinds.add(a[0]);
+ if(["path","trail","link","jetty"].some(k=>kinds.has(k)))add("Path",null,"2px dashed #99744e");
+ if(kinds.has("lane"))add("Lane",null,"4px double #a17b51");
+ if(kinds.has("road"))add("Road",null,"4px solid #e8c987");
+}
+function mobility(){
+ $("uplands").hidden=!data?.exercises||year!==2026||compare||selected!==null;
+ if($("uplands").hidden)return;
+ const {nights,gardens}=data.exercises;
+ const scenario=$("movement").value;
+ const day=Number($("night").value);
+ const row=nights.find(r=>r.day===day&&r.scenario===scenario);
+ $("nightLabel").textContent="Night of "+day+" May 2026";
+ $("shares").firstElementChild.style.width=row.first/row.usual*100+"%";
+ $("shares").lastElementChild.style.width=row.second/row.usual*100+"%";
+ const field=scenario==="field";
+ $("distribution").textContent=row.first+(field?" in the village · ":" at the old site · ")+row.second+(field?" at the field house":" at the new site");
+ $("usual").textContent=field?"All five still call the village home. One returns for a visit on 11 May.":"The hamlet keeps its identity. "+row.usual_second+" of 22 now call the new site home. One sleeps at the old site on 17 May.";
+ const season=gardens.filter(r=>r.season===2026);
+ $("gardens").textContent="Garden plots · "+season.filter(r=>r.scenario_use==="cultivated").length+" cultivated, "+season.filter(r=>r.recorded_use==="cultivated").length+" recorded as cultivated. Overnight stays cannot tell us which plots are in use.";
+}
+$("movement").onchange=$("night").oninput=mobility;
+function refresh(){
+ if(!data)return;
+ const stage=years.indexOf(year);
+ for(const y of years)$("y"+y).setAttribute("aria-pressed",String(y===year));
+ const sites=data.plots.filter(p=>p[6]!=="store"&&p[3]<=year).length;
+ $("sites").textContent=num(sites);
+ $("empty").hidden=sites>0;
+ $("length").textContent=routeLength(data.lanes.reduce((n,g)=>n+(g[1]<=year&&g[0]!=="jetty"?g.metres:0),0));
+ if(!stories[key])$("story").textContent=historySummary(data.plots,year,years[stage-1],catalog[key].foot);
+ $("title").replaceChildren(data.name+"  ·  ");
+ const span=document.createElement("span");span.textContent=String(year);$("title").append(span);
+ $("timeTitle").textContent=eras[stage];
+ $("compare").setAttribute("aria-pressed",String(compare));
+ $("compare").textContent=compare?"Close comparison":"Compare 2026 layouts";
+ $("swipeBar").hidden=$("divider").hidden=!compare;
+ $("example").textContent=year===2026?"Visit a later yard":"Visit a 2026 yard";
+ $("example").hidden=!data.hasYards;
+ $("colour").setAttribute("aria-pressed",String(materials));
+ $("colour").title=materials?"Show construction dates":"Show roof materials";
+ history.replaceState(null,"","#"+key+"/"+year+(selected===null?"":"/"+data.plots[selected][0]));
+ mobility();label();status();redraw();
+}
+function stop(){
+ clearInterval(timer);timer=null;$("play").textContent="▶";$("play").setAttribute("aria-label","Play history")
+}
+function chooseYear(y){
+ year=y;following=false;compare=false;refresh()
+}
+function select(i,focus=true){
+ stop();compare=false;following=false;selected=i;
+ $("hits").replaceChildren();$("search").value="";
+ if(focus)near();
+ refresh();
+}
+function noteLength(line){
+ const g=line.at(-1);line.box=box(g);line.metres=0;
+ for(let i=2;i<g.length;i+=2)line.metres+=Math.hypot(g[i]-g[i-2],g[i+1]-g[i-1])/10;
+}
+async function load(id,y,building){
+ const token=++serial;
+ if(catalog&&$("placeFilter").value)resetFilter();
+ stop();document.body.dataset.ready="";$("loading").hidden=false;
+ $("loading").textContent="Opening the atlas…";$("place").value=id;
+ $("hits").replaceChildren();$("search").value="";$("card").hidden=true;
+ selected=null;data=null;$("uplands").hidden=true;$("empty").hidden=true;
+ try{
+   const bytes=Uint8Array.from(atob($(id).textContent),c=>c.charCodeAt(0));
+   const next=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+   if(token!==serial)return;
+   data=next;key=id;
+   data.bounds=[Infinity,Infinity,-Infinity,-Infinity];
+   for(const p of data.plots){
+     p.box=box(p[1]);p.old=p[2]?box(p[2]):p.box;
+     data.bounds=data.bounds.map((v,i)=>i<2?Math.min(v,p.box[i],p.old[i]):Math.max(v,p.box[i],p.old[i]));
+   }
+   for(const visit of data.visits){
+     const p=data.plots[visit[0]];p.visit??=visit;
+     (p.doors??=[]).push(visit);
+     visit.query=[visit[1],visit[2],p[0]].map(x=>x.toLowerCase());
+   }
+   for(const collection of [data.axes,data.lanes,data.former])for(const g of collection)noteLength(g);
+   data.land=data.terrain.filter(g=>g[0]==="land");
+   data.water=data.terrain.filter(g=>g[0]==="lake");
+   data.hasYards=data.plots.some(p=>p[6]!=="store"&&p[11]!=null);
+   const place=catalog?.[id];
+   if(place){
+     $("context").hidden=false;
+     $("context").replaceChildren(place.commune+" commune · "+place.district+" district",document.createElement("br"),
+       "2026 · "+num(place.residents)+" residents · "+num(place.households)+" households");
+   }
+   const [chapter,title,story]=stories[key]||[data.name+" · "+id,place.style,""];
+   $("chapter").textContent=chapter;$("headline").textContent=title;$("story").textContent=story;
+   const focus=building?data.plots.findIndex(p=>p[0]===building):-1;
+   if(focus>=0)selected=focus;
+   $("loading").hidden=true;resize();chooseYear(y);
+   if(focus>=0||stories[key]||data.plots.length>900)near();
+   else fit();
+   document.body.dataset.ready=id;
+ }catch(error){$("loading").textContent="Cannot open this map. Use the complete offline file in a recent browser.";console.error(error)}
+}
+for(const y of years){
+ const b=document.createElement("button");b.id="y"+y;b.textContent=y;
+ b.onclick=()=>{stop();chooseYear(y)};$("dates").append(b);
+}
+$("play").onclick=()=>{
+ if(!data)return;
+ if(timer)return stop();
+ chooseYear(1949);$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause history");
+ timer=setInterval(()=>{chooseYear(years[years.indexOf(year)+1]);if(year===2026)stop()},2200);
+};
+$("example").onclick=()=>{
+ if(!data)return;
+ year=2026;
+ let i=null,dist=Infinity;
+ for(const [j,p] of data.plots.entries()){
+   if(p[11]===null||p[6]==="store")continue;
+   const [x,y]=center(p.box),d=Math.hypot(x-cx,y-cy);
+   if(d<dist){i=j;dist=d}
+ }
+ if(i!==null)select(i)
+};
+$("close").onclick=()=>select(null,false);
+$("parent").onclick=()=>select(data.plots[selected][11]);
+$("showWalk").onclick=()=>{
+ if(selected===null)return;
+ following=!following;
+ if(following){
+   const b=box(walk(data.plots[selected].visit));
+   [cx,cy]=center(b);zoom=Math.min(.48,(width-110)/(b[2]-b[0]+10),(height-145)/(b[3]-b[1]+10));
+   redraw();
+ }else near();
+ status();
+};
+const places=Object.entries(catalog||{}).sort(([,x],[,y])=>x.district.localeCompare(y.district,"en")||x.name.localeCompare(y.name,"en"));
+function filterPlaces(){
+ const query=$("placeFilter").value.trim();
+ const options=document.createDocumentFragment();
+ let group,count=0;
+ for(const [id,p] of places){
+   if(!matchPlace(id,p,query))continue;
+   if(group?.label!==p.district){
+     group=document.createElement("optgroup");group.label=p.district;options.append(group);
+   }
+   group.append(new Option(p.name+" · "+id,id));count++;
+ }
+ const select=$("place");
+ if(query){
+   const prompt=new Option(count?"Choose a settlement":"No matches","");
+   prompt.disabled=true;prompt.selected=true;options.prepend(prompt);
+ }
+ select.replaceChildren(options);
+ select.disabled=count===0;
+ if(!query&&key)select.value=key;
+ $("matchCount").textContent=count===0?"No matches":query?count+(count===1?" match":" matches"):count+" places";
+}
+function resetFilter(){
+ $("placeFilter").value="";
+ filterPlaces();
+}
+if(catalog){
+ document.querySelector("header small").textContent=places.length+" fictional places　 /　 Offline study";
+ $("edition").textContent="Simulated history · G2";
+ const filter=$("placeFilter");filter.hidden=false;
+ filter.oninput=filterPlaces;
+ filter.onkeydown=e=>{
+   if(e.key==="Escape"){e.preventDefault();resetFilter()}
+   if(e.key!=="Enter"||e.isComposing)return;
+   const term=filter.value.trim().toLowerCase();
+   const matches=places.filter(([id,p])=>matchPlace(id,p,term));
+   const exact=matches.find(([id,p])=>id.toLowerCase()===term||p.name.toLowerCase()===term);
+   if(exact||matches.length===1)load((exact||matches[0])[0],year);
+   else if(matches.length)$("place").focus();
+ };
+ resetFilter();
+}
+$("place").onchange=e=>load(e.target.value,year);
+$("compare").onclick=()=>{stop();selected=null;following=false;year=2026;compare=!compare;refresh()};
+$("swipe").oninput=redraw;
+$("fit").onclick=()=>{if(data)fit()};
+$("near").onclick=near;
+$("colour").onclick=()=>{materials=!materials;refresh()};
+$("plus").onclick=()=>changeZoom(1.55);
+$("minus").onclick=()=>changeZoom(1/1.55);
+$("search").oninput=()=>{
+ $("hits").replaceChildren();
+ const text=$("search").value.trim().toLowerCase();
+ if(!data||!text)return;
+ const hits=data.visits.filter(v=>v.query.some(x=>/^\d/.test(text)?x.startsWith(text):x.includes(text))).sort((a,b)=>Number(b[2].toLowerCase()===text)-Number(a[2].toLowerCase()===text));
+ for(const v of hits.slice(0,12)){
+   const btn=document.createElement("button");btn.textContent=v[2]+" · "+v[1];btn.onclick=()=>{year=2026;data.plots[v[0]].visit=v;select(v[0])};$("hits").append(btn);
+ }
+ if(hits.length!==1)$("hits").prepend(!hits.length?"No matching register reference.":num(hits.length)+" matches"+(hits.length>12?" · first 12":""));
+};
+$("search").onkeydown=e=>{if(e.key==="Enter"&&$("hits").childElementCount===1)$("hits").querySelector("button").click()};
+canvas.onwheel=e=>{e.preventDefault();changeZoom(Math.exp(-Math.max(-1,Math.min(1,e.deltaY*.003))),e.offsetX,e.offsetY)};
+canvas.onkeydown=e=>{
+ if(!data)return;
+ switch(e.key){
+  case "Home":fit();break;
+  case "+":case "=":changeZoom(1.5);break;
+  case "-":changeZoom(.67);break;
+  case "ArrowUp":cy+=height*.2/zoom;break;
+  case "ArrowDown":cy-=height*.2/zoom;break;
+  case "ArrowLeft":cx-=width*.2/zoom;break;
+  case "ArrowRight":cx+=width*.2/zoom;break;
+  default:return
+ }
+ e.preventDefault();redraw()
+};
+let pan;
+canvas.onpointerdown=e=>{
+ if(!data)return;
+ canvas.setPointerCapture(e.pointerId);pan=[e.clientX,e.clientY,cx,cy];
+};
+canvas.onpointermove=e=>{
+ if(!pan)return;
+ cx=pan[2]-(e.clientX-pan[0])/zoom;cy=pan[3]+(e.clientY-pan[1])/zoom;redraw()
+};
+canvas.onpointercancel=()=>{pan=null};
+canvas.onpointerup=e=>{
+ if(!pan)return;
+ const clicked=Math.hypot(e.clientX-pan[0],e.clientY-pan[1])<5;pan=null;
+ if(!data||!clicked||compare)return;
+ const x=cx+(e.offsetX-width/2)/zoom,y=cy-(e.offsetY-height/2)/zoom;
+ const hit=data.plots.findIndex(p=>p[3]<=year&&(year>=p[4]?inside(x,y,p[1]):Math.hypot(x-center(p.box)[0],y-center(p.box)[1])<6/zoom));
+ if(hit>=0)select(hit,false);
+};
+new ResizeObserver(resize).observe($("map"));
+function navigate(){
+ const [id,y,building]=location.hash.slice(1).split("/");
+ load(Object.hasOwn(catalog||stories,id)?id:"ST-0907",years.includes(+y)?+y:2026,building);
+}
+window.addEventListener("hashchange",navigate);
+navigate();
+</script></body></html>

@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import {resolve} from "node:path";
+import {mkdir,stat,readFile} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+const file=resolve(process.argv[2]||"data/infrastructure","Infrastructure.html");
+await stat(file);
+const {chromium}=await import(process.env.SOLMARA_PLAYWRIGHT||"playwright");
+const browser=await chromium.launch({channel:process.env.SOLMARA_BROWSER_CHANNEL||"chromium"});
+const errors=[];
+try {
+  const page=await browser.newPage({offline:true,viewport:{width:1480,height:960}});
+  page.setDefaultTimeout(7000);
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error") errors.push(m.text())});
+  page.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+  const $=q=>page.locator(q);
+  const click=s=>$('[data-view="'+s+'"]').click();
+  const choose=(id,v)=>$('#'+id).selectOption(v);
+  const panel=()=>$("#report").innerText();
+  const snap=async name=>{
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    assert.deepEqual(errors,[]);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,name);
+    assert.doesNotMatch(await panel(),/NaN|undefined|Infinity|\[object Object\]/);
+    assert.ok(await $("#drawing").isVisible());
+    if(process.env.SOLMARA_VIEWS){
+      await mkdir(process.env.SOLMARA_VIEWS,{recursive:true});
+      await page.screenshot({path:resolve(process.env.SOLMARA_VIEWS,name+".png"),fullPage:true,animations:"disabled"});
+    }
+  };
+  await page.goto(pathToFileURL(file).href);
+  await snap("Livelihoods");
+  if(process.env.SOLMARA_VIEWS)await page.screenshot({path:resolve(process.env.SOLMARA_VIEWS,"Atlas.png"),animations:"disabled"});
+  assert.match(await panel(),/Osnor/);
+  assert.equal(await $("#place option").count(),415);
+  await choose("place","LC-040103-06");
+  assert.match(await panel(),/Inland trade/);
+  await $("#zoomIn").click();
+  assert.notEqual(await $("#drawing").getAttribute("viewBox"),"0 0 748 668");
+  await $("#reset").click();
+  await click("markets");
+  await choose("shipment","osnor-hall");
+  await choose("season","rainy");
+  assert.match(await panel(),/21\.2/);
+  await snap("Trade");
+  await choose("season","dry");
+  assert.match(await panel(),/05:39/);
+  await choose("market","I1-MK-ST-0649");
+  await choose("season","rainy");
+  assert.match(await panel(),/58,908/);
+  await $("#closeMarket").click();
+  await snap("Closure");
+  await click("services");
+  const calendars=await page.evaluate(()=>{
+    const saved={...state}, errors=[];
+    for(const [key,r] of Object.entries(D.reach)){
+      if(key.startsWith("lanes/"))continue;
+      [state.service,state.case,state.season]=key.split("/");
+      if(currentSites().length!==r.destinations)errors.push(key);
+    }
+    Object.assign(state,saved);
+    return errors;
+  });
+  assert.deepEqual(calendars,[]);
+  await choose("service","hospitals");
+  await choose("case","authored");
+  assert.match(await panel(),/539,177/);
+  await choose("service","markets");
+  await choose("case","sunday");
+  assert.match(await panel(),/No scheduled/);
+  await choose("service","wallet");
+  await choose("case","network");
+  await $("#find").fill("AT-002");
+  await $("[data-site='AT-002']").click();
+  assert.match(await panel(),/Marindi Market Hall ATM/);
+  await snap("Services");
+  await $("#street").click();
+  assert.match(await $("#mapNote").innerText(),/ATM/);
+  assert.ok(await $("#streetMap [data-site='MK-001']").isVisible());
+  assert.ok(await $("#streetMap [data-site='AT-002']").isVisible());
+  await snap("Market-doors");
+  await $("#streetMap [data-site='MK-001']").click();
+  assert.match(await panel(),/Use the loading yard/);
+  await $("#zoomOut").click();
+  await $("#zoomOut").click();
+  await snap("Marindi-streets");
+  await $("#reset").click();
+  await choose("place","LC-010101-04");
+  assert.match(await panel(),/This place · 0 results/);
+  assert.equal(await $("#street").count(),0,"Unlocated places must not show the previous town's entrance");
+  await page.reload();
+  assert.equal(await $("#street").count(),0);
+  await click("payday");
+  await choose("paths","lanes");
+  await choose("weather","rainy");
+  await choose("plan","local");
+  assert.match(await panel(),/8,368/);
+  assert.doesNotMatch(await panel(),/1 mornings/);
+  await snap("Payday");
+  await choose("paths","regional");
+  await choose("plan","flat");
+  assert.match(await panel(),/4,443/);
+  await click("accounts");
+  await choose("shock","farm_late");
+  assert.match(await panel(),/1,010/);
+  await choose("shock","fish_sunk");
+  assert.match(await panel(),/3,670/);
+  await snap("Catch");
+  const link=page.url();
+  await page.reload();
+  assert.equal(page.url(),link);
+  assert.match(await panel(),/3,670/);
+  const download=page.waitForEvent("download");
+  await $("#export").click();
+  const data=JSON.parse(await readFile(await (await download).path(),"utf8"));
+  assert.equal(data.edition,"2026.8-I1");
+  assert.equal(data.selection.shock,"fish_sunk");
+  for (let i=1;i<=8;i++){
+    await $("#exercise").click();
+    await choose("task",String(i));
+    assert.equal(await $("#answers").isVisible(),false);
+    await $("#reveal").click();
+    assert.ok((await $("#answers").innerText()).length>220);
+    if(i===3)await snap("Workshop");
+    await $("#try").click();
+    assert.equal(await $("#lesson").isVisible(),false);
+    assert.doesNotMatch(await panel(),/NaN|undefined|Infinity/);
+  }
+  assert.match(await panel(),/Ketterin/);
+  await page.setViewportSize({width:390,height:844});
+  await $("#exercise").click();
+  await choose("task","3");
+  await $("#reveal").click();
+  assert.equal(await $("#lesson").evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,"Workshop must fit on a phone");
+  await snap("Phone-lesson");
+  await $("#exitLesson").click();
+  for(const name of ["economy","markets","services","payday","accounts"]){
+    await click(name);
+    await snap("Phone-"+name);
+  }
+  await page.goto(pathToFileURL(file).href+'#view=bogus&place=%22%3E%3Cimg%3E&shock=absent');
+  await page.reload();
+  assert.match(await panel(),/Osnor/);
+  assert.deepEqual(errors,[]);
+  console.log("Passed offline views, map, calendars, closures, payment plans, ledger, bookmarks, export and phone checks.");
+} finally {
+  await browser.close();
+}

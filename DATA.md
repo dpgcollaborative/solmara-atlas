@@ -1,6 +1,22 @@
 # Solmara data guide
 
-Use snapshot `2026.4` when several teams need the same geography. The underlying profile revision is `solmara-context-2026.4` and the population reference date is 1 January 2026.
+For current service data use [P2 on G2](RECONCILED.md). Read [services.json](data/services.json) for the edition, parent and SHA-256 of the file inventory. [Area totals](data/reconciled/population/area_services.csv) and [settlement estimates](data/reconciled/population/places.csv) supply current denominators. [Service sites](data/reconciled/directory/sites.csv) give the 283 permanent register entries with point, routing stop and door where known. Use [the combined inventory](INVENTORY-RECONCILED.md) for other sectors. For hours, referrals and throughput, use the [counter comparison](COUNTERS-RECONCILED.md) and [hospital study](CAPACITY-RECONCILED.md). The earlier G2 and I1 travel and staffing studies retain their original site choices.
+
+Use [2026.8-G2](REFERENCE.md) for the geography. The [atlas pointer](data/atlas.json) selects a single edition. From the repository, `python3 -B scripts/reference_release.py current` checks the selection and file hashes. When using an extracted copy, run `python3 -B verify_reference.py` and `python3 -B verify_country.py` there.
+
+Start with [one row per place](data/reference/current_places.csv) or open the [national GeoPackage](data/reference/solmara.gpkg). Use the [catalogue](data/reference/catalog.json) for keys, layers and provenance and the [inventory](data/reference/country.json) for coordinate systems. Select a single scenario and hospital layout before summing residents.
+
+For all buildings and households use [A4](data/reference/addresses/addresses.gpkg) and [H3](data/reference/addresses/housing.gpkg). Join the address unit to its entrance and the entrance to its building. Select occupancies where `valid_from` is absent or on or before 1 January 2026 and `valid_to` is absent or later. This gives 313,233 households once each. Adding the weighted national sample would count the same population twice. Use identifiers as text and retain the edition with every extract.
+
+Use physical geography `2026.5` to reproduce the original roads, rivers, heights and service calculations. The administrative boundary revision and population allocation stay at `solmara-context-2026.4`, with a reference date of 1 January 2026.
+
+## Physical geography
+
+The G2 [100 m elevation grid](data/reference/basemaps/elevation_100m.tif) and [26 local terrain models](HILLSIDE.md) support country and hillside analysis. The following older assets reproduce the original stories.
+
+[The 3D map](miniature/index.html#highlands), [physical GeoPackage](data/geography/solmara.gpkg), [QGIS terrain project](data/geography/solmara-terrain.qgz) and seven GeoTIFFs share one grid. The [geography guide](miniature/README.md) explains the 400 m spacing, fictional mean sea level, travel scenarios and model limits. Use the [catalogue](data/geography/catalog.json) to interpret classes and the [river register](RIVERS.md) for all 99 names. Use `source_id` for named rivers, `reach_id` for individual stream segments and `basin_id` for receiving coastal cells. Use `flow_direction.tif` when tracing runoff through a lake.
+
+Each gazetteer CSV row adds `elevation_m`, `basin_id` and `mobile` to the 14 shared administrative workbook fields. The service map's projected `solmara.gpkg` uses elevation bands and stream segments for display. In that package, `admin_communes.habitable_km2` measures current land below 600 m. The former population weights survive in `allocation_km2`, `allocation_m` and `allocation_road_m`. This keeps the census stable across terrain revisions.
 
 ## Import administrative areas
 
@@ -14,26 +30,28 @@ Use snapshot `2026.4` when several teams need the same geography. The underlying
 - **Workbook.** The `ADM0` through `ADM3` sheets carry one administrative level per tab; headers are on row 1. `Gazetteer` has 415 named settlements and localities. Its `place_id` keys a point and `commune_code`, `district_code` and `province_code` join it to the hierarchy.
 - **Flat CSV.** Read `admin_code` and `parent_code` as text and import in ascending `adm_level`. The country has a blank parent. Read the P-codes exactly, including the hyphen. `XS` is a Solmara demo namespace and has no assigned country or official humanitarian identifier here.
 - **GeoJSON and shapefiles.** Import WGS 84 (EPSG:4326) in country-to-commune order. Use `admN_pcode` and `admN_name` for the code and name at that level. Each feature also carries ancestor P-codes and names. The shapefile DBF shortens `parent_code` to `parent_cod`; its P-code fields retain their full names. Keep each `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` together. GeoJSON coordinates are longitude, latitude.
-- **QGIS.** Open `solmara-context.qgz` with `solmara.gpkg`, `solmara-context.gpkg` and `solmara-country.gpkg` in the same folder. For the physical geography alone, open `solmara.qgz` with `solmara.gpkg`. Paths are relative, and both projects include the Country and Marindi Valley print layouts. QGIS uses WGS 84 / UTM zone 44S (EPSG:32744) for local measurements. The published projects were saved with QGIS 4.4.
+- **QGIS.** Open `solmara-context.qgz` with `solmara.gpkg`, `solmara-context.gpkg` and `solmara-country.gpkg` in the same folder. Open `solmara.qgz` with `solmara.gpkg` for the base map. The additional `geography/solmara-terrain.qgz` uses its own GeoPackage and grids. Paths are relative, and both projects include the Country and Marindi Valley print layouts. QGIS uses WGS 84 / UTM zone 44S (EPSG:32744) for local measurements. The published projects were saved with QGIS 4.4.
 - **Population.** `residents` is an authored scenario count. The country total is 1,318,200 across each level. Sum one level at a time. `valid_on` is the boundary baseline and blank `valid_to` indicates an active area in this snapshot.
 
 The exchange layout follows the COD-AB pattern of one boundary resource per level, a gazetteer workbook, and P-code joins. Solmara is a standalone fictional dataset. Tools that only accept an HDX dataset URL need a file-import path or an adapter. For systems with a field mapping screen, use the `admN_pcode` and `admN_name` fields and test a small import in a demo environment first. [OCHA COD formats](https://knowledge.base.unocha.org/wiki/spaces/imtoolbox/pages/2493153411) · [OCHA boundary field conventions](https://github.com/OCHA-DAP/hdx-cod-ab-spec/tree/main/specs/boundaries) · [OpenSPP field mapping](https://docs.openspp.org/config_guide/area_management/hdx_integration)
 
 ## Service and access scenarios
 
-- **Health:** for the full network of 261 facilities, use the [health network](#health-network). For the smaller sample used in the travel scenarios, use `facilities.geojson` or `facilities.csv`. Facility `id` is stable; `settlementId` links to `place_id` in the gazetteer, `districtCode` links to ADM2 and `refersTo` links to another facility. Try Marindi District Hospital and its referral to Navaro National Referral Hospital.
+For G2 use the [service studies](SIMULATIONS.md), [complete door results](data/reference/walks/places.csv) and [climate scenarios](data/reference/climate/Climate.html). The following context files document the historical service map.
+
+- **Health:** for the full network of 261 permanent facilities, use the [health network](#health-network). For the original context examples, use `facilities.geojson` or `facilities.csv`. Facility `id` is stable; `settlementId` links to `place_id` in the gazetteer, `districtCode` links to ADM2 and `refersTo` links to another facility. Try Marindi District Hospital and its referral to Navaro National Referral Hospital.
 - **Civil registration and government:** use the office facilities and `responsibleOfficeId` where present. The same point and area identifiers can anchor a birth notification, a district office follow-up and an offline visit.
-- **Connectivity:** `mobile-coverage.geojson` holds authored coverage polygons. Use `communities.geojson` for settlement-level access and household internet, and the facilities' `connection` field for facility connectivity. Unshaded land has no defined coverage scenario.
-- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. Hospital trips go to the nearest of the 14 hospitals in the [health network](#health-network). Office trips go to the nearest [civil registration office](#civil-registration), which can be in another district. The main Navaro office stands for the two branches in the city. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
+- **Connectivity.** `mobile-coverage.geojson` has four classes derived from terrain and 29 illustrative transmitters, capped by the 26 authored zones. Unshaded land has no estimate. An explicit `none` is a modelled gap in service. Keep outdoor reception separate from the household internet assumptions in `communities.geojson` and each facility’s `connection`.
+- **Seasonal travel:** `travel-times.csv` gives 33 communities × 2 service destinations × 3 travel modes × 2 seasons. Join `travelId` to the matching route geometry, where available, in `travel-routes.geojson`. Some trips are off-network, unreachable or use an inapplicable mode. Their minutes are blank. The 396 comparisons use settlement anchors for the full set of 14 hospitals and 22 permanent counters. The central Navaro branch represents the three co-located branches. A municipal permit desk and three visiting services are excluded. The scenarios use mapped routes and assumed speeds, crossing waits and seasonal closures. A useful test is Orvan on foot to a hospital in the dry and rainy seasons.
 - **Development zones:** `commune-profiles.geojson` links each commune's zone, residents, households and density to its area code. The view spans the capital, industrial port, farming valley, remote highlands and ferry islands.
 
 All counts, services and travel conditions describe fictional scenarios. The atlas provides use cases and shared geography for partner demos. Each product still needs its own import mapping and integration test.
 
 ## Country and people
 
-[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The interactive map and QGIS show the same 70 service points, optional layers with all 261 health facilities and all 22 civil registration offices, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
+[Life in Solmara](COUNTRY.md) describes the assumptions, sources and stories. The original interactive map and QGIS show the same 70 service points, nine approximate household locations, 24 residents and 48 dated events. Download all sites as [CSV](data/country/services.csv) or [GeoJSON](data/country/services.geojson). The [map dataset](data/country/map.json) also provides links between residents and sites.
 
-[Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 facilities in `data/context` retain their original settlement anchors for seasonal travel. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
+[Locations](data/country/locations.csv) uses WGS 84 longitude and latitude. The points are illustrative. The 23 example facilities in `data/context` preserve the earlier sample and its anchors. Join by ID, as coordinates differ. A school that doubles as a shelter has one ID. Story lines and service referrals connect the illustrated points directly and carry no journey time.
 
 The 12 district totals include services beyond the 70 examples. Account access, poverty ranges and livelihoods are estimates shared by communes in the same zone. The web poverty colours use the lower end of the range. Cyclone exposure is assigned by district. None of these estimates establishes an individual household’s circumstances.
 
@@ -46,7 +64,7 @@ The 12 district totals include services beyond the 70 examples. Account access, 
 | [People](data/country/people.csv) | Join `householdId` to the household `id`. Use `preferredLanguage` for correspondence (`eo`, `en`, `fr` or `ar`). An optional `siteId` names a workplace, school or regular point of contact in either site list |
 | [Timeline](data/country/timeline.csv) | Select a `story` and order by `date`. The optional `personId` identifies the resident in focus and `siteId` identifies the service involved. National events can omit both |
 
-Treat all keys as text. The extra site keys such as `HC-001` and `CR-003` identify story locations. The mapped facilities keep their `HF-` and `PS-` codes. The regional comparison gives the time from Velcor to a mapped office in Lydessa. For Velcor’s own `CR-003`, use the facility trips below.
+Treat all keys as text. The extra site keys such as `HC-001` and `CR-003` identify story locations. The mapped facilities keep their `HF-` and `PS-` codes. Velcor’s own `CR-003` now counts in the regional comparison. A zero-minute walk to the same settlement leaves travel inside Velcor unresolved. For a route to the named stop use the facility trips below.
 
 The `P-` keys link fictional stories across files. Keep them separate from national IDs, bank accounts and product record numbers. Dates use YYYY-MM-DD. Rows marked `history` precede 1 January 2026. Rows marked `scenario` describe optional changes after the starting snapshot.
 
@@ -72,15 +90,27 @@ Treat these IDs as joins between fictional examples. Let each service issue its 
 
 ## Facility trips and land use
 
+Use the [G2 facility table](data/reference/facility-travel.csv) for 21,000 journeys across 70 sites, 75 origins, two seasons and two modes. Select `originId`, `siteId`, `season` and `mode` together. The five relocated story entrances changed 1,340 estimates. The [change record](data/reference/trip_changes.json) identifies the households. The regional stop layer preserves the parent network. For these five homes the `home_access` layer supplies the current walk to a point along an edge. Look up each current home via `household_links` and the A4 door's `source_id`.
+
+For directions, run the packaged router with Python and GDAL bindings. The example returns a rainy mixed journey of 22.73 minutes including the walk from the G2 entrance. The router uses `walk` for the CSV's `foot` mode. Repeat `--close` with a crossing, edge or ferry ID to test disruptions.
+
+```sh
+uv run --no-project "$QGIS_PYTHON" -B data/reference/g2_transport.py data/reference/solmara.gpkg HH-0000008 HF-002 --season rainy
+```
+
+For the full register, use [effective approaches](data/reference/walks/effective.csv.gz). Each row ties a walk to an edge and fraction, with effective length, seasonal times and hospital IDs. The five-household adjustment already appears there.
+
+### Reproduce the original service map
+
 [Facility trips](data/country/facility-travel.csv) contains 21,000 one-way estimates and access outcomes. Each of the nine homes and 66 settlement centres has a row for every site, season (`dry` or `rainy`) and mode (`foot` or `mixed`). Join `originId` to a household ID or gazetteer `place_id` and `siteId` to the service directory. Residents share their household’s starting point.
 
-The quickest path uses the mapped roads, trails, [local streets](data/country/streets.geojson) and short walking approaches. The model uses 4 km/h on local streets in the dry season and 3 km/h in the rains. On trails the speeds are 3 and 2 km/h. Mixed trips assume a vehicle is available where roads are open and allow walking and ferry crossings. `minutes` includes `ferryWait` in minutes. It excludes queues, parking, appointments and individual differences in walking speed.
+The quickest path uses the mapped roads, trails, [local streets](data/country/streets.geojson) and short walking approaches. The model uses 4 km/h on local streets in the dry season and 3 km/h in the rains. On trails the speeds are 3 and 2 km/h. Approaches can join the public Carrowen terminal footpath. The packing house AG-003 has a 410 m allowance, compared with 400 m elsewhere. Mixed trips assume a vehicle is available where roads are open and allow walking and ferry crossings. `minutes` includes `ferryWait` in minutes. It excludes queues, parking, appointments and individual differences in walking speed.
 
 Only a co-located start and destination receive zero minutes. A blank time means the mode cannot connect the points (`unreachable`) or the map lacks a connection (`off-network`). For example, the Edor outreach stop is a local walk from Edor but the wider network ends outside the village. Corga has no mapped access. A missing route says nothing about the availability of a service.
 
 In QGIS enable **Demo context → Facility trips → All facility trips (select rows)** and select rows in its attribute table to draw them. Filter by `originName`, `siteId`, `season` and `mode`. The [web paths](data/country/travel.json) use keys of the form `HH-0000001/HF-002/rainy/foot`. Each path lists one-based indices into `edges`, with negative indices for the reverse direction.
 
-[Built-up areas](data/country/built-up.geojson) show approximate housing, town centres and service sites for 415 named places. Marindi occupies about 6.76 km². Outside town the [valley fields](data/country/farmland.geojson) cover about 39.34 km². Their shapes follow roads, riverbanks and the orientation of nearby plots. The six colours help distinguish neighbouring fields. They have no crop or ownership meaning.
+[Built-up areas](data/country/built-up.geojson) show approximate housing, town centres and service sites for 415 named places. Marindi occupies about 6.49 km². Outside town the [valley fields](data/country/farmland.geojson) cover about 36.57 km². Their shapes follow roads, riverbanks and the orientation of nearby plots. The six colours help distinguish neighbouring fields. They have no crop or ownership meaning.
 
 Zoom in to see [blocks and parks](data/country/blocks.geojson) and [roof groups](data/country/roofs.geojson). The extra detail illustrates settlement patterns, especially around Marindi. Use the household and site records for counts and locations. Gaps between blocks suggest lanes. Only the mapped roads, paths, crossings and walking approaches determine travel times.
 
@@ -102,6 +132,8 @@ These tables describe population, registration offices, staff, codes and formats
 
 **Earlier years.** The model takes growth of 1.1% a year in every area, which is births minus deaths in 2026. It holds births at 23,728 a year, because the age bands from 0 to 19 are nearly equal in size. The birth rate therefore falls from 22.2 per 1,000 in 2007 to 18.0 in 2026. The series ignores migration, storms and boundary changes.
 
+**Limits on reuse.** Treat these earlier estimates as separate from the 2026 opening population. The 120,238 residents aged 10 to 14 exceed the 118,640 estimated births in 2011 to 2015. The series cannot support a closed cohort replay. [Compare the age groups](data/baseline-options/index.html#people) and [read the source-key and event rules](BASELINE-OPTIONS.md) before importing person records. Anonymous household slots have meaning only within one edition and date.
+
 **Two coverage figures.** Nationally 90.2% of births are registered within one year. Among children under five 91.0% are registered, because some families register late. The five highland communes have the lowest figures. Births recorded in a health facility are a third number and belong to the health system.
 
 **Offices.** With the 11 permanent offices on the map, the new ones match the count for each district. New offices stand in the largest communes that had none. Navaro city holds three of its district’s five. The headquarters and the provincial offices supervise others and have no counter, so the total of 22 leaves them out. Coordinates are those of the settlement. The map and QGIS have a layer with all 22 permanent offices. They leave out the headquarters, the provincial offices and the embassy desk.
@@ -110,23 +142,30 @@ These tables describe population, registration offices, staff, codes and formats
 
 **Symbols.** The [flag](assets/symbols/solmara-flag.svg) and [emblem](assets/symbols/solmara-emblem.svg) are proposed designs. The three peaks stand for the three islands.
 
-Run `python3 -B scripts/build_population.py` after changing the gazetteer, the age bands or the zone rates. Then run `build_registration_map.py` and `build_nearest_travel.py` to refresh the office layer and trips, followed by `build_qgis.py` and `package_maps.py`.
+Check the published demographic controls with `python3 -B scripts/build_population.py --check`. Run `scripts/rebuild_geography.py --check` using QGIS Python to stage the story maps. `scripts/build_nearest_travel.py` refreshes the 396 town comparisons and the web map together using the same regional network as `scripts/build_network.py --context-only`. Run it with QGIS Python. Use the complete geography rebuild when the network or QGIS exports change. [Solmara Maps](maps/explore/README.md) reads the selected G2 and P2 packages separately. See [the national service build](RECONCILED.md#rebuild-from-the-atlas-repository) for the current population and service package. Refresh the source inventory deliberately when adopting a new published edition.
 
 ## Rebuild the downloads
 
-Run the following from the source repository. Use the Python bundled with QGIS 4.4 for `build_landuse.py` and `build_qgis.py`. Keep the QGIS project closed during the refresh.
+For the Maps presentation ZIP, run `python3 -B scripts/package_demos.py --output ../Solmara-Demos.zip` from the checkout. The six optional research views stay in the full installation.
+
+For the original service map and QGIS downloads, restore the Atlas research files first. The web and QGIS projects both include the current P2 coverage view. The build stops if one of its files is missing.
+
+Close the GIS projects. From the source checkout use QGIS Python with PyQGIS, Shapely 2 and GDAL bindings. Put Node, SQLite, GDAL utilities and matching PROJ data on the path. Tested with QGIS 4.4. The build uses a temporary copy and updates local products only after verification. Use `--check` to validate a build without installing outputs.
 
 ```sh
-python3 -B scripts/build_country.py
-python3 -B scripts/build_landuse.py
-python3 -B scripts/build_travel.py
-python3 -B scripts/build_qgis.py
-python3 -B scripts/package_maps.py
-python3 -B -m unittest discover -s tests
-node --test tests/*.js
+python3 -B scripts/rebuild_geography.py
+python3 -B tests/qgis_network.py data/geography/solmara.gpkg
+python3 -B scripts/simulate_access.py data/geography/solmara.gpkg ST-0739 ST-0271 --mode ferry --season rainy --directions
+node --test tests/*.js tests/test_river_names.mjs
+node tests/explore.mjs
+node tests/miniature.mjs
 ```
 
-The first command reads the CSVs, the zone and language assumptions in `indicators.json` and the two translation files. The roof and travel generators use the supplied [network snapshot](data/country/network.json). If origin or site coordinates, roads, crossings or speeds change, refresh that snapshot from the source atlas before running `build_landuse.py` and `build_travel.py`. Add `--app-map /path/to/web/public/map` to the first three commands to copy their viewer assets to a premises web app. To refresh a separate copy of the context project, run `build_qgis.py` with `--directory /path/to/atlas`. With Playwright and Chromium installed, use `node tests/explore.mjs` to check the viewer. Set `SOLMARA_PLAYWRIGHT` to the absolute path of Playwright’s `index.mjs` when using a separate installation.
+The two browser checks need Playwright and its matching Chromium. Set `SOLMARA_PLAYWRIGHT` to an absolute Playwright `index.mjs` when using a separate installation.
+
+The terrain build reads the historical geometry in `data/source`, the [name register](data/source/river-names.json), the [seasonal settings](data/source/travel.json), the administrative and community layers and the country records. A first pass fits the network and rebuilds the facility connections. The second pass includes fields and structures placed against those alignments. It checks that land use did not move roads, change streams or alter settlements. The current grid, GIS projects, web data, print maps and offline archives then come from the same model. GIS metadata and print rendering may vary between installations. Compare layer records, geometry and grid values for reproducibility.
+
+The 3D scene, seasonal estimates and facility matrix use the effective speeds in the exported graph. Update the travel settings and the affected scenario tests together. A closure also needs a matching road in the viewer. Keep the land and service products from a single build together.
 
 ## Health network
 

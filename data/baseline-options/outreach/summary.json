@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-01-01",
+  "edition": "2026.8-P2",
+  "g2_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "interpretation": "Separate experiments. Annual birth gaps and resident children are distinct counts. Contact at age three months samples half the children still without a record. Only additional completions change the annual gap.",
+  "over_hour": {
+    "missed_by_one": {
+      "baseline": 1017,
+      "double": 1187,
+      "half": 888,
+      "maximum": 2000,
+      "minimum": 654,
+      "over_hour_population": 6898,
+      "total": 2326
+    },
+    "under5_unregistered": {
+      "baseline": 4523,
+      "double": 5288,
+      "half": 3912,
+      "maximum": 9077,
+      "minimum": 2876,
+      "over_hour_population": 33259,
+      "total": 10468
+    }
+  },
+  "p2_sha256": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+  "timing": {
+    "early": {
+      "due_age_months": 2.5,
+      "percent_delayed": 0
+    },
+    "eleven_15pct": {
+      "due_age_months": 11.5,
+      "percent_delayed": 15
+    },
+    "eleven_5pct": {
+      "due_age_months": 11.5,
+      "percent_delayed": 5
+    },
+    "six_5pct": {
+      "due_age_months": 6.5,
+      "percent_delayed": 5
+    }
+  }
+}

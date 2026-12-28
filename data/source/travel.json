@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "junctionSnapMetres": 20,
+  "anchorSnapMetres": 100,
+  "walkingConnections": [
+    {
+      "id": "WA-001",
+      "name": "Carrowen Harbour terminal approach",
+      "fromPortId": "PT-0271",
+      "toSettlementId": "ST-0271"
+    }
+  ],
+  "seasons": {
+    "dry": {
+      "roadKmh": { "main road": 50, "local road": 30, "causeway": 25 },
+      "footKmh": { "main road": 4.5, "local road": 4, "causeway": 4, "trail": 3 },
+      "closedRoads": [],
+      "ferries": {
+        "FR-01": { "speedKmh": 16, "waitMinutes": 10 },
+        "FR-02": { "speedKmh": 27, "waitMinutes": 25 }
+      }
+    },
+    "rainy": {
+      "roadKmh": { "main road": 38, "local road": 18, "causeway": 15 },
+      "footKmh": { "main road": 3.6, "local road": 3, "causeway": 3.2, "trail": 2 },
+      "closedRoads": [{ "sourceId": 18, "roadClass": "local road" }],
+      "ferries": {
+        "FR-01": { "speedKmh": 12, "waitMinutes": 25 },
+        "FR-02": { "speedKmh": 20, "waitMinutes": 65 }
+      }
+    }
+  }
+}

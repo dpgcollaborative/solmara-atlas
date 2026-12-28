@@ -51,7 +51,7 @@ def strips(basin, rng):
         low, high = end_low, end_high
 
 
-def valley_fields(atlas, dry, rivers, developed):
+def valley_fields(atlas, dry, banks, developed, roads, upland):
     """Yield WGS 84 / UTM zone 44S polygons with stable display attributes."""
     # The original 24 shapes are regional farming indicators. Close their
     # wide map-scale gaps before tracing a continuous irrigated valley.
@@ -62,11 +62,10 @@ def valley_fields(atlas, dry, rivers, developed):
         for f in atlas.GetLayerByName("admin_districts")
         if f["admin_code"] == "XS-0202"
     )
-    roads = geo.union_all(list(shapes(atlas, "roads")))
-    land = belt.intersection(district).intersection(dry.buffer(-45))
+    land = belt.intersection(district).intersection(dry.buffer(-45)).difference(upland)
     reaches = (
         land.difference(roads.buffer(14, quad_segs=3))
-        .difference(rivers.buffer(42, quad_segs=3))
+        .difference(banks.buffer(42, quad_segs=3))
         .difference(developed.buffer(24, quad_segs=3))
     )
     rng = Random("Marindi valley")

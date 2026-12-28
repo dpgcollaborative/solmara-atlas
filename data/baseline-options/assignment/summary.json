@@ -1,0 +1,576 @@
+{
+  "as_of": "2026-01-01",
+  "each_way": 2390,
+  "edition": "2026.8-P2",
+  "exchange_doors": [
+    {
+      "after_id": "HF-009",
+      "after_within60": 2390,
+      "assigned": 2390,
+      "before_id": "HF-058",
+      "before_within60": 2385,
+      "eligible_max": 2390,
+      "eligible_min": 2390,
+      "example_after_within60": 2390,
+      "example_before_within60": 2385,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 20823.226825,
+      "example_residents": 2390,
+      "faster": 2390,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 0,
+      "residents": 2390,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-009",
+      "after_within60": 2390,
+      "assigned": 2390,
+      "before_id": "HF-058",
+      "before_within60": 558,
+      "eligible_max": 2390,
+      "eligible_min": 2390,
+      "example_after_within60": 2390,
+      "example_before_within60": 558,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 56673.226825,
+      "example_residents": 2390,
+      "faster": 2390,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 15,
+      "residents": 2390,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-009",
+      "after_within60": 1191,
+      "assigned": 2390,
+      "before_id": "HF-058",
+      "before_within60": 72,
+      "eligible_max": 2390,
+      "eligible_min": 2390,
+      "example_after_within60": 1191,
+      "example_before_within60": 72,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 31234.840238,
+      "example_residents": 2390,
+      "faster": 2390,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 0,
+      "residents": 2390,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-009",
+      "after_within60": 1191,
+      "assigned": 2390,
+      "before_id": "HF-058",
+      "before_within60": 0,
+      "eligible_max": 2390,
+      "eligible_min": 2390,
+      "example_after_within60": 1191,
+      "example_before_within60": 0,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 67084.840238,
+      "example_residents": 2390,
+      "faster": 2390,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 15,
+      "residents": 2390,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-058",
+      "after_within60": 27000,
+      "assigned": 6776,
+      "before_id": "HF-009",
+      "before_within60": 27000,
+      "eligible_max": 6776,
+      "eligible_min": 0,
+      "example_after_within60": 2390,
+      "example_before_within60": 2390,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 29095.379393,
+      "example_residents": 2390,
+      "faster": 17245,
+      "place_id": "ST-0208",
+      "proxy_minutes": 0,
+      "residents": 27000,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-058",
+      "after_within60": 26837,
+      "assigned": 6776,
+      "before_id": "HF-009",
+      "before_within60": 27000,
+      "eligible_max": 0,
+      "eligible_min": 0,
+      "example_after_within60": 2390,
+      "example_before_within60": 2390,
+      "example_faster": 0,
+      "example_person_minutes_saved": -6754.620607,
+      "example_residents": 2390,
+      "faster": 0,
+      "place_id": "ST-0208",
+      "proxy_minutes": 15,
+      "residents": 27000,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-058",
+      "after_within60": 26200,
+      "assigned": 6776,
+      "before_id": "HF-009",
+      "before_within60": 26053,
+      "eligible_max": 6776,
+      "eligible_min": 0,
+      "example_after_within60": 2390,
+      "example_before_within60": 2271,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 43643.069088,
+      "example_residents": 2390,
+      "faster": 17245,
+      "place_id": "ST-0208",
+      "proxy_minutes": 0,
+      "residents": 27000,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-058",
+      "after_within60": 22260,
+      "assigned": 6776,
+      "before_id": "HF-009",
+      "before_within60": 26053,
+      "eligible_max": 6776,
+      "eligible_min": 0,
+      "example_after_within60": 2353,
+      "example_before_within60": 2271,
+      "example_faster": 2390,
+      "example_person_minutes_saved": 7793.069088,
+      "example_residents": 2390,
+      "faster": 16189,
+      "place_id": "ST-0208",
+      "proxy_minutes": 15,
+      "residents": 27000,
+      "season": "rainy"
+    }
+  ],
+  "exchange_stops": [
+    {
+      "after_id": "HF-009",
+      "after_min": 35.243478,
+      "before_id": "HF-058",
+      "before_min": 43.956125,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 0,
+      "saving_min": 8.712647,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-009",
+      "after_min": 35.243478,
+      "before_id": "HF-058",
+      "before_min": 58.956125,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 15,
+      "saving_min": 23.712647,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-058",
+      "after_min": 0,
+      "before_id": "HF-009",
+      "before_min": 12.173799,
+      "place_id": "ST-0208",
+      "proxy_minutes": 0,
+      "saving_min": 12.173799,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-058",
+      "after_min": 15,
+      "before_id": "HF-009",
+      "before_min": 12.173799,
+      "place_id": "ST-0208",
+      "proxy_minutes": 15,
+      "saving_min": -2.826201,
+      "season": "dry"
+    },
+    {
+      "after_id": "HF-009",
+      "after_min": 52.811,
+      "before_id": "HF-058",
+      "before_min": 65.879971,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 0,
+      "saving_min": 13.068971,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-009",
+      "after_min": 52.811,
+      "before_id": "HF-058",
+      "before_min": 80.879971,
+      "place_id": "LC-020102-04",
+      "proxy_minutes": 15,
+      "saving_min": 28.068971,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-058",
+      "after_min": 0,
+      "before_id": "HF-009",
+      "before_min": 18.260698,
+      "place_id": "ST-0208",
+      "proxy_minutes": 0,
+      "saving_min": 18.260698,
+      "season": "rainy"
+    },
+    {
+      "after_id": "HF-058",
+      "after_min": 15,
+      "before_id": "HF-009",
+      "before_min": 18.260698,
+      "place_id": "ST-0208",
+      "proxy_minutes": 15,
+      "saving_min": 3.260698,
+      "season": "rainy"
+    }
+  ],
+  "g2_sha256": "155a704f2e835e3c212e4f8c66722e20c66364d9e6dcda675ea4a6dfc1d14e2b",
+  "health": {
+    "dry_mixed": {
+      "alternative": 3200,
+      "alternative_plus15": 3200,
+      "beyond60": 58123,
+      "places_plus15": 2,
+      "unreachable": 0,
+      "within60": 1260077
+    },
+    "no_ferry": {
+      "alternative": 7636,
+      "alternative_plus15": 5822,
+      "beyond60": 80648,
+      "places_plus15": 3,
+      "unreachable": 0,
+      "within60": 1237552
+    },
+    "rainy_mixed": {
+      "alternative": 7636,
+      "alternative_plus15": 5822,
+      "beyond60": 80648,
+      "places_plus15": 3,
+      "unreachable": 0,
+      "within60": 1237552
+    }
+  },
+  "offices": [
+    {
+      "beyond60": 3572,
+      "case": "official",
+      "outside_births": 1950,
+      "outside_places": 69,
+      "policy": "nearest",
+      "scenario": "dry_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 20156
+    },
+    {
+      "beyond60": 3637,
+      "case": "official",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "dry_mixed",
+      "unmatched": 415,
+      "unreachable": 0,
+      "within60": 19676
+    },
+    {
+      "beyond60": 4052,
+      "case": "official",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "dry_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 19676
+    },
+    {
+      "beyond60": 4257,
+      "case": "plus15",
+      "outside_births": 1660,
+      "outside_places": 60,
+      "policy": "nearest",
+      "scenario": "dry_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 19471
+    },
+    {
+      "beyond60": 4015,
+      "case": "plus15",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "dry_mixed",
+      "unmatched": 415,
+      "unreachable": 0,
+      "within60": 19298
+    },
+    {
+      "beyond60": 4430,
+      "case": "plus15",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "dry_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 19298
+    },
+    {
+      "beyond60": 6425,
+      "case": "official",
+      "outside_births": 2112,
+      "outside_places": 73,
+      "policy": "nearest",
+      "scenario": "rainy_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 17303
+    },
+    {
+      "beyond60": 6198,
+      "case": "official",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "rainy_mixed",
+      "unmatched": 415,
+      "unreachable": 0,
+      "within60": 17115
+    },
+    {
+      "beyond60": 6613,
+      "case": "official",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "rainy_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 17115
+    },
+    {
+      "beyond60": 6912,
+      "case": "plus15",
+      "outside_births": 1817,
+      "outside_places": 66,
+      "policy": "nearest",
+      "scenario": "rainy_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 16816
+    },
+    {
+      "beyond60": 6646,
+      "case": "plus15",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "rainy_mixed",
+      "unmatched": 415,
+      "unreachable": 0,
+      "within60": 16667
+    },
+    {
+      "beyond60": 7061,
+      "case": "plus15",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "rainy_mixed",
+      "unmatched": 0,
+      "unreachable": 0,
+      "within60": 16667
+    },
+    {
+      "beyond60": 6017,
+      "case": "official",
+      "outside_births": 2112,
+      "outside_places": 73,
+      "policy": "nearest",
+      "scenario": "no_ferry",
+      "unmatched": 0,
+      "unreachable": 408,
+      "within60": 17303
+    },
+    {
+      "beyond60": 5790,
+      "case": "official",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "no_ferry",
+      "unmatched": 415,
+      "unreachable": 408,
+      "within60": 17115
+    },
+    {
+      "beyond60": 6205,
+      "case": "official",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "no_ferry",
+      "unmatched": 0,
+      "unreachable": 408,
+      "within60": 17115
+    },
+    {
+      "beyond60": 6504,
+      "case": "plus15",
+      "outside_births": 1817,
+      "outside_places": 66,
+      "policy": "nearest",
+      "scenario": "no_ferry",
+      "unmatched": 0,
+      "unreachable": 408,
+      "within60": 16816
+    },
+    {
+      "beyond60": 6238,
+      "case": "plus15",
+      "outside_births": 0,
+      "outside_places": 0,
+      "policy": "district",
+      "scenario": "no_ferry",
+      "unmatched": 415,
+      "unreachable": 408,
+      "within60": 16667
+    },
+    {
+      "beyond60": 6653,
+      "case": "plus15",
+      "outside_births": 415,
+      "outside_places": 13,
+      "policy": "partner",
+      "scenario": "no_ferry",
+      "unmatched": 0,
+      "unreachable": 408,
+      "within60": 16667
+    }
+  ],
+  "p2_sha256": "802031103ce9076021d6f001d47a84f7b6b0c3a5d8877fcc7a9cc30d26746e88",
+  "partner": {
+    "XS-0101": "PS-003"
+  },
+  "schools": {
+    "cases": 1092,
+    "max_regret": {
+      "national_load": 2308,
+      "planned": 2370
+    },
+    "minimax": "national_load",
+    "rainy_224": {
+      "boundary": "open",
+      "capacity": 138880,
+      "demand": 138815,
+      "difference": 2370,
+      "limit": 60,
+      "national_load": 124002,
+      "outside_best": 14813,
+      "planned": 121632,
+      "season": "rainy",
+      "seats": 224,
+      "winner": "national_load"
+    },
+    "rainy_ranges": [
+      {
+        "boundary": "open",
+        "first": 179,
+        "last": 200,
+        "limit": 60,
+        "season": "rainy",
+        "winner": "planned"
+      },
+      {
+        "boundary": "open",
+        "first": 201,
+        "last": 249,
+        "limit": 60,
+        "season": "rainy",
+        "winner": "national_load"
+      },
+      {
+        "boundary": "open",
+        "first": 250,
+        "last": 269,
+        "limit": 60,
+        "season": "rainy",
+        "winner": "planned"
+      }
+    ],
+    "rainy_regret": {
+      "boundary": "open",
+      "limit": 60,
+      "minimax": "national_load",
+      "national_load": 2308,
+      "planned": 2370,
+      "season": "rainy"
+    }
+  },
+  "seats": [
+    {
+      "beyond60": 223208,
+      "level": "district",
+      "scenario": "dry_mixed",
+      "unreachable": 0,
+      "within60": 1094992
+    },
+    {
+      "beyond60": 101086,
+      "level": "commune",
+      "scenario": "dry_mixed",
+      "unreachable": 0,
+      "within60": 1217114
+    },
+    {
+      "beyond60": 369737,
+      "level": "district",
+      "scenario": "rainy_mixed",
+      "unreachable": 0,
+      "within60": 948463
+    },
+    {
+      "beyond60": 178114,
+      "level": "commune",
+      "scenario": "rainy_mixed",
+      "unreachable": 0,
+      "within60": 1140086
+    },
+    {
+      "beyond60": 351143,
+      "level": "district",
+      "scenario": "no_ferry",
+      "unreachable": 18594,
+      "within60": 948463
+    },
+    {
+      "beyond60": 178114,
+      "level": "commune",
+      "scenario": "no_ferry",
+      "unreachable": 0,
+      "within60": 1140086
+    }
+  ],
+  "shared_services": [
+    "antenatal",
+    "immunisation",
+    "outpatient"
+  ]
+}

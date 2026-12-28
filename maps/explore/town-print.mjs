@@ -52,7 +52,7 @@ function encode(n) {
 
 const kinds = ["road", "lane", "infill", "path", "trail", "link", "passage", "jetty"];
 
-export function townPrint(raw) {
+export function townPrint(raw, zones) {
   const d = proposedCity(raw);
   const bounds = [Infinity, Infinity, -Infinity, -Infinity];
   function snap(value, axis) {
@@ -64,14 +64,20 @@ export function townPrint(raw) {
   function position(v, i) {
     return snap(d.origin[i % 2] + v / 100, i % 2);
   }
-  const roofs = d.buildings.map(([ring]) => {
+  const roofs = d.buildings.map(([ring], i) => {
     const x = ring.filter((_, i) => !(i % 2)),
       y = ring.filter((_, i) => i % 2);
     const left = Math.min(...x),
       bottom = Math.min(...y);
     const w = Math.max(...x) - left,
       h = Math.max(...y) - bottom;
-    return [position(left + w / 2, 0), position(bottom + h / 2, 1), Math.round(w / 500), Math.round(h / 500)];
+    return [
+      position(left + w / 2, 0),
+      position(bottom + h / 2, 1),
+      Math.round(w / 500),
+      Math.round(h / 500),
+      i,
+    ];
   });
   // National roads can run kilometres past the last home. Keep a second
   // extent for the town image, including planted reserves and the fringe.
@@ -107,6 +113,7 @@ export function townPrint(raw) {
     sizes = "",
     streets = "";
   for (const roof of roofs.sort((a, b) => order(a) - order(b))) {
+    if (zones) zones.push(d.fabric.profiles[roof[4]][0]);
     const code = order(roof);
     centres += encode(code - previous);
     previous = code;

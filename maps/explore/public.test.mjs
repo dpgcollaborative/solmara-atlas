@@ -70,14 +70,29 @@ test("the local Atlas still includes the two stories and workshop directory", ()
 test("the public build contains only the map and its current tiles with no case data", async () => {
   const { publicFiles } = await import("./public.mjs");
   const files = new Map(publicFiles());
-  assert.equal(files.size, 418);
+  assert.equal(
+    [...files.keys()].filter((f) => !f.includes("/climate/") && !f.includes("/street/")).length,
+    418
+  );
+  for (const id of ["history", "projection", "coast", "storm"]) {
+    assert.ok(files.get("maps/climate/" + id + ".js")?.startsWith('solmaraTile("climate-' + id + '"'));
+  }
+  assert.ok(files.has("maps/street/ST-0516-base.js"));
+  assert.ok(files.has("maps/street/ST-0649-base.js"));
   const read = (file) => readFileSync(new URL("../tiles/" + file + ".js", import.meta.url), "utf8");
   const tile = (key) => "maps/tiles/" + key + ".js";
   const parse = (js) => JSON.parse("[" + js.trim().slice("solmaraTile(".length, -2) + "]");
   const [key, data, overviewEdition] = parse(files.get(tile("overview")));
   const [, original, edition] = parse(read("overview"));
   assert.equal(key, "overview");
-  assert.equal(overviewEdition, "public-" + edition);
+  assert.match(data.capital.zones, /^[0-4.]+$/);
+  assert.equal(
+    new Set(data.capital.zones.replaceAll(".", "")).size,
+    5,
+    "Guide preview retains neighbourhood colours"
+  );
+  assert.notEqual(overviewEdition, "public-" + edition, "Discard cached overviews without a street index");
+  assert.equal(overviewEdition, "public-v2-" + edition);
   assert.notEqual(overviewEdition, edition);
   assert.ok(files.get("index.html").includes('const tileEdition = "' + edition + '"'));
   assert.ok(!("halvi" in data || "nela" in data || "walk" in data.capital || "shelter" in data.capital));

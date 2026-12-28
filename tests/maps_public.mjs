@@ -25,12 +25,13 @@ try {
   page.on("request", (r) => {
     const u = new URL(r.url());
     if (u.protocol === "data:" || u.protocol === "blob:") return;
-    if (u.pathname.includes("/maps/tiles/")) tiles.add(u.pathname.split("/").at(-1));
-    if (u.pathname.endsWith("/tiles/overview.js") && !/^public-[a-f0-9]{16}$/.test(u.searchParams.get("v")))
+    if (u.pathname.includes("/maps/")) tiles.add(u.pathname.split("/").at(-1));
+    if (u.pathname.endsWith("/tiles/overview.js") && !/^public-v2-[a-f0-9]{16}$/.test(u.searchParams.get("v")))
       errors.push("Missing public overview version");
     if (
       u.origin !== root.origin ||
-      (u.pathname !== root.pathname && !u.href.startsWith(new URL("maps/tiles/", root).href))
+      (u.pathname !== root.pathname &&
+        !["tiles", "street", "climate"].some((k) => u.href.startsWith(new URL("maps/" + k + "/", root).href)))
     )
       errors.push("Unexpected request " + u.pathname);
   });
@@ -78,8 +79,9 @@ try {
     });
   });
   await visit("", "Explore Solmara");
-  assert.equal(await page.locator("#panel .choice [data-layer]").count(), 8);
+  assert.equal(await page.locator("#panel .choice [data-layer]").count(), 9);
   await capture("atlas");
+  assert.ok(!tiles.has("history.js"));
   assert.equal(await page.locator("#share").count(), 1);
 
   await click("#info");
@@ -170,7 +172,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Public Maps passed. Three base maps, eight layers, seven guides, search, mobile and old links."
+    "Public Maps passed. Three base maps, nine layers, seven guides, search, mobile and old links."
   );
 } finally {
   await browser.close();

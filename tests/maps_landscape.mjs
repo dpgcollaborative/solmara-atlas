@@ -23,7 +23,7 @@ try {
   });
   page.on("requestfailed", (r) => errors.push(r.failure().errorText));
   page.on("request", (r) => {
-    if (r.url().includes("/maps/tiles/")) tiles.push(new URL(r.url()).pathname.split("/").at(-1));
+    if (/\/maps\/(tiles|street)\//.test(r.url())) tiles.push(new URL(r.url()).pathname.split("/").at(-1));
   });
   await page.addInitScript(() => {
     let leaf,
@@ -51,7 +51,7 @@ try {
     });
     const append = Element.prototype.appendChild;
     Element.prototype.appendChild = function (node) {
-      if (node.src?.includes?.("/ST-0649.js")) {
+      if (/\/ST-0649(-base)?\.js/.test(node.src || "")) {
         window.releaseTile = () => append.call(this, node);
         return node;
       }
@@ -88,7 +88,7 @@ try {
           if (
             kind === "summit"
               ? r === 115 && g === 83 && b === 61
-              : r > 125 && r < 211 && r - g > 21 && g - b > 10
+              : (r > 125 && r < 211 && r - g > 21 && g - b > 10) || (r === 217 && g === 192 && b === 163)
           )
             count++;
         }
@@ -117,6 +117,11 @@ try {
   }
   assert.deepEqual(tiles, ["overview.js"]);
   await frame(0.14, 406600, 8882140, 190, 154);
+  assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
+  if (!(await page.evaluate(() => !!window.releaseTile))) {
+    assert.ok(!tiles.includes("ST-0649.js"));
+    await frame(0.45, 406600, 8882140, 190, 154);
+  }
   await page.waitForFunction(() => !!window.releaseTile, undefined, { timeout: 4000 });
   assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
   await shot("pending");

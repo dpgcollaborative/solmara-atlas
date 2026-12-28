@@ -2,8 +2,9 @@
 // moving the camera, including on slow connections, until full data is ready.
 const prints = new Map();
 function townSheet(p, unit) {
+  const zones = state.mode === "navaro" && !cityClose() && p === navaro && capital.zones;
   const copy = prints.get(p);
-  if (copy && copy.night === night && copy.unit === unit) return copy;
+  if (copy && copy.zones === zones && copy.night === night && copy.unit === unit) return copy;
   const { roofs, roads, parks } = readTownPrint(p.print);
   const [x, b, r, y] = p.print[4],
     w = r - x,
@@ -24,6 +25,8 @@ function townSheet(p, unit) {
     g.fillStyle = plots ? (night ? "#9c8b746e" : "#efddc785") : night ? "#e1cbb1" : "#996f56";
     const pad = plots ? 15 : 0;
     for (let i = 0; i < roofs.length; i += 4) {
+      if (zones && zones[i / 4] === ".") continue;
+      if (zones) g.fillStyle = neighbourhoods[+zones[i / 4]][2] + (plots ? "48" : "");
       const rw = roofs[i + 2] * 0.86 + pad,
         rh = roofs[i + 3] * 0.86 + pad;
       g.fillRect(roofs[i] - x - rw / 2, y - roofs[i + 1] - rh / 2, rw, rh);
@@ -57,7 +60,7 @@ function townSheet(p, unit) {
     g.stroke();
   }
   houses(false);
-  const sheet = { c, x, y, w: c.width / unit, h: c.height / unit, night, unit };
+  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit };
   prints.set(p, sheet);
   return sheet;
 }
@@ -88,51 +91,141 @@ function districtPaint(towns) {
   ctx.restore();
 }
 
-const fieldSketches = new Map();
+// Each tile covers only a few rows of the 400 m field grid.
+const fieldSketches = new Map(),
+  meadowRows = new Map();
+for (const site of atlas.meadows) {
+  const y = site[1] * 400;
+  if (!meadowRows.has(y)) meadowRows.set(y, []);
+  meadowRows.get(y).push(site);
+}
+
+// The camera can move by fractions of a device pixel. Keep the land clip on
+// the main canvas, paste to integer edges, and shift the source window within
+// a two-pixel gutter. Adjacent tiles share samples without painting twice.
+const ruralSheets = new Map();
 function ruralPaint() {
-  if (theme !== "base" || scale <= 0.005) return;
+  const active = theme === "base" && scale > 0.005;
+  const side = 256,
+    pad = 2,
+    size = side + 2 * pad,
+    unit = scale * ratio;
+  const dx = Math.round(offsetX * ratio),
+    dy = Math.round(offsetY * ratio);
+  const left = Math.max(0, Math.floor(-dx / side) * side),
+    top = Math.max(0, Math.floor(-dy / side) * side),
+    right = Math.min(dem.width * dem.step * unit, canvas.width - dx),
+    bottom = Math.min(dem.height * dem.step * unit, canvas.height - dy);
+  const count = Math.ceil((right - left) / side) * Math.ceil((bottom - top) / side);
+  // At street scale the visible ground is cheap to draw. Give the memory
+  // back to the detailed plan. Avoid oversized surfaces on large displays.
+  let tiled = active && scale <= streetScale && count * size * size <= 10000000;
+  const visible = new Map();
+  if (tiled)
+    for (let y = top; y < bottom; y += side)
+      for (let x = left; x < right; x += side) visible.set([scale, ratio, night, x, y].join("/"), [x, y]);
+
+  // Recycle departing canvases for newly exposed rows and columns.
+  const spare = [];
+  for (const [key, c] of ruralSheets)
+    if (!visible.has(key)) {
+      spare.push(c);
+      ruralSheets.delete(key);
+    }
+  for (const [key, [x, y]] of visible) {
+    if (ruralSheets.has(key)) continue;
+    const c = spare.pop() || document.createElement("canvas");
+    if (c.width !== size || c.height !== size) c.width = c.height = size;
+    const g = c.getContext("2d");
+    if (!g) {
+      // A browser can refuse another canvas even below the pixel budget.
+      // No tiles have been composited yet, so the vector fallback is safe.
+      spare.push(c, ...ruralSheets.values());
+      ruralSheets.clear();
+      tiled = false;
+      break;
+    }
+    g.clearRect(0, 0, size, size);
+    g.save();
+    g.setTransform(unit, 0, 0, unit, pad - x, pad - y);
+    g.lineJoin = g.lineCap = "round";
+    ruralFeatures(g, [
+      originX + (x - pad) / unit,
+      originY - (y + side + pad) / unit,
+      originX + (x + side + pad) / unit,
+      originY - (y - pad) / unit,
+    ]);
+    g.restore();
+    ruralSheets.set(key, c);
+  }
+  for (const c of spare) c.width = 0;
+  if (!active) return;
   ctx.save();
+  if (tiled) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const sx = pad + dx - offsetX * ratio,
+      sy = pad + dy - offsetY * ratio;
+    for (const [key, [x, y]] of visible)
+      ctx.drawImage(ruralSheets.get(key), sx, sy, side, side, x + dx, y + dy, side, side);
+  } else ruralFeatures(ctx, box);
+  ctx.restore();
+}
+
+function ruralFeatures(g, bounds) {
   const tones = night
     ? ["#bb9652", "#a0914d", "#98aa5b", "#8f9c48", "#748b47", "#afaf65"]
     : ["#e6d49e", "#efe1af", "#d1df99", "#c8db9d", "#b8d099", "#d9dfa9"];
   const fade = clamp((scale - 0.005) * 92, 0, 1);
-  ctx.globalAlpha = fade * (night ? 0.84 : 0.78);
-  for (const site of atlas.meadows) {
-    const [i, j, turn, mask] = site,
-      x = i * 400,
-      y = j * 400;
-    if (x + 500 < box[0] || x - 100 > box[2] || y + 500 < box[1] || y - 100 > box[3]) continue;
-    if (!fieldSketches.has(site)) {
-      fieldSketches.set(
-        site,
-        fieldGroup(i, j, turn)
-          .filter((_, k) => mask & (1 << k))
-          .map((f) => {
-            const outline = path(f.xy);
-            outline.closePath();
-            return [outline, f.tone];
-          })
-      );
-    }
-    for (const [outline, tone] of fieldSketches.get(site)) {
-      paint(outline, tones[tone]);
-      ink(outline, night ? "#52653693" : "#8598465c", clamp(scale * 2.6, 0.47, 3));
+  g.globalAlpha = fade * (night ? 0.84 : 0.78);
+  g.strokeStyle = night ? "#52653693" : "#8598465c";
+  g.lineWidth = clamp(scale * 2.6, 0.47, 3) / scale;
+  for (const [y, row] of meadowRows) {
+    if (y + 500 < bounds[1] || y - 100 > bounds[3]) continue;
+    for (const site of row) {
+      const [i, j, turn, mask] = site,
+        x = i * 400;
+      if (x + 500 < bounds[0] || x - 100 > bounds[2]) continue;
+      if (!fieldSketches.has(site)) {
+        fieldSketches.set(
+          site,
+          fieldGroup(i, j, turn)
+            .filter((_, k) => mask & (1 << k))
+            .map((f) => {
+              const outline = path(f.xy);
+              outline.closePath();
+              return [outline, f.tone];
+            })
+        );
+      }
+      for (const [outline, tone] of fieldSketches.get(site)) {
+        g.fillStyle = tones[tone];
+        g.fill(outline);
+        g.stroke(outline);
+      }
     }
   }
   // Groups of crowns break up the forest tint on the way down to a street.
   // Positions stay anchored to the ground model during a pan or change of style.
   if (scale > 0.028) {
-    const x0 = Math.max(0, Math.floor((box[0] - originX) / dem.step) - 1);
-    const x1 = Math.min(dem.width, Math.ceil((box[2] - originX) / dem.step) + 1);
-    const y0 = Math.max(0, Math.floor((originY - box[3]) / dem.step) - 1);
-    const y1 = Math.min(dem.height, Math.ceil((originY - box[1]) / dem.step) + 1);
+    const x0 = Math.max(0, Math.floor((bounds[0] - originX) / dem.step) - 1);
+    const x1 = Math.min(dem.width, Math.ceil((bounds[2] - originX) / dem.step) + 1);
+    const y0 = Math.max(0, Math.floor((originY - bounds[3]) / dem.step) - 1);
+    const y1 = Math.min(dem.height, Math.ceil((originY - bounds[1]) / dem.step) + 1);
     for (let layer = 0; layer < 2; layer++) {
-      ctx.fillStyle = night ? (layer ? "#9ab452" : "#103f2c") : layer ? "#d1e6a8" : "#479769";
-      ctx.globalAlpha = clamp((scale - 0.028) * 7, 0, night ? 0.27 : 0.2);
+      g.fillStyle = night ? (layer ? "#9ab452" : "#103f2c") : layer ? "#d1e6a8" : "#479769";
+      g.globalAlpha = clamp((scale - 0.028) * 7, 0, night ? 0.27 : 0.2);
       let crowns = new Path2D(),
-        size = 0;
+        filled = false;
       for (let y = y0; y < y1; y++)
         for (let x = x0; x < x1; x++) {
+          // Use the same groups on both sides of tile seams. Splitting a
+          // translucent group at the edge would darken overlapping crowns.
+          // Sixteen cells hold at most 224 arcs on the mobile rasteriser.
+          if ((x === x0 || x % 16 === 0) && filled) {
+            g.fill(crowns);
+            crowns = new Path2D();
+            filled = false;
+          }
           const at = y * dem.width + x;
           if (groundData.wood[at] < 96) continue;
           const n = Math.floor((groundData.wood[at] / 17) * patchNoise(x, y, 7));
@@ -144,18 +237,12 @@ function ruralPaint() {
             const r = 6 + patchNoise(x, y, 71 + k) * 12 - 3 * layer;
             crowns.moveTo(a + r, b);
             crowns.arc(a, b, r, 0, Math.PI * 2);
-            // Keep the paths small enough for the mobile canvas rasteriser.
-            if (++size === 256) {
-              ctx.fill(crowns);
-              crowns = new Path2D();
-              size = 0;
-            }
+            filled = true;
           }
         }
-      ctx.fill(crowns);
+      if (filled) g.fill(crowns);
     }
   }
-  ctx.restore();
 }
 
 function summitLabels() {

@@ -832,44 +832,21 @@ function draw() {
   streets = [];
   numbers = [];
   syncTheme();
-  const showing = new Set();
   const browsing = state.mode === "explore" && state.layer === "places";
   const preview = browsing && state.layout === "proposed";
-  const towns = [];
-  if (preview && scale > 0.003) {
-    for (const place of atlas.places) {
-      if (!place.print || !visible(place.print[4])) continue;
-      const opacity = printOpacity(scale, localCache.has(place.id), scale > streetScale);
-      if (opacity) towns.push([place, opacity]);
-    }
-  }
-  document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
-  geography(towns);
-  syncStreetControls();
   const showCity = cityContext() && !preview && scale >= 0.013;
   const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
-  // A search and a free pan use the same district drawing. Load detailed
-  // neighbours only when street scale needs them. Keep register views separate.
-  const streetDetail = scale > streetScale || (browsing && !preview && selected?.door && scale > 0.052);
-  if (streetDetail || showCity || village)
-    for (const p of atlas.places)
-      if (
-        (visible(p.bounds) ||
-          (preview && p.print && visible(p.print[4])) ||
-          (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
-        (streetDetail || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
-      ) {
-        showing.add(p.id);
-        if (localCache.has(p.id)) {
-          const d = localCache.get(p.id);
-          if (p === navaro && (showCity || browsing)) compareBlocks(d);
-          else if (p.id === village || browsing) cityBlocks(streetTile(d, state, mapOnly));
-          else localLayer(d);
-        } else if (!pending.has(p.id))
-          details(p.id).catch((error) => toast("Street data failed. " + error.message));
-      }
+  const { towns, showing } = streetScene(browsing, preview, showCity, village, islandPlaces);
+  document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
+  geography(towns);
+  syncStreetControls();
+  for (const [id, d] of frameStreets) {
+    if (id === navaro.id && (showCity || browsing)) compareBlocks(d);
+    else if (id === village || browsing || d.buildingIds) cityBlocks(streetTile(d, state, mapOnly));
+    else localLayer(d);
+  }
   if (localCache.size > 12)
     for (const key of localCache.keys()) if (!showing.has(key)) localCache.delete(key);
   if (theme === "times") {
@@ -892,8 +869,14 @@ function draw() {
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
   document.body.dataset.mapLayout = browsing ? state.layout : "";
-  document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
-  document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
+  document.body.dataset.detail = String(showing.size > 0 && showing.size === frameStreets.size);
+  const unavailable = [...showing].filter((id) => !frameStreets.has(id) && failedStreets.has(id));
+  $("#retryStreet").hidden = !unavailable.length;
+  const waitingForStreet = showing.size > frameStreets.size + unavailable.length;
+  document.body.dataset.ready = String(
+    !waitingForStreet && (theme !== "climate" || !!document.body.dataset.climate)
+  );
+  $("#streetLoading").hidden = !waitingForStreet;
 }
 function hit(point) {
   return bestHit(hits, point) || blockHit(point) || areaHit(point);

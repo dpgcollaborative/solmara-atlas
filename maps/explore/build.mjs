@@ -7,6 +7,7 @@ import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { townPrint, readTownPrint } from "./town-print.mjs";
 import { fieldSites } from "./field-sites.mjs";
+import { streetWindow } from "./street-parts.mjs";
 import { decodeLines } from "./chart-lines.mjs";
 import { readOverview, checkInputs, relief, features, landCover, peaks } from "./atlas.mjs";
 import { hospitalReach } from "./reach.mjs";
@@ -149,6 +150,16 @@ export async function collect({ streetInputs = false } = {}) {
   }).replaceAll("<", "\\u003c");
 }
 
+export function climateFiles() {
+  const tiles = {};
+  for (const name of ["history", "projection", "coast", "storm"]) {
+    tiles[name] = source("../climate/" + name + ".js");
+    assert.ok(tiles[name].startsWith('solmaraTile("climate-' + name + '","'));
+    assert.ok(tiles[name].trimEnd().endsWith('","climate-v1");'));
+  }
+  return tiles;
+}
+
 export function assemble(data, scope = "portable", edition = "embedded") {
   const css = source("../../assets/vendor/leaflet.css").replace(/url\([^)]+\)/g, "none");
   const leaflet = source("../../assets/vendor/leaflet.js").split("//# sourceMappingURL")[0];
@@ -158,6 +169,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;");
   const app = [
+    "climate.mjs",
     "core.mjs",
     "capital.mjs",
     "urban.mjs",
@@ -167,10 +179,12 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "urban-architecture.mjs",
     "thematic.mjs",
     "landscape.mjs",
+    "street-loader.js",
     "draw.js",
     "landscape-draw.js",
     "thematic-draw.js",
     "thematic-panel.js",
+    "climate.js",
     "capital-panel.js",
     "capital-draw.js",
     "village-landscape.js",
@@ -193,7 +207,11 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     ...(scope === "public" ? [] : ["capital-exercises.mjs", "demos.js"]),
     "ui.js",
   ]
-    .map((f) => source(f).replace(/^export /gm, ""))
+    .map((f) =>
+      source(f)
+        .replace('import { climateState } from "./climate.mjs";', "")
+        .replace(/^export /gm, "")
+    )
     .join("\n");
   // The public template omits the directory and all case descriptions.
   return source("shell.html")
@@ -212,6 +230,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
         css +
         "\n" +
         source("screen.css") +
+        source("climate.css") +
         "\n" +
         source("capital.css") +
         "\n" +
@@ -227,8 +246,21 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     )
     .replace("MAP_SCOPE", () => JSON.stringify(scope))
     .replace("MAP_EDITION", () => JSON.stringify(edition))
+    .replace("CLIMATE_PAYLOAD", () =>
+      scope === "portable"
+        ? JSON.stringify(
+            Object.fromEntries(
+              Object.values(climateFiles()).map((text) =>
+                JSON.parse("[" + text.trim().slice(12, -2) + "]").slice(0, 2)
+              )
+            )
+          )
+        : "null"
+    )
     .replace("MAP_PAYLOAD", () => data)
-    .replace("/*viewer*/", () => [readTownPrint.toString(), decodeLines.toString(), app].join("\n"));
+    .replace("/*viewer*/", () =>
+      [streetWindow.toString(), readTownPrint.toString(), decodeLines.toString(), app].join("\n")
+    );
 }
 
 // This display-only copy keeps the sealed directory intact. The compact demo
@@ -256,6 +288,9 @@ export function writeSite(target, packed, scope = "site", portal) {
   mkdirSync(target);
   const tiles = join(target, "maps/tiles");
   mkdirSync(tiles, { recursive: true });
+  mkdirSync(join(target, "maps/climate"));
+  for (const [name, text] of Object.entries(climateFiles()))
+    writeFileSync(join(target, "maps/climate", name + ".js"), text, { flag: "wx" });
   writeFileSync(join(target, "maps/coverage.html"), coverage, { flag: "wx" });
   for (const [id, value] of Object.entries({ overview, addresses, ...chunks })) {
     const content = [id, value, edition].map((x) => JSON.stringify(x)).join(",");

@@ -288,7 +288,7 @@ function cityBlocks(d) {
     const item = {
       points,
       base,
-      i,
+      i: d.buildingIds?.[i] ?? i,
       sx,
       sy,
       door,
@@ -362,7 +362,7 @@ function cityBlocks(d) {
         h: (extents[3] - extents[1]) / 2 + Math.abs(up[1]) + 2,
         body,
         door: door[4],
-        address: explore ? d.id + "." + doorIndex : null,
+        address: explore ? d.id + "." + (d.doorIds?.[doorIndex] ?? doorIndex) : null,
         label: /^\d+ m /.test(door[0]) ? profile[1][0].toUpperCase() + profile[1].slice(1) : door[0],
         layout: d.fabric.design ? "proposed" : "register",
         floors,
@@ -375,7 +375,15 @@ function cityBlocks(d) {
     if (!lift && selectedDoor === door[4]) stroke(base, "#a84e27", 1.3);
     if (!active && scale > 0.72) {
       const [x, y] = pt(door[2][0], door[2][1]);
-      hits.push({ x, y, w: 8, h: 8, kind: "pick", value: d.id + "." + doorIndex, address: true });
+      hits.push({
+        x,
+        y,
+        w: 8,
+        h: 8,
+        kind: "pick",
+        value: d.id + "." + (d.doorIds?.[doorIndex] ?? doorIndex),
+        address: true,
+      });
     }
   }
   ctx.restore();
@@ -567,6 +575,7 @@ function blockPaths(d) {
       i = next;
     }
   }
+  for (const [i, x, y, a, b] of d.segments || []) if (!seen.has(i)) add(x, y, a, b);
   return links;
 }
 
@@ -588,7 +597,7 @@ function cityParcels(d, geo, list) {
     const p = new Path2D();
     for (let j = 0; j < ring.length; j += 2) p.lineTo(ox + ring[j] * u, oy - ring[j + 1] * u);
     p.closePath();
-    grounds[d.buildings[i][1] === "housing" ? (i * 47) % tone.length : 1].addPath(p);
+    grounds[d.buildings[i][1] === "housing" ? ((d.buildingIds?.[i] ?? i) * 47) % tone.length : 1].addPath(p);
     outlines.addPath(p);
   }
   for (let i = 0; i < tone.length; i++) paint(grounds[i], tone[i]);
@@ -631,27 +640,28 @@ function cityCanopy(d) {
   const crowns = d.fabric.trees;
   for (let i = 0; i < crowns.length; i++) {
     const [e, n, metres] = crowns[i];
+    const source = d.treeIds?.[i] ?? i;
     if (e < l - 5 || n < b - 5 || e > r + 5 || n > t + 5) continue;
     const [x, y] = pixel([e, n]);
     const size = Math.max(0.65, metres * scale);
     if (size < 2.8) {
       if (d.fabric.design) {
-        circle(x, y, size, leaf[i % 4]);
+        circle(x, y, size, leaf[source % 4]);
         continue;
       }
-      ctx.fillStyle = leaf[i % 4];
+      ctx.fillStyle = leaf[source % 4];
       ctx.fillRect(x - size, y - size, size * 2, size * 2);
       continue;
     }
     circle(x + size * 0.54, y + size * 0.69, size * 1.03, "#29423542");
     circle(x, y, size, "#437556");
-    circle(x - size * 0.13, y - size * 0.17, size * 0.93, leaf[i % 4]);
+    circle(x - size * 0.13, y - size * 0.17, size * 0.93, leaf[source % 4]);
     if (size > 4.5) {
       for (let j = 0; j < 5; j++) {
-        const angle = i + j * 1.256;
+        const angle = source + j * 1.256;
         const u = x + Math.sin(angle) * size * 0.48,
           v = y - Math.cos(angle) * size * 0.48;
-        circle(u - size * 0.15, v - size * 0.17, size * (0.37 + (j % 3) * 0.07), leaf[i % 4]);
+        circle(u - size * 0.15, v - size * 0.17, size * (0.37 + (j % 3) * 0.07), leaf[source % 4]);
         circle(u - size * 0.23, v - size * 0.26, size * 0.26, "#e4f49540");
       }
     }

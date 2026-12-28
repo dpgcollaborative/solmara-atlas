@@ -103,12 +103,14 @@ const layers = [
   ["markets", "Markets", "market"],
   ["access", "Hospital access", "clock"],
   ["older", "Age 65+", "people"],
+  ["climate", "Climate & environment", "globe"],
 ];
 const lineFor = (s) => row("pin", esc(s.name), esc(serviceLabel(s)), 'data-pick="' + s.id + '"');
 function keyName(key) {
   return layers.find((a) => a[0] === key)[1];
 }
 function explorePanel() {
+  if (state.layer === "climate") return climatePanel();
   const layer = state.layer;
   if (selected?.sites) return stopPanel(selected);
   if (layer !== "places" && (!selected || selected.level)) return themePanel();
@@ -346,6 +348,7 @@ function render(move = true, instant = false, scroll = false) {
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   const city = state.mode === "navaro";
   const village = villageMode(state.mode);
+  if (state.layer !== "climate" || state.mode !== "explore") document.body.dataset.climate = "";
   document.body.dataset.city = city ? "true" : "false";
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
@@ -472,6 +475,7 @@ async function pick(id, instant = false) {
   }
   let p = places.get(id) || sites.get(id);
   if (state.layer !== "places") p ||= areas.get(id);
+  if (state.layer === "climate" && !p?.residents) state.layer = "places";
   if (state.layer === "access") p ||= stopPoints.get(id);
   if (!p) {
     const [key, index] = id.split(".");
@@ -561,6 +565,7 @@ const examples = [
   ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Bank branch"],
 ];
 const searchItems = [
+  ["layer", "climate", "globe", "Climate & environment", "Rainfall, temperature, coast and storms"],
   ...examples.filter(([kind]) => kind !== "pick"),
   ["block", "olive", "city", "Old Olive Road", "Navaro · Compare street designs"],
   ...(mapOnly ? [] : [walkSearch]),

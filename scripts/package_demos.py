@@ -70,6 +70,7 @@ def source(name):
 def tiles():
     # The viewer loads settlement scripts on demand, outside the static HTML.
     names = {"maps/tiles/overview.js", "maps/tiles/addresses.js"}
+    names.update(f"maps/climate/{key}.js" for key in ("history", "projection", "coast", "storm"))
     with source(GAZETTEER).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             place = row.get("place_id") or ""

@@ -1,3 +1,5 @@
+import { climateState } from "./climate.mjs";
+
 export function dayLabel(s) {
   return new Date(s + "T12:00Z")
     .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
@@ -104,7 +106,18 @@ export function storyState(url) {
     weather: choice("weather", access ? ["rain", "dry"] : ["dry", "rain"]),
     check: choice("check", ["matched", "unmatched", "unavailable", "refused"]),
     retry: q.get("retry") === "1",
-    layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
+    layer: choice("layer", [
+      "places",
+      "health",
+      "civil",
+      "cash",
+      "markets",
+      "schools",
+      "access",
+      "older",
+      "climate",
+    ]),
+    ...climateState(mode === "explore" && q.get("layer") === "climate" ? q : new URLSearchParams()),
     measure: choice("measure", ["share", "people"]),
     view: village
       ? mode === "pyr" && step === 1 && !q.get("pick")
@@ -125,6 +138,8 @@ export function linkFor(s) {
   const q = new URLSearchParams();
   const defaults = storyState("");
   if (s.mode === "explore" && s.layer === "access") defaults.weather = "rain";
+  if (s.layer === "climate")
+    defaults.metric = climateState(new URLSearchParams({ climate: s.climate })).metric;
   for (const key of [
     "weather",
     "base",
@@ -140,6 +155,9 @@ export function linkFor(s) {
     "block",
     "layout",
     "pick",
+    ...(s.mode === "explore" && s.layer === "climate"
+      ? Object.keys(climateState(new URLSearchParams()))
+      : []),
   ]) {
     if (s[key] !== defaults[key]) q.set(key, s[key] === true ? "1" : s[key]);
   }

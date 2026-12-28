@@ -33,6 +33,7 @@ class DemoPackageTests(unittest.TestCase):
             data/partner-demos/index.html data/agriculture/index.html
             data/baseline-options/index.html data/infrastructure-history/index.html
             data/infrastructure/Infrastructure.html
+            maps/climate/history.js maps/climate/projection.js maps/climate/coast.js maps/climate/storm.js
             maps/tiles/overview.js maps/tiles/addresses.js maps/tiles/ST-0516.js
             maps/tiles/LC-030102-03.js assets/atlas.js assets/vendor/leaflet.css
             assets/vendor/images/layers.png assets/vendor/images/layers-2x.png

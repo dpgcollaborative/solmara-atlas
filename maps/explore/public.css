@@ -1,3 +1,12 @@
+#qgisDownload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  padding-block: 9px;
+}
+
 header #share {
   min-height: 38px;
   padding: 0 14px;

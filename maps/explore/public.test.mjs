@@ -67,9 +67,21 @@ test("the local Atlas still includes the two stories and workshop directory", ()
     assert.ok(local.includes(token), token);
 });
 
+test("a packaged release offers one versioned QGIS download and no link in a map-only preview", async () => {
+  const { publicFiles } = await import("./public.mjs");
+  const archive = Buffer.from("sample QGIS release");
+  const files = new Map(publicFiles(archive));
+  assert.equal(files.get("data/solmara-qgis.zip"), archive);
+  const html = files.get("index.html");
+  assert.match(html, /<a [^>]*href="data\/solmara-qgis\.zip\?v=[a-f0-9]{16}"[^>]*download/);
+  assert.equal(html.match(/data\/solmara-qgis\.zip/g).length, 1);
+  assert.doesNotMatch(assemble('await readTile("overview")', "site"), /id="qgisDownload"/);
+});
+
 test("the public build contains only the map and its current tiles with no case data", async () => {
   const { publicFiles } = await import("./public.mjs");
   const files = new Map(publicFiles());
+  assert.doesNotMatch(files.get("index.html"), /id="qgisDownload"/);
   assert.equal(
     [...files.keys()].filter((f) => !f.includes("/climate/") && !f.includes("/street/")).length,
     418

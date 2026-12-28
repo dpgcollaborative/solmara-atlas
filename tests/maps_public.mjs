@@ -26,7 +26,10 @@ try {
     const u = new URL(r.url());
     if (u.protocol === "data:" || u.protocol === "blob:") return;
     if (u.pathname.includes("/maps/")) tiles.add(u.pathname.split("/").at(-1));
-    if (u.pathname.endsWith("/tiles/overview.js") && !/^public-v2-[a-f0-9]{16}$/.test(u.searchParams.get("v")))
+    if (
+      u.pathname.endsWith("/tiles/overview.js") &&
+      !/^public-v2-[a-f0-9]{16}$/.test(u.searchParams.get("v"))
+    )
       errors.push("Missing public overview version");
     if (
       u.origin !== root.origin ||
@@ -43,7 +46,9 @@ try {
     await page.locator("body[data-ready=true]").waitFor();
     await page.locator("#panel").getByText(title, { exact: false }).first().waitFor();
     assert.equal(
-      await page.locator('#openDemos,#demos,[data-mode="halvi"],[data-mode="nela"],a[href]').count(),
+      await page
+        .locator('#openDemos,#demos,[data-mode="halvi"],[data-mode="nela"],a[href]:not(#qgisDownload)')
+        .count(),
       0
     );
     assert.doesNotMatch(
@@ -86,6 +91,12 @@ try {
 
   await click("#info");
   await page.locator("#about[open]").waitFor();
+  const download = page.locator("#about a#qgisDownload[download]");
+  if (root.protocol !== "file:" || (await download.count())) {
+    assert.ok(await download.isVisible());
+    assert.match(await download.getAttribute("href"), /^data\/solmara-qgis\.zip\?v=[0-9a-f]{16}$/);
+    assert.match(await download.innerText(), /Download for QGIS/);
+  }
   assert.doesNotMatch(
     (await page.locator("#about > :not(details)").allTextContents()).join(" "),
     /demo|Halvi|Nela|workshop|exercise/i

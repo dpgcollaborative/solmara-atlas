@@ -4,16 +4,16 @@
 
 ## Public website
 
-[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement data as the offline Atlas. It includes the three base maps, nine layers, address search and seven local guides. Case histories, workshop pages, downloads and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
+[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement data as the offline Atlas. It includes the three base maps, nine layers, address search and seven local guides. The information panel links to the [QGIS download](https://dpgcollaborative.github.io/solmara-atlas/data/solmara-qgis.zip). Case histories, workshop pages and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
 
-[GitHub Pages](../../.github/workflows/maps.yml) publishes only the generated map folder on pushes to `main`. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
+[GitHub Pages](../../.github/workflows/maps.yml) builds Maps and [QGIS](../../QGIS-MAPS.md) together. Pull requests run the build and rendering checks. Only `main` publishes the generated folder, including its verified ZIP. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
 
 ```sh
 node --test maps/explore/public.test.mjs
 node maps/explore/public.mjs ../solmara-public
 ```
 
-Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. The public build reads the committed files in `maps/tiles/` and `maps/climate/` and needs no research archive.
+Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. For a preview with the download button, pass a fresh QGIS archive as the second argument to `public.mjs` after the output directory. Without an archive, the preview omits the button. The public build reads the committed files in `maps/tiles/` and `maps/climate/` and needs no research archive.
 
 The public map first shows a town plan. At street scale it loads the road network and visible 600 m squares for large towns. Small settlements still use one file each. The full register remains available for doorway and layout comparisons. Fields and forests reuse raster tiles drawn in the browser as you pan. Run `node tests/maps_optional.mjs ../solmara-public/index.html` to exercise delayed street loads, recovery and climate controls.
 

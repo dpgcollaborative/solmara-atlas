@@ -1,6 +1,7 @@
 // Build the public site from the same checked-in tiles as the offline Atlas.
 // Start with an empty directory. No repository crawls or copies of other pages.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -21,7 +22,7 @@ function readTileFile(key) {
   return { text, data, edition };
 }
 
-export function* publicFiles() {
+export function* publicFiles(archive) {
   const { data, edition } = readTileFile("overview");
   const { buildings, doors, capital, villages, dem, grid, overview, versions } = data;
   const { geography, services, addresses, housing, published, g2, p2 } = versions;
@@ -82,14 +83,27 @@ export function* publicFiles() {
     "maps/tiles/overview.js",
     'solmaraTile("overview",' + JSON.stringify(chart) + ',"public-v2-' + edition + '");\n',
   ];
-  yield ["index.html", assemble('await readTile("overview")', "public", edition)];
+  let download = "";
+  if (archive) {
+    const file = "data/solmara-qgis.zip";
+    const version = createHash("sha256").update(archive).digest("hex").slice(0, 16);
+    const size = Math.ceil(archive.length / 1048576);
+    download = `<p><a id="qgisDownload" class="cta" href="${file}?v=${version}" download>Download for QGIS · ${size} MiB</a></p>
+      <p>Extract the ZIP and open <strong>Solmara Maps.qgz</strong>. Keep the data files beside it.</p>`;
+    yield [file, archive];
+  }
+  const html = assemble('await readTile("overview")', "public", edition);
+  yield ["index.html", html.replace("<!--qgis-->", download)];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [target, ...extra] = process.argv.slice(2);
-  if (!target || extra.length) throw Error("Usage: node maps/explore/public.mjs NEW_DIRECTORY");
+  const [target, zip, ...extra] = process.argv.slice(2);
+  if (!target || extra.length) throw Error("Usage: node maps/explore/public.mjs NEW_DIRECTORY [QGIS_ZIP]");
+  const archive = zip ? readFileSync(zip) : undefined;
   mkdirSync(target);
   for (const folder of ["tiles", "street", "climate"])
     mkdirSync(join(target, "maps", folder), { recursive: true });
-  for (const [file, content] of publicFiles()) writeFileSync(join(target, file), content, { flag: "wx" });
+  if (archive) mkdirSync(join(target, "data"));
+  for (const [file, content] of publicFiles(archive))
+    writeFileSync(join(target, file), content, { flag: "wx" });
 }

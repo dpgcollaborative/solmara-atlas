@@ -21,9 +21,11 @@ try {
     if (m.type() === "error" || m.type() === "warning") errors.push(m.text());
   });
   page.on("requestfailed", (r) => errors.push(r.failure().errorText));
+  const tiles = new Set();
   page.on("request", (r) => {
     const u = new URL(r.url());
     if (u.protocol === "data:" || u.protocol === "blob:") return;
+    if (u.pathname.includes("/maps/tiles/")) tiles.add(u.pathname.split("/").at(-1));
     if (u.pathname.endsWith("/tiles/overview.js") && !/^public-[a-f0-9]{16}$/.test(u.searchParams.get("v")))
       errors.push("Missing public overview version");
     if (
@@ -91,6 +93,15 @@ try {
   await click("#findIcon");
   await page.locator("#results").waitFor();
   assert.doesNotMatch(await page.locator("#results").textContent(), /Halvi|Nela|Delmira|pension/i);
+  await page.fill("#search", "Navaro");
+  await click('#results [data-pick="ST-0649"]');
+  await page.locator("body[data-detail=true]").waitFor();
+  await page.locator("#caption:has-text('Street design')").waitFor({ timeout: 4000 });
+  assert.ok(tiles.has("LC-040201-02.js"), "Navaro's city view should show Rivara at the edge");
+  await click("[data-streets]");
+  await page.waitForURL((u) => u.hash.includes("view=streets"));
+  await capture("navaro-search");
+  await click("#findIcon");
   await page.fill("#search", "4 Orchard Lane Marindi");
   await click("#results [data-pick]");
   await ready("4 Orchard Lane");

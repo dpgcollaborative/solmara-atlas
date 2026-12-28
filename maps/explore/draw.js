@@ -810,25 +810,26 @@ function draw() {
   geography();
   syncStreetControls();
   const showing = new Set();
+  const browsing = state.mode === "explore" && state.layer === "places";
   const showCity = cityContext() && scale >= 0.013;
   const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
-  if (scale > streetScale || showCity || village)
+  // Keep the surrounding settlements in view when following an address
+  // out to the district. Country and analysis views stay lightweight.
+  const streetDetail =
+    scale > streetScale || (browsing && (selected?.residents || selected?.door) && scale > 0.052);
+  if (streetDetail || showCity || village)
     for (const p of atlas.places)
       if (
-        visible(p.bounds) &&
-        (scale > streetScale || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
+        (visible(p.bounds) || (p.edge && (browsing || p.id === village || showCity) && visible(p.edge))) &&
+        (streetDetail || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
       ) {
         showing.add(p.id);
         if (localCache.has(p.id)) {
           const d = localCache.get(p.id);
-          if (p === navaro && showCity) compareBlocks(d);
-          else if (
-            p.id === village ||
-            (state.mode === "explore" && state.layer === "places" && p !== navaro && scale > 0.2)
-          )
-            cityBlocks(d);
+          if (p === navaro && (showCity || browsing)) compareBlocks(d);
+          else if (p.id === village || browsing) cityBlocks(streetTile(d, state, mapOnly));
           else localLayer(d);
         } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));
@@ -858,13 +859,17 @@ function draw() {
     ? villageCaption()
     : state.mode === "navaro"
       ? cityCaption()
-      : night
-        ? "Synthetic aerial · G2"
-        : state.base === "terrain"
-          ? "Modelled relief · 100 m · G2"
-          : small
-            ? "G2 / P2 · Fictional"
-            : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
+      : browsing && showing.size
+        ? (night ? "Synthetic aerial · " : "") +
+          (state.layout === "register" ? "Register" : "Street design") +
+          " · Fictional"
+        : night
+          ? "Synthetic aerial · G2"
+          : state.base === "terrain"
+            ? "Modelled relief · 100 m · G2"
+            : small
+              ? "G2 / P2 · Fictional"
+              : "Solmara Atlas · G2 / P2" + (state.mode === "halvi" ? " · K1 journey" : "") + " · Fictional";
   document.body.dataset.detail = String(showing.size > 0 && [...showing].every((id) => localCache.has(id)));
   document.body.dataset.ready = String(!showing.size || document.body.dataset.detail === "true");
 }

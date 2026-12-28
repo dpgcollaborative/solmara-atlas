@@ -92,6 +92,69 @@ test("each storey has its own bays, with finer detail withheld at street overvie
   assert.deepEqual(face(home, 8), face(home, 8));
 });
 
+test("the same two storeys read differently on a house, court, shop and apartment block", () => {
+  for (const lift of [4, 14]) {
+    function windows(kind) {
+      const item = building({
+        i: 2,
+        floors: 2,
+        profile: [0, kind, "plain"],
+        use: kind === "shop-house" ? "mixed" : "housing",
+      });
+      const ctx = canvas();
+      urbanFacade(ctx, item, 12, lift, null);
+      ctx.check();
+      return ctx.rects.filter((r) => r.colour === item.materials.glass);
+    }
+    const house = windows("house"),
+      court = windows("courtyard house"),
+      flats = windows("apartments"),
+      shop = windows("shop-house");
+    assert.ok(house.length > 0 && house.length < flats.length);
+    assert.ok(court.length > 0 && court[0].y > house[0].y && court[0].h < house[0].h);
+    assert.ok(shop[0].y < house[0].y && shop[0].h > house[0].h);
+    for (const bays of [house, court, flats, shop])
+      assert.deepEqual([...new Set(bays.map((r) => Math.floor(r.y)))], [0, 1]);
+  }
+});
+
+test("wide apartment walls have vertical accents that follow the recorded height", () => {
+  for (const floors of [1, 2, 6]) {
+    const item = building({ floors });
+    const ctx = canvas();
+    urbanFacade(ctx, item, 28, 8, null);
+    const stacks = ctx.rects.filter(
+      (r) => r.y > 0 && r.y < 0.2 && r.y + r.h === floors && r.colour === item.materials.trim
+    );
+    assert.ok(stacks.length >= 2 && stacks.every((r) => r.x >= 0 && r.x + r.w <= 28));
+    ctx.check();
+  }
+});
+
+test("a domestic roof uses a timber shade instead of an apartment stair enclosure", () => {
+  function roof(kind) {
+    const ctx = canvas();
+    const item = building({ i: 2, floors: 2, profile: [0, kind, "plain"] });
+    urbanRoof(
+      ctx,
+      item,
+      [
+        [0, 0],
+        [36, 0],
+        [36, 30],
+        [0, 30],
+      ],
+      3
+    );
+    ctx.check();
+    return ctx.rects;
+  }
+  const slats = (r) => r.w < 0.3 && r.h > 1;
+  assert.ok(roof("house").filter(slats).length >= 3);
+  assert.ok(roof("courtyard house").filter(slats).length >= 3);
+  assert.equal(roof("apartments").filter(slats).length, 0);
+});
+
 test("rooftop detail follows the rotated roof, leaves small stores alone and restores the transform", () => {
   const paint = (item, p, scale) => {
     const ctx = canvas();

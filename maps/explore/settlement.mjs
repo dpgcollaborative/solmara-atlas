@@ -37,12 +37,30 @@ export function localPaint(style) {
 export function mappedApproach(d, index) {
   const door = d.doors[index],
     pts = door[2].slice();
-  for (let j = door[5]; j !== null; ) {
+  // Navaro's shared passages are stored in tenths of a millimetre.
+  const path = d.fabric?.design?.paths[index];
+  if (path) for (const n of path) pts.push(n / 100);
+  for (let j = door[5]; j !== null;) {
     const [x, y, next] = d.nodes[j];
     pts.push(x, y);
     j = next;
   }
   return pts;
+}
+// A street can reach an existing entrance by a different path, even if
+// the house stays put. Compare the paths before rounding their lengths.
+export function approachComparison(raw, design, current, index) {
+  const b = raw.doors[index][1];
+  const moved = design.buildings[b] !== raw.buildings[b];
+  const from = mappedApproach(raw, index),
+    to = mappedApproach(design, index);
+  const differs = moved || from.length !== to.length || from.some((n, i) => n !== to[i]);
+  const designed = differs && current === design;
+  return {
+    moved: moved && designed,
+    designed,
+    comparison: differs ? doorSummary(designed ? raw : design, index).metres : null,
+  };
 }
 export function doorSummary(d, index) {
   const b = d.doors[index][1];
@@ -63,7 +81,7 @@ export function doorSummary(d, index) {
   };
 }
 
-// Decorative street sections in metres. Only the centreline is registered.
+// Illustrative street sections in metres for registered and added links.
 // The settlement pattern tells us about its setting, never its road quality.
 const settings = {
   "Shoreline lanes": ["#e7e2bb", "#b1c083", "#d0c595", "#dce4ae", "#c6d39e"],

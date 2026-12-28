@@ -87,11 +87,12 @@ function localStreets(d, roads) {
     const { width: w, edge, motor, urban } = streetProfile(d.fabric.style, kind);
     const arterial = kind === "road",
       pier = kind === "jetty";
-    const weight = Math.max(w * scale, motor ? 1.5 : 1);
+    const weight = Math.max(w * scale, motor ? (arterial ? 1.5 : clamp(6 * scale, 0.62, 1.5)) : 1);
     if (scale < 0.34 && !motor) continue;
     roadsByWidth.push({ road, arterial, pier, motor, urban, weight, border: edge * scale * 2 });
   }
   ctx.save();
+  ctx.globalAlpha = clamp(0.35 + scale * 2.5, 0.5, 1);
   // Each pass joins neighbouring segments before the kerbs and surface
   // are filled. Preserve breaks and pedestrian links in the source graph.
   for (const { road, weight, border, motor } of roadsByWidth) {

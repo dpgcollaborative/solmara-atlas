@@ -75,7 +75,9 @@ function streetPanel() {
     s.streetCount +
     " street links and " +
     s.passageCount +
-    " footways. Explore uses the registered positions.</p>"
+    " footways, plus " +
+    count(navaro.branches || 0) +
+    " short branches on the outskirts. Travel times use the register.</p>"
   );
 }
 function visitStreet(key) {
@@ -98,7 +100,8 @@ async function setLayout(layout) {
   if (layout === "compare" && !state.block) return;
   state.layout = layout;
   if (layout === "compare") streetRange.value = 50;
-  if (buildingVisit) await visitBuilding(buildingVisit.door, true);
+  if (state.mode === "explore" && selected?.detail) await pick(selected.id, true);
+  else if (buildingVisit) await visitBuilding(buildingVisit.door, true);
   else render(false, false, true);
-  $('[data-layout][aria-pressed="true"]')?.focus({ preventScroll: true });
+  $('[data-layout][aria-pressed="true"], [data-layout]:not([aria-pressed])')?.focus({ preventScroll: true });
 }

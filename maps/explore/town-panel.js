@@ -87,7 +87,7 @@ function townPanel(v, place) {
         details +
         '<p class="cityFine">' +
         info +
-        " Building footprints and entrances follow the register." +
+        " The street design adjusts some homes and paths. Service entrances stay fixed." +
         (mode === "orvan" && step === 0 ? " Terraces do not show ownership." : "") +
         "</p>" +
         more +

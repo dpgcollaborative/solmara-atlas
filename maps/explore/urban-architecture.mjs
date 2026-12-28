@@ -27,13 +27,16 @@ export function urbanFacade(ctx, item, length, lift, gateMetres) {
   const detailed = lift >= 7,
     close = lift >= 12;
   const publicHall = use === "service" || use === "office";
-  const apartments = profile[1] === "apartments";
-  const gallery = profile[2] === "veranda" || (apartments && i % 3 === 0);
-  const screens = !publicHall && !gallery && (i % 3 === 1 || district === "hills");
-  const spacing = publicHall ? 3.8 : apartments ? 2.8 + (i % 3) * 0.45 : 2.65 + (i % 4) * 0.42;
+  const [, kind, feature] = profile;
+  const apartments = kind === "apartments";
+  const court = kind === "courtyard house";
+  const domestic = court || kind === "house";
+  const gallery = feature === "veranda" || (apartments && i % 3 === 0);
+  const screens = !publicHall && !gallery && (domestic || i % 3 === 1 || district === "hills");
+  const spacing = publicHall ? 3.8 : domestic ? 4.65 + (i % 3) * 0.36 : 2.8 + (i % 3) * 0.32;
   const count = Math.max(1, Math.round(length / spacing)),
     bay = length / count;
-  const opening = publicHall ? 1.95 : apartments ? 1.4 : 1.05;
+  const opening = publicHall ? 1.95 : court ? 1.75 : apartments ? 1.4 : 1.05;
   const ink = (colour, x, y, w, h) => {
     ctx.fillStyle = colour;
     ctx.fillRect(x, y, w, h);
@@ -41,16 +44,28 @@ export function urbanFacade(ctx, item, length, lift, gateMetres) {
   ink("#3937304d", 0, 0, length, 0.12);
   if (use === "store") return;
 
+  // Break up a long apartment frontage with stacks of recessed windows.
+  if (apartments && count >= 4) {
+    for (let n = 1 + (i % 2); n < count; n += 3) ink(trim, (n + 0.05) * bay, 0.12, bay * 0.9, floors - 0.12);
+  }
+
   // Deep shade under the slab, with structural bays aligned across floors.
   for (let floor = 0; floor < floors; floor++) {
-    const shop = floor === 0 && profile[1] === "shop-house";
+    const shop = floor === 0 && kind === "shop-house";
     const balcony = floor > 0 && gallery;
     const wide = publicHall || shop || balcony;
-    const width = bay * (wide ? 0.83 : screens ? 0.42 : 0.55);
-    const sill = shop ? 0.06 : balcony ? 0.11 : publicHall ? 0.19 : 0.27;
-    const height = shop ? 0.68 : publicHall || balcony ? 0.61 : 0.46;
-    ink("#49352342", 0, floor + 0.84, length, 0.15);
-    if (publicHall || balcony || detailed) ink("#fff4d9bb", 0, floor + 0.935, length, 0.065);
+    // High openings face the street on courtyard houses. Keep the entrance
+    // on its recorded wall even when that wall is short or the gate is offset.
+    const high = court && !balcony;
+    const width = wide ? bay * 0.83 : domestic ? Math.min(1.55, bay * 0.4) : bay * (screens ? 0.42 : 0.55);
+    const sill = shop ? 0.06 : balcony ? 0.11 : publicHall ? 0.19 : high ? 0.47 : 0.27;
+    const height = shop ? 0.68 : publicHall || balcony ? 0.61 : high ? 0.26 : 0.46;
+    if (domestic) {
+      if (floor === floors - 1) ink(trim, 0, floor + 0.86, length, 0.14);
+    } else {
+      ink(shop ? trim : "#49352342", 0, floor + 0.84, length, 0.15);
+      if (publicHall || balcony || detailed) ink("#fff4d9bb", 0, floor + 0.935, length, 0.065);
+    }
     for (let n = 0; n < count; n++) {
       const centre = (n + 0.5) * bay;
       if (!floor && gateMetres != null && Math.abs(centre - gateMetres) < (width + opening) / 2 + 0.12)
@@ -67,9 +82,10 @@ export function urbanFacade(ctx, item, length, lift, gateMetres) {
         height * 0.65
       );
       ink("#f9ecd4bb", centre - 0.045, y, 0.09, height);
-      if (screens && !shop) {
-        ink(trim, x - bay * 0.16, y, bay * 0.13, height);
-        ink(trim, x + width + bay * 0.03, y, bay * 0.13, height);
+      if (screens && !shop && !high) {
+        const shutter = Math.min(0.5, bay * 0.13);
+        ink(trim, x - shutter - 0.08, y, shutter, height);
+        ink(trim, x + width + 0.08, y, shutter, height);
       }
       if (close) {
         ink("#fff5d5bf", x - 0.1, y - 0.045, width + 0.2, 0.05);
@@ -89,9 +105,9 @@ export function urbanFacade(ctx, item, length, lift, gateMetres) {
   if (detailed) {
     ink(trim, x + 0.08, 0.025, opening - 0.16, 0.62);
     ink("#ffedc688", x + 0.08, 0.48, opening - 0.16, 0.14);
-    if (publicHall || apartments) ink("#f1e4ca", gateMetres - 0.04, 0, 0.08, 0.64);
+    if (publicHall || apartments || court) ink("#f1e4ca", gateMetres - 0.04, 0, 0.08, 0.64);
   }
-  const shop = profile[2] === "awning";
+  const shop = feature === "awning";
   const span = shop ? length : opening + 0.76,
     start = shop ? 0 : gateMetres - span / 2;
   ink("#3d342a66", start, 0.61, span, 0.17);
@@ -136,7 +152,7 @@ export function urbanRoof(ctx, item, p, scale) {
   } else {
     // A low stair enclosure or open timber shade sits back from the parapet.
     // Leave the central plant area to the tile's solar, tank and vent symbols.
-    const shade = i % 4 === 1;
+    const shade = profile[1] === "house" || profile[1] === "courtyard house" || i % 4 === 1;
     const occupied = ["solar", "tank", "vent"].includes(profile[2]);
     if ((floors > 2 || i % 3 !== 0) && (!occupied || (p.length === 4 && depth > 8.8))) {
       const w = Math.min(3.2, width * 0.39),

@@ -1,5 +1,5 @@
-// Steps live in the URL. A village guide never changes the registered
-// position of a home or substitutes a neighbouring service for a missing door.
+// Steps live in the URL. Guides keep service entrances fixed, including
+// when the surrounding houses are shown in the illustrated street design.
 export const villageChapters = {
   pyr: [
     ["Pyr Island", "To the jetty"],

@@ -1,5 +1,5 @@
 // The registered district always stays available for comparisons and casework.
-// The derived tile is private to the city guide and dies with the source tile.
+// Guides and Places share a derived view that dies with the source tile.
 const designedCities = new WeakMap();
 export const cityCharacters = ["port", "civic", "residential", "courts", "hills"];
 export const cityStudySites = {
@@ -54,22 +54,56 @@ export function streetFrame(site, available) {
   const xy = site.close ? site.xy.map((x, i) => x + t * (site.close[i] - x)) : site.xy;
   return { span, xy };
 }
-export function cityPlanEnabled(s) {
+export function cityPlanEnabled(s, publicMap = false) {
+  if (s.mode === "explore") return s.layer === "places" && s.layout !== "register";
   return (
-    s.mode === "navaro" && s.extent === "city" && s.step !== 3 && s.step !== 5 && s.layout !== "register"
+    s.mode === "navaro" &&
+    s.extent === "city" &&
+    (publicMap || (s.step !== 3 && s.step !== 5)) &&
+    s.layout !== "register"
   );
 }
 
+// The analysis layers and saved journey exercises retain the exact G2
+// positions, access nodes and travel times. Never patch the cached input.
+export function streetTile(d, s, publicMap = false) {
+  if (!d) return d;
+  if (d.fabric?.plan) return cityPlanEnabled(s, publicMap) ? proposedCity(d) : d;
+  if (
+    s.layout === "register" ||
+    !d.fabric?.fronts ||
+    !(s.mode === "explore" ? s.layer === "places" : s.mode === d.fabric.village)
+  )
+    return d;
+  return proposedCity(d);
+}
+
 export function proposedCity(d) {
-  if (!d || d.fabric?.design) return d;
+  if (!d || d.fabric?.landscaped || d.fabric?.design) return d;
   const cached = designedCities.get(d);
   if (cached) return cached;
-  const plan = d.fabric.plan;
-  if (!plan) throw Error("Navaro street design missing. Open a matching copy of Solmara Maps.");
+  const city = !!d.fabric.plan,
+    plan = d.fabric.plan || d.fabric.fronts,
+    edge = d.fabric.edge;
+  if (!plan) throw Error("Street design missing. Open a matching copy of Solmara Maps.");
   const buildings = d.buildings.slice(),
     lots = d.fabric.lots.slice();
-  const doors = d.doors.map(([name, b, coords, site, id]) => [name, b, coords, site, id, null]);
-  for (const [i, x, y, u, v] of plan.moves) {
+  const doors = city
+    ? d.doors.map(([name, b, coords, site, id]) => [name, b, coords, site, id, null])
+    : d.doors.slice();
+  const nodes = city ? [] : d.nodes.slice();
+  // Outer lots use the same local datum and original footprint. Replace
+  // a street move once so the building never accrues rounding errors.
+  const outskirts = new Map(edge?.moves.map((row) => [row[0], row]));
+  const design = city && edge ? { ...plan, paths: plan.paths.slice() } : plan;
+  for (const move of plan.moves) {
+    const branch = outskirts.get(move[0]);
+    const [i, x, y, u, v, stopX, stopY] = branch || move;
+    if (city && branch) design.paths[i] = [stopX * 100, stopY * 100];
+    if (!city) {
+      doors[i] = d.doors[i].slice();
+      doors[i][5] = nodes.push([stopX, stopY, null]) - 1;
+    }
     const row = doors[i],
       b = row[1],
       [, , gx, gy] = row[2];
@@ -88,18 +122,32 @@ export function proposedCity(d) {
     row[2] = transform(row[2]);
     lots[b] = transform(lots[b]);
   }
-  const lines = d.lines.concat(
-    plan.newStreets.map((r) => ["infill", "", r]),
-    plan.passages.map((r) => ["passage", "", r])
-  );
-  const trees = plan.trees.map(([x, y, r]) => [d.origin[0] + x / 100, d.origin[1] + y / 100, r / 100]);
+  const lines = city
+    ? d.lines.concat(
+        plan.newStreets.map((r) => ["infill", "", r]),
+        plan.passages.map((r) => ["passage", "", r])
+      )
+    : d.lines.concat(plan.links.map(([kind, path]) => [kind, "", path]));
+  if (edge) for (const [kind, path] of edge.links) lines.push([kind, "", path]);
+  const thin = new Set(plan.thin);
+  const toWorld = ([x, y, r]) => [d.origin[0] + x / 100, d.origin[1] + y / 100, r / 100];
+  const trees = city ? plan.trees.map(toWorld) : d.fabric.trees.filter((_, i) => !thin.has(i));
+  const remove = new Set(edge?.thin);
   const town = {
     ...d,
     doors,
     buildings,
     lines,
-    nodes: [],
-    fabric: { ...d.fabric, design: plan, lots, trees },
+    nodes,
+    fabric: {
+      ...d.fabric,
+      design: city ? design : undefined,
+      landscaped: true,
+      lots,
+      trees: edge
+        ? trees.filter((_, i) => !remove.has(i)).concat(edge.trees.map((row) => [...toWorld(row), "orchard"]))
+        : trees,
+    },
   };
   designedCities.set(d, town);
   return town;

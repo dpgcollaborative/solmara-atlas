@@ -12,7 +12,7 @@ function cityFrame() {
   }
   if (buildingVisit) {
     const tile = localCache.get(villageMode(state.mode) ? bundle.villages[state.mode].id : capital.id);
-    const d = cityPlanEnabled(state) ? proposedCity(tile) : tile;
+    const d = streetTile(tile, state, mapOnly);
     const ring = d?.buildings[buildingVisit.b][0];
     const xy = ring ? cityMetres(d, ring) : [buildingVisit.xy];
     xy.push(buildingVisit.xy);

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { readRegions } from "./regions.mjs";
+import { mobilityDigest } from "./capital-walk.mjs";
 
 const file = (name) => fileURLToPath(new URL("../../data/" + name, import.meta.url));
 const json = (name) => JSON.parse(readFileSync(file(name), "utf8"));
@@ -58,6 +59,7 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
     "cartography/chart.gpkg",
     "basemaps/elevation_100m.tif",
     "addresses/index.js",
+    "facility-travel.csv",
     "walks/effective.csv.gz",
     "solmara.gpkg",
     "reference.json",
@@ -67,6 +69,7 @@ export function checkInputs(g = json("atlas.json"), s = json("services.json")) {
     "directory/combined.csv",
     "directory/sites.csv",
     "population/areas.csv",
+    "population/schools/places.csv",
     "population/registration/areas.csv",
     "population/registration/places.csv",
     "directory/access/places.csv",
@@ -244,4 +247,24 @@ export function relief() {
   for (const match of rows.matchAll(/ (-?\d+)$/gm)) grid[i++] = Number(match[1]);
   assert.equal(i, grid.length, "Incomplete terrain");
   return { left, top, width, height, step, grid };
+}
+
+// Preserve the north-up M2 grid at native resolution for short walks.
+// The release check and the grid bounds prevent a silent switch of village.
+export function localRelief(id) {
+  if (id !== "ST-0901") throw Error("Check local walk coverage for " + id);
+  const relative = "terrain/" + id + ".tif";
+  const layer = file("mobility-national/" + relative);
+  assert.ok(verify("mobility-national", mobilityDigest, (n) => n === relative).has(relative));
+  const meta = JSON.parse(gdal("gdalinfo", ["-json", layer]));
+  const [width, height] = meta.size;
+  const [left, step, a, top, b, south] = meta.geoTransform;
+  assert.deepEqual([a, b, step, south], [0, 0, 2, -2]);
+  assert.match(meta.coordinateSystem.wkt, /32744/);
+  const text = gdal("gdal_translate", ["-q", "-of", "XYZ", layer, "/vsistdout/"]);
+  const grid = new Float32Array(width * height);
+  let i = 0;
+  for (const match of text.matchAll(/ ([-+\d.eE]+)$/gm)) grid[i++] = Number(match[1]);
+  assert.equal(i, grid.length, "Incomplete walking surface");
+  return { left, top, step, width, height, grid };
 }

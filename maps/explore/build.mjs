@@ -22,6 +22,7 @@ const pack = (data) => gzipSync(Buffer.isBuffer(data) ? data : JSON.stringify(da
 export async function collect() {
   const versions = checkInputs();
   const { readHalvi } = await import("./halvi.mjs");
+  const { readVillages, villageTile } = await import("./village-data.mjs");
   const overview = readOverview();
   const { guide: capital, fabric } = readCapital(overview);
   fabric.plan = readUrban(overview, capital, versions, fabric.trees);
@@ -33,6 +34,8 @@ export async function collect() {
   const { grid, ...dem } = relief();
   const halvi = readHalvi(),
     nela = readNela();
+  const villages = readVillages(overview, features, halvi, { ...dem, grid });
+  const villageIds = new Map(Object.entries(villages).map(([k, v]) => [v.id, k]));
   const chunks = {},
     addresses = [],
     known = new Map(),
@@ -80,6 +83,7 @@ export async function collect() {
         lots: fabric.lots.map((ring) => ring.map((v, i) => Math.round(100 * (v - local.origin[i % 2])))),
       };
     }
+    if (villageIds.has(id)) local.fabric = villageTile(local, overview, villageIds.get(id));
     chunks[id] = pack(local);
     // Keep the address index separate from the district geometry on slow devices.
     const labels = local.doors.map((d) => {
@@ -107,6 +111,7 @@ export async function collect() {
     halvi,
     nela,
     capital,
+    villages,
     dem,
     grid: pack(Buffer.from(grid.buffer)),
     overview: pack(overview),
@@ -127,6 +132,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "core.mjs",
     "capital.mjs",
     "urban.mjs",
+    "village.mjs",
     "urban-architecture.mjs",
     "thematic.mjs",
     "draw.js",
@@ -134,9 +140,13 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "thematic-panel.js",
     "capital-panel.js",
     "capital-draw.js",
+    "village-landscape.js",
     "capital-blocks.js",
     "urban-draw.js",
     "urban-panel.js",
+    "village-draw.js",
+    "village-profile.js",
+    "village-panel.js",
     "ui.js",
   ]
     .map((f) => source(f).replace(/^export /gm, ""))
@@ -148,7 +158,19 @@ export function assemble(data, scope = "portable", edition = "embedded") {
         ? "Send the HTML file along with a saved link when changing devices."
         : "For offline presentations, share the complete extracted folder. Open index.html and append the saved fragment on the other device."
     )
-    .replace("/*style*/", () => css + "\n" + source("screen.css") + "\n" + source("capital.css"))
+    .replace(
+      "/*style*/",
+      () =>
+        css +
+        "\n" +
+        source("screen.css") +
+        "\n" +
+        source("capital.css") +
+        "\n" +
+        source("village.css") +
+        "\n" +
+        source("village-profile.css")
+    )
     .replace("<!--licenses-->", () => credits)
     .replace("/*leaflet*/", () => leaflet)
     .replace("/*entry*/", () => source("entry.mjs").replace(/^export /gm, ""))

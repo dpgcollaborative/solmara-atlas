@@ -494,6 +494,8 @@ function explorePanel() {
       "</p>" +
       placeTheme(s);
     if (p === navaro) out += cityEntry(s.door);
+    else if (p.id === bundle.villages.fenyr.id) out += villageChoice("fenyr");
+    else if (bundle.villages.pyr.island.places.includes(p.id)) out += villageChoice("pyr");
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -581,6 +583,7 @@ function explorePanel() {
       : "") +
     bar +
     cityEntry() +
+    (layer === "places" ? villageChoice() : "") +
     detail
   );
 }
@@ -603,10 +606,18 @@ function footer() {
           "</button></div>"
       : "";
   }
-  const count = state.mode === "navaro" ? cityChapter.length : state.mode === "halvi" ? 5 : 7;
+  const guide = villageMode(state.mode) && villageChapters[state.mode];
+  const count = guide
+    ? guide.length
+    : state.mode === "navaro"
+      ? cityChapter.length
+      : state.mode === "halvi"
+        ? 5
+        : 7;
   const last = state.step === count - 1;
-  const label =
-    state.mode === "navaro"
+  const label = guide
+    ? guide[state.step][1]
+    : state.mode === "navaro"
       ? cityChapter[state.step].next
       : last
         ? "Replay"
@@ -785,44 +796,61 @@ function render(move = true, instant = false, scroll = false) {
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   const city = state.mode === "navaro";
+  const village = villageMode(state.mode);
   document.body.dataset.city = city ? "true" : "false";
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
   $("#reopen").innerHTML =
-    icon("panel") + (city ? "Navaro" : state.mode === "explore" ? "Explore" : "Show story");
+    icon("panel") +
+    (village
+      ? villageChapters[state.mode][0][0]
+      : city
+        ? "Navaro"
+        : state.mode === "explore"
+          ? "Explore"
+          : "Show story");
   $("#panel").innerHTML =
     '<div id="body">' +
-    (city
-      ? cityPanel()
-      : state.mode === "halvi"
-        ? halviPanel()
-        : state.mode === "nela"
-          ? nelaPanel()
-          : explorePanel()) +
+    (village
+      ? villagePanel()
+      : city
+        ? cityPanel()
+        : state.mode === "halvi"
+          ? halviPanel()
+          : state.mode === "nela"
+            ? nelaPanel()
+            : explorePanel()) +
     followUp() +
     "</div>" +
     footer();
   if (city) walkControls();
+  if (village) bindVillageProfile();
   theme = styleFor(state, currentLevel);
   syncKey();
   $("#body").scrollTop = old;
   for (const el of $$("nav button"))
-    el.setAttribute("aria-pressed", el.dataset.mode === (city ? "explore" : state.mode));
+    el.setAttribute("aria-pressed", el.dataset.mode === (city || village ? "explore" : state.mode));
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
   document.documentElement.style.setProperty("--sheet", $("#panel").offsetHeight + "px");
   document.body.dataset.ready = "false";
   document.body.dataset.detail = "false";
   document.title =
-    (city
-      ? (buildingVisit?.name ||
-          cityStudySites[state.block]?.name ||
-          (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
-        (state.step || state.block || buildingVisit ? " · Navaro" : "")
-      : state.mode === "halvi"
-        ? "Halvi’s journey"
-        : state.mode === "nela"
-          ? "Nela’s registration"
-          : selected?.name || "Explore") + " · Solmara Maps";
+    (village
+      ? buildingVisit?.name ||
+        places.get(state.pick)?.name ||
+        (state.view === "landing"
+          ? bundle.villages.pyr.jetty.name
+          : villageChapters[state.mode][state.step][0])
+      : city
+        ? (buildingVisit?.name ||
+            cityStudySites[state.block]?.name ||
+            (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
+          (state.step || state.block || buildingVisit ? " · Navaro" : "")
+        : state.mode === "halvi"
+          ? "Halvi’s journey"
+          : state.mode === "nela"
+            ? "Nela’s registration"
+            : selected?.name || "Explore") + " · Solmara Maps";
   save();
   if (move) {
     map.invalidateSize({ animate: false });
@@ -835,13 +863,36 @@ function go(mode, step = 0, extent = "city") {
   $("#toast").hidden = true;
   stopWalk(true);
   buildingVisit = null;
-  if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
+  stopVillagePlayback();
+  if (villageMode(state.mode) || villageMode(mode)) {
+    if (mode !== state.mode) {
+      // A layer chosen in search belongs to Explore. A guide's weather toggle stays local.
+      const target =
+        mode === "explore" && state.layer !== "places" ? { layer: state.layer, weather: state.weather } : {};
+      state = { ...storyState(""), base: state.base, ...target };
+    }
+    state.view = "auto";
+  } else if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
   else if (state.mode === "navaro" && mode !== "navaro")
     state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
   state = { ...state, mode, step, extent, pick: "", block: "", layout: "proposed" };
   render();
+}
+function toggleLanding() {
+  if (state.mode !== "pyr" || state.step !== 1) return;
+  stopVillagePlayback();
+  state.view = state.view === "landing" ? "auto" : "landing";
+  render(true, false, true);
+}
+function visitIslandPlace(id, instant = false) {
+  if (state.mode !== "pyr" || state.step !== 0 || !bundle.villages.pyr.island.places.includes(id)) return;
+  selectionNumber++;
+  buildingVisit = null;
+  collapsed = false;
+  state.pick = id;
+  render(true, instant);
 }
 function change(i) {
   if (state.mode === "explore") return;
@@ -851,6 +902,8 @@ function change(i) {
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
   stopWalk(true);
+  stopVillagePlayback();
+  if (villageMode(state.mode)) state = { ...storyState(""), base: state.base };
   buildingVisit = null;
   if (state.mode === "navaro") {
     state.extent = "city";
@@ -945,6 +998,8 @@ const searchItems = [
   ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
   ...neighbourhoods.map(([name, step]) => ["city", step, "city", name, "Navaro · City guide"]),
   ...bySize.map((p) => ["pick", p.id, "compass", p.name, p.district + " district · " + p.type]),
+  ["mode", "pyr", "ferry", "Pyr Island", "Island guide · services and the jetty"],
+  ["mode", "fenyr", "walk", "Fenyr trails", "Mountain guide · school and bus"],
   ...atlas.sites.map((s) => [
     "pick",
     s.id,
@@ -1073,6 +1128,8 @@ document.addEventListener("click", async (e) => {
   if (o.city != null) return go("navaro", +o.city);
   if (o.block) return visitStreet(o.block);
   if (o.layout) return setLayout(o.layout);
+  if (o.islander) return visitIslandPlace(o.islander);
+  if (o.landing != null || b.id === "landing") return toggleLanding();
   if (o.door) return visitBuilding(o.door);
   if (o.cityAccess) {
     state.layer = "access";
@@ -1115,15 +1172,18 @@ document.addEventListener("click", async (e) => {
   switch (b.id) {
     case "walkPlay":
       return playWalk();
+    case "villageReturn":
+      return go(state.mode, state.step);
     case "cityReturn":
       return returnToCity();
     case "returnToDoor":
     case "frame":
     case "at":
+      if (state.view === "landing") return toggleLanding();
       focus();
       break;
     case "country":
-      if (state.mode === "navaro") return go("explore");
+      if (state.mode === "navaro" || villageMode(state.mode)) return go("explore");
       if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
       else focus(true);
       break;
@@ -1197,6 +1257,7 @@ document.addEventListener("keydown", (e) => {
   if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
+    else if (villageMode(state.mode) && (state.pick || state.view === "landing")) go(state.mode, state.step);
     else if (buildingVisit) returnToCity();
     else if (state.block) go("navaro");
     else if (selected) go("explore");
@@ -1234,6 +1295,8 @@ map.on("mousemove", (e) => {
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
+  else if (item?.kind === "islander") visitIslandPlace(item.value);
+  else if (item?.kind === "landing") toggleLanding();
   else if (item?.kind === "door") {
     if (streetSplit !== null && item.block) state.layout = item.block.layout;
     visitBuilding(item.value);
@@ -1260,11 +1323,15 @@ async function restore() {
   stopWalk(true);
   buildingVisit = null;
   $("#toast").hidden = true;
+  stopVillagePlayback();
   state = storyState(location.hash);
   streetRange.value = 50;
   collapsed = false;
   selected = null;
-  if (state.mode === "navaro" && state.pick) await visitBuilding(state.pick, true);
+  if (villageMode(state.mode) && state.pick && !state.pick.startsWith("D-"))
+    visitIslandPlace(state.pick, true);
+  else if ((state.mode === "navaro" || villageMode(state.mode)) && state.pick)
+    await visitBuilding(state.pick, true);
   else if (state.mode === "explore" && state.pick) await pick(state.pick, true);
   else render(true, true);
 }

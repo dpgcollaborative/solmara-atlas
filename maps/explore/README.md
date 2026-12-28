@@ -1,6 +1,6 @@
 # Solmara Maps
 
-[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
+[Open the country](../../index.html) · [Choose a demo](../../index.html#demos) · [Inside Navaro](../../index.html#navaro/1) · [Pyr Island](../../index.html#pyr/1) · [Fenyr](../../index.html#fenyr/1) · [Follow Halvi](../../index.html#halvi/1) · [Follow Nela](../../index.html#nela/1)
 
 ## Present offline
 
@@ -59,6 +59,8 @@ node tests/maps_navaro.mjs index.html
 node tests/maps_navaro.mjs ../Solmara-Maps.html
 node tests/maps_urban.mjs index.html
 node tests/maps_urban.mjs ../Solmara-Maps.html
+node tests/maps_villages.mjs index.html
+node tests/maps_villages.mjs ../Solmara-Maps.html
 node tests/maps_demos.mjs index.html site
 node tests/maps_companions.mjs index.html site
 node maps/explore/offline.mjs index.html
@@ -76,6 +78,14 @@ The same `maps_demos.mjs` and `maps_companions.mjs` tests accept the extracted Z
 - Select a service layer. Each number counts directory entries in a district, commune or settlement. A double ring groups nearby locations. At street scale, select a location to see which entries share it. A listing may represent a proposal, a scenario or a visiting service.
 
 Arrow keys step through a story. Use the target to recover the view after panning. A saved URL fragment selects the story, step, layer, selected feature and scenario choices. Raw file URLs refer to the current machine. When sharing the offline file, append the fragment to the recipient’s copy.
+
+## Two kinds of distance
+
+Start on [Pyr Island](../../index.html#pyr/1). Select one of the eight settlements, then follow the 5.4 km walk from Pyr Village to the ferry. Switch to rain and open [Pyr Landing](../../index.html#pyr/2?view=landing) to compare the walk with Halvi’s check-in deadline. The assumed K1 sailing and the average wait in the G2 trip to the mainland office answer different questions. Back in the village, find the two visiting teams, open a registered door and compare a local visit with travelling to the mainland.
+
+In [Fenyr](../../index.html#fenyr/1), follow the 240 m school trail and compare it with the 13.1 km walk to the assumed B04 stop. Drag the profile to trace either route. The short trail uses the 2 m terrain grid. Both long walks use the 100 m grid. The bus example covers walking time only. Neither the route nor the elevation profile establishes step-free access. School-age residents and potential pupils are separate estimates. Neither measures attendance.
+
+The guides share the Atlas geography and service records. The nursing station in Fenyr has a point but no registered entrance. Trees, gardens and the ferry illustration are scenery. The story choices draw on [WHO’s account of island outreach in Fiji](https://www.who.int/westernpacific/newsroom/feature-stories/item/going-the-extra-mile-to-deliver-vaccines-in-fiji) and [UNICEF’s account of mountain schools in Timor-Leste](https://www.unicef.org/timorleste/stories/shifting-education-paradigms-mountains). All Solmara places and journeys are fictional.
 
 ## Inside Navaro
 

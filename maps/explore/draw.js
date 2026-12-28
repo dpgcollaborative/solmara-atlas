@@ -272,6 +272,7 @@ function locationFrame(whole = false) {
       [278000, 8787000],
       [415000, 8914000],
     ]);
+  if (villageMode(state.mode)) return buildingVisit ? cityFrame() : villageFrame();
   if (state.mode === "navaro") return cityFrame();
   if (selected) {
     if (selected.level === "district") {
@@ -385,6 +386,13 @@ function geography() {
     ctx.fillStyle = "#eef0d3";
     ctx.fillRect(0, 0, 132000, 120000);
     ctx.drawImage(surfaces[style], 0, 0, 132000, 120000);
+    // Reuse the national relief for extra contrast at the guide overview.
+    // Always fade it out before opening the register at street level.
+    if (villageMode(state.mode) && style === "map" && scale < 0.48) {
+      ctx.globalAlpha = clamp((0.48 - scale) * 3, 0, 0.68);
+      ctx.drawImage(surfaces.terrain, 0, 0, 132000, 120000);
+      ctx.globalAlpha = 1;
+    }
     if (night && scale > 0.045) {
       ctx.fillStyle = ground;
       for (const size of [1.71, 0.48]) {
@@ -406,7 +414,7 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if (shade && !regionalFill() && scale > 0.008)
+  if ((shade || (state.mode === "fenyr" && !night && scale < 0.36)) && !regionalFill() && scale > 0.008)
     for (const f of atlas.contours)
       if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
   for (const f of atlas.rivers)
@@ -752,6 +760,7 @@ function journey() {
   }
 }
 function storyPins() {
+  if (villageMode(state.mode)) return villagePins();
   if (state.mode === "navaro") return cityPins();
   if (state.mode === "halvi") journey();
   else if (state.mode === "nela") {
@@ -810,6 +819,8 @@ function labels() {
       if (
         !onScreen([x, y]) ||
         p === selected ||
+        (state.mode === "pyr" && bundle.villages.pyr.island.places.includes(p.id)) ||
+        (state.mode === "fenyr" && p.id === bundle.villages.fenyr.id) ||
         (region && p[region.level + "Id"] !== region.id) ||
         (state.mode === "navaro" && p === navaro && (region || scale >= 0.013)) ||
         (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
@@ -872,13 +883,20 @@ function draw() {
   syncStreetControls();
   const showing = new Set();
   const showCity = cityContext() && scale >= 0.013;
-  if (scale > streetScale || showCity)
+  const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
+  const islandPlaces =
+    village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
+  if (scale > streetScale || showCity || village)
     for (const p of atlas.places)
-      if (visible(p.bounds) && (scale > streetScale || p === navaro)) {
+      if (
+        visible(p.bounds) &&
+        (scale > streetScale || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
+      ) {
         showing.add(p.id);
         if (localCache.has(p.id)) {
           const d = localCache.get(p.id);
           if (p === navaro && showCity) compareBlocks(d);
+          else if (p.id === village) cityBlocks(d);
           else localLayer(d);
         } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));
@@ -894,6 +912,7 @@ function draw() {
     ctx.restore();
   }
   storyPins();
+  villageHeights();
   labels();
   const markerHTML = markers.join("");
   if ($("#markers").innerHTML !== markerHTML) $("#markers").innerHTML = markerHTML;
@@ -903,8 +922,9 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent =
-    state.mode === "navaro"
+  $("#caption").textContent = villageMode(state.mode)
+    ? villageCaption()
+    : state.mode === "navaro"
       ? cityCaption()
       : night
         ? "Synthetic aerial · G2"

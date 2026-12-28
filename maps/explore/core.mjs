@@ -28,6 +28,9 @@ export function lookup(index, input, limit = 8, names = index) {
 export function entrance({ origin: [e, n] }, [, , path]) {
   return [(Math.round(e * 100) + path[0]) / 100, (Math.round(n * 100) + path[1]) / 100];
 }
+export function villageMode(mode) {
+  return mode === "pyr" || mode === "fenyr";
+}
 export function storyState(url) {
   const [chapter, query] = url.replace(/^#/, "").split("?");
   const [raw, num] = chapter.split("/");
@@ -35,19 +38,28 @@ export function storyState(url) {
   function choice(key, options) {
     return options.includes(q.get(key)) ? q.get(key) : options[0];
   }
-  const mode = ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
-  if (mode === "navaro") {
+  const village = villageMode(raw);
+  const mode = village || ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
+  const step =
+    Math.max(
+      0,
+      Math.min(
+        village || mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0,
+        (Number(num) || 1) - 1
+      )
+    ) | 0;
+  if (village) {
+    for (const k of ["layer", "measure", "retry", "check", "delay", "phase"]) q.delete(k);
+    const door = mode === "pyr" ? /^D-0739-\d+$/ : /^D-0901-\d+$/;
+    const islander = mode === "pyr" && step === 0 && /^(ST-0739|LC-030310-0[1-7])$/.test(q.get("pick"));
+    if (!islander && !door.test(q.get("pick"))) q.delete("pick");
+  } else if (mode === "navaro") {
     for (const k of ["layer", "view", "measure", "retry", "check", "delay", "weather"]) q.delete(k);
   } else {
     q.delete("phase");
     q.delete("buildings");
   }
   const access = mode === "explore" && q.get("layer") === "access";
-  const step =
-    Math.max(
-      0,
-      Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0, (Number(num) || 1) - 1)
-    ) | 0;
   const guide = mode === "navaro" && step !== 3 && step !== 5;
   const extent =
     mode === "navaro" && step === 0 && !q.get("pick")
@@ -76,7 +88,11 @@ export function storyState(url) {
     retry: q.get("retry") === "1",
     layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
     measure: choice("measure", ["share", "people"]),
-    view: choice("view", ["auto", "times"]),
+    view: village
+      ? mode === "pyr" && step === 1 && !q.get("pick")
+        ? choice("view", ["auto", "landing"])
+        : "auto"
+      : choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
     buildings: choice("buildings", ["raised", "flat"]),
     phase: choice("phase", ["initial", "recovery", "closed", "baseline"]),

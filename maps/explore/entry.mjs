@@ -40,6 +40,8 @@ export function demoLinks(scope) {
       "Explore five neighbourhoods and trace a walk to work in the capital.",
       "city",
     ],
+    ["#pyr/1", "Pyr Island", "Follow the trail to the ferry and find two visiting services.", "ferry"],
+    ["#fenyr/1", "Fenyr", "Walk to a mountain school and find the nearest bus pickup.", "walk"],
     [
       "#explore/1?layer=older",
       "Age 65+",

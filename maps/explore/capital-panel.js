@@ -397,12 +397,15 @@ function cityPanel() {
 // zooming to a door, even when the ordinary Explore links use local indexes.
 async function visitBuilding(id, instant = false) {
   const seq = ++selectionNumber;
+  const guide = villageMode(state.mode) ? bundle.villages[state.mode] : capital;
+  const village = guide !== capital;
+  stopVillagePlayback();
   let d;
   try {
-    d = await details(capital.id);
+    d = await details(guide.id);
   } catch (error) {
     if (seq === selectionNumber) {
-      toast("City detail unavailable. " + error.message);
+      toast("Building detail unavailable. " + error.message);
       state.pick = "";
       buildingVisit = null;
       render(true, instant);
@@ -410,7 +413,9 @@ async function visitBuilding(id, instant = false) {
     return;
   }
   if (seq !== selectionNumber) return;
-  if (state.mode !== "navaro") state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
+  if (village) state.view = "auto";
+  else if (state.mode !== "navaro")
+    state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
   state.extent = "city";
   if (state.layout === "compare") state.layout = "proposed";
   if (cityPlanEnabled(state)) d = proposedCity(d);
@@ -418,7 +423,7 @@ async function visitBuilding(id, instant = false) {
   if (index < 0) {
     state.pick = "";
     buildingVisit = null;
-    toast("This entrance is unavailable in Navaro.");
+    toast("This entrance is unavailable in " + esc(d.name) + ".");
   } else {
     const door = d.doors[index],
       b = door[1],
@@ -440,7 +445,7 @@ async function visitBuilding(id, instant = false) {
       roof,
       material,
       site: door[3],
-      anchor: Object.values(capital.anchors).find((a) => a.id === id),
+      anchor: village ? undefined : Object.values(capital.anchors).find((a) => a.id === id),
     };
     state.pick = id;
   }

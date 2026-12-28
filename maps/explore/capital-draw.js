@@ -11,7 +11,7 @@ function cityFrame() {
     ]);
   }
   if (buildingVisit) {
-    const tile = localCache.get(capital.id);
+    const tile = localCache.get(villageMode(state.mode) ? bundle.villages[state.mode].id : capital.id);
     const d = cityPlanEnabled(state) ? proposedCity(tile) : tile;
     const ring = d?.buildings[buildingVisit.b][0];
     const xy = ring ? cityMetres(d, ring) : [buildingVisit.xy];
@@ -163,7 +163,12 @@ function cityLabel(point, text, sub, tone, kind, value, prefer = [0, 0], priorit
   const font = tiny ? 11.5 : 14;
   ctx.save();
   ctx.font = "650 " + font + "px Arial";
-  const w = Math.ceil(ctx.measureText(text).width) + (tiny ? 23 : 32);
+  let w = Math.ceil(ctx.measureText(text).width) + (tiny ? 23 : 32);
+  if (desktop && sub && villageMode(state.mode)) {
+    ctx.font = "500 11.5px Arial";
+    w = Math.max(w, Math.ceil(ctx.measureText(sub).width) + 32);
+    ctx.font = "650 " + font + "px Arial";
+  }
   const h = sub && desktop ? 47 : tiny ? 26 : 33;
   const pad = tiny ? 4 : 9;
   const l = left - (small ? 14 : 22),

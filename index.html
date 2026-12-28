@@ -2958,6 +2958,166 @@ body[data-city="true"] #next {
   }
 }
 
+.villageChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.villageChoices button {
+  display: block;
+  background: #f1f6f1;
+  border-radius: 12px;
+  color: #174e46;
+  text-align: left;
+  overflow: hidden;
+  padding-bottom: 8px;
+  line-height: 1.3;
+}
+.villageChoices button:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+}
+.villageChoices button:only-child .villageArt {
+  grid-row: span 2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  background: #dce8df;
+}
+.villageChoices button:only-child small {
+  margin-bottom: 9px;
+}
+.villageChoices button:hover {
+  background: #dbece3;
+}
+.villageChoices span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 7px 10px 1px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.villageChoices .icon {
+  width: 16px;
+  height: 16px;
+}
+.villageChoices small {
+  display: block;
+  font-size: 12px;
+  color: #425f5d;
+  margin: 0 10px;
+}
+.villageArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cityGuide > .villageArt {
+  width: calc(100% + 46px);
+  margin: 5px -23px 15px;
+}
+.cityGuide[data-guide] .line > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cityGuide[data-guide] .cityFacts b {
+  white-space: nowrap;
+}
+.cityGuide[data-guide] .cityArea:hover strong {
+  color: var(--green);
+}
+.cityGuide[data-guide] .cityArea:first-of-type {
+  color: var(--green);
+  font-weight: 650;
+}
+@media (max-width: 740px) {
+  .cityGuide > .villageArt {
+    width: 106px;
+    float: right;
+    border-radius: 6px;
+    margin: 0 0 4px 8px;
+  }
+  .villageChoices {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .villageChoices span,
+  .villageChoices small {
+    margin-inline: 8px;
+  }
+}
+@media (max-height: 520px) {
+  .cityGuide > .villageArt {
+    display: none;
+  }
+}
+
+.villageProfile {
+  margin: 12px 0;
+  padding: 10px 11px 8px;
+  background: #f5faf7;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 12px;
+  color: #48656a;
+}
+.villageHeight,
+.villageTransport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.villageHeight b {
+  color: var(--ink);
+  font-size: 13px;
+}
+.villageSection {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 4px auto 6px;
+  font-size: 12px;
+  font-weight: 500;
+  fill: currentColor;
+}
+#villagePlay {
+  width: 82px;
+  gap: 5px;
+  background: var(--green);
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 550;
+}
+#villagePlay:hover {
+  background: #104b48;
+}
+#villagePlay svg {
+  width: 16px;
+}
+#villageScrub {
+  flex: 1;
+  min-width: 40px;
+  width: 40px;
+  margin: 0;
+  height: 34px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+#villageDistance {
+  min-width: 55px;
+  color: var(--green);
+  text-align: right;
+  font-size: 13px;
+  font-weight: 650;
+}
+
     </style>
   </head>
   <body>
@@ -3457,6 +3617,8 @@ function demoLinks(scope) {
       "Explore five neighbourhoods and trace a walk to work in the capital.",
       "city",
     ],
+    ["#pyr/1", "Pyr Island", "Follow the trail to the ferry and find two visiting services.", "ferry"],
+    ["#fenyr/1", "Fenyr", "Walk to a mountain school and find the nearest bus pickup.", "walk"],
     [
       "#explore/1?layer=older",
       "Age 65+",
@@ -3591,7 +3753,7 @@ function workshopLink(scope, story) {
 }
 
         const scope = "site";
-        const tileEdition = "1444676e6a90a16b";
+        const tileEdition = "2a24260703a7e935";
         function leaveForStories() {
           const destination = scope !== "portable" && legacyTarget(location.href);
           if (destination) location.replace(destination);
@@ -3660,6 +3822,9 @@ function lookup(index, input, limit = 8, names = index) {
 function entrance({ origin: [e, n] }, [, , path]) {
   return [(Math.round(e * 100) + path[0]) / 100, (Math.round(n * 100) + path[1]) / 100];
 }
+function villageMode(mode) {
+  return mode === "pyr" || mode === "fenyr";
+}
 function storyState(url) {
   const [chapter, query] = url.replace(/^#/, "").split("?");
   const [raw, num] = chapter.split("/");
@@ -3667,19 +3832,28 @@ function storyState(url) {
   function choice(key, options) {
     return options.includes(q.get(key)) ? q.get(key) : options[0];
   }
-  const mode = ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
-  if (mode === "navaro") {
+  const village = villageMode(raw);
+  const mode = village || ["nela", "halvi", "navaro"].includes(raw) ? raw : "explore";
+  const step =
+    Math.max(
+      0,
+      Math.min(
+        village || mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0,
+        (Number(num) || 1) - 1
+      )
+    ) | 0;
+  if (village) {
+    for (const k of ["layer", "measure", "retry", "check", "delay", "phase"]) q.delete(k);
+    const door = mode === "pyr" ? /^D-0739-\d+$/ : /^D-0901-\d+$/;
+    const islander = mode === "pyr" && step === 0 && /^(ST-0739|LC-030310-0[1-7])$/.test(q.get("pick"));
+    if (!islander && !door.test(q.get("pick"))) q.delete("pick");
+  } else if (mode === "navaro") {
     for (const k of ["layer", "view", "measure", "retry", "check", "delay", "weather"]) q.delete(k);
   } else {
     q.delete("phase");
     q.delete("buildings");
   }
   const access = mode === "explore" && q.get("layer") === "access";
-  const step =
-    Math.max(
-      0,
-      Math.min(mode === "halvi" ? 4 : mode === "nela" ? 6 : mode === "navaro" ? 7 : 0, (Number(num) || 1) - 1)
-    ) | 0;
   const guide = mode === "navaro" && step !== 3 && step !== 5;
   const extent =
     mode === "navaro" && step === 0 && !q.get("pick")
@@ -3708,7 +3882,11 @@ function storyState(url) {
     retry: q.get("retry") === "1",
     layer: choice("layer", ["places", "health", "civil", "cash", "markets", "schools", "access", "older"]),
     measure: choice("measure", ["share", "people"]),
-    view: choice("view", ["auto", "times"]),
+    view: village
+      ? mode === "pyr" && step === 1 && !q.get("pick")
+        ? choice("view", ["auto", "landing"])
+        : "auto"
+      : choice("view", ["auto", "times"]),
     delay: q.get("delay") === "1",
     buildings: choice("buildings", ["raised", "flat"]),
     phase: choice("phase", ["initial", "recovery", "closed", "baseline"]),
@@ -3989,6 +4167,58 @@ function addressHeading(d, door) {
     }
   }
   return { title: kind[0].toUpperCase() + kind.slice(1), near, locator: name };
+}
+
+// Steps live in the URL. A village guide never changes the registered
+// position of a home or substitutes a neighbouring service for a missing door.
+const villageChapters = {
+  pyr: [
+    ["Pyr Island", "To the jetty"],
+    ["The walk to the jetty", "Into the village"],
+    ["Pyr Village", "Visiting teams"],
+    ["Two visiting teams", "Nursing station"],
+    ["Pyr Nursing Station", "Replay"],
+  ],
+  fenyr: [
+    ["Fenyr", "Into the village"],
+    ["Between the gardens", "Walk to school"],
+    ["The school trail", "At the school"],
+    ["Fenyr Primary", "The first bus"],
+    ["The first bus", "Replay"],
+  ],
+};
+
+function distanceLabel(m) {
+  return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m) + " m";
+}
+function durationLabel(value) {
+  const n = Math.round(value),
+    hours = Math.floor(n / 60),
+    minutes = n % 60;
+  return [hours ? hours + " h" : "", minutes || !hours ? minutes + " min" : ""].filter(Boolean).join(" ");
+}
+
+function guideRoute(xy) {
+  const stops = [0];
+  let length = 0;
+  for (let i = 1; i < xy.length; i++) {
+    length += Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
+    stops.push(length);
+  }
+  if (!Number.isFinite(length) || length <= 0) throw Error("Invalid guide route");
+  return { xy, stops, length };
+}
+
+// Parameterise by plan distance. Walking speeds and waits come separately
+// from the itinerary and never control the position of the distance handle.
+function routePosition(route, fraction) {
+  const { xy, stops, length } = route;
+  if (fraction <= 0) return xy[0];
+  if (fraction >= 1) return xy.at(-1);
+  const target = length * fraction;
+  const i = stops.findIndex((d) => d >= target);
+  const t = (target - stops[i - 1]) / (stops[i] - stops[i - 1]);
+  return xy[i].map((x, j) => xy[i - 1][j] + t * (x - xy[i - 1][j]));
 }
 
 // Related limewashes and trims let a street read as a whole. Style choices
@@ -4573,6 +4803,7 @@ function locationFrame(whole = false) {
       [278000, 8787000],
       [415000, 8914000],
     ]);
+  if (villageMode(state.mode)) return buildingVisit ? cityFrame() : villageFrame();
   if (state.mode === "navaro") return cityFrame();
   if (selected) {
     if (selected.level === "district") {
@@ -4686,6 +4917,13 @@ function geography() {
     ctx.fillStyle = "#eef0d3";
     ctx.fillRect(0, 0, 132000, 120000);
     ctx.drawImage(surfaces[style], 0, 0, 132000, 120000);
+    // Reuse the national relief for extra contrast at the guide overview.
+    // Always fade it out before opening the register at street level.
+    if (villageMode(state.mode) && style === "map" && scale < 0.48) {
+      ctx.globalAlpha = clamp((0.48 - scale) * 3, 0, 0.68);
+      ctx.drawImage(surfaces.terrain, 0, 0, 132000, 120000);
+      ctx.globalAlpha = 1;
+    }
     if (night && scale > 0.045) {
       ctx.fillStyle = ground;
       for (const size of [1.71, 0.48]) {
@@ -4707,7 +4945,7 @@ function geography() {
         paint(at(f), field[f.tone]);
         ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
       }
-  if (shade && !regionalFill() && scale > 0.008)
+  if ((shade || (state.mode === "fenyr" && !night && scale < 0.36)) && !regionalFill() && scale > 0.008)
     for (const f of atlas.contours)
       if (visible(f.bounds)) ink(at(f), f.height % 500 === 0 ? "#69542c7a" : "#69542c40", 0.85);
   for (const f of atlas.rivers)
@@ -5053,6 +5291,7 @@ function journey() {
   }
 }
 function storyPins() {
+  if (villageMode(state.mode)) return villagePins();
   if (state.mode === "navaro") return cityPins();
   if (state.mode === "halvi") journey();
   else if (state.mode === "nela") {
@@ -5111,6 +5350,8 @@ function labels() {
       if (
         !onScreen([x, y]) ||
         p === selected ||
+        (state.mode === "pyr" && bundle.villages.pyr.island.places.includes(p.id)) ||
+        (state.mode === "fenyr" && p.id === bundle.villages.fenyr.id) ||
         (region && p[region.level + "Id"] !== region.id) ||
         (state.mode === "navaro" && p === navaro && (region || scale >= 0.013)) ||
         (state.mode === "halvi" && ["ST-0739", "ST-0271"].includes(p.id))
@@ -5173,13 +5414,20 @@ function draw() {
   syncStreetControls();
   const showing = new Set();
   const showCity = cityContext() && scale >= 0.013;
-  if (scale > streetScale || showCity)
+  const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
+  const islandPlaces =
+    village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
+  if (scale > streetScale || showCity || village)
     for (const p of atlas.places)
-      if (visible(p.bounds) && (scale > streetScale || p === navaro)) {
+      if (
+        visible(p.bounds) &&
+        (scale > streetScale || (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id))
+      ) {
         showing.add(p.id);
         if (localCache.has(p.id)) {
           const d = localCache.get(p.id);
           if (p === navaro && showCity) compareBlocks(d);
+          else if (p.id === village) cityBlocks(d);
           else localLayer(d);
         } else if (!pending.has(p.id))
           details(p.id).catch((error) => toast("Street data failed. " + error.message));
@@ -5195,6 +5443,7 @@ function draw() {
     ctx.restore();
   }
   storyPins();
+  villageHeights();
   labels();
   const markerHTML = markers.join("");
   if ($("#markers").innerHTML !== markerHTML) $("#markers").innerHTML = markerHTML;
@@ -5204,8 +5453,9 @@ function draw() {
       .at(-1) || 1;
   $("#scale").style.width = Math.max(26, length * scale) + "px";
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
-  $("#caption").textContent =
-    state.mode === "navaro"
+  $("#caption").textContent = villageMode(state.mode)
+    ? villageCaption()
+    : state.mode === "navaro"
       ? cityCaption()
       : night
         ? "Synthetic aerial · G2"
@@ -6457,12 +6707,15 @@ function cityPanel() {
 // zooming to a door, even when the ordinary Explore links use local indexes.
 async function visitBuilding(id, instant = false) {
   const seq = ++selectionNumber;
+  const guide = villageMode(state.mode) ? bundle.villages[state.mode] : capital;
+  const village = guide !== capital;
+  stopVillagePlayback();
   let d;
   try {
-    d = await details(capital.id);
+    d = await details(guide.id);
   } catch (error) {
     if (seq === selectionNumber) {
-      toast("City detail unavailable. " + error.message);
+      toast("Building detail unavailable. " + error.message);
       state.pick = "";
       buildingVisit = null;
       render(true, instant);
@@ -6470,7 +6723,9 @@ async function visitBuilding(id, instant = false) {
     return;
   }
   if (seq !== selectionNumber) return;
-  if (state.mode !== "navaro") state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
+  if (village) state.view = "auto";
+  else if (state.mode !== "navaro")
+    state = { ...storyState("#navaro/1"), base: state.base, layout: "register" };
   state.extent = "city";
   if (state.layout === "compare") state.layout = "proposed";
   if (cityPlanEnabled(state)) d = proposedCity(d);
@@ -6478,7 +6733,7 @@ async function visitBuilding(id, instant = false) {
   if (index < 0) {
     state.pick = "";
     buildingVisit = null;
-    toast("This entrance is unavailable in Navaro.");
+    toast("This entrance is unavailable in " + esc(d.name) + ".");
   } else {
     const door = d.doors[index],
       b = door[1],
@@ -6500,7 +6755,7 @@ async function visitBuilding(id, instant = false) {
       roof,
       material,
       site: door[3],
-      anchor: Object.values(capital.anchors).find((a) => a.id === id),
+      anchor: village ? undefined : Object.values(capital.anchors).find((a) => a.id === id),
     };
     state.pick = id;
   }
@@ -6670,7 +6925,7 @@ function cityFrame() {
     ]);
   }
   if (buildingVisit) {
-    const tile = localCache.get(capital.id);
+    const tile = localCache.get(villageMode(state.mode) ? bundle.villages[state.mode].id : capital.id);
     const d = cityPlanEnabled(state) ? proposedCity(tile) : tile;
     const ring = d?.buildings[buildingVisit.b][0];
     const xy = ring ? cityMetres(d, ring) : [buildingVisit.xy];
@@ -6822,7 +7077,12 @@ function cityLabel(point, text, sub, tone, kind, value, prefer = [0, 0], priorit
   const font = tiny ? 11.5 : 14;
   ctx.save();
   ctx.font = "650 " + font + "px Arial";
-  const w = Math.ceil(ctx.measureText(text).width) + (tiny ? 23 : 32);
+  let w = Math.ceil(ctx.measureText(text).width) + (tiny ? 23 : 32);
+  if (desktop && sub && villageMode(state.mode)) {
+    ctx.font = "500 11.5px Arial";
+    w = Math.max(w, Math.ceil(ctx.measureText(sub).width) + 32);
+    ctx.font = "650 " + font + "px Arial";
+  }
   const h = sub && desktop ? 47 : tiny ? 26 : 33;
   const pad = tiny ? 4 : 9;
   const l = left - (small ? 14 : 22),
@@ -6999,6 +7259,216 @@ function cityPins() {
   }
 }
 
+// Only service points with a registered entrance can light up a roof.
+function villageDoors(mode, place, step) {
+  const keys =
+    mode === "pyr"
+      ? [[], [], ["school", "nursing", "civil", "identity"], ["civil", "identity"], ["nursing"]]
+      : [[], ["school", "nursing"], ["school"], ["school"], []];
+  return new Set(keys[step].map((key) => place[key].door).filter(Boolean));
+}
+
+// Each strip has five cross sections. The second side runs in reverse.
+function villageRow(ring, t) {
+  return ring.slice(0, ring.length / 2).map(([x, y], i) => {
+    const [u, v] = ring.at(-1 - i);
+    return [x + t * (u - x), y + t * (v - y)];
+  });
+}
+
+function villageGardens(d, geo) {
+  if (scale < 0.26) return;
+  geo.gardens ??= d.fabric.gardens.map(([kind, ring]) => {
+    const points = cityMetres(d, ring);
+    const area = path(points);
+    area.closePath();
+    const rows = kind === "yard" ? [] : [0.2, 0.5, 0.8].map((t) => path(villageRow(points, t)));
+    return { kind, area, rows, bounds: boundsOf(points) };
+  });
+  const soil = night
+    ? { garden: "#78834b", beds: "#967b51", yard: "#b79b70" }
+    : { garden: "#bac981", beds: "#d2bb82", yard: "#e5ca9d" };
+  const leaf = night ? ["#476332", "#749747", "#537637"] : ["#789849", "#9db456", "#719254"];
+  for (const { kind, area, rows, bounds } of geo.gardens) {
+    if (!visible(bounds)) continue;
+    paint(area, soil[kind]);
+    if (scale < 0.85) continue;
+    ink(area, kind === "beds" ? "#855d356e" : "#59713751", Math.min(1.6, scale * 0.22));
+    if (scale < 1.25 || !rows.length) continue;
+    ctx.save();
+    ctx.clip(area);
+    for (const [j, row] of rows.entries()) {
+      const w = scale * (kind === "garden" ? 0.83 : 0.64);
+      ink(row, leaf[j], w);
+      if (scale > 3) ink(row, "#f2f28f8a", 0.49 * w, [0.39 * scale, 0.52 * scale]);
+    }
+    ctx.restore();
+  }
+}
+
+// Use the mapped path network for the main tracks and the gate links.
+// The muted verge lets the highlighted walk sit above the tracks.
+function villageTracks(roads) {
+  for (const [kind, track] of roads) {
+    if (kind === "jetty" && state.view === "landing" && scale >= 0.7) continue;
+    const trail = kind === "trail",
+      pier = kind === "jetty";
+    const w = Math.max(trail ? 1.55 : 1, scale * (pier ? 3.8 : trail ? 2.45 : 1.65));
+    ink(track, night ? "#644e33" : "#ad906d", w + Math.max(0.9, scale * 0.44));
+    ink(track, pier ? "#c89762" : night ? "#cfb184" : trail ? "#ffe5af" : "#fff3d2", w);
+    if (pier && scale > 1.2) ink(track, "#68472f91", w, [scale * 0.12, scale * 0.52]);
+  }
+}
+
+function villageCanopy(d) {
+  const [l, b, r, t] = box;
+  const palette = night
+    ? { palm: "#69933c", pine: "#225946", orchard: "#659040", shade: "#387145" }
+    : { palm: "#64a45d", pine: "#417c62", orchard: "#91ae4d", shade: "#619755" };
+  for (const [i, [e, n, metres, kind]] of d.fabric.trees.entries()) {
+    if (e < l - 10 || e > r + 10 || n < b - 10 || n > t + 10) continue;
+    const [x, y] = pixel([e, n]);
+    const size = Math.max(0.66, metres * scale);
+    const green = palette[kind];
+    if (size < 3.5) {
+      circle(x, y, size, green);
+      continue;
+    }
+    circle(x + size * 0.46, y + size * 0.59, size * 0.94, "#18392340");
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    ctx.rotate(i * 2.4);
+    if (kind === "palm") {
+      circle(0, 0, 0.43, "#296045");
+      for (let j = 0; j < 8; j++) {
+        ctx.rotate(Math.PI / 4);
+        const end = 0.99 - (j % 3) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(0.42, -0.46, end, 0.12);
+        ctx.quadraticCurveTo(0.37, 0.27, 0, 0);
+        ctx.fillStyle = j % 2 ? green : "#388256";
+        ctx.fill();
+        if (size > 8) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(0.41, -0.2, end, 0.12);
+          ctx.lineWidth = 0.045;
+          ctx.strokeStyle = "#ebf48d95";
+          ctx.stroke();
+        }
+      }
+      circle(0, 0, 0.14, "#dce178");
+    } else if (kind === "pine") {
+      for (const tone of ["#245642", green, "#7ca675"]) {
+        ctx.beginPath();
+        for (let j = 0; j < 18; j++) {
+          const a = (Math.PI * j) / 9;
+          const s = j % 2 ? 0.61 : 1;
+          ctx.lineTo(s * Math.cos(a), s * Math.sin(a));
+        }
+        ctx.fillStyle = tone;
+        ctx.fill();
+        ctx.rotate(0.38);
+        ctx.scale(0.71, 0.71);
+      }
+    } else {
+      circle(0, 0, 0.95, "#3b7241");
+      circle(0, 0, 0.72, green);
+      for (let j = 0; j < 6; j++) {
+        ctx.rotate(Math.PI / 3);
+        circle(0.5, 0, 0.43 + (j % 3) * 0.03, green);
+        circle(0.56, 0, 0.27, "#ebf27642");
+        if (kind === "orchard" && size > 7 && (i + j) % 3)
+          circle(0.53, 0.13, 0.09, i % 2 ? "#f8cc50" : "#ee9540");
+      }
+    }
+    ctx.restore();
+  }
+}
+
+// Wall coordinates are metres across and storeys up. Keep all cladding
+// behind the shared facade so the registered opening stays visible.
+function villageWall(item, length, lift) {
+  if (lift < 6) return;
+  const [, , , , cladding, foundation] = item.profile;
+  if (cladding === "timber" || cladding === "woven") {
+    ctx.fillStyle = "#5f391e38";
+    for (let y = 0.1; y < item.floors; y += 0.1) ctx.fillRect(0, y, length, 0.024);
+    ctx.fillStyle = "#fff1bd80";
+    for (let x = 0.12; x < length; x += cladding === "woven" ? 0.34 : 2.1)
+      ctx.fillRect(x, 0, 0.09, item.floors);
+  }
+  if (foundation === "stone" || foundation === "piers") {
+    const stone = foundation === "stone";
+    ctx.fillStyle = stone ? "#84745e" : "#4c4539";
+    ctx.fillRect(0, 0, length, 0.17);
+    ctx.fillStyle = stone ? "#c9bea6" : "#b99869";
+    for (let x = 0.12; x < length; x += stone ? 0.62 : 1.85) ctx.fillRect(x, 0, stone ? 0.07 : 0.24, 0.17);
+  }
+}
+
+// Preserve the H3 roof details. The directory's separately recorded
+// solar supply is drawn to one side of the ridge, clear of the vent.
+function villageSolar(place, door) {
+  return (
+    !!door &&
+    [place.school, place.nursing, place.civil, place.identity].some(
+      (s) => s?.door === door && (s.power === "solar-battery" || s.access?.includes("solar-battery"))
+    )
+  );
+}
+function villageArray(roof) {
+  if (roof.length !== 4 || scale < 1.6) return;
+  const [a, b, , d] = roof;
+  const ux = b[0] - a[0],
+    uy = b[1] - a[1],
+    vx = d[0] - a[0],
+    vy = d[1] - a[1];
+  const w = Math.min(8, (Math.hypot(ux, uy) * 0.45) / scale),
+    h = Math.min(3.6, (Math.hypot(vx, vy) * 0.24) / scale);
+  if (w < 2.8 || h < 1.5) return;
+  ctx.save();
+  ctx.translate(a[0] + ux * 0.5 + vx * 0.25, a[1] + uy * 0.5 + vy * 0.25);
+  ctx.rotate(Math.atan2(uy, ux));
+  ctx.scale(scale, scale);
+  ctx.fillStyle = "#243d4077";
+  ctx.fillRect(-w / 2 + 0.24, -h / 2 + 0.35, w, h);
+  ctx.fillStyle = "#ece7cf";
+  ctx.fillRect(-w / 2 - 0.08, -h / 2 - 0.08, w + 0.16, h + 0.16);
+  for (let i = 0; i < 6; i++)
+    for (let row = 0; row < 2; row++) {
+      ctx.fillStyle = row ? "#245066" : "#346582";
+      ctx.fillRect(-w / 2 + (w * i) / 6, -h / 2 + (h * row) / 2, w / 6 - 0.065, h / 2 - 0.065);
+    }
+  ctx.restore();
+}
+
+function contourSpacing(pxPerMetre) {
+  return pxPerMetre < 0.018 || pxPerMetre > 0.36 ? 0 : pxPerMetre < 0.11 ? 200 : 100;
+}
+// Label only existing G2 contour vertices inside the usable map frame. Keep
+// the centre free for the service pins, the trail and its moving marker.
+function villageHeights() {
+  const interval = contourSpacing(scale);
+  if (!interval || state.mode !== "fenyr" || night || buildingVisit) return;
+  const [l, t, r, b] = range(),
+    used = new Set();
+  for (const f of atlas.contours) {
+    if (f.height % interval || used.has(f.height) || !visible(f.bounds)) continue;
+    for (const point of f.xy) {
+      const [x, y] = pixel(point);
+      if (x < l + 37 || x > r - 40 || y < t + 45 || y > b - 36) continue;
+      if (Math.abs(x - (l + r) * 0.5) < (r - l) * 0.23) continue;
+      if (!reserve(x, y, small ? 87 : 135, small ? 49 : 78)) continue;
+      label(count(f.height) + " m", x, y, small ? 10 : 11, 600, "#65582f", "#fbf7dfec");
+      used.add(f.height);
+      break;
+    }
+  }
+}
+
 // Cache geometry by the lifetime of the loaded settlement tile. Ranges,
 // bins and eaves use metres so zooming does not build another city model.
 const cityGeometry = new WeakMap();
@@ -7041,7 +7511,7 @@ function cacheCity(d) {
     greens.addPath(p);
   }
   for (const [kind, , flat] of d.lines) {
-    const type = ["road", "lane", "infill", "passage"].includes(kind) ? kind : "path";
+    const type = d.fabric.village || ["road", "lane", "infill", "passage"].includes(kind) ? kind : "path";
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -7076,7 +7546,16 @@ function cityGround(d, geo, distant) {
   paint(geo.greens, night ? "#365f41" : "#92c289");
   ink(geo.greens, night ? "#708966" : "#73a775", 0.8);
   const proposal = !!d.fabric.design;
-  const roadTypes = scale < 0.21 ? ["infill", "lane", "road"] : ["path", "passage", "infill", "lane", "road"];
+  const village = d.fabric.village;
+  if (village) {
+    villageGardens(d, geo);
+    villageTracks(geo.roads);
+  }
+  const roadTypes = village
+    ? []
+    : scale < 0.21
+      ? ["infill", "lane", "road"]
+      : ["path", "passage", "infill", "lane", "road"];
   for (const layer of ["edge", "paving", "centre"]) {
     for (const kind of roadTypes) {
       const road = geo.roads.get(kind);
@@ -7128,7 +7607,12 @@ function cityGround(d, geo, distant) {
   const [ox, oy] = pixel(d.origin),
     u = scale / 100;
   for (const [kind, name, line] of d.lines) {
-    if (!name || !["road", "lane"].includes(kind)) continue;
+    if (
+      !name ||
+      (kind === "jetty" && state.view === "landing") ||
+      (!village && !["road", "lane"].includes(kind))
+    )
+      continue;
     for (let j = 2; j < line.length; j += 2) {
       const dx = u * (line[j] - line[j - 2]),
         dy = u * (line[j - 1] - line[j + 1]);
@@ -7184,7 +7668,8 @@ function polygon(points) {
 
 function cityBlocks(d) {
   const geo = cityGeometry.get(d) || cacheCity(d);
-  const distant = scale < 0.29;
+  const village = d.fabric.village;
+  const distant = scale < (village ? 0.23 : 0.29);
   const list = distant ? [] : visibleBlocks(geo);
   if (geo.lawns && scale > 0.38) {
     ctx.save();
@@ -7194,15 +7679,18 @@ function cityBlocks(d) {
     urbanCourts(d, geo);
     ctx.restore();
   }
-  if (!distant && scale > 0.81) cityParcels(d, geo, list);
+  if (!distant && scale > (village ? 0.53 : 0.81)) cityParcels(d, geo, list);
   cityGround(d, geo, distant);
   if (distant) return;
-  const active = state.mode === "navaro";
+  const active = state.mode === "navaro" || village === state.mode;
   const lift = active && state.buildings === "raised" ? clamp((scale - 0.53) * 0.94, 0, 1) * 2.34 * scale : 0;
-  const keyDoors = new Set(
-    active && !buildingVisit ? cityChapter[state.step].stops.map((k) => capital.anchors[k].id) : []
-  );
-  const selectedDoor = buildingVisit?.door;
+  const selectedDoor = buildingVisit?.door || (village && state.pick);
+  const keyDoors =
+    !active || selectedDoor
+      ? new Set()
+      : village
+        ? villageDoors(village, bundle.villages[village], state.step)
+        : new Set(cityChapter[state.step].stops.map((k) => capital.anchors[k].id));
   const [ox, oy] = pixel(d.origin),
     unit = scale / 100;
   const pt = (x, y) => [ox + x * unit, oy - y * unit];
@@ -7221,7 +7709,7 @@ function cityBlocks(d) {
     const profile = d.fabric.profiles[i];
     // Shadows and access paths belong on the ground, behind every wall.
     if (scale > 0.73) buildingShadow(points, floors, lift);
-    if (door && (lit || scale > 2)) {
+    if (door && (lit || scale > (village ? 0.94 : 2))) {
       const flat = door[2];
       const p = new Path2D();
       for (let j = 0; j < flat.length; j += 2) p.lineTo(...pt(flat[j], flat[j + 1]));
@@ -7235,7 +7723,12 @@ function cityBlocks(d) {
           j = k;
         }
       }
-      stroke(p, lit ? "#af5726" : night ? "#e0cba5" : "#bcad93", lit ? 3.5 : Math.max(1.3, scale * 0.73));
+      if (village && !lit) stroke(p, night ? "#70573f" : "#b39b74", Math.max(1.7, scale * 1.14));
+      stroke(
+        p,
+        lit ? "#af5726" : night ? "#e0cba5" : village ? "#fff2cc" : "#bcad93",
+        lit ? 3.5 : Math.max(1.3, scale * 0.73)
+      );
     }
     const [sx, sy] = pixel([x, y]);
     const item = {
@@ -7254,14 +7747,20 @@ function cityBlocks(d) {
       form,
       material,
     };
-    if (d.fabric.design) {
-      item.district = cityCharacters[+d.fabric.design.characters[doorIndex]];
+    if (village || d.fabric.design) {
+      item.village = village;
+      item.district = village
+        ? village === "pyr"
+          ? "port"
+          : "hills"
+        : cityCharacters[+d.fabric.design.characters[doorIndex]];
       item.materials = urbanMaterials(item);
       if (door && lift >= 2.9) item.entry = urbanEntrance(ring, door[2]);
     }
     targets.push(item);
   }
-  cityCanopy(d);
+  if (village) villageCanopy(d);
+  else cityCanopy(d);
   if (active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
@@ -7284,16 +7783,16 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
-    paint(roof, item.materials && scale > 1.3 ? item.materials.roof : tone);
+    paint(roof, item.materials && (village || scale > 1.3) ? item.materials.roof : tone);
     if (scale > 0.57 || lit)
       stroke(
         roof,
         lit ? "#993c13" : night ? "#535844" : "#826d5890",
         lit ? 2.1 : Math.min(1.5, 0.65 + scale * 0.085)
       );
-    if (scale > 1.2) cityRoof(item, roof, up);
+    if (scale > (village ? 0.65 : 1.2)) cityRoof(item, roof, up);
     if (!door) continue;
-    if (active && scale > 0.45) {
+    if (active && (village || scale > 0.45)) {
       body.addPath(roof);
       const extents = boundsOf(points);
       blockTargets.push({
@@ -7310,7 +7809,7 @@ function cityBlocks(d) {
       });
     }
     const number = door[0].match(/^\d+[A-Z]?\b/)?.[0];
-    if (!d.fabric.design && !lift && number && scale > 4 && !lit)
+    if (!d.fabric.design && !lift && number && scale > 4 && !lit && !(village && /^\d+ m /.test(door[0])))
       numbers.push([number, pt(door[2][0], door[2][1])]);
     if (!lift && selectedDoor === door[4]) stroke(base, "#a84e27", 1.3);
     if (!active && scale > 0.72) {
@@ -7356,6 +7855,7 @@ function cityWall(body, a, b, up, lift, item) {
   if (item.materials) {
     const entry = item.entry;
     const bay = entry && item.points[entry[0]] === a && item.points[entry[1]] === b ? entry[2] : null;
+    if (item.village) villageWall(item, length, lift);
     urbanFacade(ctx, item, length, lift, bay);
     ctx.restore();
     return;
@@ -7427,6 +7927,8 @@ function cityRoof(item, roof, [dx, dy]) {
     ctx.restore();
   }
   if (item.materials) urbanRoof(ctx, item, p, scale);
+  if (item.village && item.use === "service" && villageSolar(bundle.villages[item.village], item.door?.[4]))
+    villageArray(p);
   if (scale > 3.1 && profile[2] !== "plain") {
     const [x, y] = p[0],
       [u, v] = p[1];
@@ -7526,7 +8028,7 @@ function cityParcels(d, geo, list) {
     ctx.lineWidth = clamp(scale * 0.11, 0.48, 1.3);
     ctx.stroke(outlines);
   }
-  if (scale < 1.46) return;
+  if (scale < (d.fabric.village ? 0.94 : 1.46)) return;
   geo.links ??= blockPaths(d);
   ctx.save();
   ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
@@ -7535,7 +8037,7 @@ function cityParcels(d, geo, list) {
     for (let j = Math.floor((b - 220) / 220); j <= Math.floor((t + 220) / 220); j++) {
       const p = geo.links.get(i + "," + j);
       if (!p) continue;
-      if (d.fabric.design) {
+      if (d.fabric.design || d.fabric.village) {
         ink(p, night ? "#bca689" : "#b9a987", clamp(1.25 * scale, 1.3, 18));
         ink(p, night ? "#dac7ac" : "#fff7dd", clamp(1.03 * scale, 0.82, 15));
         continue;
@@ -7865,6 +8367,864 @@ async function setLayout(layout) {
   if (buildingVisit) await visitBuilding(buildingVisit.door, true);
   else render(false, false, true);
   $('[data-layout][aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+
+// Match the guide camera to the feature, not the administrative extent.
+// In particular, the Pyr Village tile reaches all the way to the jetty.
+function villageFrame() {
+  const v = bundle.villages[state.mode],
+    p = places.get(v.id);
+  const fit = (xy, margin, span) => {
+    const [l, b, r, t] = boundsOf(xy);
+    return target(
+      [
+        [l - margin, b - margin],
+        [r + margin, t + margin],
+      ],
+      span
+    );
+  };
+  if (state.pick) {
+    const place = places.get(state.pick);
+    return target([place.xy], place === p ? 1050 : 780);
+  }
+  if (state.view === "landing") return fit([v.jetty.xy, v.jetty.tip], 15, small ? 83 : 108);
+  const route = villageRoute();
+  if (route) return fit(route.xy, route.length * (small ? 0.095 : 0.08), 200);
+  if (state.mode === "pyr") {
+    switch (state.step) {
+      case 0:
+        return fit(atlas.islands.find((island) => island.name === "Pyr").xy, 820, 9000);
+      case 2:
+        return fit([v.school.xy, v.nursing.xy, v.civil.xy, v.identity.xy], small ? 58 : 90, 840);
+      case 3:
+        return fit([v.civil.xy, v.identity.xy], 40, 260);
+      default:
+        return target([[v.nursing.xy[0] + 4, v.nursing.xy[1] - 10]], small ? 84 : 130);
+    }
+  }
+  switch (state.step) {
+    case 0:
+      return target([p.xy], small ? 2400 : 4100);
+    case 1:
+      return fit(
+        v.landmarks.map((k) => k.xy),
+        44,
+        755
+      );
+    default:
+      return target([[v.school.xy[0] + 7, v.school.xy[1] + 13]], small ? 83 : 128);
+  }
+}
+
+function villageCaption() {
+  const place = state.mode === "pyr" ? "Pyr" : "Fenyr";
+  const source =
+    state.view === "landing"
+      ? "Illustrated ferry"
+      : night
+        ? "Synthetic aerial"
+        : state.mode === "fenyr" && state.step === 4
+          ? "R1 scenario"
+          : "G2";
+  return place + " · " + source + " · Fictional";
+}
+
+function villagePins() {
+  const v = bundle.villages[state.mode],
+    p = places.get(v.id);
+  const teal = "#006c63",
+    ochre = "#a34a24",
+    inkBlue = "#285978";
+  if (buildingVisit) {
+    cityLabel(buildingVisit.xy, "Entrance", "", ochre, "door", buildingVisit.door, [0, 1], true);
+    return;
+  }
+  const island = state.mode === "pyr";
+  const site = (s, title, sub, side, color = teal) =>
+    cityLabel(s.xy, title, sub, color, s.door ? "door" : "pick", s.door || s.id, side, true);
+  const stop = (xy, title, detail, step, side, colour = teal) =>
+    cityLabel(xy, title, detail, colour, "step", step, side, true);
+  const route = villageRoute();
+  if (state.view === "landing") {
+    drawLanding(v.jetty);
+    cityLabel(v.jetty.xy, "Pyr Landing", "Return to the trail", inkBlue, "landing", 1, [-1, -1], true);
+    return;
+  }
+  if (route) {
+    drawVillageRoute(route);
+    if (island) {
+      stop(p.xy, "Pyr Village", "Walk starts here", 2, [0, 1]);
+      cityLabel(v.jetty.xy, "Pyr Landing", "See the jetty", inkBlue, "landing", 1, [0, -1], true);
+    } else if (state.step === 2) {
+      site(v.school, "Fenyr Primary", "School entrance", [0, -1], ochre);
+      stop(p.xy, "Village centre", "Start", 1, [0, 1]);
+    } else {
+      stop(p.xy, "Fenyr", "Village centre", 1, [0, -1]);
+      stop(route.xy.at(-1), "Edva turn", "B04 · assumed stop", 4, [1, 0], ochre);
+    }
+    return;
+  }
+  if (island && state.step === 0) {
+    const towns = v.island.places.map((id) => places.get(id)).sort((a, b) => b.residents - a.residents);
+    for (const town of towns) {
+      if (state.pick && state.pick !== town.id) continue;
+      const main = town.id === v.id;
+      const [x, y] = pixel(town.xy);
+      if (!onScreen([x, y])) continue;
+      circle(x, y, main ? 6.5 : 4.5, main ? ochre : teal, "white", 1.8);
+      hits.push({ x, y, w: 10, h: 10, kind: "islander", value: town.id });
+      cityLabel(
+        town.xy,
+        town.name,
+        count(town.residents) + " residents",
+        main ? ochre : teal,
+        "islander",
+        town.id,
+        town.name === "Lina" || town.name === "Jorem" || main ? [0, 1] : [0, -1],
+        true
+      );
+    }
+    if (!state.pick) stop(v.jetty.xy, "Pyr Landing", "Ferry to Carrowen", 1, [0, -1], inkBlue);
+    return;
+  }
+  if (island) {
+    if (state.step === 3) {
+      site(v.civil, "Civil registration", "Birth intake", [-1, -1], ochre);
+      site(v.identity, "National ID", "1 Landing Road", [1, 1], inkBlue);
+    } else if (state.step === 4) site(v.nursing, "Nursing station", "2 Landing Road", [0, -1], teal);
+    else {
+      site(v.school, "Island school", "Primary and lower secondary", [0, -1], teal);
+      site(v.nursing, "Nursing station", "2 Landing Road", [0, 1]);
+      site(v.civil, "Civil intake", "Visiting team", [-1, 0], ochre);
+      site(v.identity, "National ID", "1 Landing Road", [0, 1], inkBlue);
+    }
+  } else if (!state.step) {
+    stop(p.xy, "Fenyr", Math.round(v.elevation) + " m · " + count(v.residents) + " residents", 1, [0, -1]);
+  } else {
+    site(v.school, "Fenyr Primary", "School entrance", [0, 1], teal);
+    if (state.step === 1) site(v.nursing, "Nursing station", "Point only", [-1, 0], inkBlue);
+  }
+  if (island ? state.step !== 2 : state.step !== 1) return;
+  for (const item of v.landmarks) {
+    if (item.name === v.jetty?.name) continue;
+    const [x, y] = pixel(item.xy);
+    if (!onScreen([x, y], 14)) continue;
+    const w = item.name.length * 6.2 + 8;
+    const loc = [
+      [x, y - 15],
+      [x, y + 15],
+      [x + w / 2 + 6, y],
+      [x - w / 2 - 6, y],
+    ].find(([u, v]) => onScreen([u, v], 10) && reserve(u, v, w, 14));
+    if (!loc) continue;
+    circle(x, y, 3.8, "#a56827", "#fffcea", 1.7);
+    label(item.name, loc[0], loc[1], 11, 600, night ? "#fbeac9" : "#594528");
+  }
+}
+
+// A fixed, legible stroke in screen pixels follows the recorded polyline.
+// The profile uses the very same cumulative distances as the marker.
+function drawVillageRoute(route) {
+  const f = villageProgress(),
+    pt = routePosition(route, f);
+  const pixels = route.xy.map(pixel);
+  const trail = new Path2D(),
+    passed = new Path2D();
+  for (let i = 0; i < pixels.length; i++) {
+    trail.lineTo(...pixels[i]);
+    if (route.stops[i] <= route.length * f) passed.lineTo(...pixels[i]);
+  }
+  passed.lineTo(...pixel(pt));
+  const trace = (p, c, w) => {
+    ctx.strokeStyle = c;
+    ctx.lineWidth = w;
+    ctx.stroke(p);
+  };
+  ctx.save();
+  trace(trail, "#143d3b4d", 10);
+  trace(trail, "#fffdf4", 8);
+  trace(trail, "#146961", 4.8);
+  ctx.setLineDash([1, 9]);
+  trace(trail, "#d4f1d8", 2.3);
+  ctx.setLineDash([]);
+  trace(passed, "#b55229", 4.8);
+  for (const [x, y] of [pixels[0], pixels.at(-1)]) circle(x, y, 5.7, "#10483f", "#fff", 2.2);
+  const [x, y] = pixel(pt);
+  circle(x, y, 14, "#feac4066");
+  circle(x, y, 8, "#ce581e", "#fff", 2.8);
+  circle(x, y, 2.7, "#ffdf84");
+  ctx.restore();
+}
+
+// The two ends of the deck come from G2. Everything above the waterline
+// (including the moored ferry) is an illustration, never a live position.
+function drawLanding({ xy, tip }) {
+  const [x, y] = pixel(xy),
+    [u, v] = pixel(tip);
+  if (scale < 0.7 || !visible([xy[0] - 24, tip[1] - 24, tip[0] + 24, xy[1] + 24])) return;
+  const length = Math.hypot(u - x, v - y) / scale;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.atan2(v - y, u - x));
+  ctx.scale(scale, scale);
+  const strip = (x, y, w, h, fill, c = 0) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, c);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  const chain = (xy, c, w) => {
+    ctx.beginPath();
+    for (const a of xy) ctx.lineTo(...a);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = w;
+    ctx.stroke();
+  };
+  const green = night ? "#163d42" : "#1d5359";
+  const timber = night ? "#977e64" : "#ba895e";
+  // A fine glint over the water. Stay to seaward of the headland.
+  for (let i = 0; i < 182; i++) {
+    const a = 10 + ((i * 97) % 257) / 5,
+      b = ((i * 43) % 137) / 2 - 36;
+    if (a + b * 0.47 < 4) continue;
+    const run = 0.4 + (i % 7) * 0.29;
+    chain(
+      [
+        [a, b],
+        [a + run * 0.48, b - run * 0.19],
+        [a + run, b - run * 0.46],
+      ],
+      i % 3 ? "#fafffa69" : "#24778446",
+      0.11
+    );
+  }
+  strip(-1, -0.82, length + 2, 3.8, "#1232314d", 0.35);
+  strip(length - 6, -3.1, 7, 8.5, "#12323155", 0.55);
+  strip(-1, -1.7, length, 3.4, "#694c3b");
+  strip(length - 6.9, -4, 7, 8, "#694c3b");
+  for (let i = -1; i < length - 0.2; i += 0.43) {
+    const deck = i > length - 7 ? 3.77 : 1.55;
+    strip(i, -deck, 0.39, deck * 2, i % 2 < 1 ? timber : night ? "#ac9175" : "#d6ac7d");
+  }
+  for (const s of [-1, 1]) {
+    chain(
+      [
+        [0, s * 1.43],
+        [length - 7, s * 1.43],
+      ],
+      "#ffe3b2",
+      0.15
+    );
+    for (let i = 0; i < length; i += 2.2) {
+      const a = i > length - 7 ? 3.75 : 1.58;
+      circle(i, a * s, 0.26, "#463e32", "#f3d9aa", 0.1);
+    }
+    for (let k = 0; k < 4; k++) circle(length - 5.8 + 1.6 * k, s * 4, 0.34, green, "#4d6265", 0.12);
+  }
+  // Passenger boat, with a shaded cabin, rails and two life rings.
+  ctx.translate(length - 2, -7.72);
+  for (const [a, b] of [
+    [-8, -4.2],
+    [7, 1.35],
+  ])
+    chain(
+      [
+        [a, 2.1],
+        [b, 4.1],
+      ],
+      "#765638",
+      0.13
+    );
+  const hull = new Path2D(
+    "M -9 -2.65 L 4.5 -2.65 Q 8 -2.55 11 0 Q 8 2.55 4.5 2.65 L -9 2.65 Q -10 0 -9 -2.65 Z"
+  );
+  ctx.save();
+  ctx.translate(0.83, 0.45);
+  paint(hull, "#16454c65");
+  ctx.restore();
+  paint(hull, "#faf5d8");
+  ctx.strokeStyle = green;
+  ctx.lineWidth = 0.32;
+  ctx.stroke(hull);
+  for (const s of [-1, 1]) {
+    strip(-10.2, s * 1.15 - 0.43, 1.3, 0.86, green, 0.2);
+    strip(-8.8, s * 2.35 - 0.08, 14, 0.16, "#ec6333");
+    strip(-6.75, s * 1.87 - 0.22, 12, 0.44, "#34636a", 0.09);
+    for (let i = 0; i < 9; i++) strip(-6.5 + i * 1.3, s * 1.86 - 0.22, 0.13, 0.44, "#faf7df");
+    circle(6.6, 1.23 * s, 0.47, "#db6125", "#fff", 0.09);
+    circle(6.6, 1.23 * s, 0.21, "#fff9e6");
+  }
+  strip(-6.8, -1.72, 12, 3.44, green, 0.48);
+  strip(-7.05, -1.87, 11.67, 3.32, night ? "#bdbda2" : "#fffdfa", 0.34);
+  strip(-6.7, -1.57, 6.85, 2.72, "#d46a36", 0.28);
+  for (let i = 0; i < 8; i++) strip(-6.3 + i * 0.8, -1.5, 0.08, 2.56, "#f9af77");
+  strip(1.1, -1.28, 2.1, 2.2, "#b7d2ca", 0.27);
+  strip(1, -1.44, 1.84, 2, "#fcffed", 0.27);
+  chain(
+    [
+      [7.65, -0.88],
+      [9.4, 0],
+      [7.65, 0.88],
+    ],
+    green,
+    0.13
+  );
+  ctx.restore();
+}
+
+// The terrain samples are uniformly spaced in plan distance. Weather changes
+// the itinerary time, but never the geometry or the position of the walker.
+function villageLeg() {
+  const { pyr, fenyr } = bundle.villages;
+  if (state.mode === "pyr" && state.step === 1) return pyr.path;
+  if (state.mode === "fenyr" && state.step === 2) return fenyr.path;
+  if (state.mode === "fenyr" && state.step === 4) return fenyr.pickup;
+  return null;
+}
+function villageRoute() {
+  const leg = villageLeg();
+  return leg ? guideRoute(leg.xy ?? H.dry.out[1].xy) : null;
+}
+
+let villageFraction = 0,
+  villageAnimation = null;
+function villageProgress() {
+  return villageFraction;
+}
+function stopVillagePlayback(reset = true) {
+  if (villageAnimation !== null) cancelAnimationFrame(villageAnimation);
+  villageAnimation = null;
+  if (reset) villageFraction = 0;
+  villageButton();
+}
+function villageButton() {
+  const button = $("#villagePlay");
+  if (!button) return;
+  const playing = villageAnimation !== null;
+  const action = playing ? "Pause" : villageFraction === 1 ? "Replay" : "Play";
+  button.innerHTML = icon(action.toLowerCase()) + action;
+  button.setAttribute("aria-label", action + " walk");
+  button.setAttribute("aria-pressed", String(playing));
+}
+
+function villageScale(samples) {
+  // Give the nearly level school trail at least ten metres of headroom.
+  const min = Math.min(...samples),
+    max = Math.max(...samples);
+  const unit = max - min > 100 ? 100 : 5;
+  const low = Math.floor(min / unit) * unit;
+  const high = Math.max(low + 10, Math.ceil(max / unit) * unit);
+  return { low, high, x: (fraction) => 46 + fraction * 246, y: (z) => 60 - (50 * (z - low)) / (high - low) };
+}
+function villageProfile() {
+  const leg = villageLeg();
+  if (!leg) return "";
+  const { elevations, gridStep } = leg;
+  const { low, high, x, y } = villageScale(elevations);
+  const line = elevations
+    .map((z, i) => x(i / (elevations.length - 1)).toFixed(2) + "," + y(z).toFixed(2))
+    .join(" ");
+  const start = state.mode === "pyr" ? "Pyr Village" : "Fenyr";
+  const end = state.mode === "pyr" ? "Jetty" : state.step === 2 ? "Fenyr Primary" : "Edva turn";
+  const description =
+    start +
+    " to " +
+    end +
+    ". Elevation ranges from about " +
+    Math.round(Math.min(...elevations)) +
+    " to " +
+    Math.round(Math.max(...elevations)) +
+    " m.";
+  return `<div class="villageProfile">
+    <div class="villageHeight"><b>Elevation <span id="villageLevel"></span></b><span>${gridStep} m terrain grid</span></div>
+    <svg class="villageSection" role="img" aria-label="${description}" viewBox="0 0 300 84">
+      <defs><linearGradient id="villageSlope" x2="0" y2="1">
+        <stop stop-color="#6fb69e"/><stop offset="1" stop-color="#e1f1e7"/>
+      </linearGradient></defs>
+      <path d="M46 10H292M46 35H292M46 60H292" fill="none" stroke="#bfd5cf" stroke-dasharray="3 3"/>
+      <path d="M46 60L${line}L292 60Z" fill="url(#villageSlope)"/>
+      <polyline points="${line}" stroke="#086858" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <g text-anchor="end"><text x="39" y="14">${high} m</text><text x="39" y="64">${low} m</text></g>
+      <text x="46" y="78">${start}</text><text x="292" y="78" text-anchor="end">${end}</text>
+      <g id="villageCursor">
+        <path d="M0 5V64" stroke="#9e481c" stroke-dasharray="3 2"/>
+        <circle r="5" fill="#bf541f" stroke="#fff" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="villageTransport">
+      <button type="button" id="villagePlay" aria-pressed="false">Play</button>
+      <input id="villageScrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Distance along the walk to ${end}">
+      <span id="villageDistance"></span>
+    </div>
+  </div>`;
+}
+
+function bindVillageProfile() {
+  const range = $("#villageScrub"),
+    leg = villageLeg();
+  stopVillagePlayback(!range || !leg);
+  if (!range || !leg) return;
+  const { elevations, metres } = leg;
+  const { x, y } = villageScale(elevations);
+  const cursor = $("#villageCursor"),
+    dot = cursor.querySelector("circle");
+  const level = $("#villageLevel"),
+    distance = $("#villageDistance");
+  function seek(fraction) {
+    villageFraction = fraction;
+    const i = fraction * (elevations.length - 1),
+      a = Math.floor(i),
+      b = Math.ceil(i);
+    const z = elevations[a] + (i - a) * (elevations[b] - elevations[a]);
+    cursor.setAttribute("transform", "translate(" + x(fraction) + " 0)");
+    dot.setAttribute("cy", y(z));
+    distance.textContent = distanceLabel(metres * fraction);
+    level.textContent = "≈ " + Math.round(z) + " m";
+    range.value = Math.round(fraction * 1000);
+    range.setAttribute(
+      "aria-valuetext",
+      distance.textContent + " of " + distanceLabel(metres) + ", elevation about " + Math.round(z) + " m"
+    );
+    drawSoon();
+  }
+  range.oninput = () => {
+    seek(range.valueAsNumber / 1000);
+    stopVillagePlayback(false);
+  };
+  $("#villagePlay").onclick = () => {
+    if (villageAnimation !== null) return stopVillagePlayback(false);
+    if (villageFraction === 1) seek(0);
+    const duration = 14500;
+    const start = performance.now() - villageFraction * duration;
+    function tick(now) {
+      if (!range.isConnected) return stopVillagePlayback();
+      seek(clamp((now - start) / duration, 0, 1));
+      if (villageFraction === 1) return stopVillagePlayback(false);
+      villageAnimation = requestAnimationFrame(tick);
+    }
+    villageAnimation = requestAnimationFrame(tick);
+    villageButton();
+  };
+  seek(villageFraction);
+}
+
+function villageChoice(mode) {
+  const options = mode ? [mode] : ["pyr", "fenyr"];
+  return (
+    '<div class="villageChoices">' +
+    options
+      .map(
+        (key) =>
+          '<button data-mode="' +
+          key +
+          '">' +
+          villageCover(key) +
+          "<span>" +
+          (key === "pyr" ? "Pyr Island" : "Fenyr") +
+          icon("next") +
+          "</span>" +
+          "<small>" +
+          (key === "pyr" ? "The ferry landing" : "A mountain school") +
+          "</small></button>"
+      )
+      .join("") +
+    "</div>"
+  );
+}
+
+function villageDoor(site, symbol, detail) {
+  return row(symbol, esc(site.name), esc(detail || site.label), 'data-door="' + esc(site.door) + '"');
+}
+
+function villageSelection(v, place) {
+  const back =
+    '<button class="cityBack" id="villageReturn">' +
+    icon("back") +
+    esc(villageChapters[state.mode][state.step][0]) +
+    "</button>";
+  if (buildingVisit) {
+    const { index, door, site, name, near, locator, profile, floors, material, roof } = buildingVisit;
+    const service = sites.get(site);
+    return (
+      back +
+      "<h1>" +
+      esc(name) +
+      "</h1><p>" +
+      (near ? "Near " + esc(near) + " · " : "") +
+      esc(place.name) +
+      "</p>" +
+      cityBlockToggle() +
+      cityFacts([
+        [floors, floors === 1 ? "storey" : "storeys"],
+        [profile[3], "built"],
+        [roof, "roof form"],
+      ]) +
+      (locator ? fact("Register locator", esc(locator)) : "") +
+      fact("Building", esc(profile[1])) +
+      fact("Roof", esc(material)) +
+      fact("Entrance", esc(door)) +
+      (service
+        ? row("pin", esc(service.name), "Open the service record", 'data-pick="' + esc(service.id) + '"')
+        : "") +
+      row(
+        "compass",
+        "View in Explore",
+        "Find this entrance on the country map",
+        'data-pick="' + esc(v.id) + "." + index + '"'
+      ) +
+      '<p class="cityFine">The register supplies the building shape, floors and roof. The gardens, trees and window details are illustrative.</p>'
+    );
+  }
+  const p = places.get(state.pick);
+  return (
+    back +
+    "<h1>" +
+    esc(p.name) +
+    "</h1><p>Pyr Island · " +
+    esc(p.district) +
+    " district</p>" +
+    cityFacts([
+      [count(p.residents), "residents"],
+      [count(p.households), "households"],
+      [Math.round(p.elevation) + " m", "elevation"],
+    ]) +
+    fact("Children under five", count(p.young)) +
+    fact("People aged 65 or older", count(p.older)) +
+    row(
+      "compass",
+      "View in Explore",
+      "See local services and hospital access",
+      'data-pick="' + esc(p.id) + '"'
+    )
+  );
+}
+
+function islandOverview(island) {
+  const settlements = island.places.map((id) => places.get(id)).sort((a, b) => b.residents - a.residents);
+  return (
+    "<p>The ferry brings school supplies and visiting teams to Pyr. Most islanders live outside Pyr Village, the largest settlement.</p>" +
+    cityFacts([
+      [count(island.people), "residents"],
+      [count(island.households), "households"],
+      [count(island.older), "aged 65+"],
+    ]) +
+    '<div class="citySection"><h3>Island settlements</h3><span>Residents</span></div>' +
+    settlements
+      .map(
+        (p) =>
+          '<button class="cityArea" data-islander="' +
+          esc(p.id) +
+          '">' +
+          esc(p.name) +
+          "<strong>" +
+          count(p.residents) +
+          "</strong>" +
+          icon("chevron") +
+          "</button>"
+      )
+      .join("")
+  );
+}
+
+function villageWalkingTime(leg) {
+  return (
+    weatherSwitch() +
+    cityFacts([
+      [distanceLabel(leg.metres), "on foot"],
+      [durationLabel(leg[state.weather]), "estimated walk"],
+    ]) +
+    villageProfile()
+  );
+}
+
+function pyrStop(v, place) {
+  const { island, jetty, school, civil, identity, nursing } = v;
+  switch (state.step) {
+    case 0:
+      return islandOverview(island);
+    case 1: {
+      const deck = Math.hypot(jetty.tip[0] - jetty.xy[0], jetty.tip[1] - jetty.xy[1]);
+      if (state.view === "landing") {
+        const sailing = H[state.weather].out[2];
+        return (
+          "<p>The path ends at " +
+          esc(jetty.name) +
+          ". The " +
+          esc(sailing.line) +
+          " ferry takes passengers and supplies between Pyr and Carrowen Harbour.</p>" +
+          cityFacts([
+            [distanceLabel(deck), "jetty"],
+            [distanceLabel(sailing.metres), "by sea"],
+          ]) +
+          weatherSwitch() +
+          "<h3>Halvi’s outbound sailing</h3>" +
+          fact("Check-in closes", esc(sailing.cutoff)) +
+          fact("Departure from Pyr", esc(sailing.depart)) +
+          fact("Arrival at Carrowen", esc(sailing.land)) +
+          '<p class="cityFine">The timetable is an assumption in Halvi’s journey. The jetty follows the chart. The boat and dock details are illustrative.</p>' +
+          row("walk", "Show the whole walk", "From Pyr Village to the landing", 'id="landing"')
+        );
+      }
+      return (
+        "<p>From the village centre it takes more than an hour on foot just to reach the ferry. Try the walk in the rain.</p>" +
+        villageWalkingTime(v.path) +
+        row(
+          "ferry",
+          "See the jetty",
+          esc(jetty.name) + " · " + distanceLabel(deck) + " deck",
+          'id="landing"'
+        ) +
+        '<p class="cityFine">This part of Halvi’s journey starts in the village centre. The walk from home, wait and crossing are separate.</p>'
+      );
+    }
+    case 2:
+      return (
+        "<p>Find the net racks near the market tree, then look west for the island school. Its supplies arrive by ferry from Carrowen Harbour.</p>" +
+        cityFacts([
+          [count(place.residents), "residents"],
+          [count(place.households), "households"],
+        ]) +
+        cityBlockToggle() +
+        villageDoor(school, "school", school.services) +
+        villageDoor(civil, "file", "Birth registration visits") +
+        villageDoor(identity, "file") +
+        villageDoor(nursing, "heart") +
+        '<p class="cityFine">Choose a building to see its registered entrance. The trees and gardens are illustrative.</p>'
+      );
+    case 3:
+      return (
+        "<p>A parent registering a birth and a neighbour replacing an ID card need different teams. Both visit the island. Rough seas can delay the ID team.</p>" +
+        villageDoor(civil, "file", "Civil registration intake") +
+        villageDoor(identity, "file", identity.label + " · Enrolment and replacement requests") +
+        "<h3>Birth registration across Pyr</h3>" +
+        cityFacts([
+          [count(island.births), "births a year"],
+          [count(island.registeredByOne), "registered by age one"],
+          [count(island.missedByOne), "still waiting at one"],
+        ]) +
+        '<p class="cityFine">The P2 estimates cover all eight settlements, wherever families register a birth.</p>' +
+        "<h3>What if the family travels instead?</h3>" +
+        weatherSwitch() +
+        fact("Village to mainland office", durationLabel(v.mainland[state.weather])) +
+        '<p class="cityFine">This one-way estimate includes a ' +
+        v.mainland[state.weather + "Wait"] +
+        " minute ferry wait. The regional model uses average waits. Halvi’s story uses a timetable.</p>" +
+        row(
+          "pin",
+          esc(v.mainland.name),
+          "Permanent office on the mainland",
+          'data-pick="' + esc(v.mainland.id) + '"'
+        )
+      );
+    case 4:
+      return (
+        "<p>At " +
+        esc(nursing.label) +
+        ", nurses give vaccinations, see expectant parents and stabilise patients. Solar panels charge the batteries. The station stays in touch by radio.</p>" +
+        villageDoor(nursing, "heart", nursing.label) +
+        note(
+          "A different trip for cash",
+          "Halvi needs the bank in Carrowen Harbour. The walk to the jetty is only the first part of the trip."
+        ) +
+        row("ferry", "Travel with Halvi", "Follow the ferry to the bank and back", 'data-mode="halvi"') +
+        row("walk", "Explore Fenyr", "Compare island access with a mountain village", 'data-mode="fenyr"')
+      );
+  }
+}
+
+function fenyrStop(v) {
+  const { school, nursing, path, pickup } = v;
+  switch (state.step) {
+    case 0:
+      return (
+        "<p>In the hills of " +
+        esc(v.district) +
+        " district, pupils can walk to class in the village. Reaching a bus takes a much longer walk.</p>" +
+        cityFacts([
+          [count(v.residents), "residents"],
+          [count(v.households), "households"],
+          [Math.round(v.elevation) + " m", "elevation"],
+        ]) +
+        "<h3>Two walks from the village centre</h3>" +
+        row(
+          "school",
+          "To the school door",
+          distanceLabel(path.metres) + " · via the school gate",
+          'data-step="2"'
+        ) +
+        row(
+          "walk",
+          "To the " + esc(pickup.line) + " stop",
+          distanceLabel(pickup.metres) + " · on foot to Edva turn",
+          'data-step="4"'
+        ) +
+        '<p class="cityFine">The school has a mapped entrance. The bus stop is part of a proposed timetable.</p>'
+      );
+    case 1:
+      return (
+        "<p>Look for the old oven west of the centre and the water stand to the east. Switch to the street plan to see how paths reach the homes.</p>" +
+        cityBlockToggle() +
+        villageDoor(school, "school", "Mapped entrance") +
+        row(
+          "heart",
+          esc(nursing.name),
+          "Approximate location · Open service record",
+          'data-pick="' + esc(nursing.id) + '"'
+        ) +
+        note(
+          "Where is the nursing station door?",
+          "The directory gives a point, but no building or entrance. Ask locally for the last part of the walk.",
+          true
+        ) +
+        '<p class="cityFine">Garden outlines and planting are illustrative.</p>'
+      );
+    case 2:
+      return (
+        "<p>From the village centre, follow Fenyr trail north. Turn right before the junction, then go through the school gate to the classroom door.</p>" +
+        cityFacts([
+          [distanceLabel(path.metres), "centre to door"],
+          [
+            distanceLabel(Math.hypot(school.xy[0] - school.gate[0], school.xy[1] - school.gate[1])),
+            "gate to door",
+          ],
+        ]) +
+        villageProfile() +
+        villageDoor(school, "school", "Inspect the entrance") +
+        '<p class="cityFine">The ground profile comes from a ' +
+        path.gridStep +
+        " m grid. It cannot tell us whether the entrance is step-free.</p>"
+      );
+    case 3:
+      return (
+        "<p>Children in several grades learn together here. Solar panels power the classroom. There’s no mobile signal.</p>" +
+        villageDoor(school, "school", "Open the school door on the map") +
+        "<h3>Who needs a primary place?</h3>" +
+        cityFacts([
+          [count(school.age6_11), "children aged 6 to 11"],
+          [count(school.demand), "potential pupils"],
+        ]) +
+        '<p class="cityFine">P2 estimates how many children in Fenyr may need a place. Enrolment and classroom capacity are unknown.</p>' +
+        cityBlockToggle()
+      );
+    case 4:
+      return (
+        "<p>Leave Fenyr at " +
+        esc(pickup.departure) +
+        " on Tuesday. How long will it take to reach the " +
+        esc(pickup.line) +
+        " bus stop on foot?</p>" +
+        villageWalkingTime(pickup) +
+        fact("Boarding point", esc(pickup.label)) +
+        '<p class="cityFine">The R1 scenario assumes a stop and timetable. Access is unverified. These times cover only the walk, before any wait or bus ride.</p>' +
+        row("ferry", "Explore Pyr Island", "Compare the walk to the ferry", 'data-mode="pyr"')
+      );
+  }
+}
+
+function villagePanel() {
+  const v = bundle.villages[state.mode],
+    place = places.get(v.id);
+  const title = state.view === "landing" ? v.jetty.name : villageChapters[state.mode][state.step][0];
+  const pyr = state.mode === "pyr";
+  const selectedDoor = buildingVisit || v.island?.places.includes(state.pick);
+  return (
+    '<div class="cityGuide" data-guide="' +
+    state.mode +
+    '">' +
+    topLine(esc(place.province) + (pyr ? " · Island guide" : " · Mountain guide")) +
+    (selectedDoor
+      ? villageSelection(v, place)
+      : (!state.step ? villageCover(state.mode) : "") +
+        "<h1>" +
+        esc(title) +
+        "</h1>" +
+        (pyr ? pyrStop(v, place) : fenyrStop(v))) +
+    "</div>"
+  );
+}
+
+// Editorial views for the guide. Only the map describes registered positions.
+function villageCover(mode) {
+  const island = mode === "pyr";
+  function home(x, y, s, color) {
+    return `<g transform="translate(${x} ${y}) scale(${s})">
+      <path fill="#fff1cd" d="M0 0v-12l9-8 9 8V0Z"/>
+      <path fill="#deae76" d="M18 0v-12h25V0z"/>
+      <path fill="${color}" d="M-3-11 9-22h26l11 11H17l-8-8-9 8Z"/>
+      <path fill="#22494b" d="M6 0v-9h5v9zm15-9h5v5h-5zm7 0h5v5h-5zm7 0h5v5h-5z"/>
+      <path stroke="#fff9dd" opacity=".48" d="M10-21h24m-20 1 7 8m-1-8 7 8m-1-8 7 8m-1-8 7 8"/>
+    </g>`;
+  }
+  function palm(x, y, s) {
+    return `<g transform="translate(${x} ${y}) scale(${s})">
+      <path fill="#544e35" d="M0 0q1-25-10-49Q6-25 5 0Z"/>
+      <path fill="#114a44" d="M-9-47q-17-12-29 1 7-3 15-2l-1 2q6-2 12 0-14 3-13 18 2-6 7-10l1 3q1-7 9-10-6 9 1 15-2-9 1-15 13 3 16 15 0-12-12-17 13-3 22 4-6-12-25-7 3-9 16-14-17-1-20 14-8-18-22-12 9 2 14 9l-3 1Z"/>
+      <path fill="#49845f" d="M-8-48q-7-10-16-12 8 0 16 12m0 1q-11 0-15 10 5-7 15-10m1-1q19-7 23 1-9-6-23-1"/>
+    </g>`;
+  }
+  const sea = `
+    <circle cx="238" cy="33" r="20" fill="#ffe19c"/>
+    <path fill="#7faeab" d="M0 29 38 18 73 36 97 31 130 44 156 42 195 57 225 55 246 61 282 53 302 55 343 32 364 34V71H0Z"/>
+    <path fill="#488a7f" d="M0 35Q27 29 55 42T98 52L149 65H0ZM271 65l28-9 13 2q31-19 52-14v21z"/>
+    <path fill="#268f9d" d="M0 62H364V112H0Z"/>
+    <path fill="#157287" d="M0 75q53 15 128 9l78-1-28 4 186-6v31H0Z"/>
+    <path fill="#ffe8b5" opacity=".74" d="M199 62h76l-21 2h-31zm13 4h51l-35 2zm12 4h34l-22 2zm-6 5h40l-27 2zm-15 6h52l-25 2z"/>
+    <path fill="#f3d09a" d="M0 64q48 3 91 0l44 7-58 5q-47 6-77 1Z"/>
+    <path fill="#286253" d="M0 65V41q24-8 42 10 12-10 20 1 6-8 11 2 20-7 31 12z"/>
+    ${home(55, 66, 0.66, "#bf5941")}${home(79, 67, 0.47, "#825249")}
+    ${palm(43, 66, 0.8)}${palm(99, 66, 0.52)}${palm(40, 66, 0.51)}
+    <path d="M68 68h95v5H68Z" fill="#8a5435"/>
+    <path d="M66 68h98" stroke="#ffe0a6" stroke-width="2"/>
+    <path stroke="#4c4a36" stroke-width="2.4" d="M76 65v12m14-12v13m14-13v13m14-13v13m14-13v13m14-13v13m14-13v13"/>
+    <path stroke="#addfd2" fill="none" stroke-width="1.5" d="M84 78h39m10 0h22m62 9h52m-90 4h21m78-15h67M63 85h48m12 0h23m-23 13h68m79 5h47m-101-5h22m35-6h65"/>
+    <g transform="translate(165 83)">
+      <path fill="#173f4c" d="M0-12q43 5 95-1L82 0H10Z"/>
+      <path fill="#fff1ce" d="M11-11v-10h18v-10h24v10h33v9q-42 5-75 1"/>
+      <path fill="#c85336" d="M26-30v-3h30v3zm-18 7h80v3H8zm53-1v-8h8v8zM3-9q42 5 89-1l-4 3q-39 5-83 1Z"/>
+      <path stroke="#19455a" stroke-width="4" stroke-dasharray="5 2" d="M15-16h67M32-26h19"/>
+      <path fill="none" stroke="#294c51" stroke-width="1.4" d="M41-33v-13m-5 5h10M63-32h6"/>
+    </g>
+    <path fill="#fff5d8" d="M160 82q17 4 63 2l40-1 32-4-9 3 36-2-44 5-94 1z"/>
+    <path fill="#164b43" d="M0 78q20-9 29 8 8-7 15 3 21-4 26 9 12-4 24 6l30 8H0ZM296 112l36-14q12-8 16-4 6-13 16-10v28z"/>
+    ${palm(24, 103, 1.27)}${palm(342, 104, 1.02)}
+    <path fill="none" stroke="#355965" stroke-width="1.35" d="M157 22q4-2 8 3 3-6 9-6m-36 11q5-1 7 3 3-5 7-4m28-15q3-1 5 2 2-4 5-3"/>
+  `;
+  const hills = `
+    <circle cx="100" cy="31" r="20" fill="#f9ce87"/>
+    <path fill="#87ada3" d="M0 30 44 17 70 35 91 33 120 44 167 20 181 24 222 5 258 26 275 21 314 38 364 30V78H0Z"/>
+    <path fill="#689598" d="M222 5l-9 20-11 5-6 10-34 7 28-19-9-4zM167 20l-7 13-33 10zM44 17 33 33 0 48V30Z"/>
+    <path fill="#3e7776" d="M0 26q15-1 38 11l51 13 37 10 58-19 23 5 58-17 28 9 43-19 28-7V93H0Z"/>
+    <path fill="#d2c577" d="M0 44q26-7 60 7t97 17v39H0Z"/>
+    <path fill="#789955" d="M0 49c57-3 62 22 157 19v13H0ZM0 55q58 5 108 29H0Z"/>
+    <path fill="none" stroke="#e9d596" stroke-width="2" d="M0 56c56-1 85 23 141 17M0 64c33-5 83 21 127 17M0 72c50 0 70 20 124 18"/>
+    <path fill="#2f604f" d="M108 87Q146 44 230 51t134-18V112H0Z"/>
+    <path fill="#89aa60" d="M14 109q68-3 136-39t144-21l70-9v72H0Z"/>
+    <path fill="#416f54" d="M131 83q43-18 114-22t119-17v68H131Z"/>
+    <path fill="#b5bf67" d="M129 91q52-26 132-25t103-14v60H129Z"/>
+    <path fill="#5a8657" d="M129 104q44-30 131-30t104-14v52H129Z"/>
+    <path fill="none" stroke="#aabe68" stroke-width="3" d="M226 87q106-4 138-18m-146 33q106-5 146-24"/>
+    <path fill="#22594c" d="M214 54q-7-7 2-11-3-14 11-11 5-13 14 1 9-2 11 7l19-3q3-10 13-5 4-16 17-8 17-2 14 11 9-4 14 9l-30 6Z"/>
+    ${home(239, 54, 1.23, "#b84f39")}
+    <path fill="#2c5e65" d="M262 30h14l6 7h-14z"/>
+    <path fill="none" stroke="#ffd9bc" d="M269 30l6 7m-10-4h13" stroke-width=".6"/>
+    <path fill="none" stroke="#3b5342" stroke-width="1.2" d="M229 54V28"/>
+    <path fill="#ffe998" d="M230 28q6 2 12 0v6q-7 2-12 0Z"/>
+    <path fill="#f6d395" d="M243 53c-14 6-70 5-64 12s65 3 57 13-100 9-87 34h-24c8-30 95-25 103-35s-50-2-54-12 57-9 67-12Z"/>
+    <path fill="#275f4f" d="M0 90q14-18 32-9 9-23 27-9 21-13 30 6 11-4 17 1 4-11 15-8 12-9 21 0 8-2 15 9l-55 18H0Z"/>
+    ${home(94, 90, 0.85, "#7ab9b5")}${home(38, 97, 1.15, "#c26544")}
+    <path fill="#173f39" d="M0 81q8-11 19 2 14-7 20 13 14-6 24 6 22-13 38 4l16 6H0ZM192 112q19-17 34-8 12-17 24-8 18-21 37-6 18-1 21 10 9-8 17-5 7-17 20-12 8-22 19-17v46Z"/>
+    <path fill="#507a4d" d="M271 112q-9-16-21-19 12-1 21 11-6-20 6-28 2 13-4 29 8-16 19-15-13 10-18 22ZM20 112Q19 89 4 86q13 0 17 13-3-18 3-24 4 11 0 27 4-13 16-15-11 12-16 25Z"/>
+  `;
+  return `<svg class="villageArt" viewBox="0 0 364 112" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="${mode}Sun" x2="0" y2="1">
+      <stop stop-color="${island ? "#85cfd9" : "#acd6d7"}"/>
+      <stop offset=".62" stop-color="#fff3cd"/>
+    </linearGradient></defs>
+    <rect width="364" height="112" fill="url(#${mode}Sun)"/>
+    <path fill="#fffef0" opacity=".83" d="M32 16h79q-7-4-22-3-12-12-22-1-7-3-13 2ZM233 18h76q-7-3-14-3-9-10-18-3-12-4-18 3Z"/>
+    ${island ? sea : hills}
+  </svg>`;
 }
 
 const shapes = {
@@ -8363,6 +9723,8 @@ function explorePanel() {
       "</p>" +
       placeTheme(s);
     if (p === navaro) out += cityEntry(s.door);
+    else if (p.id === bundle.villages.fenyr.id) out += villageChoice("fenyr");
+    else if (bundle.villages.pyr.island.places.includes(p.id)) out += villageChoice("pyr");
     if (p === s) {
       const group = townServices.get(s.id) || [];
       const first = group.filter((v) => !categories[layer] || categories[layer].test(v.service));
@@ -8450,6 +9812,7 @@ function explorePanel() {
       : "") +
     bar +
     cityEntry() +
+    (layer === "places" ? villageChoice() : "") +
     detail
   );
 }
@@ -8472,10 +9835,18 @@ function footer() {
           "</button></div>"
       : "";
   }
-  const count = state.mode === "navaro" ? cityChapter.length : state.mode === "halvi" ? 5 : 7;
+  const guide = villageMode(state.mode) && villageChapters[state.mode];
+  const count = guide
+    ? guide.length
+    : state.mode === "navaro"
+      ? cityChapter.length
+      : state.mode === "halvi"
+        ? 5
+        : 7;
   const last = state.step === count - 1;
-  const label =
-    state.mode === "navaro"
+  const label = guide
+    ? guide[state.step][1]
+    : state.mode === "navaro"
       ? cityChapter[state.step].next
       : last
         ? "Replay"
@@ -8654,44 +10025,61 @@ function render(move = true, instant = false, scroll = false) {
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   const city = state.mode === "navaro";
+  const village = villageMode(state.mode);
   document.body.dataset.city = city ? "true" : "false";
   $("#panel").hidden = collapsed;
   $("#reopen").hidden = !collapsed;
   $("#reopen").innerHTML =
-    icon("panel") + (city ? "Navaro" : state.mode === "explore" ? "Explore" : "Show story");
+    icon("panel") +
+    (village
+      ? villageChapters[state.mode][0][0]
+      : city
+        ? "Navaro"
+        : state.mode === "explore"
+          ? "Explore"
+          : "Show story");
   $("#panel").innerHTML =
     '<div id="body">' +
-    (city
-      ? cityPanel()
-      : state.mode === "halvi"
-        ? halviPanel()
-        : state.mode === "nela"
-          ? nelaPanel()
-          : explorePanel()) +
+    (village
+      ? villagePanel()
+      : city
+        ? cityPanel()
+        : state.mode === "halvi"
+          ? halviPanel()
+          : state.mode === "nela"
+            ? nelaPanel()
+            : explorePanel()) +
     followUp() +
     "</div>" +
     footer();
   if (city) walkControls();
+  if (village) bindVillageProfile();
   theme = styleFor(state, currentLevel);
   syncKey();
   $("#body").scrollTop = old;
   for (const el of $$("nav button"))
-    el.setAttribute("aria-pressed", el.dataset.mode === (city ? "explore" : state.mode));
+    el.setAttribute("aria-pressed", el.dataset.mode === (city || village ? "explore" : state.mode));
   for (const el of $$("#layers button")) el.setAttribute("aria-pressed", el.dataset.base === state.base);
   document.documentElement.style.setProperty("--sheet", $("#panel").offsetHeight + "px");
   document.body.dataset.ready = "false";
   document.body.dataset.detail = "false";
   document.title =
-    (city
-      ? (buildingVisit?.name ||
-          cityStudySites[state.block]?.name ||
-          (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
-        (state.step || state.block || buildingVisit ? " · Navaro" : "")
-      : state.mode === "halvi"
-        ? "Halvi’s journey"
-        : state.mode === "nela"
-          ? "Nela’s registration"
-          : selected?.name || "Explore") + " · Solmara Maps";
+    (village
+      ? buildingVisit?.name ||
+        places.get(state.pick)?.name ||
+        (state.view === "landing"
+          ? bundle.villages.pyr.jetty.name
+          : villageChapters[state.mode][state.step][0])
+      : city
+        ? (buildingVisit?.name ||
+            cityStudySites[state.block]?.name ||
+            (state.extent !== "city" ? "Navaro " + state.extent : cityChapter[state.step].title)) +
+          (state.step || state.block || buildingVisit ? " · Navaro" : "")
+        : state.mode === "halvi"
+          ? "Halvi’s journey"
+          : state.mode === "nela"
+            ? "Nela’s registration"
+            : selected?.name || "Explore") + " · Solmara Maps";
   save();
   if (move) {
     map.invalidateSize({ animate: false });
@@ -8704,13 +10092,36 @@ function go(mode, step = 0, extent = "city") {
   $("#toast").hidden = true;
   stopWalk(true);
   buildingVisit = null;
-  if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
+  stopVillagePlayback();
+  if (villageMode(state.mode) || villageMode(mode)) {
+    if (mode !== state.mode) {
+      // A layer chosen in search belongs to Explore. A guide's weather toggle stays local.
+      const target =
+        mode === "explore" && state.layer !== "places" ? { layer: state.layer, weather: state.weather } : {};
+      state = { ...storyState(""), base: state.base, ...target };
+    }
+    state.view = "auto";
+  } else if (mode === "navaro" && state.mode !== "navaro") state = { ...storyState(""), base: state.base };
   else if (state.mode === "navaro" && mode !== "navaro")
     state = { ...storyState(""), base: state.base, layer: state.layer, weather: state.weather };
   selected = null;
   collapsed = false;
   state = { ...state, mode, step, extent, pick: "", block: "", layout: "proposed" };
   render();
+}
+function toggleLanding() {
+  if (state.mode !== "pyr" || state.step !== 1) return;
+  stopVillagePlayback();
+  state.view = state.view === "landing" ? "auto" : "landing";
+  render(true, false, true);
+}
+function visitIslandPlace(id, instant = false) {
+  if (state.mode !== "pyr" || state.step !== 0 || !bundle.villages.pyr.island.places.includes(id)) return;
+  selectionNumber++;
+  buildingVisit = null;
+  collapsed = false;
+  state.pick = id;
+  render(true, instant);
 }
 function change(i) {
   if (state.mode === "explore") return;
@@ -8720,6 +10131,8 @@ function change(i) {
 async function pick(id, instant = false) {
   const seq = ++selectionNumber;
   stopWalk(true);
+  stopVillagePlayback();
+  if (villageMode(state.mode)) state = { ...storyState(""), base: state.base };
   buildingVisit = null;
   if (state.mode === "navaro") {
     state.extent = "city";
@@ -8814,6 +10227,8 @@ const searchItems = [
   ["city", 1, "city", "Companies Office", "Navaro · 2 Port Avenue"],
   ...neighbourhoods.map(([name, step]) => ["city", step, "city", name, "Navaro · City guide"]),
   ...bySize.map((p) => ["pick", p.id, "compass", p.name, p.district + " district · " + p.type]),
+  ["mode", "pyr", "ferry", "Pyr Island", "Island guide · services and the jetty"],
+  ["mode", "fenyr", "walk", "Fenyr trails", "Mountain guide · school and bus"],
   ...atlas.sites.map((s) => [
     "pick",
     s.id,
@@ -8942,6 +10357,8 @@ document.addEventListener("click", async (e) => {
   if (o.city != null) return go("navaro", +o.city);
   if (o.block) return visitStreet(o.block);
   if (o.layout) return setLayout(o.layout);
+  if (o.islander) return visitIslandPlace(o.islander);
+  if (o.landing != null || b.id === "landing") return toggleLanding();
   if (o.door) return visitBuilding(o.door);
   if (o.cityAccess) {
     state.layer = "access";
@@ -8984,15 +10401,18 @@ document.addEventListener("click", async (e) => {
   switch (b.id) {
     case "walkPlay":
       return playWalk();
+    case "villageReturn":
+      return go(state.mode, state.step);
     case "cityReturn":
       return returnToCity();
     case "returnToDoor":
     case "frame":
     case "at":
+      if (state.view === "landing") return toggleLanding();
       focus();
       break;
     case "country":
-      if (state.mode === "navaro") return go("explore");
+      if (state.mode === "navaro" || villageMode(state.mode)) return go("explore");
       if (state.mode === "explore" && selected && state.layer !== "places") go("explore");
       else focus(true);
       break;
@@ -9066,6 +10486,7 @@ document.addEventListener("keydown", (e) => {
   if (directory.open || $("#about").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (!$("#results").hidden) hideResults();
+    else if (villageMode(state.mode) && (state.pick || state.view === "landing")) go(state.mode, state.step);
     else if (buildingVisit) returnToCity();
     else if (state.block) go("navaro");
     else if (selected) go("explore");
@@ -9103,6 +10524,8 @@ map.on("mousemove", (e) => {
 map.on("click", (e) => {
   const item = hit(e.containerPoint);
   if (item?.kind === "expand") focusGroup(item.value);
+  else if (item?.kind === "islander") visitIslandPlace(item.value);
+  else if (item?.kind === "landing") toggleLanding();
   else if (item?.kind === "door") {
     if (streetSplit !== null && item.block) state.layout = item.block.layout;
     visitBuilding(item.value);
@@ -9129,11 +10552,15 @@ async function restore() {
   stopWalk(true);
   buildingVisit = null;
   $("#toast").hidden = true;
+  stopVillagePlayback();
   state = storyState(location.hash);
   streetRange.value = 50;
   collapsed = false;
   selected = null;
-  if (state.mode === "navaro" && state.pick) await visitBuilding(state.pick, true);
+  if (villageMode(state.mode) && state.pick && !state.pick.startsWith("D-"))
+    visitIslandPlace(state.pick, true);
+  else if ((state.mode === "navaro" || villageMode(state.mode)) && state.pick)
+    await visitBuilding(state.pick, true);
   else if (state.mode === "explore" && state.pick) await pick(state.pick, true);
   else render(true, true);
 }

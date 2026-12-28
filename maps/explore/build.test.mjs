@@ -7,6 +7,18 @@ test("the built atlas joins inhabited areas, destination stops and entrance time
   const unpack = (data) => JSON.parse(gunzipSync(Buffer.from(data, "base64")));
   const data = JSON.parse(await collect());
   const atlas = unpack(data.overview);
+  assert.deepEqual(Object.keys(data.villages).sort(), ["fenyr", "pyr"]);
+  for (const [name, place] of Object.entries(data.villages)) {
+    const local = unpack(data.chunks[place.id]);
+    assert.equal(local.fabric.village, name);
+    assert.equal(local.fabric.profiles.length, local.buildings.length);
+    assert.equal(local.fabric.plan, undefined);
+    assert.ok(local.fabric.trees.length > 500);
+    assert.ok(place.path.elevations.length >= 51);
+    assert.ok(local.doors.some((d) => d[4] === place.school.door));
+  }
+  assert.equal(data.villages.pyr.island.births, 224);
+  assert.equal(data.villages.fenyr.nursing.door, null);
   const guide = data.capital;
   assert.equal(guide?.id, "ST-0649");
   assert.equal(guide.areas.length, 5);
@@ -109,4 +121,22 @@ test("the portable map includes the city study and accessible comparison", () =>
   ])
     assert.ok(text.includes(name), name);
   assert.match(text, /<input[^>]*id="streetDivider"[^>]*aria-label=/);
+});
+
+test("the village routes, illustrations and keyboard controls ship inside Maps", () => {
+  const text = assemble("{}");
+  assert.ok(!text.includes("function elevationProfile("), "Keep terrain sampling in the offline build");
+  for (const word of [
+    "villagePanel",
+    "villageProfile",
+    "villageCover",
+    "villageChapters",
+    "villageFrame",
+    "villageCanopy",
+    "villagePins",
+    "villageScrub",
+    "villagePlay",
+    "villageChoice",
+  ])
+    assert.ok(text.includes(word), word);
 });

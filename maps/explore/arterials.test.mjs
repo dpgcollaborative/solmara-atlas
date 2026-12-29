@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { streetOverview, mapRoadSymbol } from "./landscape.mjs";
 import { runInNewContext } from "node:vm";
 import { roadKey, streetBends } from "./arterials.mjs";
 
@@ -28,6 +29,8 @@ function scene() {
   };
   const view = {
     roadKey,
+    streetOverview,
+    mapRoadSymbol,
     state: {},
     mapOnly: false,
     streetTile: (d) => d,
@@ -143,6 +146,8 @@ test("district sheets print lanes more clearly than footpaths and leave the trun
   };
   const scene = {
     document: { createElement: () => ({ getContext: () => g }) },
+    streetOverview,
+    mapRoadSymbol,
     state: { mode: "explore" },
     scale: 0.081,
     atlas: { meadows: [] },

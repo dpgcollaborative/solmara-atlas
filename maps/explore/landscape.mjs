@@ -5,6 +5,36 @@ export function printOpacity(scale, loaded, detailed) {
   return Math.min(1, Math.max(0, (scale - 0.003) / 0.01));
 }
 
+// At the scale of a whole town, use one style for the country chart,
+// compact town prints and complete streets. Keep the special guide
+// colours, analytical overlays and the other basemaps independent.
+export function streetOverview(state) {
+  return (
+    state.mode === "explore" &&
+    state.layer === "places" &&
+    state.base === "map" &&
+    state.layout === "proposed"
+  );
+}
+
+export function roofOpacity(scale) {
+  const t = Math.min(1, Math.max(0, (scale - 0.245) / 0.41));
+  return t * t * (3 - 2 * t);
+}
+
+// Widths in CSS pixels. The distance between streets sets the limit on
+// how bold a small lane can be, especially in the capital.
+export function mapRoadSymbol(kind, scale) {
+  const main = kind === "main";
+  if (main || kind === "road") {
+    return main
+      ? { width: Math.max(Math.min(3.1, 1.9 + scale * 12), 7.2 * scale), edge: "#b68542", fill: "#ffda95" }
+      : { width: Math.max(Math.min(2.35, 1.55 + scale * 7), 5.9 * scale), edge: "#718b9e", fill: "#c4d6e4" };
+  }
+  const width = Math.max(Math.min(1.15, 0.42 + 4 * scale), (kind === "infill" ? 5.25 : 4.2) * scale);
+  return { width, edge: "#afc1cb", fill: "#fffef9" };
+}
+
 export function patchNoise(x, y, k = 0) {
   let n = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791);
   n = Math.imul(n ^ (n >>> 16), 0x7feb352d);

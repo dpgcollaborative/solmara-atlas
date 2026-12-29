@@ -520,6 +520,15 @@ function drawRoads(roads, at, streetsVisible) {
   for (const edge of [true, false])
     for (const lines of [links, trunk]) {
       const main = lines === trunk;
+      const symbol =
+        streetsVisible && scale <= 0.88 && streetOverview(state)
+          ? mapRoadSymbol(main ? "main" : "road", scale)
+          : null;
+      if (symbol) {
+        for (const line of lines)
+          ink(line, edge ? symbol.edge : symbol.fill, symbol.width + (edge ? 0.9 : 0));
+        continue;
+      }
       const width = main ? Math.max(1.9, 7.2 * scale) : Math.max(1.2, 5.9 * scale);
       const close = streetsVisible && scale > 0.88;
       const colour = close

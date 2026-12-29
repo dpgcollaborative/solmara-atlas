@@ -12,7 +12,7 @@ function refineView(towns) {
   for (const id of siteIds) wanted.add(id);
   if (mapOnly) {
     if (theme === "times") wanted.add("access");
-    if (scale >= 0.013) for (const [p] of towns) wanted.add("towns-" + p.districtId.slice(3));
+    if (scale >= townPrintScale) for (const [p] of towns) wanted.add("towns-" + p.districtId.slice(3));
     if (scale > 0.009 && !regionalFill()) wanted.add("relief");
     if (scale >= 0.039) {
       wanted.add("water");

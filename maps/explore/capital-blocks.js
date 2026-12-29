@@ -257,9 +257,12 @@ function cityBlocks(d) {
     }
     targets.push(item);
   }
+  const opacity = streetOverview(state) ? roofOpacity(scale) : 1;
+  if (opacity < 1) ctx.globalAlpha = opacity * opacity;
   if (d.fabric.style) localCanopy(d, geo);
   else if (village) villageCanopy(d);
   else cityCanopy(d);
+  if (opacity < 1) ctx.globalAlpha = 1;
   if (!mapOnly && active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
@@ -282,7 +285,9 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
+    if (!lit && opacity < 1) ctx.globalAlpha = opacity;
     paint(roof, item.materials && (village || d.fabric.style || scale > 1.3) ? item.materials.roof : tone);
+    if (!lit && opacity < 1) ctx.globalAlpha = 1;
     if (scale > 0.57 || lit)
       stroke(
         roof,

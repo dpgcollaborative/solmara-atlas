@@ -4,7 +4,137 @@ import { previewParks } from "./parks.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { landCover, peaks } from "./atlas.mjs";
-import { groundModel, fieldGroup, printOpacity, patchNoise } from "./landscape.mjs";
+import {
+  groundModel,
+  fieldGroup,
+  printOpacity,
+  patchNoise,
+  streetOverview,
+  roofOpacity,
+  mapRoadSymbol,
+} from "./landscape.mjs";
+
+test("the street map gives village lanes, connecting roads and main roads distinct weights", () => {
+  const state = { mode: "explore", layer: "places", layout: "proposed", base: "map" };
+  assert.ok(streetOverview(state));
+  for (const changes of [
+    { layer: "access" },
+    { mode: "navaro" },
+    { base: "terrain" },
+    { base: "aerial" },
+    { layout: "register" },
+  ])
+    assert.equal(streetOverview({ ...state, ...changes }), false);
+  for (const s of [0.055, 0.1875, 0.32, 0.4, 0.41, 0.55]) {
+    const [lane, link, main] = ["lane", "road", "main"].map((kind) => mapRoadSymbol(kind, s));
+    assert.ok(lane.width < link.width && link.width < main.width);
+    assert.ok(link.width >= 1.55);
+    assert.notEqual(lane.fill, main.fill);
+  }
+  assert.equal(roofOpacity(0.055), 0);
+  assert.equal(roofOpacity(0.1875), 0);
+  assert.equal(roofOpacity(0.66), 1);
+  for (let i = 1; i <= 70; i++) {
+    const step = roofOpacity(i / 100) - roofOpacity((i - 1) / 100);
+    assert.ok(step >= 0 && step <= 0.05);
+  }
+});
+
+test("small towns and city windows use the same map at 200 m, including after visiting an address", () => {
+  const places = ["small", "large"].map((id) => ({
+    id,
+    street: true,
+    print: [0, "", "", "", [0, 0, 100, 100]],
+    bounds: [0, 0, 100, 100],
+  }));
+  const source = readFileSync(new URL("./street-loader.js", import.meta.url), "utf8");
+  const scene = {
+    atlas: { places },
+    bundle: { streets: { large: [[0, 0, 100, 100]] } },
+    state: { mode: "explore", layer: "places", base: "map", layout: "proposed" },
+    streetOverview,
+    scale: 0.1875,
+    streetScale: 0.115,
+    theme: "base",
+    localCache: new Map(),
+    selected: null,
+    failedStreets: new Set(),
+    pending: new Map(),
+    visible: () => true,
+    document: { querySelector: () => ({ addEventListener() {} }) },
+    townBounds: (p) => p.print[4],
+    printOpacity,
+    details() {
+      assert.fail("unnecessary full village request");
+    },
+  };
+  runInNewContext(source, scene);
+  const frame = () => scene.streetScene(true, true, false, null, []);
+  const visit = frame();
+  assert.equal(visit.towns.length, 2);
+  assert.equal(visit.showing.size, 0);
+  for (const p of places) scene.localCache.set(p.id, p);
+  scene.scale = 0.45;
+  assert.equal(frame().showing.size, 2);
+  scene.scale = 0.1875;
+  assert.equal(frame().towns.length, 2);
+  scene.state.base = "terrain";
+  assert.equal(frame().showing.size, 1);
+});
+
+test("at country scale the same occupied area survives a warm street cache without decoding roofs", () => {
+  const { scene } = ruralScene();
+  const place = { blocks: [[200, 750, 150]], print: [null, null, null, null, [200, 750, 300, 820]] };
+  scene.state = { mode: "explore", layer: "places", base: "map", layout: "proposed" };
+  scene.scale = 0.009;
+  scene.document.createElement = () => ({
+    getContext: () => ({ scale() {}, beginPath() {}, fill() {}, moveTo() {}, arc() {} }),
+  });
+  scene.readTownPrint = () => assert.fail("country-scale view decoded the full town");
+  const cold = scene.townSheet(place, 0.0625);
+  place.print[1] = "loaded";
+  assert.equal(scene.townSheet(place, 0.0625), cold);
+  assert.deepEqual(Array.from(scene.townBounds(place)), [125, 675, 425, 975]);
+  scene.scale = 0.055;
+  assert.deepEqual(scene.townBounds(place), place.print[4]);
+});
+
+test("street strokes stay inside their town sheet when a distant jetty is in frame", () => {
+  const { scene } = ruralScene();
+  const boxes = [],
+    strokes = [];
+  let clipped = false;
+  Object.assign(scene.ctx, {
+    beginPath() {},
+    rect(...args) {
+      boxes.push(args);
+    },
+    clip() {
+      clipped = true;
+    },
+  });
+  scene.ink = () => strokes.push(clipped);
+  scene.scale = 0.1875;
+  scene.districtStreets({ x: 200, y: 800, w: 350, h: 450, hasLanes: false, paths: {} }, 1);
+  assert.deepEqual(strokes, [true]);
+  assert.deepEqual(boxes, [[200, 39200, 350, 450]]);
+});
+
+test("the district preview retains paths in villages without lanes", () => {
+  const { scene } = ruralScene();
+  const marks = [];
+  Object.assign(scene.ctx, { beginPath() {}, rect() {}, clip() {} });
+  scene.ink = (path, colour, width) => marks.push({ path, width, opacity: scene.ctx.globalAlpha });
+  scene.Path2D = class {
+    moveTo() {}
+    lineTo() {}
+  };
+  scene.scale = 0.1875;
+  const village = scene.districtLines([["path", [0, 0, 100, 0]]]);
+  scene.districtStreets(village, 1);
+  assert.equal(marks[0].path, village.paths);
+  assert.ok(marks[0].width * marks[0].opacity >= 0.8);
+});
 
 test("the land mask keeps source classes, with the same metre frame as the relief", () => {
   const { grid, ...meta } = landCover();
@@ -102,6 +232,9 @@ function ruralScene() {
     paint() {},
     ink: () => fields++,
     fieldGroup,
+    streetOverview,
+    roofOpacity,
+    mapRoadSymbol,
     patchNoise,
     clamp: (x, a, b) => Math.min(b, Math.max(a, x)),
     atlas: { meadows: [[7, 95, 0, 7]] },

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { streetOverview, mapRoadSymbol } from "./landscape.mjs";
 import { runInNewContext } from "node:vm";
 import { streetProfile } from "./settlement.mjs";
 
@@ -21,6 +22,8 @@ function painter() {
     originX: 500,
     originY: 800,
     Path2D,
+    streetOverview,
+    mapRoadSymbol,
     state: {},
     scale: 3,
     night: false,

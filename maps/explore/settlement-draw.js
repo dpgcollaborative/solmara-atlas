@@ -177,6 +177,7 @@ function streetDivider(d) {
 function localStreets(d, roads) {
   const style = d.fabric.style || (d.fabric.village ? "Island footpaths" : "Urban infill");
   const close = scale > 0.88;
+  const overview = !close && streetOverview(state);
   const layers = [];
   for (const kind of ["link", "passage", "path", "trail", "jetty", "lane", "infill", "road", "main"]) {
     const road = roads.get(kind);
@@ -190,9 +191,10 @@ function localStreets(d, roads) {
     if (!motor && scale < 0.34 && !d.fabric.village) continue;
     const w = kind === "road" ? 5.9 : kind === "infill" ? 5.25 : pier ? 3.8 : profile.width;
     const minimum = main ? 1.9 : arterial ? 1.2 : motor ? 0.95 : kind === "trail" || pier ? 0.75 : 0.55;
-    const weight = Math.max(w * scale, minimum);
+    const symbol = overview && motor ? mapRoadSymbol(kind, scale) : null;
+    const weight = symbol?.width ?? Math.max(w * scale, minimum);
     const border = close ? profile.edge * scale * 2 : 0;
-    layers.push({ road, kind, main, arterial, pier, motor, urban, weight, border });
+    layers.push({ road, symbol, kind, main, arterial, pier, motor, urban, weight, border });
   }
   ctx.save();
   ctx.globalAlpha = clamp(0.35 + scale * 2.5, 0.5, 1);
@@ -205,9 +207,9 @@ function localStreets(d, roads) {
       if (motor) ink(road, night ? "#211f1844" : "#71512e38", weight + border + scale * 0.55);
     ctx.restore();
   }
-  for (const { road, main, motor, weight, border } of layers) {
+  for (const { road, symbol, main, motor, weight, border } of layers) {
     const rim = night ? "#604b34a6" : main ? "#b48e59cc" : motor ? "#a4998199" : "#a5865b99";
-    ink(road, rim, weight + border + (motor ? 0.9 : 0.55));
+    ink(road, symbol?.edge ?? rim, weight + border + (motor ? 0.9 : 0.55));
   }
   if (close) {
     for (const { road, weight, border, motor, urban } of layers)
@@ -215,9 +217,10 @@ function localStreets(d, roads) {
     for (const { road, weight, motor } of layers)
       if (motor) ink(road, night ? "#534938" : "#918570", weight + 0.28 * scale);
   }
-  for (const { road, kind, main, arterial, pier, weight, motor, urban } of layers) {
+  for (const { road, symbol, kind, main, arterial, pier, weight, motor, urban } of layers) {
     let surface;
-    if (pier) surface = night ? "#b9885c" : "#c89762";
+    if (symbol) surface = symbol.fill;
+    else if (pier) surface = night ? "#b9885c" : "#c89762";
     else if (!motor) surface = night ? "#d8c394" : kind === "trail" ? "#efd8a7" : "#fff1d1";
     else if (!close)
       surface = night ? (main ? "#cfbb98" : "#c5b593") : main ? "#ffda95" : arterial ? "#fff8e1" : "#fffef9";

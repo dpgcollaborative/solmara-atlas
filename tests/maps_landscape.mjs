@@ -80,27 +80,27 @@ try {
     );
     assert.deepEqual(errors, []);
   };
-  async function inkIn(rect, kind) {
-    return page.evaluate(
-      ([rect, kind]) => {
-        const c = document.querySelector("#surface");
-        const sample = new OffscreenCanvas(c.width, c.height).getContext("2d", { willReadFrequently: true });
-        sample.drawImage(c, 0, 0);
-        const data = sample.getImageData(...rect.map((x) => Math.round(x * devicePixelRatio))).data;
-        let count = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-          if (
-            kind === "summit"
-              ? r === 115 && g === 83 && b === 61
-              : (r > 125 && r < 211 && r - g > 21 && g - b > 10) || (r === 217 && g === 192 && b === 163)
-          )
-            count++;
-        }
-        return count;
-      },
-      [rect, kind]
-    );
+  // Count neutral built-up ground, blue-grey streets, dark roof marks
+  // and the lighter tan footprints visible at street scale independently.
+  async function inkIn(rect) {
+    return page.evaluate((rect) => {
+      const c = document.querySelector("#surface");
+      const [x, y, w, h] = rect.map((n) => Math.round(n * devicePixelRatio));
+      const sample = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
+      sample.drawImage(c, -x, -y);
+      const data = sample.getImageData(0, 0, w, h).data;
+      const ink = { area: w * h, summit: 0, town: 0, roads: 0, roofs: 0, footprints: 0 };
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        if (r === 115 && g === 83 && b === 61) ink.summit++;
+        if (r > 216 && g > 220 && b > 218 && Math.max(r, g, b) - Math.min(r, g, b) < 13) ink.town++;
+        if (r < 220 && b - r > 6 && g > r && b > 160) ink.roads++;
+        if ((r > 125 && r < 211 && r - g > 21 && g - b > 10) || (r === 217 && g === 192 && b === 163))
+          ink.roofs++;
+        if (r > 170 && r < 233 && r - g > 6 && g - b > 9) ink.footprints++;
+      }
+      return ink;
+    }, rect);
   }
   await page.goto(url.href);
   await ready();
@@ -108,8 +108,14 @@ try {
   await refined();
   await shot("navaro");
   const block = [18, 121, 152, 78];
-  const roofs = await inkIn(block, "roofs");
-  assert.ok(roofs > 700, "Phone Explore is missing Navaro's western roofs");
+  const overview = async (rect, place) => {
+    const { town, roads, roofs, area } = await inkIn(rect);
+    assert.ok(town > area * 0.22, place + " lost its built-up area " + town / area);
+    assert.ok(roads > area * 0.025, place + " lost its streets " + roads / area);
+    assert.ok(roads > roofs * 3, place + " roofs dominate streets " + [roads, roofs]);
+    return [town, roads, roofs];
+  };
+  const capital = await overview(block, "Navaro");
   assert.equal(await page.locator("#mapCaption").textContent(), "1 km");
   assert.equal(await page.locator("body").getAttribute("data-detail"), "false");
   assert.match(
@@ -134,13 +140,14 @@ try {
   await page.waitForFunction(() => !!window.releaseTile, undefined, { timeout: 4000 });
   assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
   await shot("pending");
-  const onHold = await inkIn(block, "roofs");
+  // At the next scale, count muted tan footprints on both sides of the handoff.
+  const onHold = (await inkIn(block)).footprints;
   assert.ok(onHold > 600, "Blank during a slow street request");
   await page.evaluate(() => window.releaseTile());
   await ready();
   assert.equal(await page.locator("body").getAttribute("data-detail"), "true");
   await shot("streets");
-  const loaded = await inkIn(block, "roofs");
+  const loaded = (await inkIn(block)).footprints;
   assert.ok(
     loaded > 600 && Math.abs(loaded / onHold - 1) < 0.7,
     "Unstable density at the street handoff " + [loaded, onHold]
@@ -162,8 +169,22 @@ try {
   await refined();
   assert.ok(!tiles.includes("detail-contours.js"), "Coastal Navaro should not need highland contours");
   await shot("return");
-  assert.equal(await inkIn(block, "roofs"), roofs, "Warm and cold camera differ");
+  assert.deepEqual(await overview(block, "Navaro return"), capital, "Warm and cold camera differ");
   assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
+  // At the same physical map scale, a small village should not switch to
+  // individually painted houses while the neighbouring city stays quiet.
+  for (const [name, x, y, id] of [
+    ["Hesga", 344376, 8830935, "LC-030101-07"],
+    ["Dolva", 346000, 8829020, "LC-030104-02"],
+  ]) {
+    await frame(0.1875, x, y, 190, 156);
+    await ready();
+    await refined();
+    assert.equal(await page.locator("#mapCaption").textContent(), "200 m");
+    await overview([152, 126, 76, 60], name);
+    assert.ok(!tiles.includes(id + ".js"), "Fetched every address in " + name);
+    await shot(name.toLowerCase());
+  }
   for (const [name, x, y, s] of [
     ["highlands", 371139, 8853322, 0.023],
     ["fields", 297520, 8858830, 0.023],
@@ -175,7 +196,7 @@ try {
     await refined();
     await shot(name);
     if (name === "highlands") {
-      assert.ok((await inkIn([180, 130, 32, 31], "summit")) > 40, "Missing summit symbol");
+      assert.ok((await inkIn([180, 130, 32, 31])).summit > 40, "Missing summit symbol");
       await page.click("button[data-base=terrain]");
       await ready();
       await refined();

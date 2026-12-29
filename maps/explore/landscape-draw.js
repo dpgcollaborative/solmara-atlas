@@ -4,8 +4,12 @@ const prints = new Map();
 // The public starter carries occupied blocks before the street prints.
 // Their extent can be wider than the roads, especially in the hills.
 const blockExtents = new WeakMap();
+const townPrintScale = 0.013;
+function useTownBlocks(p) {
+  return p.print[1] === null || (scale < townPrintScale && streetOverview(state));
+}
 function townBounds(p) {
-  if (p.print[1] !== null || !p.blocks.length) return p.print[4];
+  if (!useTownBlocks(p) || !p.blocks.length) return p.print[4];
   if (!blockExtents.has(p)) {
     let l = Infinity,
       b = Infinity,
@@ -22,11 +26,21 @@ function townBounds(p) {
   return blockExtents.get(p);
 }
 
-function occupiedGround(g, blocks, x, y) {
+function occupiedGround(g, blocks, x, y, overview) {
   // Overlapping patches describe the occupied area without inventing
   // individual buildings or snapping the settlement edge to a square.
   for (const foreground of [false, true]) {
-    g.fillStyle = foreground ? (night ? "#e1cbb18a" : "#995f448c") : night ? "#b9a38580" : "#efcfacb0";
+    g.fillStyle = overview
+      ? foreground
+        ? "#f5f5f3a6"
+        : "#f5f5f39c"
+      : foreground
+        ? night
+          ? "#e1cbb18a"
+          : "#995f448c"
+        : night
+          ? "#b9a38580"
+          : "#efcfacb0";
     g.beginPath();
     for (const [u, v, size] of blocks) {
       for (let k = 0; k < 3; k++) {
@@ -41,13 +55,92 @@ function occupiedGround(g, blocks, x, y) {
   }
 }
 
+// Build up one continuous district tint from the actual roof centres.
+// Dense streets converge on the same light ground. Isolated farms and
+// the edge of a village pick up only a little colour.
+let plotStamp;
+function townGround(g, roofs, x, y) {
+  if (!plotStamp) {
+    plotStamp = document.createElement("canvas");
+    plotStamp.width = plotStamp.height = 32;
+    const stamp = plotStamp.getContext("2d");
+    const wash = stamp.createRadialGradient(16, 16, 0, 16, 16, 16);
+    wash.addColorStop(0, "#f6f6f3bd");
+    wash.addColorStop(0.73, "#f3f4ef91");
+    wash.addColorStop(1, "#e9ecdf00");
+    stamp.fillStyle = wash;
+    stamp.fillRect(0, 0, 32, 32);
+  }
+  for (let i = 0; i < roofs.length; i += 4)
+    g.drawImage(plotStamp, roofs[i] - x - 47, y - roofs[i + 1] - 47, 94, 94);
+}
+
+// The sheet is fixed in metres. Keep the street strokes in screen units
+// so small roads stay sharp at fractional zoom and on high-density phones.
+function districtLines(roads) {
+  const lanes = new Path2D(),
+    paths = new Path2D();
+  let hasLanes = false;
+  for (const [kind, xy] of roads) {
+    if (kind === "road" || kind === "trail") continue;
+    const p = kind === "lane" || kind === "infill" ? lanes : paths;
+    if (p === lanes) hasLanes = true;
+    p.moveTo(xy[0] - originX, originY - xy[1]);
+    for (let j = 2; j < xy.length; j += 2) p.lineTo(xy[j] - originX, originY - xy[j + 1]);
+  }
+  return { lanes, paths, hasLanes };
+}
+
+function districtStreets(sheet, alpha) {
+  // Some village links extend beyond the sheet. Match the canvas clip
+  // so they cannot disappear in mid-pan as their town leaves the screen.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(sheet.x - originX, originY - sheet.y, sheet.w, sheet.h);
+  ctx.clip();
+  const opacity = roofOpacity(scale);
+  const paving = clamp((scale - 0.24) / 0.16, 0, 1);
+  if (opacity) {
+    if (!sheet.houses) {
+      const { roofs } = sheet;
+      sheet.houses = new Path2D();
+      for (let i = 0; i < roofs.length; i += 4) {
+        const w = roofs[i + 2] * 0.86,
+          h = roofs[i + 3] * 0.86;
+        sheet.houses.rect(roofs[i] - originX - w / 2, originY - roofs[i + 1] - h / 2, w, h);
+      }
+    }
+    ctx.globalAlpha = alpha * opacity;
+    paint(sheet.houses, "#c1a387");
+  }
+  // In a footpath village the paths are the local network.
+  if (!sheet.hasLanes) {
+    ctx.globalAlpha = alpha * clamp((scale - 0.014) * 13, 0, 1);
+    ink(sheet.paths, "#adbec4", Math.max(0.82, 2.1 * scale));
+  } else {
+    if (scale > 0.06) {
+      ctx.globalAlpha = alpha * clamp((scale - 0.06) * 7, 0, 0.8);
+      ink(sheet.paths, "#ced1cc", Math.max(0.65, 1.5 * scale));
+    }
+    const lane = mapRoadSymbol("lane", scale);
+    ctx.globalAlpha = alpha * clamp((scale - 0.012) * 16, 0, 1);
+    ink(sheet.lanes, lane.edge, lane.width + 0.9 * paving);
+    if (paving) {
+      ctx.globalAlpha = alpha * paving;
+      ink(sheet.lanes, lane.fill, lane.width);
+    }
+  }
+  ctx.restore();
+}
+
 function townSheet(p, unit) {
   const zones = state.mode === "navaro" && !cityClose() && p === navaro && capital.zones;
   const copy = prints.get(p);
-  const pending = p.print[1] === null;
+  const pending = useTownBlocks(p);
+  const overview = streetOverview(state);
   // Keep subpixel lanes legible, then drop the exaggeration before
   // they grow wider than the chart's collectors at the next scale.
-  const laneWidth = scale < 0.15 ? 7.5 : 5;
+  const laneWidth = overview ? 0 : scale < 0.15 ? 7.5 : 5;
   if (
     copy &&
     copy.pending === pending &&
@@ -68,7 +161,7 @@ function townSheet(p, unit) {
   g.lineJoin = g.lineCap = "round";
   const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending, laneWidth };
   if (pending) {
-    occupiedGround(g, p.blocks, x, y);
+    occupiedGround(g, p.blocks, x, y, overview);
     prints.set(p, sheet);
     return sheet;
   }
@@ -92,7 +185,10 @@ function townSheet(p, unit) {
   }
   // Small groups of garden trees merge into the rural canopy at the
   // edge of a settlement. Paint behind the plots, streets and roofs.
-  if (!zones) {
+  if (overview) {
+    townGround(g, roofs, x, y);
+    Object.assign(sheet, districtLines(roads), { roofs });
+  } else if (!zones) {
     g.fillStyle = night ? "#3873448c" : "#71a76970";
     g.beginPath();
     for (let i = 0; i < roofs.length; i += 4) {
@@ -109,20 +205,24 @@ function townSheet(p, unit) {
     }
     g.fill();
   }
-  houses(true);
+  if (!overview) houses(true);
   for (const { lawn, groves } of previewParks(parks)) {
     g.beginPath();
     g.moveTo(lawn.at(-1)[4] - x, y - lawn.at(-1)[5]);
     for (const [a, b, c, d, e, f] of lawn) g.bezierCurveTo(a - x, y - b, c - x, y - d, e - x, y - f);
-    g.fillStyle = night ? "#538251" : "#b3d499";
+    g.fillStyle = night ? "#538251" : overview ? "#bfdfbb" : "#b3d499";
     g.fill();
     g.beginPath();
     for (const [u, v, r] of groves) {
       g.moveTo(u - x + r, y - v);
       g.arc(u - x, y - v, r, 0, Math.PI * 2);
     }
-    g.fillStyle = night ? "#336d46" : "#6daf77";
+    g.fillStyle = night ? "#336d46" : overview ? "#8fc698" : "#6daf77";
     g.fill();
+  }
+  if (overview) {
+    prints.set(p, sheet);
+    return sheet;
   }
   // The chart paints continuous regional roads after all town sheets.
   // Only the smaller streets belong to the six-metre overview here.
@@ -159,11 +259,15 @@ function districtPaint(towns) {
       prints.delete(p);
     }
   ctx.save();
+  const streets = [];
   for (const [place, alpha] of towns) {
     const sheet = townSheet(place, unit);
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = sheet.lanes ? alpha * clamp((0.44 - scale) / 0.18, 0, 1) : alpha;
     ctx.drawImage(sheet.c, sheet.x - originX, originY - sheet.y, sheet.w, sheet.h);
+    if (sheet.lanes) streets.push([sheet, alpha]);
   }
+  // A neighbouring town's tint must never cover the first town's streets.
+  for (const [sheet, alpha] of streets) districtStreets(sheet, alpha);
   ctx.restore();
 }
 

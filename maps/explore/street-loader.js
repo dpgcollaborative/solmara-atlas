@@ -67,6 +67,7 @@ function streetScene(browsing, preview, showCity, village, islandPlaces) {
   frameStreets.clear();
   const designed =
     preview || (state.layout === "proposed" && (village || (showCity && cityPlanEnabled(state, mapOnly))));
+  const overview = streetOverview(state);
   const detail = scale > streetScale || (browsing && !preview && selected?.door && scale > 0.052);
   for (const p of atlas.places) {
     const guide = (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id);
@@ -74,7 +75,7 @@ function streetScene(browsing, preview, showCity, village, islandPlaces) {
     const split = designed && bundle.streets?.[p.id];
     // At district zoom the overview already carries all roads and roofs.
     // Avoid acquiring an entire city's street windows while zooming through.
-    const level = split ? scale > 0.4 : detail || guide;
+    const level = split || overview ? scale > 0.4 : detail || guide;
     const wants =
       theme !== "climate" &&
       theme !== "history" &&

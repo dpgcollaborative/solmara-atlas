@@ -8,7 +8,9 @@ import { pathToFileURL } from "node:url";
 import { townPrint, readTownPrint } from "./town-print.mjs";
 import { fieldSites } from "./field-sites.mjs";
 import { streetWindow } from "./street-parts.mjs";
+import { restoreHeights } from "./progressive.mjs";
 import { decodeLines } from "./chart-lines.mjs";
+import { roadKey, streetBends } from "./arterials.mjs";
 import { readOverview, checkInputs, relief, features, landCover, peaks } from "./atlas.mjs";
 import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
@@ -54,10 +56,13 @@ export async function collect({ streetInputs = false } = {}) {
     wanted = new Set(overview.sites.map((s) => s.door).filter(Boolean));
   const places = new Map(overview.places.map((p) => [p.id, p]));
   const footprints = new Map();
+  const displayRoads = publicStreets(overview.roads);
+  const bends = streetBends(displayRoads);
   let buildings = 0,
     doors = 0;
   for (const local of readLocal()) {
     const { id, bounds } = local;
+    if (!streetInputs) bends.add(local);
     const place = places.get(id);
     assert.ok(place && !place.bounds, "Missing or duplicate district " + id);
     place.bounds = bounds;
@@ -119,7 +124,8 @@ export async function collect({ streetInputs = false } = {}) {
   // Match the A4 address export. The 79 regional private spurs remain
   // inputs to routing and design checks. Street access is drawn once,
   // using the current door, gate and shared walk.
-  overview.roads = publicStreets(overview.roads);
+  overview.roads = displayRoads;
+  if (!streetInputs) overview.streetBends = bends.result();
   overview.cover = landCover();
   overview.peaks = peaks();
   for (const [id, cells] of partitionBlocks(footprints)) places.get(id).blocks = cells;
@@ -160,6 +166,20 @@ export function climateFiles() {
   return tiles;
 }
 
+export function historyFiles() {
+  const tiles = {};
+  const keys = ["timeline"];
+  for (let i = 1; i <= 4; i++) for (let j = 1; j <= 3; j++) keys.push("sites-0" + i + "0" + j);
+  for (const name of keys) {
+    const text = source("../history/" + name + ".js");
+    assert.ok(
+      text.startsWith('solmaraTile("history-' + name + '","') && text.trimEnd().endsWith('","history-v1");')
+    );
+    tiles[name] = text;
+  }
+  return tiles;
+}
+
 export function assemble(data, scope = "portable", edition = "embedded") {
   const css = source("../../assets/vendor/leaflet.css").replace(/url\([^)]+\)/g, "none");
   const leaflet = source("../../assets/vendor/leaflet.js").split("//# sourceMappingURL")[0];
@@ -170,6 +190,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .replaceAll("<", "&lt;");
   const app = [
     "climate.mjs",
+    "history.mjs",
     "core.mjs",
     "capital.mjs",
     "urban.mjs",
@@ -180,11 +201,13 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     "thematic.mjs",
     "landscape.mjs",
     "street-loader.js",
+    "refine.js",
     "draw.js",
     "landscape-draw.js",
     "thematic-draw.js",
     "thematic-panel.js",
     "climate.js",
+    "history-ui.js",
     "capital-panel.js",
     "capital-draw.js",
     "village-landscape.js",
@@ -210,6 +233,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .map((f) =>
       source(f)
         .replace('import { climateState } from "./climate.mjs";', "")
+        .replace('import { historyYear } from "./history.mjs";', "")
         .replace(/^export /gm, "")
     )
     .join("\n");
@@ -231,6 +255,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
         "\n" +
         source("screen.css") +
         source("climate.css") +
+        source("timeline.css") +
         "\n" +
         source("capital.css") +
         "\n" +
@@ -257,9 +282,27 @@ export function assemble(data, scope = "portable", edition = "embedded") {
           )
         : "null"
     )
+    .replace("HISTORY_PAYLOAD", () =>
+      scope === "portable"
+        ? JSON.stringify(
+            Object.fromEntries(
+              Object.values(historyFiles()).map((text) =>
+                JSON.parse("[" + text.trim().slice(12, -2) + "]").slice(0, 2)
+              )
+            )
+          )
+        : "null"
+    )
     .replace("MAP_PAYLOAD", () => data)
     .replace("/*viewer*/", () =>
-      [streetWindow.toString(), readTownPrint.toString(), decodeLines.toString(), app].join("\n")
+      [
+        roadKey.toString(),
+        streetWindow.toString(),
+        readTownPrint.toString(),
+        decodeLines.toString(),
+        restoreHeights.toString(),
+        app,
+      ].join("\n")
     );
 }
 
@@ -288,6 +331,9 @@ export function writeSite(target, packed, scope = "site", portal) {
   mkdirSync(target);
   const tiles = join(target, "maps/tiles");
   mkdirSync(tiles, { recursive: true });
+  mkdirSync(join(target, "maps/history"));
+  for (const [name, text] of Object.entries(historyFiles()))
+    writeFileSync(join(target, "maps/history", name + ".js"), text, { flag: "wx" });
   mkdirSync(join(target, "maps/climate"));
   for (const [name, text] of Object.entries(climateFiles()))
     writeFileSync(join(target, "maps/climate", name + ".js"), text, { flag: "wx" });

@@ -1,3 +1,4 @@
+import { historyYear } from "./history.mjs";
 import { climateState } from "./climate.mjs";
 
 export function dayLabel(s) {
@@ -72,6 +73,10 @@ export function storyState(url) {
     q.delete("phase");
     if (mode !== "explore" || (q.has("layer") && q.get("layer") !== "places")) q.delete("buildings");
   }
+  const topic =
+    mode === "explore" && q.get("layer") === "history"
+      ? choice("topic", ["population", "urban", "infrastructure"])
+      : "population";
   const access = mode === "explore" && q.get("layer") === "access";
   const guide = mode === "navaro" && step !== 3 && step !== 5;
   const extent =
@@ -116,7 +121,10 @@ export function storyState(url) {
       "access",
       "older",
       "climate",
+      "history",
     ]),
+    topic,
+    at: historyYear(topic, mode === "explore" && q.get("layer") === "history" ? q.get("at") : null),
     ...climateState(mode === "explore" && q.get("layer") === "climate" ? q : new URLSearchParams()),
     measure: choice("measure", ["share", "people"]),
     view: village
@@ -155,6 +163,7 @@ export function linkFor(s) {
     "block",
     "layout",
     "pick",
+    ...(s.mode === "explore" && s.layer === "history" ? ["topic", "at"] : []),
     ...(s.mode === "explore" && s.layer === "climate"
       ? Object.keys(climateState(new URLSearchParams()))
       : []),

@@ -13,6 +13,67 @@ import settlement_plan as plan
 
 
 class Fringe(unittest.TestCase):
+    def test_new_blocks_clear_plots_and_join_existing_streets(self):
+        from settlement_edges import layout
+
+        edits = json.loads((plan.ROOT / "maps/explore/street-blocks.json").read_text())
+        self.assertIn(plan.CAPITAL, edits)
+        for key, patch in edits.items():
+            d = json.loads(
+                plan.unpack(plan.read_tile(plan.ROOT / "maps/tiles", key)[0])
+            )
+            primary = d["fabric"].get("plan") or d["fabric"]["fronts"]
+            edge = d["fabric"]["edge"]
+            self.assertEqual(edge["links"][-len(patch["links"]) :], patch["links"], key)
+            moves = {r[0]: r for r in primary["moves"] + edge["moves"]}
+            lots, gates = layout(d, {"moves": list(moves.values())})
+            plots = s.STRtree(lots)
+            lines = [s.LineString(plan.metres(row)) for _, row in patch["links"]]
+            self.assertTrue(s.is_simple(lines).all(), key)
+            self.assertFalse(len(plots.query(lines, "dwithin", distance=3.5)[0]), key)
+            # Both ends of every new link must land on another street,
+            # including the return end of a short connector.
+            base = [s.LineString(plan.metres(r[2])) for r in d["lines"]]
+            base.extend(
+                s.LineString(plan.metres(r)) for _, r in edge["links"][: -len(lines)]
+            )
+            streets = s.STRtree(base + lines)
+            for j, segment in enumerate(lines, start=len(base)):
+                for endpoint in s.get_point(segment, [0, -1]):
+                    hits = streets.query(endpoint, "dwithin", distance=0.008)
+                    self.assertTrue(any(hits != j), (key, segment))
+            # Canopies beside these lanes should never cover an entrance,
+            # a new road or an existing house.
+            plant = np.asarray(patch["plant"]) / 100
+            self.assertGreater(len(plant), 0, key)
+            trunks = s.points(plant[:, :2])
+            clearance = plant[:, 2]
+            self.assertFalse(
+                len(plots.query(trunks, "dwithin", distance=clearance)[0]), key
+            )
+            network = s.STRtree(lines)
+            self.assertFalse(
+                len(network.query(trunks, "dwithin", distance=clearance + 3)[0]), key
+            )
+            self.assertTrue(
+                set(map(tuple, patch["plant"])) <= set(map(tuple, edge["trees"])), key
+            )
+            for row in patch["moves"]:
+                i = row[0]
+                b = d["doors"][i][1]
+                self.assertEqual(moves[i], row, key)
+                self.assertAlmostEqual(np.linalg.norm(row[3:5]), 1e7, delta=1)
+                self.assertLessEqual(
+                    np.linalg.norm(gates[i] - np.array(d["doors"][i][2][-2:]) / 100),
+                    415,
+                )
+                self.assertEqual(plots.query(lots[b], "intersects").tolist(), [b], key)
+                path = s.LineString(plan.metres(row[1:3] + row[-2:]))
+                self.assertFalse(any(plots.query(path, "intersects") != b), key)
+                self.assertLess(
+                    min(s.distance(s.Point(path.coords[-1]), lines)), 0.008, key
+                )
+
     def test_navaro_transitions_through_occupied_bands(self):
         folder = plan.ROOT / "maps/tiles"
         city = json.loads(plan.unpack(plan.read_tile(folder, plan.CAPITAL)[0]))

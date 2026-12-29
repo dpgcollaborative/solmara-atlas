@@ -6,6 +6,9 @@ import { landscape } from "./qgis-landscape.mjs";
 test("export preserves the chart, the meadow mask, both village plans and woodland positions", () => {
   const counts = {};
   const examples = new Map();
+  // The new Varen street edge covers one illustrated strip. Keep its
+  // neighbours and all the registered farm plots.
+  const [east, north] = fieldGroup(770, 22146, 1)[0].xy[0];
   let crowns = 0;
   for (const [layer, attrs, { type, coordinates }] of landscape()) {
     counts[layer] = (counts[layer] ?? 0) + 1;
@@ -31,6 +34,8 @@ test("export preserves the chart, the meadow mask, both village plans and woodla
       if (attrs.tone !== undefined) assert.match(attrs.colour, /^#[0-9a-f]{6}$/);
       const key = attrs.kind ?? layer;
       if (!examples.has(key)) examples.set(key, ring[0]);
+      if (layer === "meadows" && ring[0][0] === east && ring[0][1] === north)
+        assert.fail("Meadow under the Varen street edge");
       if (layer === "meadows" && counts[layer] === 3)
         assert.deepEqual(ring[0], fieldGroup(940, 22272, 0)[4].xy[0]);
     }
@@ -38,7 +43,7 @@ test("export preserves the chart, the meadow mask, both village plans and woodla
   assert.equal(crowns, 2838343);
   assert.deepEqual(counts, {
     farm_plots: 782,
-    meadows: 18583,
+    meadows: 18582,
     field_beds: 3448,
     field_ponds: 75,
     field_channels: 97,

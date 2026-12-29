@@ -1,9 +1,11 @@
 import test from "node:test";
+import { Script } from "node:vm";
+import { createHash } from "node:crypto";
 import { decodeLines } from "./chart-lines.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { assemble } from "./build.mjs";
 
 test("the public builder loads without the offline research modules even in a full checkout", () => {
@@ -18,6 +20,18 @@ test("the public builder loads without the offline research modules even in a fu
     ],
     { cwd: new URL("../../", import.meta.url), stdio: "pipe" }
   );
+});
+
+test("street drawing and navigation compile together in each map edition", () => {
+  for (const scope of ["public", "site", "portable"]) {
+    const html = assemble("{}", scope, "edition");
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    assert.ok(
+      scripts.some(([, body]) => body.includes("resolveStreetCopies")),
+      scope
+    );
+    for (const [, body] of scripts) new Script(body, { filename: scope + ".js" });
+  }
 });
 
 test("the scale stands alone throughout the public and offline maps", () => {
@@ -83,7 +97,14 @@ test("the public build contains only the map and its current tiles with no case 
   const files = new Map(publicFiles());
   assert.doesNotMatch(files.get("index.html"), /id="qgisDownload"/);
   assert.equal(
-    [...files.keys()].filter((f) => !f.includes("/climate/") && !f.includes("/street/")).length,
+    [...files.keys()].filter(
+      (f) =>
+        !f.includes("/climate/") &&
+        !f.includes("/street/") &&
+        !f.includes("/history/") &&
+        !f.includes("/detail-") &&
+        f !== "maps-worker.js"
+    ).length,
     418
   );
   for (const id of ["history", "projection", "coast", "storm"]) {
@@ -95,6 +116,8 @@ test("the public build contains only the map and its current tiles with no case 
   const tile = (key) => "maps/tiles/" + key + ".js";
   const parse = (js) => JSON.parse("[" + js.trim().slice("solmaraTile(".length, -2) + "]");
   const [key, data, overviewEdition] = parse(files.get(tile("overview")));
+  for (const district of ["0101", "0402", "0403"])
+    assert.ok(files.has("maps/history/sites-" + district + ".js"));
   const [, original, edition] = parse(read("overview"));
   assert.equal(key, "overview");
   assert.match(data.capital.zones, /^[0-4.]+$/);
@@ -104,17 +127,39 @@ test("the public build contains only the map and its current tiles with no case 
     "Guide preview retains neighbourhood colours"
   );
   assert.notEqual(overviewEdition, "public-" + edition, "Discard cached overviews without a street index");
-  assert.equal(overviewEdition, "public-v2-" + edition);
+  assert.equal(overviewEdition, "public-v3-" + edition);
+  assert.ok(files.get("maps-worker.js").includes("install"));
+  for (const [file, source] of files)
+    if (file.startsWith("maps/"))
+      assert.ok(
+        files.get("index.html").includes(createHash("sha256").update(source).digest("hex").slice(0, 16)),
+        file
+      );
+  assert.ok(files.get("maps/history/timeline.js").includes("history-v1"));
   assert.notEqual(overviewEdition, edition);
   assert.ok(files.get("index.html").includes('const tileEdition = "' + edition + '"'));
   assert.ok(!("halvi" in data || "nela" in data || "walk" in data.capital || "shelter" in data.capital));
   assert.ok(!("k1" in data.versions));
   assert.ok(Buffer.from(data.overview, "base64").length < 2616770, "Stay within the original chart download");
-  assert.equal(data.grid, original.grid);
+  assert.ok(gzipSync(files.get(tile("overview"))).length < 550000);
   assert.deepEqual(data.villages.pyr.path.xy, original.halvi.dry.out[1].xy);
   const chart = JSON.parse(gunzipSync(Buffer.from(data.overview, "base64")));
   assert.equal(typeof chart.roads[0].xy, "string");
-  assert.deepEqual(decodeLines(chart), JSON.parse(gunzipSync(Buffer.from(original.overview, "base64"))));
+  const exact = JSON.parse(gunzipSync(Buffer.from(original.overview, "base64")));
+  const fragment = (k) => {
+    const [key, src, rev] = parse(files.get(tile("detail-" + k)));
+    assert.equal(key, "detail-" + k);
+    assert.equal(rev, overviewEdition);
+    return JSON.parse(gunzipSync(Buffer.from(src, "base64")));
+  };
+  for (const k of ["water", "roads", "contours"]) Object.assign(chart, decodeLines(fragment(k)));
+  chart.reach.roads = fragment("access");
+  const sheets = new Map();
+  for (const p of chart.places) {
+    if (!sheets.has(p.districtId)) sheets.set(p.districtId, fragment("towns-" + p.districtId.slice(3)));
+    p.print = sheets.get(p.districtId)[p.id];
+  }
+  assert.deepEqual(chart, exact);
   assert.equal(chart.places.length, 415);
   for (const key of ["addresses", ...chart.places.map((p) => p.id)]) {
     assert.ok(files.get(tile(key)) === read(key), "Mismatched map tile " + key);

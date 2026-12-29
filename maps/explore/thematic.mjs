@@ -8,6 +8,7 @@ export function mapLevel(zoomFromHome, scale) {
 }
 export function styleFor(s, level) {
   if (s.mode !== "explore" || s.layer === "places") return "base";
+  if (s.layer === "history") return "history";
   if (s.layer === "climate") return "climate";
   if (s.layer === "access")
     return s.view === "times" || level === "settlement" || level === "street" ? "times" : "access";

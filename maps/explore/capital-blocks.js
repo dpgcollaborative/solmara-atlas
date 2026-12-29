@@ -9,10 +9,8 @@ function cacheCity(d) {
   const cells = new Map();
   const doors = entrancesByBuilding(d.doors);
   for (const [kind, , flat] of d.lines) {
-    const type =
-      d.fabric.village || d.fabric.style || ["road", "lane", "infill", "passage"].includes(kind)
-        ? kind
-        : "path";
+    const type = streetKind(d, kind, flat);
+    if (!type) continue;
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -60,66 +58,9 @@ function cityGround(d, geo, distant) {
   if (d.fabric.quay) drawQuay(d, geo);
   drawParks(geo.greens);
   if (distant) paint(geo.orchards, night ? "#558f5585" : "#57936085");
-  const proposal = !!d.fabric.design;
   const village = d.fabric.village;
-  const tracks = village && !d.fabric.style;
-  if (tracks) {
-    villageGardens(d, geo);
-    villageTracks(geo.roads);
-  }
-  if (d.fabric.style) localStreets(d, geo.roads);
-  const roadTypes =
-    tracks || d.fabric.style
-      ? []
-      : scale < 0.21
-        ? ["infill", "lane", "road"]
-        : ["trail", "link", "jetty", "path", "passage", "infill", "lane", "road"];
-  for (const layer of ["edge", "paving", "centre"]) {
-    for (const kind of roadTypes) {
-      const road = geo.roads.get(kind);
-      if (!road) continue;
-      const arterial = kind === "road",
-        minor = ["path", "passage", "trail", "link", "jetty"].includes(kind);
-      const w = arterial
-        ? 7.2
-        : kind === "trail"
-          ? 2.45
-          : minor
-            ? 1.6
-            : kind === "infill"
-              ? 5.25
-              : proposal
-                ? 4.65
-                : 4.2;
-      ctx.globalAlpha = arterial ? 1 : clamp(scale * 2.25 + 0.32, 0.44, 1);
-      if (layer === "edge") {
-        if (scale < 0.15 && !arterial) continue;
-        ink(
-          road,
-          night ? "#554e3e" : proposal ? (minor ? "#b9a98b" : "#aaa284") : "#beb89f",
-          Math.max(arterial ? 2.75 : 1, scale * (w + (minor ? 0.4 : 1.75))) + 0.9
-        );
-      } else if (layer === "paving") {
-        const c = night
-          ? arterial
-            ? "#bba991"
-            : "#b9b29e"
-          : arterial
-            ? "#ffdea2"
-            : minor
-              ? proposal
-                ? "#fff3d4"
-                : "#f7ecce"
-              : "#fffef7";
-        if (scale > 1 && !minor)
-          ink(road, night ? "#dac8a8" : proposal ? "#eae1ca" : "#fbf5df", scale * (w + 1.55));
-        if (proposal && !minor && scale > 2.65) ink(road, night ? "#95866f" : "#c3b9a4", scale * (w + 0.25));
-        ink(road, c, Math.max(arterial ? 1.55 : distant ? 0.52 : 1, scale * w));
-      } else if (arterial && scale > 1.3)
-        ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
-    }
-  }
-  ctx.globalAlpha = 1;
+  if (village && !d.fabric.style) villageGardens(d, geo);
+  localStreets(d, geo.roads);
   if (d.fabric.quay) quayEdge(d);
   if (d.fabric.life) drawStreetLife(d);
   if (distant) {
@@ -316,9 +257,12 @@ function cityBlocks(d) {
     }
     targets.push(item);
   }
+  const opacity = streetOverview(state) ? roofOpacity(scale) : 1;
+  if (opacity < 1) ctx.globalAlpha = opacity * opacity;
   if (d.fabric.style) localCanopy(d, geo);
   else if (village) villageCanopy(d);
   else cityCanopy(d);
+  if (opacity < 1) ctx.globalAlpha = 1;
   if (!mapOnly && active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
@@ -341,7 +285,9 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
+    if (!lit && opacity < 1) ctx.globalAlpha = opacity;
     paint(roof, item.materials && (village || d.fabric.style || scale > 1.3) ? item.materials.roof : tone);
+    if (!lit && opacity < 1) ctx.globalAlpha = 1;
     if (scale > 0.57 || lit)
       stroke(
         roof,

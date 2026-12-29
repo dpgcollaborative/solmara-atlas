@@ -194,6 +194,18 @@ try {
   await has("2,591 m · Mapped approach");
   await click('[data-layout="proposed"]');
   await has("The entrance stays in place");
+  for (const [id, address, designed, registered] of [
+    ["ST-0649.35801", "6 Old Coral Terrace", "11", "2,141"],
+    ["ST-0012.14959", "3 Coffee Drive", "9", "639"],
+  ]) {
+    await enter("#explore/1?pick=" + id);
+    await has(address);
+    await has(designed + " m · Designed approach");
+    await click('[data-layout="register"]');
+    await has(registered + " m · Mapped approach");
+    await click('[data-layout="proposed"]');
+    await has(designed + " m · Designed approach");
+  }
   await enter("#explore/1?pick=ST-0649.2217");
   await has("5 m · Designed approach");
   await click('[data-layout="register"]');

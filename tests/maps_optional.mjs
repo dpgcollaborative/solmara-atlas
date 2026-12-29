@@ -108,7 +108,7 @@ try {
       });
   }
   assert.deepEqual(errors, []);
-  // A missing part and an unavailable full settlement must leave an explicit
+  // A missing window should leave an explicit
   // retry, never a permanent loading badge or uncontrolled request loop.
   const recovery = await browser.newPage({ offline: true, reducedMotion: "reduce" });
   recovery.setDefaultTimeout(5000);
@@ -128,7 +128,11 @@ try {
   await recovery.locator("#retryStreet").waitFor();
   assert.ok(await recovery.locator("#streetLoading").isHidden());
   const attempts = await recovery.evaluate(() => window.rejected.length);
-  assert.ok(attempts >= 2);
+  assert.ok(attempts >= 1);
+  assert.ok(
+    !(await recovery.evaluate(() => window.rejected.some((u) => u.includes("/ST-0516.js")))),
+    "A failed tile must not request the entire city"
+  );
   await recovery.locator("button[data-base=terrain]").click();
   await recovery.waitForTimeout(100);
   assert.equal(await recovery.evaluate(() => window.rejected.length), attempts);

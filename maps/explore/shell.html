@@ -176,6 +176,11 @@
         share a place or layer.
       </p>
       <!--qgis-->
+      <section id="mapCache" hidden>
+        <h3>Offline maps</h3>
+        <p id="cacheStatus" role="status"></p>
+        <button type="button" class="viewLink" id="clearMapCache">Clear saved map data</button>
+      </section>
       <!--/public-->
       <h3>Streets and entrances</h3>
       <p>
@@ -186,7 +191,7 @@
       <details>
         <summary>How the map is drawn</summary>
         <p>
-          The landscape uses 100 m elevation samples and 400 m land cover. The aerial view combines
+          The landscape uses 100 m elevation samples and 400 m land cover. The web overview starts with 300 m elevation samples. The aerial view combines
           relief and drawn features. Field edges outside the Marindi plots, crops and planting
           illustrate the landscape. They show no land ownership.
         </p>
@@ -196,6 +201,11 @@
           Path lengths are measured in plan. A service point alone gives no route to a door.
         </p>
       </details>
+      <h3>Through time</h3>
+      <p>Drag the year slider or press Play. Population uses estimates for 1 January and current boundaries.
+      Settlement growth has five snapshots. Its earliest sites are inferred from surviving plans.
+      Health openings cover facilities in the 2026 directory, at their current locations.
+      Roads and terrain provide present-day context throughout.</p>
       <h3>Inside Navaro</h3>
       <p>
         The five neighbourhoods make up the city. Navaro district also includes nearby settlements.
@@ -269,11 +279,13 @@
 
         // Classic script files also load from a folder opened directly from disk.
         // Only the overview is needed until a search or a street view requests more.
-        // Only the overview differs. Never accept a cached offline story bundle on the public map.
+        // The overview and its detail tiles share one edition on the public map.
         const climatePayload = CLIMATE_PAYLOAD;
+        const historyPayload = HISTORY_PAYLOAD;
         const tileVersion = (id) => id.startsWith("climate-") ? "climate-v1"
           : id.startsWith("street-") ? "street-v1-" + tileEdition
-          : mapOnly && id === "overview" ? "public-v2-" + tileEdition : tileEdition;
+          : id.startsWith("history-") ? "history-v1"
+          : mapOnly && (id === "overview" || id.startsWith("detail-")) ? "public-v3-" + tileEdition : tileEdition;
         const waiting = new Map();
         window.solmaraTile = (id, value, edition) => {
           const request = waiting.get(id);
@@ -282,14 +294,17 @@
             request.reject(new Error("Mixed map editions. Reload the map to get the current edition."));
           else request.resolve(value);
         };
+        /*cache-start*/
         function readTile(id) {
           const climate = /^climate-(history|projection|coast|storm)$/.test(id);
           const street = mapOnly && /^street-(ST-\d{4}|LC-\d{6}-\d{2})-(base|\d+)$/.test(id);
-          if (!climate && !street && !isSettlementKey(id) && id !== "overview" && id !== "addresses")
+          const detail=mapOnly && /^detail-(water|roads|relief|contours|access|towns-[0-9]{4})$/.test(id);
+          const timeline = /^history-(timeline|sites-[0-9]{4})$/.test(id); // Match only published studies.
+          if (!detail && !timeline && !climate && !street && !isSettlementKey(id) && id !== "overview" && id !== "addresses")
             throw Error("Invalid settlement identifier");
           if (waiting.has(id)) return waiting.get(id).promise;
           const script = document.createElement("script");
-          const file = climate ? "climate/" + id.slice(8) : street ? "street/" + id.slice(7) : "tiles/" + id;
+          const file = timeline ? "history/" + id.slice(8) : climate ? "climate/" + id.slice(8) : street ? "street/" + id.slice(7) : "tiles/" + id;
           script.src = "maps/" + file + ".js?v=" + tileVersion(id);
           const request = {};
           request.promise = new Promise((resolve, reject) => {
@@ -302,6 +317,7 @@
             script.remove();
           });
           waiting.set(id, request);
+          /*cache-loader*/
           document.head.appendChild(script);
           return request.promise;
         }

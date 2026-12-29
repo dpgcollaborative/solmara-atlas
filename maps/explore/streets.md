@@ -6,7 +6,7 @@
 
 Start at Old Olive Road. Move the handle across the map, or focus it and use the arrow keys, Home and End. The camera, base map, original street names and scale stay fixed. Toggle **Street plan** to compare the ground footprints. Pick a roof on either side. **Register** and **Proposal** follow the same entrance ID between positions. **Back to entrance** brings a selected building back after a long pan.
 
-The street plan rearranges 30,588 buildings in the city, rotating each with its lot, entrance and gate. It keeps all 247,200 residents, 68,667 households, building identities and floor counts. It protects service doors, the walk to the bank, the shelter exercise, sensitive sites and neighbouring settlements. The proposed city has 46 extra short street links, 56 footways and 28 paved courts, plus 100 links on the outskirts. The trees, gardens, yards, façade details and wall heights illustrate a possible streetscape.
+The street plan rearranges 30,588 buildings in the city, rotating each with its lot, entrance and gate. It keeps all 247,200 residents, 68,667 households, building identities and floor counts. It protects service doors, the walk to the bank, the shelter exercise, sensitive sites and neighbouring settlements. The proposed city has 46 extra short street links, 56 footways and 28 paved courts, plus 100 outer links and 33 further connections in the street design. The trees, gardens, yards, façade details and wall heights illustrate a possible streetscape.
 
 **Explore** opens an address in the street design. Select **Show registered position** to compare locations or **Show registered approach** where only the path has changed. A saved address link keeps the selected layout. Access, demographics, services, Delmira’s walk and the shelter exercise use the registered position. A building may be set back from the street named in its registered address. A nearby street in the guide helps the reader find an unnumbered building. It does not assign a new address. Each proposed gate has a geometric link to the street network. A line on the map gives no evidence of a legal right of way, a ramp, a particular width or travel time.
 
@@ -19,6 +19,8 @@ The [Réunion Landscape Atlas](https://portaildupaysage-lareunion.re/les-process
 Across the 415 settlements, the design moves 119,318 buildings, including Navaro's 30,588. Each moves once with its gate and lot. Eleven street settings vary the space left for gardens and how closely walls follow the road. Compare [a market town](../../index.html#explore/1?pick=ST-0516), [the coast](../../index.html#explore/1?pick=ST-0012), [irrigated fields](../../index.html#explore/1?pick=ST-0692) and [the highlands](../../index.html#explore/1?pick=ST-0904). The planting curves inside existing park boundaries. Façade openings, screens and roof details vary by building type.
 
 The first pass fits plots to streets, with gate movements limited to 38 m outside Navaro. The second pass looks for an existing road with homes to one side and open ground beyond. It considers settlements with at least 160 entrances and 24 first-pass moves. In 257 settlements it replaces 23,988 earlier moves, each with one farther out, up to 415 m from the registered gate in the largest cities. The chance of a gap increases along each lane. Nearby lanes can join. The test uses the 100 m terrain grid, commune, coastline, water, mapped fields and existing development. It preserves the Old Olive sample and protects approaches from neighbouring places. No density or buildability survey is implied.
+
+Local block plans complete the street layout in ten towns. They connect 260 short street sections and place 1,004 existing low-rise homes along them, including 238 from the second pass. Each change starts from the registered plot, so a revised gate never rotates a building twice. The new streets and gates appear in the district map, the detailed view and the proposed QGIS layers. They leave recorded addresses, paths and journey times unchanged.
 
 ## What we learned from real places
 
@@ -62,13 +64,15 @@ uv run --no-project --with numpy --with scipy --with shapely python scripts/sett
 uv run --no-project --with numpy --with scipy --with shapely python scripts/settlement_edges.py ../street-inputs/maps/tiles ../settlement-plans.json.gz ../settlement-edges.json.gz
 ```
 
-Review the counts and replace the two matching gzip files under `maps/explore/` together. The edge file checks the digest of the first pass. Both passes check their source tiles at build time. Use `--only` for local inspection only. Always generate both complete files for a release. Build and install the [site and tiles](README.md#build-the-map), then check the resulting geography.
+Review the counts and replace the two matching gzip files under `maps/explore/` together. The edge file checks the digest of the first pass. Both passes check their source tiles at build time. Use `--only` for local inspection only. Always generate both complete files for a release.
+
+The local alignments in `street-blocks.json` use centimetres relative to each settlement origin. Each block pins the SHA-256 of its parent edge record as serialised by JavaScript. If it changes, check gate indices, lot clearance and street contacts before updating the plan. The `thin` list removes conflicting trees from the first pass and `prune` removes them from the second. The `plant` list adds trees beside the new streets. Bounds use national metres. Build and install the [site and tiles](README.md#build-the-map), then check the resulting geography.
 
 ```sh
 for check in tests/settlement_*.py; do
   uv run --no-project --with numpy --with scipy --with shapely python -W error "$check" || exit 1
 done
-node --test maps/explore/{street-plan,parks,urban-architecture}.test.mjs
+node --test maps/explore/{arterials,junctions,street-plan,parks,urban-architecture}.test.mjs
 node tests/maps_settlements.mjs index.html --all
 node tests/maps_urban.mjs index.html
 ```

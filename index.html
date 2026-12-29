@@ -1355,9 +1355,6 @@ summary {
   font-size: 12px;
   font-weight: 580;
 }
-.choice button[data-layer="climate"] {
-  grid-column: 1 / -1;
-}
 .choice button svg {
   width: 16px;
 }
@@ -2709,6 +2706,209 @@ pre {
     font-size: 11.5px;
   }
 }
+.timeline {
+  font-variant-numeric: tabular-nums;
+}
+#historyTopic {
+  width: 100%;
+  color: #193e43;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 8px 9px;
+  border: 1px solid #ccdbd6;
+  background: #fff;
+  border-radius: 9px;
+}
+.timeHeading,
+.timeTicks,
+.timeDots,
+.timeDots span,
+.timeNumber {
+  display: flex;
+  align-items: center;
+}
+.timeHeading {
+  gap: 6px;
+  margin: 14px 0 5px;
+}
+.timeHeading button {
+  border-radius: 50%;
+  color: var(--green);
+  background: #edf5f2;
+  width: 34px;
+  height: 34px;
+}
+.timeHeading button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.timeHeading button:not(:disabled):hover {
+  background: #d7ece5;
+}
+#historyPlay {
+  color: white;
+  background: var(--green);
+  width: 40px;
+  height: 40px;
+}
+#historyPlay:hover {
+  background: #11473e;
+}
+.timeHeading svg {
+  width: 19px;
+}
+#historyDate {
+  font:
+    600 35px/1 Georgia,
+    serif;
+  letter-spacing: -1.4px;
+  color: #10373a;
+  margin: 0 auto 0 4px;
+}
+.timePlot {
+  position: relative;
+  margin-top: 10px;
+  height: 60px;
+  --padding: max(0px, calc(50% / var(--bins) - 8px));
+}
+#historyGraph {
+  cursor: pointer;
+  height: 38px;
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  margin: 0;
+}
+#historyGraph i {
+  background: #d9e5e0;
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+#historyGraph i.past {
+  background: #73b0a0;
+}
+#historyGraph i.now {
+  background: #c6712c;
+}
+#historyYear {
+  position: absolute;
+  cursor: ew-resize;
+  left: var(--padding);
+  bottom: 0;
+  margin: 0;
+  width: calc(100% - 2 * var(--padding));
+  height: 22px;
+  accent-color: var(--green);
+}
+#historyYear:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+  border-radius: 10px;
+}
+.timeTicks.snapshots span {
+  flex: 1;
+  text-align: center;
+}
+.timeTicks {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cool);
+  margin-top: -3px;
+}
+#historyReadout {
+  background: #ecf5f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.timePlace {
+  font-size: 13px;
+  font-weight: 600;
+  color: #315956;
+}
+.timeNumber {
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  color: #315956;
+}
+.timeNumber strong {
+  color: var(--green);
+  font-size: 25px;
+  letter-spacing: -0.65px;
+}
+.timeNumber small {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+}
+.timeScale {
+  display: flex;
+  gap: 2px;
+  color: #445e63;
+  font-size: 11.5px;
+  margin: 7px 0;
+}
+.timeScale span {
+  flex: 1;
+  border-top: 9px solid;
+  padding-top: 3px;
+}
+.timeDots {
+  font-size: 12px;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  font-weight: 550;
+}
+.timeDots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.timeline p {
+  font-size: 13px;
+  line-height: 1.42;
+  color: #496267;
+  margin: 8px 0;
+}
+#historyList {
+  border-top: 1px solid var(--line);
+  margin: 9px 0 0;
+  padding-top: 12px;
+}
+#historyList .legendTitle {
+  margin-bottom: 6px;
+}
+#historyClimate {
+  margin: 0;
+}
+@media (max-width: 740px) {
+  .timeHeading {
+    margin-top: 9px;
+  }
+  .timePlot {
+    height: 49px;
+    margin-top: 5px;
+  }
+  #historyGraph {
+    height: 27px;
+  }
+  #historyReadout {
+    margin: 8px 0;
+    padding: 7px 12px;
+  }
+  .timeNumber strong {
+    font-size: 21px;
+  }
+  .timeNumber small {
+    width: auto;
+    margin-left: auto;
+  }
+  #historyDate {
+    font-size: 31px;
+  }
+}
 
 .cityEntry {
   width: 100%;
@@ -3554,7 +3754,7 @@ body[data-city="true"] #next {
       <details>
         <summary>How the map is drawn</summary>
         <p>
-          The landscape uses 100 m elevation samples and 400 m land cover. The aerial view combines
+          The landscape uses 100 m elevation samples and 400 m land cover. The web overview starts with 300 m elevation samples. The aerial view combines
           relief and drawn features. Field edges outside the Marindi plots, crops and planting
           illustrate the landscape. They show no land ownership.
         </p>
@@ -3564,6 +3764,11 @@ body[data-city="true"] #next {
           Path lengths are measured in plan. A service point alone gives no route to a door.
         </p>
       </details>
+      <h3>Through time</h3>
+      <p>Drag the year slider or press Play. Population uses estimates for 1 January and current boundaries.
+      Settlement growth has five snapshots. Its earliest sites are inferred from surviving plans.
+      Health openings cover facilities in the 2026 directory, at their current locations.
+      Roads and terrain provide present-day context throughout.</p>
       <h3>Inside Navaro</h3>
       <p>
         The five neighbourhoods make up the city. Navaro district also includes nearby settlements.
@@ -4058,7 +4263,7 @@ function workshopLink(scope, story) {
 
         const scope = "site";
         const mapOnly = scope === "public";
-        const tileEdition = "9f4c5bccd9665cef";
+        const tileEdition = "d2a9f406393eefdb";
         function leaveForStories() {
           if (mapOnly) {
             // Preserve the published Marindi bookmark without leaving the map.
@@ -4074,11 +4279,13 @@ function workshopLink(scope, story) {
 
         // Classic script files also load from a folder opened directly from disk.
         // Only the overview is needed until a search or a street view requests more.
-        // Only the overview differs. Never accept a cached offline story bundle on the public map.
+        // The overview and its detail tiles share one edition on the public map.
         const climatePayload = null;
+        const historyPayload = null;
         const tileVersion = (id) => id.startsWith("climate-") ? "climate-v1"
           : id.startsWith("street-") ? "street-v1-" + tileEdition
-          : mapOnly && id === "overview" ? "public-v2-" + tileEdition : tileEdition;
+          : id.startsWith("history-") ? "history-v1"
+          : mapOnly && (id === "overview" || id.startsWith("detail-")) ? "public-v3-" + tileEdition : tileEdition;
         const waiting = new Map();
         window.solmaraTile = (id, value, edition) => {
           const request = waiting.get(id);
@@ -4087,14 +4294,17 @@ function workshopLink(scope, story) {
             request.reject(new Error("Mixed map editions. Reload the map to get the current edition."));
           else request.resolve(value);
         };
+        /*cache-start*/
         function readTile(id) {
           const climate = /^climate-(history|projection|coast|storm)$/.test(id);
           const street = mapOnly && /^street-(ST-\d{4}|LC-\d{6}-\d{2})-(base|\d+)$/.test(id);
-          if (!climate && !street && !isSettlementKey(id) && id !== "overview" && id !== "addresses")
+          const detail=mapOnly && /^detail-(water|roads|relief|contours|access|towns-[0-9]{4})$/.test(id);
+          const timeline = /^history-(timeline|sites-[0-9]{4})$/.test(id); // Match only published studies.
+          if (!detail && !timeline && !climate && !street && !isSettlementKey(id) && id !== "overview" && id !== "addresses")
             throw Error("Invalid settlement identifier");
           if (waiting.has(id)) return waiting.get(id).promise;
           const script = document.createElement("script");
-          const file = climate ? "climate/" + id.slice(8) : street ? "street/" + id.slice(7) : "tiles/" + id;
+          const file = timeline ? "history/" + id.slice(8) : climate ? "climate/" + id.slice(8) : street ? "street/" + id.slice(7) : "tiles/" + id;
           script.src = "maps/" + file + ".js?v=" + tileVersion(id);
           const request = {};
           request.promise = new Promise((resolve, reject) => {
@@ -4107,11 +4317,17 @@ function workshopLink(scope, story) {
             script.remove();
           });
           waiting.set(id, request);
+          /*cache-loader*/
           document.head.appendChild(script);
           return request.promise;
         }
         const bundle = await readTile("overview");
-        function streetWindow(base, parts) {
+        function roadKey([x, y], [u, v]) {
+  const a = Math.round(x * 100) + "," + Math.round(y * 100);
+  const b = Math.round(u * 100) + "," + Math.round(v * 100);
+  return a < b ? a + "/" + b : b + "/" + a;
+}
+function streetWindow(base, parts) {
   const buildings = [],
     buildingIds = [],
     doors = [],
@@ -4233,6 +4449,15 @@ function decodeLines(overview) {
     }
   }
   return overview;
+}
+function restoreHeights(samples) {
+  let prev = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const n = samples[i];
+    samples[i] = n === -32768 ? -9999 : prev + n;
+    prev = Math.max(0, samples[i]);
+  }
+  return samples;
 }
 const climateStudies = {
   history: "Monthly history",
@@ -4410,6 +4635,68 @@ function climatePixel(view, code) {
   return null;
 }
 
+// January population estimates, modelled settlement sites and openings in
+// the surviving health directory each have their own calendar and geography.
+const historyYears = {
+  population: Array.from({ length: 20 }, (_, i) => 2007 + i),
+  urban: [1949, 1979, 1999, 2014, 2026],
+  infrastructure: Array.from({ length: 61 }, (_, i) => 1965 + i),
+};
+
+function historyYear(topic, year) {
+  const years = historyYears[topic];
+  return years.find((y) => String(y) === String(year)) ?? years.at(-1);
+}
+
+function historyFrame(data, topic, requested) {
+  const years = historyYears[topic];
+  const year = historyYear(topic, requested);
+  const index = years.indexOf(year);
+  const values = {};
+  const facilities = [];
+  let total = 0,
+    previousTotal = index ? 0 : null,
+    firstTotal = 0;
+  if (topic === "infrastructure") {
+    for (const place of Object.keys(data.urban)) values[place] = 0;
+    for (const site of data.infrastructure) {
+      if (site.year > year) continue;
+      facilities.push(site);
+      values[site.place]++;
+      if (site.year < year) previousTotal++;
+      if (site.year === years[0]) firstTotal++;
+    }
+    total = facilities.length;
+  } else {
+    for (const [id, counts] of Object.entries(data[topic])) {
+      values[id] = counts[index];
+      // Administrative areas overlap. XS already includes every resident.
+      if (topic === "population" && id !== "XS") continue;
+      total += counts[index];
+      if (index) previousTotal += counts[index - 1];
+      firstTotal += counts[0];
+    }
+  }
+  return { year, values, total, previousTotal, firstTotal, facilities };
+}
+
+// Decode one district once. Each place restarts the metre deltas at zero.
+// Each point has a first site snapshot and a first standing plan snapshot.
+function decodeHistorySites(data) {
+  const result = {};
+  for (const [place, deltas] of Object.entries(data)) {
+    const points = deltas.slice();
+    if (points.length % 4) throw new Error("Incomplete historical site in " + place);
+    for (let i = 4; i < points.length; i += 4) {
+      points[i] += points[i - 4];
+      points[i + 1] += points[i - 3];
+    }
+    result[place] = points;
+  }
+  return result;
+}
+
+
 
 
 function dayLabel(s) {
@@ -4484,6 +4771,10 @@ function storyState(url) {
     q.delete("phase");
     if (mode !== "explore" || (q.has("layer") && q.get("layer") !== "places")) q.delete("buildings");
   }
+  const topic =
+    mode === "explore" && q.get("layer") === "history"
+      ? choice("topic", ["population", "urban", "infrastructure"])
+      : "population";
   const access = mode === "explore" && q.get("layer") === "access";
   const guide = mode === "navaro" && step !== 3 && step !== 5;
   const extent =
@@ -4528,7 +4819,10 @@ function storyState(url) {
       "access",
       "older",
       "climate",
+      "history",
     ]),
+    topic,
+    at: historyYear(topic, mode === "explore" && q.get("layer") === "history" ? q.get("at") : null),
     ...climateState(mode === "explore" && q.get("layer") === "climate" ? q : new URLSearchParams()),
     measure: choice("measure", ["share", "people"]),
     view: village
@@ -4567,6 +4861,7 @@ function linkFor(s) {
     "block",
     "layout",
     "pick",
+    ...(s.mode === "explore" && s.layer === "history" ? ["topic", "at"] : []),
     ...(s.mode === "explore" && s.layer === "climate"
       ? Object.keys(climateState(new URLSearchParams()))
       : []),
@@ -5335,6 +5630,7 @@ function mapLevel(zoomFromHome, scale) {
 }
 function styleFor(s, level) {
   if (s.mode !== "explore" || s.layer === "places") return "base";
+  if (s.layer === "history") return "history";
   if (s.layer === "climate") return "climate";
   if (s.layer === "access")
     return s.view === "times" || level === "settlement" || level === "street" ? "times" : "access";
@@ -5446,6 +5742,36 @@ function printOpacity(scale, loaded, detailed) {
   return Math.min(1, Math.max(0, (scale - 0.003) / 0.01));
 }
 
+// At the scale of a whole town, use one style for the country chart,
+// compact town prints and complete streets. Keep the special guide
+// colours, analytical overlays and the other basemaps independent.
+function streetOverview(state) {
+  return (
+    state.mode === "explore" &&
+    state.layer === "places" &&
+    state.base === "map" &&
+    state.layout === "proposed"
+  );
+}
+
+function roofOpacity(scale) {
+  const t = Math.min(1, Math.max(0, (scale - 0.245) / 0.41));
+  return t * t * (3 - 2 * t);
+}
+
+// Widths in CSS pixels. The distance between streets sets the limit on
+// how bold a small lane can be, especially in the capital.
+function mapRoadSymbol(kind, scale) {
+  const main = kind === "main";
+  if (main || kind === "road") {
+    return main
+      ? { width: Math.max(Math.min(3.1, 1.9 + scale * 12), 7.2 * scale), edge: "#b68542", fill: "#ffda95" }
+      : { width: Math.max(Math.min(2.35, 1.55 + scale * 7), 5.9 * scale), edge: "#718b9e", fill: "#c4d6e4" };
+  }
+  const width = Math.max(Math.min(1.15, 0.42 + 4 * scale), (kind === "infill" ? 5.25 : 4.2) * scale);
+  return { width, edge: "#afc1cb", fill: "#fffef9" };
+}
+
 function patchNoise(x, y, k = 0) {
   let n = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791);
   n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
@@ -5465,17 +5791,30 @@ function groundModel(dem, h, cover, settlements = []) {
     const bottom = (kinds[q] === id ? 1 - a : 0) + (kinds[q + 1] === id ? a : 0);
     return (top * (1 - b) + bottom * b + jitter - 0.22) * 460;
   }
-  function slope(i, a, b) {
-    return (h[i + a] >= 0 ? h[i + a] : h[i]) - (h[i - b] >= 0 ? h[i - b] : h[i]);
+  function sample(i, centre) {
+    return h[i] >= 0 ? h[i] : centre;
   }
   for (let i = 0; i < h.length; i++) {
     if (h[i] < 0) continue;
     const x = i % w,
       y = (i - x) / w;
-    // Northwest sun at two scales. Ignore nodata on coastal slopes.
-    const short = slope(i, x < w - 1 ? 1 : 0, x ? 1 : 0) + slope(i, w, w);
-    const long = slope(i, x < w - 4 ? 4 : 0, x >= 4 ? 4 : 0) + slope(i, 4 * w, 4 * w);
-    light[i] = Math.round(95 * Math.tanh((short + long * 0.16) / 119));
+    // Northwest sun at two scales. Curvature also catches ridge crests
+    // and recesses that would disappear with directional light alone.
+    // Normalise by cell size so the coarser overview has the same exposure.
+    const z = h[i];
+    const east = sample(x < w - 1 ? i + 1 : i, z),
+      west = sample(x ? i - 1 : i, z),
+      south = sample(i + w, z),
+      north = sample(i - w, z);
+    const east4 = sample(x < w - 4 ? i + 4 : i, z),
+      west4 = sample(x >= 4 ? i - 4 : i, z),
+      south4 = sample(i + 4 * w, z),
+      north4 = sample(i - 4 * w, z);
+    const exposure =
+      0.93 * (east - west + 0.16 * (east4 - west4)) + 0.7 * (south - north + 0.16 * (south4 - north4));
+    const convexity = 4 * z - east - west - north - south + 0.2 * (4 * z - east4 - west4 - north4 - south4);
+    const ridge = Math.min(26, Math.max(-26, (convexity * 24) / dem.step));
+    light[i] = Math.round(91 * Math.tanh(exposure / dem.step) + ridge);
     // Interpolate binary class membership, never class numbers. Vary only
     // the boundary of each patch so large woodland masses stay contiguous.
     const u = Math.max(0, Math.min(cover.width - 1, (x + 0.5) * stride - 0.5)),
@@ -5488,7 +5827,14 @@ function groundModel(dem, h, cover, settlements = []) {
       q = p + cover.width;
     const jitter = (patchNoise(x, y, 5) - 0.5) * 0.26;
     wood[i] = weight(5, p, q, a, b, jitter);
-    rock[i] = weight(6, p, q, a, b, jitter);
+    // Leave rock inside its source mask. Fade to the underlying elevation
+    // colours on its fringe and down gullies, bringing out the spurs.
+    const bare = weight(6, p, q, a, b, jitter);
+    if (bare > 0) {
+      const depth = Math.max(0, -ridge / 26);
+      const edge = Math.min(1, bare / 305);
+      rock[i] = Math.min(255, bare) * (0.42 + 0.58 * edge - 0.38 * depth);
+    }
   }
   // Broad woodland predates the address edition. Soften its tint beneath
   // inhabited blocks without painting a rectangular settlement boundary.
@@ -5502,7 +5848,23 @@ function groundModel(dem, h, cover, settlements = []) {
         for (let i = Math.max(0, l); i < Math.min(w, r); i++) wood[j * w + i] = Math.min(wood[j * w + i], 32);
     }
   }
-  return { wood, rock, light };
+  // Keep the QGIS canopy mask exact. Use a separate wash for the
+  // backdrop, feathering the edge of clearings into the surrounding trees.
+  const woodTint = new Uint8ClampedArray(h.length);
+  for (let i = 0; i < wood.length; i++) {
+    if (!wood[i]) continue;
+    const x = i % w,
+      y = (i - x) / w;
+    const edge = Math.min(
+      x ? wood[i - 1] : wood[i],
+      x < w - 1 ? wood[i + 1] : wood[i],
+      y ? wood[i - w] : wood[i],
+      y < rows - 1 ? wood[i + w] : wood[i]
+    );
+    const density = 0.76 + 0.24 * patchNoise(x, y, 18);
+    woodTint[i] = Math.min(wood[i], wood[i] * 0.7 + edge * 0.3) * density;
+  }
+  return { wood, woodTint, rock, light };
 }
 
 // Shared corners let adjoining groups meet. Subdivide along the gentler
@@ -5554,6 +5916,8 @@ const failedWindows = new Set(),
   failedStreets = new Set(),
   frameStreets = new Map();
 document.querySelector("#retryStreet").addEventListener("click", () => {
+  for (const [id, status] of refinements) if (status === "failed") refinements.delete(id);
+  refineKey = "";
   failedStreets.clear();
   failedWindows.clear();
   drawSoon();
@@ -5565,7 +5929,7 @@ function streetPart(name) {
     streetCache.set(name, hit);
     return hit;
   }
-  if (!streetPending.has(name)) {
+  if (!streetPending.has(name) && !failedWindows.has(name)) {
     streetPending.set(
       name,
       unpack(readTile("street-" + name))
@@ -5573,9 +5937,7 @@ function streetPart(name) {
           streetCache.set(name, data);
         })
         .catch(() => {
-          const id = name.split("-").slice(0, -1).join("-");
-          failedWindows.add(id);
-          toast("Street detail unavailable. Loading the full settlement.");
+          failedWindows.add(name);
         })
         .finally(() => {
           streetPending.delete(name);
@@ -5594,6 +5956,7 @@ function windowFor(p) {
   const key = keys.join("/");
   const previous = streetWindows.get(p.id);
   if (previous?.key === key) return previous.data;
+  if (keys.some((name) => failedWindows.has(name))) return null;
   const [base, ...pieces] = keys.map(streetPart);
   if (!base || pieces.includes(undefined)) return;
   const data = streetWindow(base, pieces);
@@ -5603,28 +5966,32 @@ function windowFor(p) {
 
 function streetScene(browsing, preview, showCity, village, islandPlaces) {
   const towns = [],
+    missingWindows = new Set(),
     showing = new Set();
   frameStreets.clear();
   const designed =
     preview || (state.layout === "proposed" && (village || (showCity && cityPlanEnabled(state, mapOnly))));
+  const overview = streetOverview(state);
   const detail = scale > streetScale || (browsing && !preview && selected?.door && scale > 0.052);
   for (const p of atlas.places) {
     const guide = (showCity && p === navaro) || p.id === village || islandPlaces.includes(p.id);
-    const nearby = p.print && visible(p.print[4]);
+    const nearby = p.print && visible(townBounds(p));
     const split = designed && bundle.streets?.[p.id];
     // At district zoom the overview already carries all roads and roofs.
     // Avoid acquiring an entire city's street windows while zooming through.
-    const level = split ? scale > 0.4 : detail || guide;
+    const level = split || overview ? scale > 0.4 : detail || guide;
     const wants =
       theme !== "climate" &&
+      theme !== "history" &&
       level &&
       (visible(p.bounds) || (designed && nearby) || (p.edge && (browsing || guide) && visible(p.edge)));
     if (wants) {
       showing.add(p.id);
       if (localCache.has(p.id)) frameStreets.set(p.id, localCache.get(p.id));
-      else if (split && !failedWindows.has(p.id)) {
+      else if (split) {
         const window = windowFor(p);
-        if (window) frameStreets.set(p.id, window);
+        if (window === null) missingWindows.add(p.id);
+        else if (window) frameStreets.set(p.id, window);
       } else if (!pending.has(p.id) && !failedStreets.has(p.id)) {
         details(p.id).catch(() => {
           failedStreets.add(p.id);
@@ -5640,14 +6007,113 @@ function streetScene(browsing, preview, showCity, village, islandPlaces) {
   for (const id of streetWindows.keys()) if (!showing.has(id)) streetWindows.delete(id);
   // Trim only between complete frames. In-flight cells must be able to
   // finish together on large displays, even if they exceed the cache budget.
-  if (!streetPending.size && showing.size === frameStreets.size)
+  if (!streetPending.size && showing.size === frameStreets.size + missingWindows.size)
     while (streetCache.size > 48) streetCache.delete(streetCache.keys().next().value);
-  return { towns, showing };
+  return { towns, showing, missingWindows };
+}
+
+// Keep the country interactive while a closer view fills in. A short delay
+// avoids requesting every district passed through during a camera flight.
+const refinements = new Map();
+let refineTimer,
+  refineKey = "";
+function refineView(towns) {
+  const wanted = new Set();
+  const siteIds = new Set();
+  if (theme === "history" && state.topic === "urban" && (scale > 0.045 || (selected && scale > 0.015))) {
+    for (const p of bySize) if (visible(p.bounds)) siteIds.add("sites-" + p.districtId.slice(3));
+  }
+  for (const id of siteIds) wanted.add(id);
+  if (mapOnly) {
+    if (theme === "times") wanted.add("access");
+    if (scale >= townPrintScale) for (const [p] of towns) wanted.add("towns-" + p.districtId.slice(3));
+    if (scale > 0.009 && !regionalFill()) wanted.add("relief");
+    if (scale >= 0.039) {
+      wanted.add("water");
+      if (!regionalFill() && theme !== "times") wanted.add("roads");
+    }
+    const terrain = scale > 0.008 && (state.base === "terrain" || state.mode === "fenyr");
+    const hills = state.base === "map" && theme === "base" && scale > 0.024;
+    // Skip highland linework when the camera is over the coastal plain.
+    if (
+      !regionalFill() &&
+      (terrain || hills) &&
+      bundle.contourBounds.some(([height, ...bounds]) => (terrain || height >= 400) && visible(bounds))
+    )
+      wanted.add("contours");
+  }
+
+  const key = [...wanted].sort().join("/");
+  if (key !== refineKey) {
+    clearTimeout(refineTimer);
+    refineKey = key;
+    if (key)
+      refineTimer = setTimeout(() => {
+        for (const id of wanted) if (!refinements.has(id)) loadRefinement(id);
+      }, 140);
+  }
+  document.body.dataset.refined = String([...wanted].every((id) => refinements.get(id) === "loaded"));
+  const failed = [...wanted].some((id) => refinements.get(id) === "failed");
+  const pending = (id) => !refinements.has(id) || refinements.get(id) === "pending";
+  historyDetail = !siteIds.size
+    ? ""
+    : [...siteIds].some((id) => refinements.get(id) === "failed")
+      ? "failed"
+      : [...siteIds].some(pending)
+        ? "pending"
+        : "ready";
+  const loading =
+    historyDetail === "pending"
+      ? "Loading site locations…"
+      : wanted.has("access") && pending("access")
+        ? "Loading travel times…"
+        : "";
+  return { failed, loading };
+}
+
+async function loadRefinement(id) {
+  refinements.set(id, "pending");
+  try {
+    const sitesTile = id.startsWith("sites-");
+    const part = sitesTile ? await historyFile("history-" + id) : await unpack(readTile("detail-" + id));
+    if (sitesTile) {
+      for (const [key, points] of Object.entries(decodeHistorySites(part))) historySites.set(key, points);
+    } else if (id === "relief") {
+      const samples = restoreHeights(await unpack(part.grid, true));
+      const model = groundModel(part.dem, samples, atlas.cover, atlas.places);
+      dem = part.dem;
+      heights = samples;
+      groundData = model;
+      surfaces.clear();
+      ruralSheets.clear();
+    } else if (id === "access") {
+      atlas.reach.roads = part;
+      timePaths.clear();
+    } else if (id.startsWith("towns-")) {
+      for (const [key, print] of Object.entries(part)) {
+        const p = places.get(key);
+        p.print = print;
+        prints.delete(p);
+      }
+    } else {
+      decodeLines(part);
+      for (const [name, lines] of Object.entries(part)) {
+        prepareLines(lines);
+        atlas[name] = lines;
+      }
+    }
+    refinements.set(id, "loaded");
+  } catch (error) {
+    refinements.set(id, "failed");
+    if (id === "access" && theme === "times") toast("Travel bands unavailable. Retry when connected.");
+  }
+  drawSoon();
 }
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-const { halvi: H, nela: N, dem } = bundle;
+const { halvi: H, nela: N } = bundle;
+let { dem } = bundle;
 const narrow = () =>
   matchMedia("(max-width:740px) and (orientation:portrait)").matches ||
   (innerWidth <= 740 && innerHeight > 520);
@@ -5662,7 +6128,7 @@ const unpack = async (source, raw = false) => {
   const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
   return raw ? new Int16Array(await new Response(stream).arrayBuffer()) : new Response(stream).json();
 };
-const [atlas, heights] = await Promise.all([unpack(bundle.overview), unpack(bundle.grid, true)]);
+let [atlas, heights] = await Promise.all([unpack(bundle.overview), unpack(bundle.grid, true)]);
 decodeLines(atlas);
 const places = new Map(atlas.places.map((p) => [p.id, p]));
 const sites = new Map(atlas.sites.map((s) => [s.id, s]));
@@ -5716,18 +6182,32 @@ function path(points) {
   for (const [x, y] of points) p.lineTo(x - originX, originY - y);
   return p;
 }
-for (const group of chartGroups)
-  for (const f of atlas[group]) {
+function prepareLines(lines) {
+  for (const [i, f] of lines.entries()) {
     f.bounds = boundsOf(f.xy);
     f.far = path(outline(f.xy, 18));
     f.near = path(f.xy);
+    // Only roads have a type on the chart. Preserve the original paths
+    // for travel and analysis, including after mobile refinement.
+    const bends = f.type && atlas.streetBends?.[i];
+    if (bends) {
+      const [x, y] = f.xy[0];
+      const points = [f.xy[0]];
+      for (let j = 0; j < bends.length; j += 2)
+        points.push([(Math.round(x * 100) + bends[j]) / 100, (Math.round(y * 100) + bends[j + 1]) / 100]);
+      points.push(f.xy.at(-1));
+      f.streetPath = path(points);
+      f.bounds = boundsOf([...f.xy, ...points]);
+    }
   }
+}
+for (const group of chartGroups) prepareLines(atlas[group]);
 for (const weather of H ? [H.dry, H.rain] : [])
   for (const leg of [...weather.out, ...weather.home]) leg.route = path(leg.xy);
 
 // One small texture for each style, hillshaded from the projected ground samples.
 // Ocean and land still use the vector coastline, including tiny headlands.
-const groundData = groundModel(dem, heights, atlas.cover, atlas.places);
+let groundData = groundModel(dem, heights, atlas.cover, atlas.places);
 function terrain(style) {
   const { width: w, height: h } = dem;
   const c = document.createElement("canvas");
@@ -5769,7 +6249,7 @@ function terrain(style) {
             [184, 174, 157],
           ];
   const stops = [0, 55, 180, 430, 850, 1470, 2160, 3000];
-  const forest = style === "map" ? [156, 204, 154] : style === "aerial" ? [44, 100, 66] : [110, 166, 112];
+  const forest = style === "map" ? [116, 176, 132] : style === "aerial" ? [44, 100, 66] : [110, 166, 112];
   const stone = style === "map" ? [216, 210, 198] : style === "aerial" ? [149, 139, 130] : [202, 182, 156];
   let seed = 373;
   for (let i = 0; i < heights.length; i++) {
@@ -5777,11 +6257,11 @@ function terrain(style) {
     let band = 0;
     while (band < stops.length - 2 && z > stops[band + 1]) band++;
     const t = Math.min(1, (z - stops[band]) / (stops[band + 1] - stops[band]));
-    const green = (groundData.wood[i] / 255) * (style === "terrain" ? 0.36 : 0.78);
+    const green = (groundData.woodTint[i] / 255) * (style === "terrain" ? 0.36 : 0.78);
     const bare = (groundData.rock[i] / 255) * 0.65;
     seed = (1664525 * seed + 1013904223) >>> 0;
     const shade =
-      groundData.light[i] * (style === "map" ? 0.48 : 0.93) +
+      groundData.light[i] * (style === "map" ? 0.62 : 0.93) +
       (seed / 4294967296 - 0.5) * (style === "aerial" ? 32 : 6);
     for (let k = 0; k < 3; k++) {
       const base = ramp[band][k] * (1 - t) + ramp[band + 1][k] * t;
@@ -5829,8 +6309,12 @@ function makeGround() {
   }
   return ctx.createPattern(tile, "repeat");
 }
-const ground = makeGround();
-const surfaces = Object.fromEntries(["map", "terrain", "aerial"].map((key) => [key, terrain(key)]));
+let ground;
+const surfaces = new Map();
+function surface(style) {
+  if (!surfaces.has(style)) surfaces.set(style, terrain(style));
+  return surfaces.get(style);
+}
 const sea = { map: "#a9d8e6", terrain: "#a4d5e0", aerial: "#194f68" };
 function thumbnails() {
   for (const thumb of $$("#layers canvas")) {
@@ -5843,7 +6327,7 @@ function thumbnails() {
     g.setTransform(0.004, 0, 0, 0.004, -220, -247);
     g.save();
     g.clip(atlas.islands[0].far);
-    g.drawImage(surfaces[key], 0, 0, 132000, 120000);
+    g.drawImage(surface(key), 0, 0, 132000, 120000);
     g.restore();
     for (const r of key === "terrain" ? atlas.contours : atlas.roads) {
       if (key !== "terrain" && r.type !== "main road") continue;
@@ -6027,7 +6511,159 @@ function circle(x, y, r, fill, border, line = 1) {
     ctx.stroke();
   }
 }
-function geography(towns) {
+const roadClasses = new Map();
+for (const { type, xy } of atlas.roads)
+  if (xy.length && type !== "trail" && type !== "ferry")
+    roadClasses.set(roadKey(xy[0], xy.at(-1)), type === "main road" ? "main" : "road");
+
+const townRoads = new WeakMap();
+function streetRoads(d) {
+  if (!townRoads.has(d.lines)) {
+    const roads = new Map();
+    for (const [kind, , flat] of d.lines) {
+      if (kind !== "road") continue;
+      const [x, y] = d.origin;
+      const key =
+        sharedSections.get(flat) ??
+        roadKey([x + flat[0] / 100, y + flat[1] / 100], [x + flat.at(-2) / 100, y + flat.at(-1) / 100]);
+      // Leave clipped fragments on the uninterrupted chart line.
+      if (roadClasses.has(key)) roads.set(flat, key);
+    }
+    townRoads.set(d.lines, roads);
+  }
+  return townRoads.get(d.lines);
+}
+// Adjacent towns can each contain the full length of the same road.
+// Paint it once, keeping each junction with the lanes that open onto it.
+// When both towns have side streets, change hands between the junctions.
+const sharedSections = new WeakMap();
+let joinedStreetFrame;
+function resolveStreetCopies() {
+  if (frameStreets.size < 2) {
+    joinedStreetFrame = null;
+    return;
+  }
+  const tiles = [...frameStreets].map(([id, d]) => [
+    id,
+    state.layout === "compare" ? d : streetTile(d, state, mapOnly),
+  ]);
+  if (
+    joinedStreetFrame?.tiles.length === tiles.length &&
+    tiles.every(([id, d], i) => joinedStreetFrame.tiles[i][0] === id && joinedStreetFrame.tiles[i][1] === d)
+  ) {
+    for (const [id, d] of joinedStreetFrame.views) frameStreets.set(id, d);
+    return;
+  }
+  const groups = new Map(),
+    replacements = new Map(),
+    lanes = new Map();
+  for (const [, d] of tiles)
+    for (const [xy, key] of streetRoads(d)) {
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ d, xy });
+    }
+  for (const [key, copies] of groups) {
+    if (copies.length === 1) continue;
+    const joins = [];
+    const forward = (xy) => xy[0] < xy.at(-2) || (xy[0] === xy.at(-2) && xy[1] < xy.at(-1));
+    const direction = forward(copies[0].xy);
+    for (const copy of copies) {
+      const { d, xy } = copy;
+      if (!lanes.has(d))
+        lanes.set(
+          d,
+          d.lines.filter(([k]) => k === "lane" || k === "infill")
+        );
+      const { cuts, distance } = streetJunctions(xy, lanes.get(d));
+      copy.distance = distance;
+      copy.back = forward(xy) !== direction;
+      replacements.set(xy, []);
+      for (const [a, b] of cuts) {
+        const at = (a + b) / 2;
+        joins.push({ copy, at: copy.back ? distance.at(-1) - at : at });
+      }
+    }
+    joins.sort((a, b) => a.at - b.at);
+    const end = copies[0].distance.at(-1);
+    let start = 0;
+    if (!joins.length) joins.push({ copy: copies[0], at: 0 });
+    for (let i = 0; i < joins.length; i++) {
+      const { copy, at } = joins[i],
+        next = joins[i + 1];
+      if (next?.copy === copy) continue;
+      const stop = next ? (at + next.at) / 2 : end;
+      const { xy, distance, back } = copy;
+      if (!start && !next) replacements.set(xy, [xy]);
+      else if (stop > start) {
+        const part = streetSection(xy, distance, back ? end - stop : start, back ? end - start : stop);
+        sharedSections.set(part, key);
+        replacements.get(xy).push(part);
+      }
+      start = stop;
+    }
+  }
+  for (const [id, d] of tiles) {
+    if (![...streetRoads(d).keys()].some((xy) => replacements.has(xy) && replacements.get(xy)[0] !== xy))
+      continue;
+    const lines = d.lines.flatMap((row) => {
+      const parts = replacements.get(row[2]);
+      return parts ? parts.map((xy) => [row[0], row[1], xy]) : [row];
+    });
+    frameStreets.set(id, { ...d, lines });
+  }
+  joinedStreetFrame = { tiles, views: [...frameStreets] };
+}
+function streetKind(d, kind, flat) {
+  if (kind !== "road") return kind;
+  return roadClasses.get(streetRoads(d).get(flat)) ?? null;
+}
+function drawRoads(roads, at, streetsVisible) {
+  const local = new Set();
+  for (const d of frameStreets.values()) for (const key of streetRoads(d).values()) local.add(key);
+  const trunk = [],
+    links = [];
+  for (const f of roads) {
+    if (!f.xy?.length || f.type === "ferry" || f.type === "trail") continue;
+    if (local.size && local.has(roadKey(f.xy[0], f.xy.at(-1)))) continue;
+    (f.type === "main road" ? trunk : links).push(streetsVisible && f.streetPath ? f.streetPath : at(f));
+  }
+  // Finish every casing before paving across junctions. Keep a readable
+  // minimum at country scale and let physical width take over in town.
+  for (const edge of [true, false])
+    for (const lines of [links, trunk]) {
+      const main = lines === trunk;
+      const symbol =
+        streetsVisible && scale <= 0.88 && streetOverview(state)
+          ? mapRoadSymbol(main ? "main" : "road", scale)
+          : null;
+      if (symbol) {
+        for (const line of lines)
+          ink(line, edge ? symbol.edge : symbol.fill, symbol.width + (edge ? 0.9 : 0));
+        continue;
+      }
+      const width = main ? Math.max(1.9, 7.2 * scale) : Math.max(1.2, 5.9 * scale);
+      const close = streetsVisible && scale > 0.88;
+      const colour = close
+        ? night
+          ? main
+            ? "#81796c"
+            : "#928c80"
+          : main
+            ? "#d3b98f"
+            : "#c9c2b4"
+        : night
+          ? main
+            ? "#cfbb98"
+            : "#c5b593"
+          : main
+            ? "#ffda95"
+            : "#fff8e1";
+      const casing = night ? "#604b34a6" : main ? "#b48e59cc" : "#a4998199";
+      for (const line of lines) ink(line, edge ? casing : colour, width + (edge ? 0.9 : 0));
+    }
+}
+
+function geography(towns, streetsVisible) {
   const style = state.base,
     shade = style === "terrain";
   const water = sea[style];
@@ -6056,16 +6692,17 @@ function geography(towns) {
     ctx.clip(p);
     ctx.fillStyle = "#eef0d3";
     ctx.fillRect(0, 0, 132000, 120000);
-    ctx.drawImage(surfaces[style], 0, 0, 132000, 120000);
+    ctx.drawImage(surface(style), 0, 0, 132000, 120000);
     // Reuse the national relief for extra contrast at the guide overview.
     // Always fade it out before opening the register at street level.
     if (villageMode(state.mode) && style === "map" && scale < 0.48) {
       ctx.globalAlpha = clamp((0.48 - scale) * 3, 0, 0.68);
-      ctx.drawImage(surfaces.terrain, 0, 0, 132000, 120000);
+      ctx.drawImage(surface("terrain"), 0, 0, 132000, 120000);
       ctx.globalAlpha = 1;
     }
     const vicinity = localSetting();
     if (night && scale > 0.045) {
+      ground ??= makeGround();
       ctx.fillStyle = ground;
       for (const size of [1.71, 0.48]) {
         ground.setTransform(new DOMMatrix().scale(size));
@@ -6075,21 +6712,14 @@ function geography(towns) {
     }
     ctx.globalAlpha = 1;
     ruralPaint();
-    if (vicinity) groundWash(vicinity);
+    if (vicinity || (theme === "base" && scale > 0.2)) groundWash(vicinity || []);
     districtPaint(towns);
     areaPaint();
     ctx.restore();
     ink(p, night ? "#dde6bf" : "#6c9e91", 1);
   }
   if (!regionalFill() && theme !== "times" && theme !== "older" && scale > 0.011)
-    for (const f of atlas.fields)
-      if (visible(f.bounds)) {
-        const field = night
-          ? ["#957741", "#abb66a", "#718939", "#687c32", "#bba455", "#769151"]
-          : ["#e6d59f", "#e9dfb4", "#c7dba4", "#b7cf9f", "#e4d7aa", "#cdda97"];
-        paint(at(f), field[f.tone]);
-        ink(at(f), night ? "#465a34" : "#fdf2dca0", 0.7);
-      }
+    for (const f of atlas.fields) if (visible(f.bounds)) drawFarmPlot(f, at(f));
   if (!regionalFill() && scale > 0.008) {
     const full = shade || (state.mode === "fenyr" && !night && scale < 0.36);
     const relief = state.mode === "explore" && theme === "base" && !night;
@@ -6100,11 +6730,7 @@ function geography(towns) {
         ink(at(f), f.height % 500 === 0 ? "#6f593983" : "#79604132", f.height % 500 === 0 ? 0.97 : 0.68);
     }
   }
-  for (const f of atlas.rivers)
-    if (!regionalFill() && visible(f.bounds) && (scale > 0.026 || f.area > 4)) {
-      const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
-      ink(at(f), night ? "#438c9f" : "#68b7cc", Math.max(w, Math.min(28, scale * (w * 3 + 2.5))));
-    }
+  drawRiverNetwork(atlas.rivers, at);
   for (const f of atlas.lakes) if (visible(f.bounds)) paint(at(f), water);
   if (!night && (!broad() || theme === "base") && scale < 0.55)
     for (const f of atlas.boundaries)
@@ -6115,19 +6741,7 @@ function geography(towns) {
     if (!regionalFill() && theme !== "times" && f.type === "trail" && scale > 0.012)
       ink(at(f), night ? "#e1cf9c9c" : "#906b468f", scale > 0.043 ? 1.5 : 1, [3, 3]);
   }
-  if (theme !== "times" && !regionalFill())
-    for (const main of [false, true])
-      for (const edge of [true, false])
-        for (const f of roads) {
-          if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
-          const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
-          const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
-          ink(
-            at(f),
-            edge ? (main ? "#ba925dde" : "#a4998177") : color,
-            Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
-          );
-        }
+  if (theme !== "times" && !regionalFill()) drawRoads(roads, at, streetsVisible);
   ctx.restore();
 }
 let streets = [],
@@ -6159,9 +6773,14 @@ function localLayer(d) {
   const names = new Map();
   for (const edge of [true, false])
     for (const [kind, name, line] of d.lines) {
-      const minor = ["path", "link", "trail"].includes(kind);
+      const type = streetKind(d, kind, line);
+      if (!type) continue;
+      const minor = ["path", "link", "trail"].includes(type);
       if (minor && scale < 0.4) continue;
-      const weight = Math.max(minor ? 1 : 1.6, scale * (minor ? 1.5 : kind === "road" ? 5.9 : 4.1));
+      const w = minor ? 1.5 : type === "main" ? 7.2 : type === "road" ? 5.9 : 4.1;
+      const weight = Math.max(minor ? 1 : type === "main" ? 1.9 : 1.2, scale * w);
+      const surface =
+        type === "main" ? "#ffda95" : type === "road" ? "#fff8e1" : minor ? "#fcf5dd" : "#fffef8";
       ctx.strokeStyle = edge
         ? night
           ? "#594d3d88"
@@ -6170,9 +6789,7 @@ function localLayer(d) {
           ? minor
             ? "#c5b07f"
             : "#b3aea2"
-          : minor
-            ? "#fcf5dd"
-            : "#fffef8";
+          : surface;
       ctx.lineWidth = weight + (edge ? 1.5 : 0);
       trace(line);
       ctx.stroke();
@@ -6355,6 +6972,7 @@ function pin(point, title, sub, iconName, color, kind, value, prefer = 1, force 
   ctx.restore();
 }
 function storyPins() {
+  if (theme === "history") return;
   const view = buildingVisit || selected;
   if (view?.detail?.showPath && (villageMode(state.mode) || state.layer === "places"))
     return approachPins(view);
@@ -6485,9 +7103,11 @@ function draw() {
   const village = villageMode(state.mode) && scale >= 0.012 && bundle.villages[state.mode].id;
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
-  const { towns, showing } = streetScene(browsing, preview, showCity, village, islandPlaces);
+  const { towns, showing, missingWindows } = streetScene(browsing, preview, showCity, village, islandPlaces);
+  resolveStreetCopies();
   document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
-  geography(towns);
+  const { failed: missingBase, loading } = refineView(towns);
+  geography(towns, browsing || showCity || village);
   syncStreetControls();
   for (const [id, d] of frameStreets) {
     if (id === navaro.id && (showCity || browsing)) compareBlocks(d);
@@ -6517,13 +7137,21 @@ function draw() {
   $("#scale").textContent = length >= 1000 ? length / 1000 + " km" : length + " m";
   document.body.dataset.mapLayout = browsing ? state.layout : "";
   document.body.dataset.detail = String(showing.size > 0 && showing.size === frameStreets.size);
-  const unavailable = [...showing].filter((id) => !frameStreets.has(id) && failedStreets.has(id));
-  $("#retryStreet").hidden = !unavailable.length;
+  const unavailable = [...showing].filter(
+    (id) => !frameStreets.has(id) && (failedStreets.has(id) || missingWindows.has(id))
+  );
+  $("#retryStreet").hidden = !unavailable.length && !missingBase;
+  $("#retryStreet").textContent = unavailable.length ? "Retry street details" : "Retry map details";
   const waitingForStreet = showing.size > frameStreets.size + unavailable.length;
   document.body.dataset.ready = String(
-    !waitingForStreet && (theme !== "climate" || !!document.body.dataset.climate)
+    !waitingForStreet &&
+      !loading &&
+      (theme !== "history" || !!historyData) &&
+      (theme !== "climate" || !!document.body.dataset.climate)
   );
-  $("#streetLoading").hidden = !waitingForStreet;
+  const message = waitingForStreet ? "Loading streets…" : loading;
+  $("#streetLoading").hidden = !message || !$("#retryStreet").hidden;
+  if (message && $("#streetLoading").textContent !== message) $("#streetLoading").textContent = message;
 }
 function hit(point) {
   return bestHit(hits, point) || blockHit(point) || areaHit(point);
@@ -6532,12 +7160,156 @@ function hit(point) {
 // The district is one small illustration per visible town. Reuse it while
 // moving the camera, including on slow connections, until full data is ready.
 const prints = new Map();
+// The public starter carries occupied blocks before the street prints.
+// Their extent can be wider than the roads, especially in the hills.
+const blockExtents = new WeakMap();
+const townPrintScale = 0.013;
+function useTownBlocks(p) {
+  return p.print[1] === null || (scale < townPrintScale && streetOverview(state));
+}
+function townBounds(p) {
+  if (!useTownBlocks(p) || !p.blocks.length) return p.print[4];
+  if (!blockExtents.has(p)) {
+    let l = Infinity,
+      b = Infinity,
+      r = -Infinity,
+      t = -Infinity;
+    for (const [x, y, size] of p.blocks) {
+      l = Math.min(l, x);
+      b = Math.min(b, y);
+      r = Math.max(r, x + size);
+      t = Math.max(t, y + size);
+    }
+    blockExtents.set(p, [l - 75, b - 75, r + 75, t + 75]);
+  }
+  return blockExtents.get(p);
+}
+
+function occupiedGround(g, blocks, x, y, overview) {
+  // Overlapping patches describe the occupied area without inventing
+  // individual buildings or snapping the settlement edge to a square.
+  for (const foreground of [false, true]) {
+    g.fillStyle = overview
+      ? foreground
+        ? "#f5f5f3a6"
+        : "#f5f5f39c"
+      : foreground
+        ? night
+          ? "#e1cbb18a"
+          : "#995f448c"
+        : night
+          ? "#b9a38580"
+          : "#efcfacb0";
+    g.beginPath();
+    for (const [u, v, size] of blocks) {
+      for (let k = 0; k < 3; k++) {
+        const cx = u - x + size * (0.12 + 0.76 * patchNoise(u, v, k));
+        const cy = y - v - size * (0.12 + 0.76 * patchNoise(u, v, k + 3));
+        const r = size * (0.22 + 0.22 * patchNoise(u, v, k + 6)) * (foreground ? 0.61 : 1.25);
+        g.moveTo(cx + r, cy);
+        g.arc(cx, cy, r, 0, Math.PI * 2);
+      }
+    }
+    g.fill();
+  }
+}
+
+// Build up one continuous district tint from the actual roof centres.
+// Dense streets converge on the same light ground. Isolated farms and
+// the edge of a village pick up only a little colour.
+let plotStamp;
+function townGround(g, roofs, x, y) {
+  if (!plotStamp) {
+    plotStamp = document.createElement("canvas");
+    plotStamp.width = plotStamp.height = 32;
+    const stamp = plotStamp.getContext("2d");
+    const wash = stamp.createRadialGradient(16, 16, 0, 16, 16, 16);
+    wash.addColorStop(0, "#f6f6f3bd");
+    wash.addColorStop(0.73, "#f3f4ef91");
+    wash.addColorStop(1, "#e9ecdf00");
+    stamp.fillStyle = wash;
+    stamp.fillRect(0, 0, 32, 32);
+  }
+  for (let i = 0; i < roofs.length; i += 4)
+    g.drawImage(plotStamp, roofs[i] - x - 47, y - roofs[i + 1] - 47, 94, 94);
+}
+
+// The sheet is fixed in metres. Keep the street strokes in screen units
+// so small roads stay sharp at fractional zoom and on high-density phones.
+function districtLines(roads) {
+  const lanes = new Path2D(),
+    paths = new Path2D();
+  let hasLanes = false;
+  for (const [kind, xy] of roads) {
+    if (kind === "road" || kind === "trail") continue;
+    const p = kind === "lane" || kind === "infill" ? lanes : paths;
+    if (p === lanes) hasLanes = true;
+    p.moveTo(xy[0] - originX, originY - xy[1]);
+    for (let j = 2; j < xy.length; j += 2) p.lineTo(xy[j] - originX, originY - xy[j + 1]);
+  }
+  return { lanes, paths, hasLanes };
+}
+
+function districtStreets(sheet, alpha) {
+  // Some village links extend beyond the sheet. Match the canvas clip
+  // so they cannot disappear in mid-pan as their town leaves the screen.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(sheet.x - originX, originY - sheet.y, sheet.w, sheet.h);
+  ctx.clip();
+  const opacity = roofOpacity(scale);
+  const paving = clamp((scale - 0.24) / 0.16, 0, 1);
+  if (opacity) {
+    if (!sheet.houses) {
+      const { roofs } = sheet;
+      sheet.houses = new Path2D();
+      for (let i = 0; i < roofs.length; i += 4) {
+        const w = roofs[i + 2] * 0.86,
+          h = roofs[i + 3] * 0.86;
+        sheet.houses.rect(roofs[i] - originX - w / 2, originY - roofs[i + 1] - h / 2, w, h);
+      }
+    }
+    ctx.globalAlpha = alpha * opacity;
+    paint(sheet.houses, "#c1a387");
+  }
+  // In a footpath village the paths are the local network.
+  if (!sheet.hasLanes) {
+    ctx.globalAlpha = alpha * clamp((scale - 0.014) * 13, 0, 1);
+    ink(sheet.paths, "#adbec4", Math.max(0.82, 2.1 * scale));
+  } else {
+    if (scale > 0.06) {
+      ctx.globalAlpha = alpha * clamp((scale - 0.06) * 7, 0, 0.8);
+      ink(sheet.paths, "#ced1cc", Math.max(0.65, 1.5 * scale));
+    }
+    const lane = mapRoadSymbol("lane", scale);
+    ctx.globalAlpha = alpha * clamp((scale - 0.012) * 16, 0, 1);
+    ink(sheet.lanes, lane.edge, lane.width + 0.9 * paving);
+    if (paving) {
+      ctx.globalAlpha = alpha * paving;
+      ink(sheet.lanes, lane.fill, lane.width);
+    }
+  }
+  ctx.restore();
+}
+
 function townSheet(p, unit) {
   const zones = state.mode === "navaro" && !cityClose() && p === navaro && capital.zones;
   const copy = prints.get(p);
-  if (copy && copy.zones === zones && copy.night === night && copy.unit === unit) return copy;
-  const { roofs, roads, parks } = readTownPrint(p.print);
-  const [x, b, r, y] = p.print[4],
+  const pending = useTownBlocks(p);
+  const overview = streetOverview(state);
+  // Keep subpixel lanes legible, then drop the exaggeration before
+  // they grow wider than the chart's collectors at the next scale.
+  const laneWidth = overview ? 0 : scale < 0.15 ? 7.5 : 5;
+  if (
+    copy &&
+    copy.pending === pending &&
+    copy.zones === zones &&
+    copy.night === night &&
+    copy.unit === unit &&
+    copy.laneWidth === laneWidth
+  )
+    return copy;
+  const [x, b, r, y] = townBounds(p),
     w = r - x,
     h = y - b;
   const c = document.createElement("canvas");
@@ -6546,6 +7318,13 @@ function townSheet(p, unit) {
   const g = c.getContext("2d");
   g.scale(unit, unit);
   g.lineJoin = g.lineCap = "round";
+  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending, laneWidth };
+  if (pending) {
+    occupiedGround(g, p.blocks, x, y, overview);
+    prints.set(p, sheet);
+    return sheet;
+  }
+  const { roofs, roads, parks } = readTownPrint(p.print);
   function trace(xy) {
     g.moveTo(xy[0] - x, y - xy[1]);
     for (let i = 2; i < xy.length; i += 2) g.lineTo(xy[i] - x, y - xy[i + 1]);
@@ -6554,44 +7333,69 @@ function townSheet(p, unit) {
   // bounding box. Draw small roofs last to keep lanes legible.
   function houses(plots) {
     g.fillStyle = plots ? (night ? "#9c8b746e" : "#efddc785") : night ? "#e1cbb1" : "#996f56";
-    const pad = plots ? 15 : 0;
     for (let i = 0; i < roofs.length; i += 4) {
       if (zones && zones[i / 4] === ".") continue;
       if (zones) g.fillStyle = neighbourhoods[+zones[i / 4]][2] + (plots ? "48" : "");
+      const pad = plots ? 9 + patchNoise(roofs[i], roofs[i + 1], 1) * 12 : 0;
       const rw = roofs[i + 2] * 0.86 + pad,
         rh = roofs[i + 3] * 0.86 + pad;
       g.fillRect(roofs[i] - x - rw / 2, y - roofs[i + 1] - rh / 2, rw, rh);
     }
   }
-  houses(true);
+  // Small groups of garden trees merge into the rural canopy at the
+  // edge of a settlement. Paint behind the plots, streets and roofs.
+  if (overview) {
+    townGround(g, roofs, x, y);
+    Object.assign(sheet, districtLines(roads), { roofs });
+  } else if (!zones) {
+    g.fillStyle = night ? "#3873448c" : "#71a76970";
+    g.beginPath();
+    for (let i = 0; i < roofs.length; i += 4) {
+      const u = roofs[i],
+        v = roofs[i + 1];
+      if (patchNoise(u, v, 11) > 0.27) continue;
+      const a = u - x + 42 * (patchNoise(u, v, 12) - 0.5);
+      const b = y - v + 42 * (patchNoise(u, v, 13) - 0.5);
+      const r = 9 + 13 * patchNoise(u, v, 14);
+      g.moveTo(a + r, b);
+      g.arc(a, b, r, 0, Math.PI * 2);
+      g.moveTo(a + r * 1.39, b + 6);
+      g.arc(a + r * 0.8, b + 6, r * 0.59, 0, Math.PI * 2);
+    }
+    g.fill();
+  }
+  if (!overview) houses(true);
   for (const { lawn, groves } of previewParks(parks)) {
     g.beginPath();
     g.moveTo(lawn.at(-1)[4] - x, y - lawn.at(-1)[5]);
     for (const [a, b, c, d, e, f] of lawn) g.bezierCurveTo(a - x, y - b, c - x, y - d, e - x, y - f);
-    g.fillStyle = night ? "#538251" : "#b3d499";
+    g.fillStyle = night ? "#538251" : overview ? "#bfdfbb" : "#b3d499";
     g.fill();
     g.beginPath();
     for (const [u, v, r] of groves) {
       g.moveTo(u - x + r, y - v);
       g.arc(u - x, y - v, r, 0, Math.PI * 2);
     }
-    g.fillStyle = night ? "#336d46" : "#6daf77";
+    g.fillStyle = night ? "#336d46" : overview ? "#8fc698" : "#6daf77";
     g.fill();
   }
-  for (const main of [false, true]) {
+  if (overview) {
+    prints.set(p, sheet);
+    return sheet;
+  }
+  // The chart paints continuous regional roads after all town sheets.
+  // Only the smaller streets belong to the six-metre overview here.
+  for (const lanes of [false, true]) {
     g.beginPath();
-    for (const [kind, xy] of roads) if ((kind === "road") === main) trace(xy);
-    if (main) {
-      g.strokeStyle = night ? "#614f38" : "#c89e69";
-      g.lineWidth = 16;
-      g.stroke();
+    for (const [kind, xy] of roads) {
+      if (kind === "road") continue;
+      if ((kind === "lane" || kind === "infill") === lanes) trace(xy);
     }
-    g.strokeStyle = night ? "#c5b593" : main ? "#ffdea2" : "#fffef9";
-    g.lineWidth = main ? 11 : 5;
+    g.strokeStyle = night ? (lanes ? "#c5b593" : "#bcac87") : lanes ? "#fffef9" : "#fff4d9";
+    g.lineWidth = lanes ? laneWidth : 3.5;
     g.stroke();
   }
   houses(false);
-  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit };
   prints.set(p, sheet);
   return sheet;
 }
@@ -6602,7 +7406,7 @@ function districtPaint(towns) {
   let area = 0;
   const here = new Set();
   for (const [p] of towns) {
-    const [l, b, r, t] = p.print[4];
+    const [l, b, r, t] = townBounds(p);
     area += (r - l) * (t - b);
     here.add(p);
   }
@@ -6614,11 +7418,15 @@ function districtPaint(towns) {
       prints.delete(p);
     }
   ctx.save();
+  const streets = [];
   for (const [place, alpha] of towns) {
     const sheet = townSheet(place, unit);
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = sheet.lanes ? alpha * clamp((0.44 - scale) / 0.18, 0, 1) : alpha;
     ctx.drawImage(sheet.c, sheet.x - originX, originY - sheet.y, sheet.w, sheet.h);
+    if (sheet.lanes) streets.push([sheet, alpha]);
   }
+  // A neighbouring town's tint must never cover the first town's streets.
+  for (const [sheet, alpha] of streets) districtStreets(sheet, alpha);
   ctx.restore();
 }
 
@@ -6702,6 +7510,113 @@ function ruralPaint() {
   ctx.restore();
 }
 
+// Long cultivated bands follow the dominant side of each ring. Work in
+// local metres so the same rows line up after panning or changing style.
+// Clip at paint time to handle irregular plots and re-entrant corners.
+const plantedRows = new WeakMap();
+function parcelRows(xy) {
+  let u = 0,
+    v = 0,
+    length = 0;
+  for (let i = 0; i < xy.length; i++) {
+    const dx = xy[i][0] - xy.at(i - 1)[0],
+      dy = xy[i][1] - xy.at(i - 1)[1];
+    const size = dx * dx + dy * dy;
+    if (size > length) {
+      length = size;
+      u = dx;
+      v = dy;
+    }
+  }
+  const rows = new Path2D();
+  if (!length) return rows;
+  u /= Math.sqrt(length);
+  v /= Math.sqrt(length);
+  const [x, y] = xy[0];
+  let start = 0,
+    end = 0,
+    bottom = 0,
+    top = 0;
+  for (const [a, b] of xy) {
+    const along = (a - x) * u + (b - y) * v;
+    const across = (b - y) * u - (a - x) * v;
+    start = Math.min(start, along);
+    end = Math.max(end, along);
+    bottom = Math.min(bottom, across);
+    top = Math.max(top, across);
+  }
+  const spacing = 4.2 + patchNoise(x, y, 36) * 2.9;
+  const interval = 4 + Math.floor(patchNoise(x, y, 37) * 6);
+  let row = 0;
+  for (let d = bottom + 0.5 * spacing; d < top; d += spacing) {
+    if (++row % interval === 0) d += 0.42 * spacing;
+    if (d >= top) break;
+    const a = x - originX - d * v,
+      b = originY - y - d * u;
+    rows.moveTo(a + start * u, b - start * v);
+    rows.lineTo(a + end * u, b - end * v);
+  }
+  return rows;
+}
+
+function fieldPlanting(g, outline, { xy, tone }) {
+  if (scale <= 0.16) return;
+  if (!plantedRows.has(xy)) plantedRows.set(xy, parcelRows(xy));
+  g.save();
+  g.clip(outline);
+  g.globalAlpha *= clamp((scale - 0.16) * 3.1, 0, 1);
+  g.strokeStyle = tone < 2 ? "#97683945" : "#42662546";
+  g.lineWidth = 1.3 + patchNoise(...xy[0], 44) * 0.6;
+  if (tone === 2 || tone === 5) g.setLineDash([0.6, 2.4]);
+  g.stroke(plantedRows.get(xy));
+  if (tone === 2 || tone === 5) g.setLineDash([]);
+  // Short broken hedge lines and pale headlands remain inside the ring.
+  g.strokeStyle = tone < 2 ? "#ffedb089" : "#e6eda075";
+  g.lineWidth = 6;
+  g.stroke(outline);
+  if (tone === 2 || tone === 4) {
+    g.strokeStyle = night ? "#30592992" : "#5281378e";
+    g.lineWidth = 4.5;
+    g.setLineDash([8, 3, 14, 2, 5, 7]);
+    g.stroke(outline);
+  }
+  g.restore();
+}
+
+const plotColors = ["#e6d59f", "#e9dfb4", "#c7dba4", "#b7cf9f", "#e4d7aa", "#cdda97"];
+const aerialPlotColors = ["#957741", "#abb66a", "#718939", "#687c32", "#bba455", "#769151"];
+function drawFarmPlot(f, outline) {
+  const fade = clamp((scale - 0.011) * 115, 0, 1);
+  ctx.save();
+  ctx.globalAlpha *= fade;
+  paint(outline, (night ? aerialPlotColors : plotColors)[f.tone]);
+  ink(outline, night ? "#465a34" : "#fff6d99e", clamp(1.7 * scale, 0.55, 2.1));
+  fieldPlanting(ctx, outline, f);
+  ctx.restore();
+}
+
+// Keep every silhouette anchored to the exported centre. A different
+// rotation and reach for each group of lobes avoids a repeated tree stamp.
+function crownShape(crowns, a, b, r, detail, seed) {
+  crowns.moveTo(a + r, b);
+  crowns.arc(a, b, r, 0, Math.PI * 2);
+  if (!detail) return;
+  const rotation = seed * Math.PI * 2;
+  let dx = Math.cos(rotation),
+    dy = Math.sin(rotation);
+  for (let j = 0; j < 4; j++) {
+    const reach = r * detail * (0.64 + 0.3 * ((seed * (13 + j)) % 1));
+    const u = a + dx * reach,
+      v = b + dy * reach;
+    const previous = dx;
+    dx = -dy;
+    dy = previous;
+    const size = r * (0.43 + 0.26 * ((seed * (21 + j)) % 1));
+    crowns.moveTo(u + size, v);
+    crowns.arc(u, v, size, 0, Math.PI * 2);
+  }
+}
+
 function ruralFeatures(g, bounds) {
   const tones = night
     ? ["#bb9652", "#a0914d", "#98aa5b", "#8f9c48", "#748b47", "#afaf65"]
@@ -6724,14 +7639,15 @@ function ruralFeatures(g, bounds) {
             .map((f) => {
               const outline = path(f.xy);
               outline.closePath();
-              return [outline, f.tone];
+              return [outline, f];
             })
         );
       }
-      for (const [outline, tone] of fieldSketches.get(site)) {
-        g.fillStyle = tones[tone];
+      for (const [outline, field] of fieldSketches.get(site)) {
+        g.fillStyle = tones[field.tone];
         g.fill(outline);
         g.stroke(outline);
+        fieldPlanting(g, outline, field);
       }
     }
   }
@@ -6743,17 +7659,28 @@ function ruralFeatures(g, bounds) {
     const y0 = Math.max(0, Math.floor((originY - bounds[3]) / dem.step) - 1);
     const y1 = Math.min(dem.height, Math.ceil((originY - bounds[1]) / dem.step) + 1);
     for (let layer = 0; layer < 2; layer++) {
-      g.fillStyle = night ? (layer ? "#9ab452" : "#103f2c") : layer ? "#d1e6a8" : "#479769";
-      g.globalAlpha = clamp((scale - 0.028) * 7, 0, night ? 0.27 : 0.2);
+      const leaf = night ? (layer ? "#9ab452" : "#103f2c") : layer ? "#b9df88" : "#287752";
+      const close = scale > 0.23;
+      g.globalAlpha = clamp((scale - 0.028) * 8, 0, layer ? 0.27 : night ? 0.46 : 0.39);
       let crowns = new Path2D(),
+        tips,
         filled = false;
+      function flush() {
+        g.fillStyle = leaf;
+        g.fill(crowns);
+        if (tips) {
+          g.fillStyle = night ? "#4c924d" : "#77b878";
+          g.fill(tips);
+          tips = null;
+        }
+      }
       for (let y = y0; y < y1; y++)
         for (let x = x0; x < x1; x++) {
           // Use the same groups on both sides of tile seams. Splitting a
           // translucent group at the edge would darken overlapping crowns.
-          // Sixteen cells hold at most 224 arcs on the mobile rasteriser.
-          if ((x === x0 || x % 16 === 0) && filled) {
-            g.fill(crowns);
+          // Keep paths short even when the lobes of each crown are visible.
+          if ((x === x0 || x % (close ? 4 : 16) === 0) && filled) {
+            flush();
             crowns = new Path2D();
             filled = false;
           }
@@ -6766,14 +7693,52 @@ function ruralFeatures(g, bounds) {
             const a = cx + (patchNoise(x, y, 31 + k) - 0.5) * 79 - 3 * layer;
             const b = cy + (patchNoise(x, y, 51 + k) - 0.5) * 79 - 4 * layer;
             const r = 6 + patchNoise(x, y, 71 + k) * 12 - 3 * layer;
-            crowns.moveTo(a + r, b);
-            crowns.arc(a, b, r, 0, Math.PI * 2);
+            // Both tones use the parent radius. Smaller crowns acquire
+            // their lobes later, only when the rim is visible on screen.
+            const detail = close ? clamp(((r + layer * 3) * scale - 4.2) / 2, 0, 1) : 0;
+            const seed = detail ? patchNoise(x, y, 91 + k) : 0;
+            const darker = layer && seed * detail > 0.52;
+            if (darker) tips ??= new Path2D();
+            crownShape(darker ? tips : crowns, a, b, r, detail, seed);
             filled = true;
           }
         }
-      if (filled) g.fill(crowns);
+      if (filled) flush();
     }
   }
+}
+
+const riverInk = {
+  map: { bank: "#376e6680", water: "#459fbf" },
+  terrain: { bank: "#355c548a", water: "#348fb1" },
+  aerial: { bank: "#173f3db8", water: "#4ca3b9" },
+};
+const solidRiver = [];
+function drawRiverNetwork(rivers, at) {
+  if (regionalFill()) return;
+  const colors = riverInk[state.base];
+  // At district scale a narrow strip of bank separates water from the
+  // canopy. At street scale shade inside the original bridge opening.
+  const rim = clamp((scale - 0.006) * 120, 0, 1) * clamp((streetScale - scale) * 32, 0, 1);
+  const inner = clamp((scale - streetScale) * 5, 0, 1);
+  ctx.save();
+  ctx.setLineDash(solidRiver);
+  // Complete every bank before painting the water. A tributary's edge
+  // must never cut across the channel it joins. Reuse the chart paths.
+  for (let bank = rim || inner ? 1 : 0; bank >= 0; bank--) {
+    ctx.strokeStyle = bank ? colors.bank : colors.water;
+    for (const f of rivers) {
+      if ((scale <= 0.026 && f.area <= 4) || !visible(f.bounds)) continue;
+      const w = clamp(Math.sqrt(f.area) / 9, 0.5, 2);
+      const width = Math.max(w, Math.min(28, scale * (w * 3 + 2.5)));
+      const inset = inner * clamp((width - 1.25) * 0.32, 0, 2.4);
+      if (bank && !rim && !inset) continue;
+      const water = Math.max(width - inset, 0.5 + 0.24 * rim);
+      ctx.lineWidth = (bank ? width + 1.25 * rim : water) / scale;
+      ctx.stroke(at(f));
+    }
+  }
+  ctx.restore();
 }
 
 function summitLabels() {
@@ -6879,7 +7844,8 @@ let currentLevel = "district",
 const broad = () => currentLevel === "district" || currentLevel === "commune";
 const regionalFill = () =>
   broad() &&
-  (theme === "access" ||
+  ((theme === "history" && state.topic === "population") ||
+    theme === "access" ||
     theme === "older" ||
     (theme === "climate" && !(state.climate === "storm" && state.metric === "crossings")));
 const rateOf = (p) => (state.layer === "access" ? p[accessKey()] : p.older) / p.residents;
@@ -6898,6 +7864,7 @@ function syncTheme() {
   )
     currentLevel = "settlement";
   theme = styleFor(state, currentLevel);
+  if (theme === "history" && state.topic === "population" && !broad()) currentLevel = "commune";
   document.body.dataset.level = currentLevel;
   document.body.dataset.theme = theme;
   clusters = [];
@@ -6938,6 +7905,7 @@ function areaPaint() {
   }
   if (theme === "base") return;
   if (theme === "climate") return climatePaint();
+  if (theme === "history") return historyPaint();
   ctx.save();
   if (!regionalFill()) {
     // Tone down base colours where they compete with a quantitative layer.
@@ -7012,6 +7980,7 @@ function areaName(p) {
 }
 function layerLabels() {
   if (theme === "climate") return climateLabels();
+  if (theme === "history") return historyLabels();
   if (theme === "directory") return serviceGroups();
   if (theme === "times") return stopLabels();
   if (currentLevel === "street") return;
@@ -7197,6 +8166,7 @@ function serviceGroups() {
   }
 }
 function areaHit(point) {
+  if (theme === "history" && state.topic !== "population") return;
   if (theme === "base" || theme === "times" || (!broad() && theme !== "older" && theme !== "climate")) return;
   const x = (point.x - offsetX) / scale,
     y = (point.y - offsetY) / scale;
@@ -7247,7 +8217,8 @@ function pointerDetail(item, point) {
     line = p.sites.map((id) => sites.get(id).name).join(" · ");
   } else if (p.residents) {
     title = areaName(p);
-    if (theme === "climate") line = climateTip(p);
+    if (theme === "history") line = historyTip(p);
+    else if (theme === "climate") line = climateTip(p);
     else if (theme === "directory") {
       const n = registrations(state.layer, p.level || "settlement").get(p.id)?.length || 0;
       line = count(n) + " " + keyName(state.layer).toLowerCase() + " " + (n === 1 ? "entry" : "entries");
@@ -8056,6 +9027,412 @@ function climateLabels() {
     label(text, u, t + (compact ? 0 : size * 0.58), size, 700, "#0e3341", "#fffff7");
     hits.push({ x: u, y: t, w: w / 2 + 3, h: size + 4, kind: "pick", value: p.id });
     markerButton(p, u, t, areaName(p) + " · " + climateTip(p));
+  }
+}
+
+// Each study keeps its own calendar. Only fetch site locations after
+// selecting settlement growth and zooming into an inhabited area.
+const historyTopics = {
+  population: "Population",
+  urban: "Settlement growth",
+  infrastructure: "Health facility openings",
+};
+const historyUnit = {
+  population: "residents",
+  urban: "modelled sites",
+  infrastructure: "facilities by year-end",
+};
+function historyUnits(n) {
+  if (n !== 1) return historyUnit[state.topic];
+  return { population: "resident", urban: "modelled site", infrastructure: "facility by year-end" }[
+    state.topic
+  ];
+}
+function nearestSnapshot(topic, year) {
+  // A change of series should preserve the date when possible. An exact tie goes to the earlier snapshot.
+  return historyYears[topic].reduce((a, b) => (Math.abs(year - b) < Math.abs(year - a) ? b : a));
+}
+let historyData,
+  historyView,
+  historyError = false,
+  historyPending = false,
+  historyTimer;
+const historySites = new Map();
+let historyDetail = "";
+const historyFile = (key) => unpack(historyPayload?.[key] ?? readTile(key));
+
+function historyPlace(p) {
+  if (!p) return;
+  if (!p.residents) p = places.get(p.place);
+  if (state.topic === "population") return p?.level ? p : areas.get(p?.communeId);
+  return p?.level ? undefined : p;
+}
+
+async function loadHistory() {
+  historyPending = true;
+  try {
+    const data = await historyFile("history-timeline");
+    if (
+      !atlas.places.every((p) => data.urban[p.id]) ||
+      !atlas.regions.every((r) => data.population[r.id]?.at(-1) === r.residents) ||
+      !data.infrastructure.every((f) => sites.get(f.id)?.place === f.place)
+    )
+      throw Error("Mismatched timeline");
+    historyData = data;
+  } catch {
+    historyError = true;
+  } finally {
+    historyPending = false;
+  }
+  if (state.layer === "history" && state.mode === "explore") render(false);
+}
+
+function historyPanel() {
+  if (!historyData) {
+    if (!historyPending && !historyError) loadHistory();
+    return (
+      layerBar() +
+      (historyError
+        ? '<p role="alert">Timeline unavailable. Check the connection or the map folder.</p><button id="historyRetry" class="viewLink">Try again</button>'
+        : '<p role="status">Loading timeline…</p>')
+    );
+  }
+  const years = historyYears[state.topic];
+  state.at = historyYear(state.topic, state.at);
+  const index = years.indexOf(state.at);
+  const choices = Object.entries(historyTopics)
+    .map(
+      ([key, label]) => `<option value="${key}" ${key === state.topic ? "selected" : ""}>${label}</option>`
+    )
+    .join("");
+  historyView = historyFrame(historyData, state.topic, state.at);
+  return (
+    layerBar() +
+    `<section class="timeline">
+    <select id="historyTopic" aria-label="Historical series">${choices}<option value="climate">Climate history · 1981–2024</option></select>
+    <div class="timeHeading">
+      <button id="historyPlay" aria-label="Play timeline" title="Play timeline">${icon("play")}</button>
+      <output id="historyDate" for="historyYear">${state.at}</output>
+      <button id="historyPrev" aria-label="Previous date">${icon("back")}</button>
+      <button id="historyNext" aria-label="Next date">${icon("next")}</button>
+    </div>
+    <div class="timePlot" style="--bins:${years.length}">
+      <div id="historyGraph" aria-hidden="true"></div>
+      <input id="historyYear" type="range" min="0" max="${years.length - 1}" step="1" value="${index}" aria-label="Year" aria-valuetext="${state.at}">
+    </div>
+    <div class="timeTicks${state.topic === "urban" ? " snapshots" : ""}">${(state.topic === "urban" ? years : [years[0], years.at(-1)]).map((y) => "<span>" + y + "</span>").join("")}</div>
+    <div id="historyReadout">${historyReadout()}</div>
+    <div id="historyKey"></div>
+    <button id="historyClimate" class="viewLink">${icon("rain")}Climate history · 1981–2024 ${icon("next")}</button>
+    <div id="historyList">${historyList()}</div>
+  </section>`
+  );
+}
+
+function historySeries() {
+  const key = selected?.id;
+  if (state.topic === "population") return historyData.population[key || "XS"];
+  if (state.topic === "urban" && key) return historyData.urban[key];
+  if (state.topic === "urban")
+    return historyYears.urban.map((_, i) =>
+      Object.values(historyData.urban).reduce((n, arr) => n + arr[i], 0)
+    );
+  const openings = historyData.infrastructure.filter((f) => !key || key === f.place);
+  return historyYears.infrastructure.map((y) => openings.filter((f) => f.year <= y).length);
+}
+function historyReadout() {
+  const total = selected ? historyView.values[selected.id] : historyView.total;
+  const start = historyYears[state.topic][0],
+    change = total - historySeries()[0];
+  return `<div class="timePlace">${esc(selected ? areaName(selected) : "Solmara")}${state.topic === "population" ? " · 1 January" : ""}</div>
+   <div class="timeNumber"><strong id="historyCount">${count(total)}</strong> ${historyUnits(total)}
+   ${state.at === start ? "" : `<small>${change > 0 ? "+" : ""}${count(change)} since ${start}</small>`}</div>`;
+}
+function historyGraph() {
+  const graph = $("#historyGraph");
+  if (!graph) return;
+  const values = historySeries(),
+    peak = Math.max(1, ...values),
+    index = historyYears[state.topic].indexOf(state.at);
+  graph.innerHTML = values
+    .map(
+      (n, i) =>
+        `<i style="height:${(100 * n) / peak}%" class="${i === index ? "now" : i < index ? "past" : ""}"></i>`
+    )
+    .join("");
+  $("#historyPrev").disabled = index === 0;
+  $("#historyNext").disabled = index === values.length - 1;
+}
+const historyColors = ["#fff0ba", "#d1e5a3", "#7fcaa3", "#349d92", "#146481", "#193e60"];
+const historyBreaks = [0, 50, 100, 200, 400, 800];
+// Projected G2 areas in km². Opposite winding subtracts interior rings.
+const historyArea = new Map(
+  atlas.regions.map((r) => [
+    r.id,
+    Math.abs(
+      r.rings.reduce((a, ring) => {
+        for (let i = 1; i < ring.length; i++) a += ring[i][0] * ring[i - 1][1] - ring[i][1] * ring[i - 1][0];
+        return a;
+      }, 0)
+    ) / 2e6,
+  ])
+);
+function historyDensity(p) {
+  return historyView.values[p.id] / historyArea.get(p.id);
+}
+function historyColor(p) {
+  const d = historyDensity(p);
+  return historyColors[historyBreaks.findLastIndex((n) => d >= n)];
+}
+function historyTip(p) {
+  if (!historyView) return "";
+  const n = historyView.values[p.id];
+  if (n === undefined) return "";
+  return (
+    count(n) +
+    " " +
+    historyUnits(n) +
+    (state.topic === "population" ? " · " + count(Math.round(historyDensity(p))) + " / km²" : "")
+  );
+}
+function historyList() {
+  const people = state.topic === "population",
+    health = state.topic === "infrastructure";
+  if (selected && !selected.level) {
+    if (health) {
+      const current = historyView.facilities.filter((f) => f.place === selected.id);
+      return (
+        current.map((f) => fact(esc(sites.get(f.id).name), f.year)).join("") ||
+        "<p>No opening recorded by this year.</p>"
+      );
+    }
+    return "<p>A site may have been rebuilt. Inferred sites have no surviving plan for that date.</p>";
+  }
+  if (selected?.level === "commune")
+    return "<p>The commune is the smallest area with annual population estimates.</p>";
+  const rows = people
+    ? selected
+      ? levels.commune.filter((p) => p.parent === selected.id)
+      : levels.district
+    : bySize;
+  const n = (p) => historyView.values[p.id];
+  const title = people ? (selected ? "Communes" : "Districts") : "Settlements";
+  const ranked = rows.filter((p) => n(p) > 0).sort((a, b) => n(b) - n(a));
+  return (
+    `<div class="legendTitle">${title}<span>${people ? "Residents" : health ? "Openings" : "Sites"}</span></div>` +
+    ranked
+      .slice(0, 12)
+      .map(
+        (p) =>
+          `<button class="areaRow" data-pick="${p.id}"><i style="background:${people ? historyColor(p) : health ? "#246881" : "#b35523"}"></i><span>${esc(p.name)}${people ? `<small>${count(Math.round(historyDensity(p)))} per km²</small>` : ""}</span><b>${count(n(p))}</b>${icon("chevron")}</button>`
+      )
+      .join("")
+  );
+}
+function historyKey() {
+  const el = $("#historyKey");
+  if (!el || !historyView) return;
+  const detail = historyDetail === "ready";
+  const key = state.topic + "/" + currentLevel + "/" + historyDetail + "/" + state.at;
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
+  const dot = (color, title) => `<span><i style="background:${color}"></i>${title}</span>`;
+  if (state.topic === "population") {
+    el.innerHTML = `<div class="legendTitle">${levelNames[currentLevel]}<span>People per km²</span></div>
+     <div class="timeScale">${historyColors.map((color, i) => `<span style="border-color:${color}">${historyBreaks[i]}${i === 5 ? "+" : ""}</span>`).join("")}</div>
+     <p>Estimated residents on current boundaries. The model uses a common growth trend across areas.</p>`;
+  } else if (state.topic === "urban") {
+    const prev = historyYears.urban[historyYears.urban.indexOf(state.at) - 1];
+    const symbols =
+      (prev ? dot(siteInk.earlier, "Earlier") + dot(siteInk.added, "New since " + prev) : "") +
+      (state.at !== 2026 ? dot(siteInk.inferred, "Inferred site") : "");
+    el.innerHTML =
+      (detail ? `<div class="timeDots">${symbols}</div>` : "") +
+      `<p>${detail ? "Dots follow present-day plans." : historyDetail === "pending" ? "Circles show settlement totals while site locations load." : historyDetail === "failed" ? "Circles show settlement totals. Site locations are unavailable." : "Larger circles mean more sites. Zoom in for individual locations."} Counts include non-residential sites and inferred yards. Roads show today’s network.</p>`;
+  } else
+    el.innerHTML = `<div class="timeDots">${dot("#b6571f", "Opened this year")}${dot("#216983", "Opened earlier")}</div><p>Only facilities in the 2026 directory, at their current locations. Closed sites are missing.</p>`;
+}
+function stopHistory() {
+  clearInterval(historyTimer);
+  historyTimer = null;
+  const play = $("#historyPlay");
+  if (play) {
+    play.innerHTML = icon("play");
+    play.setAttribute("aria-label", "Play timeline");
+    play.title = "Play timeline";
+  }
+}
+function setHistoryDate(index) {
+  const years = historyYears[state.topic];
+  if (index < 0 || index >= years.length) return;
+  document.body.dataset.ready = "false";
+  state.at = years[index];
+  historyView = historyFrame(historyData, state.topic, state.at);
+  $("#historyYear").value = index;
+  $("#historyYear").setAttribute("aria-valuetext", state.at);
+  $("#historyDate").value = state.at;
+  $("#historyReadout").innerHTML = historyReadout();
+  $("#historyList").innerHTML = historyList();
+  historyGraph();
+  pointerDetail();
+  drawSoon();
+  if (index === years.length - 1) stopHistory();
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "historyYear") return;
+  stopHistory();
+  setHistoryDate(+e.target.value);
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "historyYear") return save();
+  if (e.target.id !== "historyTopic") return;
+  if (e.target.value === "climate") return selectLayer("climate", true);
+  state.topic = e.target.value;
+  state.at = nearestSnapshot(state.topic, state.at);
+  selected = historyPlace(selected);
+  state.pick = selected?.id || "";
+  render(true);
+  $("#historyTopic").focus({ preventScroll: true });
+});
+document.addEventListener("click", (e) => {
+  const id = e.target.closest("button")?.id;
+  if (id === "historyRetry") {
+    historyError = false;
+    render(false);
+  }
+  if (id === "historyClimate") return selectLayer("climate", true);
+  const graph = e.target.closest("#historyGraph");
+  if (graph) {
+    const bounds = graph.getBoundingClientRect();
+    const n = historyYears[state.topic].length;
+    stopHistory();
+    setHistoryDate(clamp(Math.floor(((e.clientX - bounds.left) * n) / bounds.width), 0, n - 1));
+    save();
+    return;
+  }
+  if (!["historyPlay", "historyNext", "historyPrev"].includes(id)) return;
+  const slider = $("#historyYear");
+  if (id !== "historyPlay") {
+    stopHistory();
+    setHistoryDate(+slider.value + (id === "historyPrev" ? -1 : 1));
+  } else if (historyTimer) stopHistory();
+  else {
+    const play = $("#historyPlay");
+    if (slider.value === slider.max) setHistoryDate(0);
+    play.innerHTML = icon("pause");
+    play.title = "Pause timeline";
+    play.setAttribute("aria-label", play.title);
+    historyTimer = setInterval(
+      () => {
+        setHistoryDate(+slider.value + 1);
+        save();
+      },
+      state.topic === "urban" ? 1500 : state.topic === "population" ? 700 : 400
+    );
+  }
+  save();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopHistory();
+});
+
+function historyPaint() {
+  if (!historyView) return;
+  if (state.topic !== "population") {
+    // Use a quieter land tint under the densely plotted site history.
+    if (state.topic === "urban") {
+      ctx.fillStyle = night ? "#ffffeb85" : "#fffdec48";
+      ctx.fillRect(0, 0, 132000, 120000);
+    }
+    return;
+  }
+  ctx.save();
+  for (const p of levels[currentLevel]) {
+    if (!visible(p.bounds)) continue;
+    ctx.globalAlpha = 0.87;
+    ctx.fillStyle = historyColor(p);
+    ctx.fill(areaPaths.get(p.id), "evenodd");
+    ctx.globalAlpha = 1;
+    ink(areaPaths.get(p.id), "#fffffbef", currentLevel === "district" ? 1.5 : 1);
+  }
+  for (const id of [selected?.id, highlight]) {
+    const edge = areaPaths.get(id);
+    if (!edge) continue;
+    ink(edge, "#fffdf4", 4);
+    ink(edge, "#163f53", 2);
+  }
+  ctx.restore();
+}
+
+// Never draw a present-day house as evidence for an earlier structure.
+const siteInk = { inferred: "#724077", added: "#bd4b17", earlier: "#11596a" };
+function historyPoints(points) {
+  const ix = historyYears.urban.indexOf(state.at);
+  const size = clamp(scale * 10, small && scale < 0.045 ? 1 : 1.55, 6);
+  let last;
+  for (let i = 0; i < points.length; i += 4) {
+    if (points[i + 2] > ix) continue;
+    const x = (points[i] - east) * scale,
+      y = (north - points[i + 1]) * scale;
+    if (x < 0 || x > width || y < 0 || y > height) continue;
+    const color =
+      points[i + 3] > ix ? siteInk.inferred : points[i + 2] === ix ? siteInk.added : siteInk.earlier;
+    if (last !== color) ctx.fillStyle = last = color;
+    const w = color === siteInk.earlier ? size : size * 1.25;
+    ctx.fillRect(x - w / 2, y - w / 2, w, w);
+  }
+}
+function historyLabels() {
+  historyKey();
+  if (!historyView) return;
+  const { values, facilities } = historyView;
+  const health = state.topic === "infrastructure",
+    pop = state.topic === "population";
+  const people = (pop ? levels[currentLevel] : bySize)
+    .filter((p) => visible(p.bounds) && values[p.id] > 0)
+    .sort((a, b) => values[b.id] - values[a.id]);
+  const sizes = new Map();
+  if (health) {
+    for (const f of facilities) {
+      const [x, y] = pixel(sites.get(f.id).xy);
+      if (!onScreen([x, y])) continue;
+      const fresh = f.year === state.at;
+      const radius = (f.category === "hospitals" ? 5 : 3) + (broad() ? 0 : 2);
+      if (fresh) circle(x, y, radius + 4, "#dd893b65");
+      circle(x, y, radius, fresh ? "#b6571f" : "#216983", "#fffefb", 1.25);
+      hits.push({ x, y, w: 8, h: 8, kind: "pick", value: f.place });
+    }
+  } else if (!pop) {
+    for (const p of people) {
+      const points = historyDetail === "ready" && historySites.get(p.id);
+      if (points) {
+        historyPoints(points);
+        continue;
+      }
+      const [x, y] = pixel(p.xy);
+      const r = clamp(Math.sqrt(values[p.id]) * (broad() ? 0.14 : 0.25), 1.5, 45);
+      sizes.set(p.id, r);
+      circle(x, y, r, "#ad5025bc", "#fffbec", r > 6 ? 1.6 : 0.7);
+      if (p === selected || highlight === p.id) circle(x, y, r + 3, "transparent", "#783514", 2);
+      hits.push({ x, y, w: r + 4, h: r + 4, kind: "pick", value: p.id });
+    }
+  }
+  for (const p of people) {
+    const [x, y] = pixel(p.xy);
+    if (!onScreen([x, y])) continue;
+    if (!pop && broad() && p !== selected && p.residents < 7500 && people.length > 16) continue;
+    const text = count(values[p.id]);
+    const s = small ? 11 : 12;
+    const w = Math.max(text.length, p.name.length) * s * 0.6;
+    const target = y - (pop ? 0 : 18 + (sizes.get(p.id) || 0));
+    const pos = labelPosition(x, target, w, s, p.level === "district");
+    if (!pos) continue;
+    const [u, t, compact] = pos;
+    if (Math.hypot(u - x, t - target) > 13) leader(x, target, u, t);
+    label(p.name, u, t - (compact ? 0 : s * 0.57), s, 650, "#19383c", "#fffffa");
+    if (!compact) label(text, u, t + s * 0.62, s, 700, pop ? "#064c51" : "#743719", "#fffffa");
+    hits.push({ x: u, y: t, w: w / 2 + 4, h: s + 4, kind: "pick", value: p.id });
+    markerButton(p, u, t, areaName(p) + " · " + historyTip(p));
   }
 }
 
@@ -8953,20 +10330,6 @@ function villageGardens(d, geo) {
       if (scale > 3) ink(row, "#f2f28f8a", 0.49 * w, [0.39 * scale, 0.52 * scale]);
     }
     ctx.restore();
-  }
-}
-
-// Use the mapped path network for the main tracks and the gate links.
-// The muted verge lets the highlighted walk sit above the tracks.
-function villageTracks(roads) {
-  for (const [kind, track] of roads) {
-    if (kind === "jetty" && state.view === "landing" && scale >= 0.7) continue;
-    const trail = kind === "trail",
-      pier = kind === "jetty";
-    const w = Math.max(trail ? 1.55 : 1, scale * (pier ? 3.8 : trail ? 2.45 : 1.65));
-    ink(track, night ? "#644e33" : "#ad906d", w + Math.max(0.9, scale * 0.44));
-    ink(track, pier ? "#c89762" : night ? "#cfb184" : trail ? "#ffe5af" : "#fff3d2", w);
-    if (pier && scale > 1.2) ink(track, "#68472f91", w, [scale * 0.12, scale * 0.52]);
   }
 }
 
@@ -10101,80 +11464,169 @@ function groundWash(tiles) {
   }
 }
 
+// Distances in centimetres along the road. Use the same intersections to
+// divide shared lines between towns and to break the painted centre line.
+function streetJunctions(xy, arms) {
+  const cuts = [],
+    distance = [0];
+  for (let i = 2; i < xy.length; i += 2) {
+    const x = xy[i - 2],
+      y = xy[i - 1],
+      dx = xy[i] - x,
+      dy = xy[i + 1] - y;
+    const length = Math.hypot(dx, dy);
+    distance.push(distance.at(-1) + length);
+    if (!length) continue;
+    // Allow one centimetre of rounding at a T junction. Leave parallel
+    // streets and nearby dead ends alone.
+    const l = Math.min(x, x + dx) - 1,
+      r = Math.max(x, x + dx) + 1;
+    const b = Math.min(y, y + dy) - 1,
+      t = Math.max(y, y + dy) + 1;
+    for (const [other, , p] of arms) {
+      if (p === xy) continue;
+      for (let j = 2; j < p.length; j += 2) {
+        const a = p[j - 2],
+          c = p[j - 1],
+          u = p[j],
+          v = p[j + 1];
+        if ((a < l && u < l) || (a > r && u > r) || (c < b && v < b) || (c > t && v > t)) continue;
+        const det = dx * (v - c) - dy * (u - a);
+        if (!det) continue;
+        const along = ((a - x) * (v - c) - (c - y) * (u - a)) / det;
+        const across = ((a - x) * dy - (c - y) * dx) / det;
+        const reach = Math.hypot(u - a, v - c);
+        if (along < -1 / length || along > 1 + 1 / length || across < -1 / reach || across > 1 + 1 / reach)
+          continue;
+        const station = distance[i / 2 - 1] + along * length;
+        const half = other === "lane" ? 320 : other === "infill" ? 370 : 480;
+        const gap = Math.min(800, (half * length * reach) / Math.abs(det));
+        cuts.push([station - gap, station + gap]);
+      }
+    }
+  }
+  return { cuts, distance };
+}
+
+function streetSection(xy, distance, start, stop) {
+  const line = [];
+  for (let i = 1; i < distance.length && distance[i - 1] < stop; i++) {
+    const a = distance[i - 1],
+      b = distance[i],
+      j = 2 * i;
+    if (b <= start || a === b) continue;
+    const x = xy[j - 2],
+      y = xy[j - 1],
+      dx = xy[j] - x,
+      dy = xy[j + 1] - y;
+    const from = (Math.max(a, start) - a) / (b - a),
+      to = (Math.min(b, stop) - a) / (b - a);
+    if (!line.length) line.push(x + from * dx, y + from * dy);
+    line.push(x + to * dx, y + to * dy);
+  }
+  return line;
+}
+
+// Cache by linework, shared by successive windows of the same town.
+const streetDividers = new WeakMap();
+function streetDivider(d) {
+  if (streetDividers.has(d.lines)) return streetDividers.get(d.lines);
+  const marks = new Path2D();
+  const x0 = d.origin[0] - originX,
+    y0 = originY - d.origin[1];
+  const arms = d.lines.filter(([k]) => k === "road" || k === "lane" || k === "infill" || k === "main");
+  for (const [kind, , xy] of arms) {
+    if ((kind !== "road" && kind !== "main") || !streetKind(d, kind, xy)) continue;
+    const { cuts, distance } = streetJunctions(xy, arms);
+    // Leave the ends of a road clear where the next arm belongs to a
+    // different tile. Draw each uninterrupted length as one dashed path.
+    const end = distance.at(-1) - 350;
+    cuts.sort((a, b) => a[0] - b[0]);
+    cuts.push([end, Infinity]);
+    let start = 350;
+    for (const [left, right] of cuts) {
+      const stop = Math.min(end, left);
+      if (stop - start >= 250) {
+        const line = streetSection(xy, distance, start, stop);
+        marks.moveTo(x0 + line[0] / 100, y0 - line[1] / 100);
+        for (let j = 2; j < line.length; j += 2) marks.lineTo(x0 + line[j] / 100, y0 - line[j + 1] / 100);
+      }
+      start = Math.max(start, right);
+      if (start >= end) break;
+    }
+  }
+  streetDividers.set(d.lines, marks);
+  return marks;
+}
+
 function localStreets(d, roads) {
-  const roadsByWidth = [];
-  for (const kind of ["link", "path", "jetty", "trail", "lane", "road"]) {
+  const style = d.fabric.style || (d.fabric.village ? "Island footpaths" : "Urban infill");
+  const close = scale > 0.88;
+  const overview = !close && streetOverview(state);
+  const layers = [];
+  for (const kind of ["link", "passage", "path", "trail", "jetty", "lane", "infill", "road", "main"]) {
     const road = roads.get(kind);
     if (!road) continue;
-    const { width: w, edge, motor, urban } = streetProfile(d.fabric.style, kind);
-    const arterial = kind === "road",
+    const main = kind === "main",
+      arterial = main || kind === "road",
       pier = kind === "jetty";
-    const weight = Math.max(w * scale, motor ? (arterial ? 1.5 : clamp(6 * scale, 0.62, 1.5)) : 1);
-    if (scale < 0.34 && !motor) continue;
-    roadsByWidth.push({ road, arterial, pier, motor, urban, weight, border: edge * scale * 2 });
+    if (pier && state.view === "landing" && scale >= 0.7) continue;
+    const profile = streetProfile(style, main ? "road" : kind === "infill" ? "lane" : kind);
+    const { motor, urban } = profile;
+    if (!motor && scale < 0.34 && !d.fabric.village) continue;
+    const w = kind === "road" ? 5.9 : kind === "infill" ? 5.25 : pier ? 3.8 : profile.width;
+    const minimum = main ? 1.9 : arterial ? 1.2 : motor ? 0.95 : kind === "trail" || pier ? 0.75 : 0.55;
+    const symbol = overview && motor ? mapRoadSymbol(kind, scale) : null;
+    const weight = symbol?.width ?? Math.max(w * scale, minimum);
+    const border = close ? profile.edge * scale * 2 : 0;
+    layers.push({ road, symbol, kind, main, arterial, pier, motor, urban, weight, border });
   }
   ctx.save();
   ctx.globalAlpha = clamp(0.35 + scale * 2.5, 0.5, 1);
-  // Each pass joins neighbouring segments before the kerbs and surface
-  // are filled. Preserve breaks and pedestrian links in the source graph.
-  for (const { road, weight, border, motor } of roadsByWidth) {
-    if (motor && scale > 1.3) ink(road, night ? "#211f1844" : "#89623b30", weight + border + scale * 0.85);
-    ink(road, night ? "#534d3c" : "#a69878", weight + border + 0.62);
+  // Complete each layer across every street before moving inward. The next
+  // pass opens the kerbs around side streets, even across road classes.
+  if (scale > 1.3) {
+    ctx.save();
+    ctx.translate(0.25, 0.32);
+    for (const { road, weight, border, motor } of layers)
+      if (motor) ink(road, night ? "#211f1844" : "#71512e38", weight + border + scale * 0.55);
+    ctx.restore();
   }
-  for (const { road, weight, border, motor, urban } of roadsByWidth)
-    if (motor) {
-      ink(road, night ? "#b6a38c" : urban ? "#f5e5c7" : "#ead7ad", weight + border);
-      if (urban && scale > 4) {
-        ctx.lineCap = "butt";
-        ink(road, "#9f856e45", weight + border, [0.064 * scale, 1.58 * scale]);
-        ctx.lineCap = "round";
-      }
-    }
-  for (const { road, weight, motor } of roadsByWidth)
-    if (motor && scale > 1.2) ink(road, night ? "#534938" : "#918570", weight + 0.33 * scale);
-  for (const { road, weight, motor, urban, arterial, pier } of roadsByWidth) {
-    const surface = night
-      ? motor
-        ? arterial
-          ? "#827d74"
-          : urban
-            ? "#a59f92"
-            : "#b9a98c"
-        : pier
-          ? "#b9885c"
-          : "#ddc799"
-      : motor
-        ? arterial
-          ? scale < 0.88
-            ? "#f7d8a2"
-            : urban
-              ? "#c5bcab"
-              : "#d7c5a4"
-          : urban
-            ? "#ded9ca"
-            : "#f1e4c8"
-        : pier
-          ? "#c18a57"
-          : urban
-            ? "#f5dfb6"
-            : "#efd8a7";
+  for (const { road, symbol, main, motor, weight, border } of layers) {
+    const rim = night ? "#604b34a6" : main ? "#b48e59cc" : motor ? "#a4998199" : "#a5865b99";
+    ink(road, symbol?.edge ?? rim, weight + border + (motor ? 0.9 : 0.55));
+  }
+  if (close) {
+    for (const { road, weight, border, motor, urban } of layers)
+      if (motor) ink(road, night ? "#b6a38c" : urban ? "#f5e5c7" : "#ead7ad", weight + border);
+    for (const { road, weight, motor } of layers)
+      if (motor) ink(road, night ? "#534938" : "#918570", weight + 0.28 * scale);
+  }
+  for (const { road, symbol, kind, main, arterial, pier, weight, motor, urban } of layers) {
+    let surface;
+    if (symbol) surface = symbol.fill;
+    else if (pier) surface = night ? "#b9885c" : "#c89762";
+    else if (!motor) surface = night ? "#d8c394" : kind === "trail" ? "#efd8a7" : "#fff1d1";
+    else if (!close)
+      surface = night ? (main ? "#cfbb98" : "#c5b593") : main ? "#ffda95" : arterial ? "#fff8e1" : "#fffef9";
+    else if (night) surface = main ? "#81796c" : arterial ? "#928c80" : urban ? "#aaa498" : "#b9a98c";
+    else surface = main ? "#d3b98f" : arterial ? "#c9c2b4" : urban ? "#e0dbce" : "#f1e4c8";
     ink(road, surface, weight);
-    if (motor && scale > 1.6) {
-      ink(road, night ? "#615b5326" : "#664e3714", weight - 0.44 * scale);
-      ink(road, night ? "#fffefa10" : "#fffdfa29", weight - 0.79 * scale);
-    }
-    if (!motor && scale > 2.65) {
+    if (motor && scale > 1.6) ink(road, night ? "#fffefa12" : "#fffdfa21", weight - 0.7 * scale);
+    if (kind === "trail" && scale > 2.65) ink(road, "#9e753931", weight * 0.4);
+    if (pier && scale > 1.2) {
       ctx.lineCap = "butt";
-      ink(road, pier ? "#3e2e226e" : "#97734741", weight * 0.89, [
-        0.08 * scale,
-        (pier ? 0.42 : 1.04) * scale,
-      ]);
+      ink(road, "#68472f91", weight, [scale * 0.12, scale * 0.52]);
       ctx.lineCap = "round";
     }
   }
-  for (const { road, arterial } of roadsByWidth)
-    if (arterial && scale > 1.42)
-      ink(road, night ? "#f7ebbe" : "#fffcec", Math.max(1, 0.15 * scale), [2.52 * scale, 2.88 * scale]);
+  if (scale > 1.42 && (roads.has("main") || roads.has("road"))) {
+    ctx.lineCap = "butt";
+    ink(streetDivider(d), night ? "#f7ebbe" : "#fffdf4", Math.max(0.8, 0.15 * scale), [
+      2.52 * scale,
+      2.88 * scale,
+    ]);
+  }
   ctx.restore();
 }
 
@@ -10583,10 +12035,8 @@ function cacheCity(d) {
   const cells = new Map();
   const doors = entrancesByBuilding(d.doors);
   for (const [kind, , flat] of d.lines) {
-    const type =
-      d.fabric.village || d.fabric.style || ["road", "lane", "infill", "passage"].includes(kind)
-        ? kind
-        : "path";
+    const type = streetKind(d, kind, flat);
+    if (!type) continue;
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -10634,66 +12084,9 @@ function cityGround(d, geo, distant) {
   if (d.fabric.quay) drawQuay(d, geo);
   drawParks(geo.greens);
   if (distant) paint(geo.orchards, night ? "#558f5585" : "#57936085");
-  const proposal = !!d.fabric.design;
   const village = d.fabric.village;
-  const tracks = village && !d.fabric.style;
-  if (tracks) {
-    villageGardens(d, geo);
-    villageTracks(geo.roads);
-  }
-  if (d.fabric.style) localStreets(d, geo.roads);
-  const roadTypes =
-    tracks || d.fabric.style
-      ? []
-      : scale < 0.21
-        ? ["infill", "lane", "road"]
-        : ["trail", "link", "jetty", "path", "passage", "infill", "lane", "road"];
-  for (const layer of ["edge", "paving", "centre"]) {
-    for (const kind of roadTypes) {
-      const road = geo.roads.get(kind);
-      if (!road) continue;
-      const arterial = kind === "road",
-        minor = ["path", "passage", "trail", "link", "jetty"].includes(kind);
-      const w = arterial
-        ? 7.2
-        : kind === "trail"
-          ? 2.45
-          : minor
-            ? 1.6
-            : kind === "infill"
-              ? 5.25
-              : proposal
-                ? 4.65
-                : 4.2;
-      ctx.globalAlpha = arterial ? 1 : clamp(scale * 2.25 + 0.32, 0.44, 1);
-      if (layer === "edge") {
-        if (scale < 0.15 && !arterial) continue;
-        ink(
-          road,
-          night ? "#554e3e" : proposal ? (minor ? "#b9a98b" : "#aaa284") : "#beb89f",
-          Math.max(arterial ? 2.75 : 1, scale * (w + (minor ? 0.4 : 1.75))) + 0.9
-        );
-      } else if (layer === "paving") {
-        const c = night
-          ? arterial
-            ? "#bba991"
-            : "#b9b29e"
-          : arterial
-            ? "#ffdea2"
-            : minor
-              ? proposal
-                ? "#fff3d4"
-                : "#f7ecce"
-              : "#fffef7";
-        if (scale > 1 && !minor)
-          ink(road, night ? "#dac8a8" : proposal ? "#eae1ca" : "#fbf5df", scale * (w + 1.55));
-        if (proposal && !minor && scale > 2.65) ink(road, night ? "#95866f" : "#c3b9a4", scale * (w + 0.25));
-        ink(road, c, Math.max(arterial ? 1.55 : distant ? 0.52 : 1, scale * w));
-      } else if (arterial && scale > 1.3)
-        ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
-    }
-  }
-  ctx.globalAlpha = 1;
+  if (village && !d.fabric.style) villageGardens(d, geo);
+  localStreets(d, geo.roads);
   if (d.fabric.quay) quayEdge(d);
   if (d.fabric.life) drawStreetLife(d);
   if (distant) {
@@ -10890,9 +12283,12 @@ function cityBlocks(d) {
     }
     targets.push(item);
   }
+  const opacity = streetOverview(state) ? roofOpacity(scale) : 1;
+  if (opacity < 1) ctx.globalAlpha = opacity * opacity;
   if (d.fabric.style) localCanopy(d, geo);
   else if (village) villageCanopy(d);
   else cityCanopy(d);
+  if (opacity < 1) ctx.globalAlpha = 1;
   if (!mapOnly && active && state.step === 5) cityShelter();
   for (const item of targets) {
     const { points, base, sx, sy, door, doorIndex, lit, profile, use, floors, colour } = item;
@@ -10915,7 +12311,9 @@ function cityBlocks(d) {
               : scale > 1.35
                 ? colour
                 : "#d9c0a3";
+    if (!lit && opacity < 1) ctx.globalAlpha = opacity;
     paint(roof, item.materials && (village || d.fabric.style || scale > 1.3) ? item.materials.roof : tone);
+    if (!lit && opacity < 1) ctx.globalAlpha = 1;
     if (scale > 0.57 || lit)
       stroke(
         roof,
@@ -13570,7 +14968,8 @@ const layers = [
   ["markets", "Markets", "market"],
   ["access", "Hospital access", "clock"],
   ["older", "Age 65+", "people"],
-  ["climate", "Climate & environment", "globe"],
+  ["climate", "Climate", "globe"],
+  ["history", "Through time", "replay"],
 ];
 const lineFor = (s) => row("pin", esc(s.name), esc(serviceLabel(s)), 'data-pick="' + s.id + '"');
 function keyName(key) {
@@ -13578,6 +14977,7 @@ function keyName(key) {
 }
 function explorePanel() {
   if (state.layer === "climate") return climatePanel();
+  if (state.layer === "history") return historyPanel();
   const layer = state.layer;
   if (selected?.sites) return stopPanel(selected);
   if (layer !== "places" && (!selected || selected.level)) return themePanel();
@@ -13729,6 +15129,7 @@ function explorePanel() {
 }
 const population = atlas.places.reduce((a, b) => a + b.residents, 0);
 function parentArea() {
+  if (state.layer === "history" && state.topic !== "population") return;
   if (!selected || state.layer === "places") return;
   if (selected.level === "commune") return areas.get(selected.parent);
   if (selected.communeId) return areas.get(selected.communeId);
@@ -13811,6 +15212,7 @@ function save() {
   if (location.hash !== next) history.replaceState(null, "", next);
 }
 function render(move = true, instant = false, scroll = false) {
+  stopHistory();
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   const city = state.mode === "navaro";
@@ -13844,6 +15246,7 @@ function render(move = true, instant = false, scroll = false) {
     (mapOnly ? "" : followUp()) +
     "</div>" +
     footer();
+  if (state.mode === "explore" && state.layer === "history") historyGraph();
   if (city) walkControls();
   if (village) bindVillageProfile();
   theme = styleFor(state, currentLevel);
@@ -13943,6 +15346,11 @@ async function pick(id, instant = false) {
   let p = places.get(id) || sites.get(id);
   if (state.layer !== "places") p ||= areas.get(id);
   if (state.layer === "climate" && !p?.residents) state.layer = "places";
+  if (state.layer === "history") {
+    if (p) p = historyPlace(p);
+    if (p) id = p.id;
+    else if (!areas.has(id)) state.layer = "places";
+  }
   if (state.layer === "access") p ||= stopPoints.get(id);
   if (!p) {
     const [key, index] = id.split(".");
@@ -13993,6 +15401,12 @@ async function pick(id, instant = false) {
   render(true, instant);
 }
 function selectLayer(layer, compare = false) {
+  if (state.layer === "history" && layer === "climate") {
+    const year = clamp(state.at, 1981, 2024);
+    Object.assign(state, climateState(new URLSearchParams({ year })));
+  } else if (state.layer === "climate" && state.climate === "history" && layer === "history") {
+    state.at = nearestSnapshot(state.topic, state.year);
+  }
   if (layer !== "places") {
     state.buildings = "raised";
     state.layout = "proposed";
@@ -14003,6 +15417,10 @@ function selectLayer(layer, compare = false) {
   if (layer === "access") {
     state.weather = "rain";
     state.delay = false;
+  }
+  if (layer === "history") {
+    selected = historyPlace(selected);
+    state.pick = selected?.id || "";
   }
   if (!compare || layer === "places") return go("explore");
   if (selected?.kind === "Street address") return pick(selected.id, true);
@@ -14032,6 +15450,13 @@ const examples = [
   ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Bank branch"],
 ];
 const searchItems = [
+  [
+    "layer",
+    "history",
+    "replay",
+    "Through time",
+    "History · Population, settlement growth and health openings",
+  ],
   ["layer", "climate", "globe", "Climate & environment", "Rainfall, temperature, coast and storms"],
   ...examples.filter(([kind]) => kind !== "pick"),
   ["block", "olive", "city", "Old Olive Road", "Navaro · Compare street designs"],
@@ -14094,11 +15519,19 @@ async function search() {
     10,
     searchItems.map((r) => r[3])
   ).map((i) => searchItems[i]);
-  if (options.length >= 8 || input.length < 2) {
+  if (
+    options.length >= 8 ||
+    input.length < 2 ||
+    options.some((r) => places.has(r[1]) && normalize(r[3]) === normalize(input))
+  ) {
     displayResults(options, options.length ? "" : "Keep typing to search addresses.");
     return;
   }
   displayResults(options, "Searching street addresses…");
+  if (!addressList) {
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    if (seq !== searchNumber) return;
+  }
   addressList ??= unpack(bundle.addresses ?? readTile("addresses")).then((groups) =>
     groups.map(([id, place, labels]) => ({
       id,

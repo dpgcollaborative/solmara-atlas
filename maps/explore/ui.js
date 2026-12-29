@@ -103,7 +103,8 @@ const layers = [
   ["markets", "Markets", "market"],
   ["access", "Hospital access", "clock"],
   ["older", "Age 65+", "people"],
-  ["climate", "Climate & environment", "globe"],
+  ["climate", "Climate", "globe"],
+  ["history", "Through time", "replay"],
 ];
 const lineFor = (s) => row("pin", esc(s.name), esc(serviceLabel(s)), 'data-pick="' + s.id + '"');
 function keyName(key) {
@@ -111,6 +112,7 @@ function keyName(key) {
 }
 function explorePanel() {
   if (state.layer === "climate") return climatePanel();
+  if (state.layer === "history") return historyPanel();
   const layer = state.layer;
   if (selected?.sites) return stopPanel(selected);
   if (layer !== "places" && (!selected || selected.level)) return themePanel();
@@ -262,6 +264,7 @@ function explorePanel() {
 }
 const population = atlas.places.reduce((a, b) => a + b.residents, 0);
 function parentArea() {
+  if (state.layer === "history" && state.topic !== "population") return;
   if (!selected || state.layer === "places") return;
   if (selected.level === "commune") return areas.get(selected.parent);
   if (selected.communeId) return areas.get(selected.communeId);
@@ -344,6 +347,7 @@ function save() {
   if (location.hash !== next) history.replaceState(null, "", next);
 }
 function render(move = true, instant = false, scroll = false) {
+  stopHistory();
   pointerDetail();
   const old = scroll ? $("#body")?.scrollTop || 0 : 0;
   const city = state.mode === "navaro";
@@ -377,6 +381,7 @@ function render(move = true, instant = false, scroll = false) {
     (mapOnly ? "" : followUp()) +
     "</div>" +
     footer();
+  if (state.mode === "explore" && state.layer === "history") historyGraph();
   if (city) walkControls();
   if (village) bindVillageProfile();
   theme = styleFor(state, currentLevel);
@@ -476,6 +481,11 @@ async function pick(id, instant = false) {
   let p = places.get(id) || sites.get(id);
   if (state.layer !== "places") p ||= areas.get(id);
   if (state.layer === "climate" && !p?.residents) state.layer = "places";
+  if (state.layer === "history") {
+    if (p) p = historyPlace(p);
+    if (p) id = p.id;
+    else if (!areas.has(id)) state.layer = "places";
+  }
   if (state.layer === "access") p ||= stopPoints.get(id);
   if (!p) {
     const [key, index] = id.split(".");
@@ -526,6 +536,12 @@ async function pick(id, instant = false) {
   render(true, instant);
 }
 function selectLayer(layer, compare = false) {
+  if (state.layer === "history" && layer === "climate") {
+    const year = clamp(state.at, 1981, 2024);
+    Object.assign(state, climateState(new URLSearchParams({ year })));
+  } else if (state.layer === "climate" && state.climate === "history" && layer === "history") {
+    state.at = nearestSnapshot(state.topic, state.year);
+  }
   if (layer !== "places") {
     state.buildings = "raised";
     state.layout = "proposed";
@@ -536,6 +552,10 @@ function selectLayer(layer, compare = false) {
   if (layer === "access") {
     state.weather = "rain";
     state.delay = false;
+  }
+  if (layer === "history") {
+    selected = historyPlace(selected);
+    state.pick = selected?.id || "";
   }
   if (!compare || layer === "places") return go("explore");
   if (selected?.kind === "Street address") return pick(selected.id, true);
@@ -565,6 +585,13 @@ const examples = [
   ["pick", "BK-006", "bank", "Carrowen Harbour bank", "Bank branch"],
 ];
 const searchItems = [
+  [
+    "layer",
+    "history",
+    "replay",
+    "Through time",
+    "History · Population, settlement growth and health openings",
+  ],
   ["layer", "climate", "globe", "Climate & environment", "Rainfall, temperature, coast and storms"],
   ...examples.filter(([kind]) => kind !== "pick"),
   ["block", "olive", "city", "Old Olive Road", "Navaro · Compare street designs"],
@@ -627,11 +654,19 @@ async function search() {
     10,
     searchItems.map((r) => r[3])
   ).map((i) => searchItems[i]);
-  if (options.length >= 8 || input.length < 2) {
+  if (
+    options.length >= 8 ||
+    input.length < 2 ||
+    options.some((r) => places.has(r[1]) && normalize(r[3]) === normalize(input))
+  ) {
     displayResults(options, options.length ? "" : "Keep typing to search addresses.");
     return;
   }
   displayResults(options, "Searching street addresses…");
+  if (!addressList) {
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    if (seq !== searchNumber) return;
+  }
   addressList ??= unpack(bundle.addresses ?? readTile("addresses")).then((groups) =>
     groups.map(([id, place, labels]) => ({
       id,

@@ -51,6 +51,10 @@ try {
     });
     const append = Element.prototype.appendChild;
     Element.prototype.appendChild = function (node) {
+      if (window.rejectNew && /\/ST-0649-\d+\.js/.test(node.src || "")) {
+        queueMicrotask(() => node.onerror());
+        return node;
+      }
       if (/\/ST-0649(-base)?\.js/.test(node.src || "")) {
         window.releaseTile = () => append.call(this, node);
         return node;
@@ -59,6 +63,7 @@ try {
     };
   });
   const ready = () => page.locator("body[data-ready=true]").waitFor({ timeout: 15000 });
+  const refined = () => page.locator("body[data-refined=true]").waitFor({ timeout: 15000 });
   const shot = async (n) => {
     if (shots) await page.screenshot({ path: resolve(shots, n + ".png") });
   };
@@ -100,6 +105,7 @@ try {
   await page.goto(url.href);
   await ready();
   await frame(0.055);
+  await refined();
   await shot("navaro");
   const block = [18, 121, 152, 78];
   const roofs = await inkIn(block, "roofs");
@@ -115,7 +121,10 @@ try {
     await frame(s);
     assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
   }
-  assert.deepEqual(tiles, ["overview.js"]);
+  assert.deepEqual(
+    tiles.filter((name) => !/^detail-[\w-]+\.js$/.test(name)),
+    ["overview.js"]
+  );
   await frame(0.14, 406600, 8882140, 190, 154);
   assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
   if (!(await page.evaluate(() => !!window.releaseTile))) {
@@ -136,22 +145,40 @@ try {
     loaded > 600 && Math.abs(loaded / onHold - 1) < 0.7,
     "Unstable density at the street handoff " + [loaded, onHold]
   );
+  await page.evaluate(() => (window.rejectNew = true));
+  await frame(0.45, 408600, 8881440, 190, 154);
+  await page.locator("#retryStreet").waitFor({ timeout: 4000 });
+  await frame(0.45, 406600, 8882140, 190, 154);
+  await ready();
+  assert.equal(
+    await page.locator("body").getAttribute("data-detail"),
+    "true",
+    "Previously loaded windows remain available"
+  );
+  assert.ok(await page.locator("#retryStreet").isHidden());
+  assert.ok(!tiles.includes("ST-0649.js"));
   await frame(0.055);
   await ready();
+  await refined();
+  assert.ok(!tiles.includes("detail-contours.js"), "Coastal Navaro should not need highland contours");
   await shot("return");
   assert.equal(await inkIn(block, "roofs"), roofs, "Warm and cold camera differ");
   assert.ok((await page.locator("body").getAttribute("data-towns")).includes("ST-0649"));
-  for (const [name, x, y] of [
-    ["highlands", 371139, 8853322],
-    ["fields", 297520, 8858830],
+  for (const [name, x, y, s] of [
+    ["highlands", 371139, 8853322, 0.023],
+    ["fields", 297520, 8858830, 0.023],
+    ["planted", 298170, 8859080, 0.78],
+    ["forest", 375539, 8850322, 0.48],
   ]) {
-    await frame(0.023, x, y, 196, 155);
+    await frame(s, x, y, 196, 155);
     await ready();
+    await refined();
     await shot(name);
     if (name === "highlands") {
       assert.ok((await inkIn([180, 130, 32, 31], "summit")) > 40, "Missing summit symbol");
       await page.click("button[data-base=terrain]");
       await ready();
+      await refined();
       await shot("terrain");
       await page.click("button[data-base=map]");
     }

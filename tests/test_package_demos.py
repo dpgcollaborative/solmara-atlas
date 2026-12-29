@@ -48,6 +48,12 @@ class DemoPackageTests(unittest.TestCase):
             PROVENANCE.md JOURNEYS.md LICENSE licenses/Azgaar-MIT.txt
             licenses/Leaflet-BSD-2-Clause.txt
         """.split()
+        self.files.append("maps/history/timeline.js")
+        self.files.extend(
+            f"maps/history/sites-{province:02}{district:02}.js"
+            for province in range(1, 5)
+            for district in range(1, 4)
+        )
         for name in self.files:
             self.write(name)
         self.edition = 'const tileEdition = "72befe554641dcc1";'

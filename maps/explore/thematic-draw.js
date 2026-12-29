@@ -80,7 +80,8 @@ let currentLevel = "district",
 const broad = () => currentLevel === "district" || currentLevel === "commune";
 const regionalFill = () =>
   broad() &&
-  (theme === "access" ||
+  ((theme === "history" && state.topic === "population") ||
+    theme === "access" ||
     theme === "older" ||
     (theme === "climate" && !(state.climate === "storm" && state.metric === "crossings")));
 const rateOf = (p) => (state.layer === "access" ? p[accessKey()] : p.older) / p.residents;
@@ -99,6 +100,7 @@ function syncTheme() {
   )
     currentLevel = "settlement";
   theme = styleFor(state, currentLevel);
+  if (theme === "history" && state.topic === "population" && !broad()) currentLevel = "commune";
   document.body.dataset.level = currentLevel;
   document.body.dataset.theme = theme;
   clusters = [];
@@ -139,6 +141,7 @@ function areaPaint() {
   }
   if (theme === "base") return;
   if (theme === "climate") return climatePaint();
+  if (theme === "history") return historyPaint();
   ctx.save();
   if (!regionalFill()) {
     // Tone down base colours where they compete with a quantitative layer.
@@ -213,6 +216,7 @@ function areaName(p) {
 }
 function layerLabels() {
   if (theme === "climate") return climateLabels();
+  if (theme === "history") return historyLabels();
   if (theme === "directory") return serviceGroups();
   if (theme === "times") return stopLabels();
   if (currentLevel === "street") return;
@@ -398,6 +402,7 @@ function serviceGroups() {
   }
 }
 function areaHit(point) {
+  if (theme === "history" && state.topic !== "population") return;
   if (theme === "base" || theme === "times" || (!broad() && theme !== "older" && theme !== "climate")) return;
   const x = (point.x - offsetX) / scale,
     y = (point.y - offsetY) / scale;
@@ -448,7 +453,8 @@ function pointerDetail(item, point) {
     line = p.sites.map((id) => sites.get(id).name).join(" · ");
   } else if (p.residents) {
     title = areaName(p);
-    if (theme === "climate") line = climateTip(p);
+    if (theme === "history") line = historyTip(p);
+    else if (theme === "climate") line = climateTip(p);
     else if (theme === "directory") {
       const n = registrations(state.layer, p.level || "settlement").get(p.id)?.length || 0;
       line = count(n) + " " + keyName(state.layer).toLowerCase() + " " + (n === 1 ? "entry" : "entries");

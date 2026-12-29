@@ -24,7 +24,10 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: node --test maps/explore/public.test.mjs maps/explore/qgis-*.test.mjs
+      - name: Check the public map and its data
+        run: |
+          node --test maps/explore/{cache-build,core,entry,history,history-sites,progressive,public,thematic,timeline}.test.mjs maps/explore/qgis-*.test.mjs
+          python3 -B -m unittest discover -s tests -p "test_maps_history*.py"
 
       # Both products use this checkout. Only a verified archive goes to Pages.
       - name: Build and reopen the QGIS project

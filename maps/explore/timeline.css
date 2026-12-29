@@ -1,0 +1,203 @@
+.timeline {
+  font-variant-numeric: tabular-nums;
+}
+#historyTopic {
+  width: 100%;
+  color: #193e43;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 8px 9px;
+  border: 1px solid #ccdbd6;
+  background: #fff;
+  border-radius: 9px;
+}
+.timeHeading,
+.timeTicks,
+.timeDots,
+.timeDots span,
+.timeNumber {
+  display: flex;
+  align-items: center;
+}
+.timeHeading {
+  gap: 6px;
+  margin: 14px 0 5px;
+}
+.timeHeading button {
+  border-radius: 50%;
+  color: var(--green);
+  background: #edf5f2;
+  width: 34px;
+  height: 34px;
+}
+.timeHeading button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.timeHeading button:not(:disabled):hover {
+  background: #d7ece5;
+}
+#historyPlay {
+  color: white;
+  background: var(--green);
+  width: 40px;
+  height: 40px;
+}
+#historyPlay:hover {
+  background: #11473e;
+}
+.timeHeading svg {
+  width: 19px;
+}
+#historyDate {
+  font:
+    600 35px/1 Georgia,
+    serif;
+  letter-spacing: -1.4px;
+  color: #10373a;
+  margin: 0 auto 0 4px;
+}
+.timePlot {
+  position: relative;
+  margin-top: 10px;
+  height: 60px;
+  --padding: max(0px, calc(50% / var(--bins) - 8px));
+}
+#historyGraph {
+  cursor: pointer;
+  height: 38px;
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  margin: 0;
+}
+#historyGraph i {
+  background: #d9e5e0;
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+#historyGraph i.past {
+  background: #73b0a0;
+}
+#historyGraph i.now {
+  background: #c6712c;
+}
+#historyYear {
+  position: absolute;
+  cursor: ew-resize;
+  left: var(--padding);
+  bottom: 0;
+  margin: 0;
+  width: calc(100% - 2 * var(--padding));
+  height: 22px;
+  accent-color: var(--green);
+}
+#historyYear:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+  border-radius: 10px;
+}
+.timeTicks.snapshots span {
+  flex: 1;
+  text-align: center;
+}
+.timeTicks {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cool);
+  margin-top: -3px;
+}
+#historyReadout {
+  background: #ecf5f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.timePlace {
+  font-size: 13px;
+  font-weight: 600;
+  color: #315956;
+}
+.timeNumber {
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  color: #315956;
+}
+.timeNumber strong {
+  color: var(--green);
+  font-size: 25px;
+  letter-spacing: -0.65px;
+}
+.timeNumber small {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+}
+.timeScale {
+  display: flex;
+  gap: 2px;
+  color: #445e63;
+  font-size: 11.5px;
+  margin: 7px 0;
+}
+.timeScale span {
+  flex: 1;
+  border-top: 9px solid;
+  padding-top: 3px;
+}
+.timeDots {
+  font-size: 12px;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  font-weight: 550;
+}
+.timeDots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.timeline p {
+  font-size: 13px;
+  line-height: 1.42;
+  color: #496267;
+  margin: 8px 0;
+}
+#historyList {
+  border-top: 1px solid var(--line);
+  margin: 9px 0 0;
+  padding-top: 12px;
+}
+#historyList .legendTitle {
+  margin-bottom: 6px;
+}
+#historyClimate {
+  margin: 0;
+}
+@media (max-width: 740px) {
+  .timeHeading {
+    margin-top: 9px;
+  }
+  .timePlot {
+    height: 49px;
+    margin-top: 5px;
+  }
+  #historyGraph {
+    height: 27px;
+  }
+  #historyReadout {
+    margin: 8px 0;
+    padding: 7px 12px;
+  }
+  .timeNumber strong {
+    font-size: 21px;
+  }
+  .timeNumber small {
+    width: auto;
+    margin-left: auto;
+  }
+  #historyDate {
+    font-size: 31px;
+  }
+}

@@ -4,7 +4,7 @@
 
 ## Public website
 
-[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement data as the offline Atlas. It includes the three base maps, nine layers, address search and seven local guides. The information panel links to the [QGIS download](https://dpgcollaborative.github.io/solmara-atlas/data/solmara-qgis.zip). Case histories, workshop pages and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
+[Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/) uses the same viewer and settlement data as the offline Atlas. It includes the three base maps, ten layers, address search and seven local guides. The information panel links to the [QGIS download](https://dpgcollaborative.github.io/solmara-atlas/data/solmara-qgis.zip). Case histories, workshop pages and the exercise directory stay in the repository. The public view uses geographic stops on Market footway and Old Falcon Avenue in Navaro.
 
 [GitHub Pages](../../.github/workflows/maps.yml) builds Maps and [QGIS](../../QGIS-MAPS.md) together. Pull requests run the build and rendering checks. Only `main` publishes the generated folder, including its verified ZIP. Keep the publishing source set to **GitHub Actions**. Serving the checkout directly would expose all of the offline pages. To preview the same build with Node 24, use a fresh directory.
 
@@ -13,9 +13,24 @@ node --test maps/explore/public.test.mjs
 node maps/explore/public.mjs ../solmara-public
 ```
 
-Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. For a preview with the download button, pass a fresh QGIS archive as the second argument to `public.mjs` after the output directory. Without an archive, the preview omits the button. The public build reads the committed files in `maps/tiles/` and `maps/climate/` and needs no research archive.
+Open `../solmara-public/index.html`. With Playwright and Chromium installed, run `node tests/maps_public.mjs ../solmara-public/index.html`. The same check accepts the deployed URL. For a preview with the download button, pass a fresh QGIS archive as the second argument to `public.mjs` after the output directory. Without an archive, the preview omits the button. The public build reads the committed files in `maps/tiles/`, `maps/climate/` and `maps/history/` and needs no research archive.
 
-The public map first shows a town plan. At street scale it loads the road network and visible 600 m squares for large towns. Small settlements still use one file each. The full register remains available for doorway and layout comparisons. Fields and forests reuse raster tiles drawn in the browser as you pan. Run `node tests/maps_optional.mjs ../solmara-public/index.html` to exercise delayed street loads, recovery and climate controls.
+The opening map uses 300 m elevation samples, simplified linework and the occupied blocks of each town. Zooming in adds the 100 m ground model, full paths and the visible districts’ street plans. The travel network loads with the hospital travel-time view. A missing street tile leaves the coarser map visible. Use **Retry street details** to request it again.
+
+The public site saves the map and visited data in browsers that allow site storage and service workers. After a first successful visit, try reloading a saved link offline. Unvisited areas may lack detail. Browser storage limits, private browsing and clearing site data can remove saved maps. Open **About and sources** to clear saved data. The QGIS archive is a separate download.
+
+At district scale the public map shows a town plan. At street scale it loads the road network and visible 600 m squares for large towns. Small settlements still use one file each. The full register remains available for doorway and layout comparisons. Fields and forests reuse raster tiles drawn in the browser as you pan. Run `node tests/maps_optional.mjs ../solmara-public/index.html` to exercise delayed street loads, recovery and climate controls.
+
+## Through time
+
+Choose **Through time**, then select a series. Tap a bar, use the slider or arrow keys, or press **Play**. Switching series selects the nearest available year. **Copy map link** includes the series, selection and date. The available dates depend on the source.
+
+- [Population in 2007](../../index.html#explore/1?layer=history&at=2007) shows the 1 January estimates through 2026. Zoom from districts to communes. Colour represents people per square kilometre on current boundaries. The model applies a common growth trend, so regional differences in growth should not be inferred.
+- [Navaro in 1979](../../index.html#explore/1?layer=history&topic=urban&at=1979&pick=ST-0649) is one of five settlement snapshots for 1949, 1979, 1999, 2014 and 2026. Circles show main sites, including non-residential ones. Zoom in for locations based on present-day plans. Orange marks additions since the previous snapshot. Purple marks inferred sites where a current structure had yet to be built. Roads and terrain show the current geography.
+- [Health facilities in 1990](../../index.html#explore/1?layer=history&topic=infrastructure&at=1990) uses opening years from 1965 to 2025 for the 261 permanent sites in the January 2026 directory. Closed sites are absent. Locations and categories are current.
+- **Climate history** opens the existing monthly and annual climate explorer at the closest available year.
+
+With the research files restored, run `uv run --no-project python scripts/maps_history.py --check` for the national series and `uv run --no-project python scripts/maps_history_sites.py --check` for all 12 district files. Omit `--check` to rebuild from the same editions. The public build uses the resulting compact files.
 
 ## Climate & environment
 
@@ -69,7 +84,7 @@ node maps/explore/build.mjs --site ../map-output
 node maps/explore/build.mjs ../Solmara-Maps.html
 ```
 
-The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html` and `maps/tiles/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a compact offline checkout. The public website uses the separate command above.
+The first build writes the homepage, an offline copy of the coverage map and the complete set of map tiles. Install `index.html`, `maps/coverage.html`, `maps/tiles/`, `maps/history/` and `maps/climate/` together in a fresh copy of the checkout. The build directory alone lacks the companion pages. Add `--full` after the directory name to expose the **Studies** menu on a computer that has the research files. Use the ordinary build for a compact offline checkout. The public website uses the separate command above.
 
 The second build makes a single HTML file with the same map data, seven place guides and two stories, suitable for a presentation without the companion applications.
 
@@ -78,6 +93,11 @@ Use Playwright with its Chromium channel for the browser checks. Set `SOLMARA_PL
 ```sh
 node tests/maps_entry.mjs
 node tests/maps_landscape.mjs ../solmara-public/index.html
+node tests/maps_cache.mjs ../solmara-public
+node tests/maps_startup.mjs ../solmara-public
+node tests/maps_progressive.mjs ../solmara-public/index.html
+node tests/maps_timeline.mjs ../solmara-public/index.html
+node tests/maps_timeline.mjs index.html
 node tests/maps_layers.mjs index.html
 node tests/maps_navaro.mjs index.html
 node tests/maps_navaro.mjs ../Solmara-Maps.html
@@ -111,7 +131,7 @@ Arrow keys step through a story. Use the target to recover the view after pannin
 
 In **Explore**, pan inland from Navaro and change between **Map**, **Terrain** and **Aerial**. Try the heights west of the capital, then compare the valley fields north of Marindi with the coast around Odrena. Three summit symbols give elevations from the geography model. Terrain adds 100 m contours. An illustrated aerial view uses the same land, roads and settlements.
 
-The 100 m ground model supplies the light and slope. National land cover at 400 m supplies broad areas of woodland, cultivated and open land, and exposed rock. The drawing breaks up the forest tint around inhabited blocks. The 782 visible plots in the Marindi pilot retain their outlines. Additional strips on gentle open or cultivated ground are visual context only. They yield to water, buildings, streets and mapped plots. They provide no information about ownership, crop type or yield. [Fiji’s Ba River valley](https://science.nasa.gov/earth/earth-observatory/mangroves-and-coral-reefs-viti-levu-fiji-42060/) and [Jamaica’s contrast between open country and forest](https://science.nasa.gov/earth/earth-observatory/jamaica-150517/) informed the drawing.
+The 100 m ground model supplies the light and slope. River banks taper at street scale to fit the original bridge openings. National land cover at 400 m supplies broad areas of woodland, cultivated and open land, and exposed rock. The drawing breaks up the forest tint around inhabited blocks. The 782 visible plots in the Marindi pilot retain their outlines. Additional strips on gentle open or cultivated ground are visual context only. They yield to water, buildings, streets and mapped plots. They provide no information about ownership, crop type or yield. [Fiji’s Ba River valley](https://science.nasa.gov/earth/earth-observatory/mangroves-and-coral-reefs-viti-levu-fiji-42060/) and [Jamaica’s contrast between open country and forest](https://science.nasa.gov/earth/earth-observatory/jamaica-150517/) informed the drawing.
 
 At district scale, Places shows a compact drawing of each town from the same street design as the close view. Roof centres and streets use a 6 m grid. The drawing stays visible until detailed outlines arrive. Use the close view for a specific building or entrance. Analysis layers and the register retain their own geography.
 

@@ -28,13 +28,15 @@ try {
     if (u.pathname.includes("/maps/")) tiles.add(u.pathname.split("/").at(-1));
     if (
       u.pathname.endsWith("/tiles/overview.js") &&
-      !/^public-v2-[a-f0-9]{16}$/.test(u.searchParams.get("v"))
+      !/^public-v3-[a-f0-9]{16}$/.test(u.searchParams.get("v"))
     )
       errors.push("Missing public overview version");
     if (
       u.origin !== root.origin ||
       (u.pathname !== root.pathname &&
-        !["tiles", "street", "climate"].some((k) => u.href.startsWith(new URL("maps/" + k + "/", root).href)))
+        !["tiles", "street", "climate", "history"].some((k) =>
+          u.href.startsWith(new URL("maps/" + k + "/", root).href)
+        ))
     )
       errors.push("Unexpected request " + u.pathname);
   });
@@ -84,7 +86,7 @@ try {
     });
   });
   await visit("", "Explore Solmara");
-  assert.equal(await page.locator("#panel .choice [data-layer]").count(), 9);
+  assert.equal(await page.locator("#panel .choice [data-layer]").count(), 10);
   await capture("atlas");
   assert.ok(!tiles.has("history.js"));
   assert.equal(await page.locator("#share").count(), 1);
@@ -111,6 +113,8 @@ try {
   await click("#findIcon");
   await page.locator("#results").waitFor();
   assert.doesNotMatch(await page.locator("#results").textContent(), /Halvi|Nela|Delmira|pension/i);
+  await page.fill("#search", "Rivara");
+  await page.locator('#results [data-pick="LC-040201-02"]').waitFor();
   await page.fill("#search", "Navaro");
   await click('#results [data-pick="ST-0649"]');
   await page.locator("body[data-ready=true][data-towns~='ST-0649']").waitFor();
@@ -126,6 +130,7 @@ try {
   await click("[data-streets]");
   await page.waitForURL((u) => u.hash.includes("view=streets"));
   await capture("navaro-search");
+  assert.ok(!tiles.has("addresses.js"), "Finding a city should not fetch every national address");
   await click("#findIcon");
   await page.fill("#search", "4 Orchard Lane Marindi");
   await click("#results [data-pick]");
@@ -182,9 +187,7 @@ try {
     assert.equal(await page.evaluate(() => window.copiedMap), page.url());
   }
   assert.deepEqual(errors, []);
-  console.log(
-    "Public Maps passed. Three base maps, nine layers, seven guides, search, mobile and old links."
-  );
+  console.log("Public Maps passed. Three base maps, ten layers, seven guides, search, mobile and old links.");
 } finally {
   await browser.close();
 }

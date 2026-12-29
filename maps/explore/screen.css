@@ -677,9 +677,6 @@ summary {
   font-size: 12px;
   font-weight: 580;
 }
-.choice button[data-layer="climate"] {
-  grid-column: 1 / -1;
-}
 .choice button svg {
   width: 16px;
 }

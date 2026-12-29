@@ -194,3 +194,265 @@ test("low memory and oversized screens still draw the ground directly", () => {
   assert.equal(images.length, 0, "Never blend half a tile grid over the direct drawing");
   assert.ok(canvases.every((c) => c.width === 0));
 });
+
+test("ridge crests catch light and gullies hold shadow at both country and district scales", () => {
+  for (const step of [100, 300]) {
+    const dem = { width: 24, height: 24, left: 0, top: 24 * step, step };
+    const cover = { ...dem, step: 400, width: 24, height: 24, grid: "4".repeat(576) };
+    const mid = 12 * 24 + 12;
+    function shade(profile) {
+      const heights = Int16Array.from({ length: 576 }, (_, k) => 1300 + profile((k % 24) - 12) * step);
+      return groundModel(dem, heights, cover).light[mid];
+    }
+    assert.equal(
+      shade(() => 0),
+      0
+    );
+    assert.ok(shade((x) => -Math.abs(x) * 0.4) > 10);
+    assert.ok(shade((x) => Math.abs(x) * 0.4) < -10);
+    assert.ok(shade((x) => x * 0.2) > 30 && shade((x) => x * 0.2) < 75);
+  }
+});
+
+test("rock faces read differently from gullies within the same exposed highland class", () => {
+  const dem = { width: 32, height: 32, left: 0, top: 3200, step: 100 };
+  const cover = { ...dem, width: 8, height: 8, step: 400, grid: "6".repeat(64) };
+  const h = Int16Array.from({ length: 32 * 32 }, (_, k) => 1900 + 90 * Math.cos(((k % 32) * Math.PI) / 4));
+  const { rock } = groundModel(dem, h, cover);
+  const crest = 16 * 32 + 16;
+  assert.ok(rock[crest] - rock[crest + 4] > 55);
+  assert.ok(rock[crest + 4] > 100);
+});
+
+test("forest light varies within a stand and recedes at the occupied edge without moving canopy centres", () => {
+  const dem = { width: 64, height: 64, left: 0, top: 6400, step: 100 };
+  const h = new Int16Array(64 * 64).fill(400);
+  const mask = { ...dem, width: 16, height: 16, step: 400, grid: "5555555555444444".repeat(16) };
+  const { wood, woodTint } = groundModel(dem, h, mask, [{ blocks: [[1500, 3000, 400]] }]);
+  const i = 32 * 64;
+  assert.equal(wood[i + 15], 32);
+  assert.equal(wood[i + 14], 255);
+  assert.ok(woodTint[i + 15] < 70 && woodTint[i + 14] < 205);
+  assert.equal(woodTint[i + 48], 0);
+  const stand = woodTint.slice(10 * 64 + 4, 10 * 64 + 35);
+  assert.ok(Math.max(...stand) - Math.min(...stand) > 24);
+  assert.ok(Math.min(...stand) > 145);
+});
+
+test("planted rows follow the long parcel edge, are clipped to the true ring and survive a style change", () => {
+  const { scene } = ruralScene();
+  const plot = {
+    xy: [
+      [100, 100],
+      [220, 190],
+      [205, 210],
+      [186, 188],
+      [85, 120],
+      [100, 100],
+    ],
+    tone: 3,
+  };
+  const ring = {},
+    strokes = [],
+    clips = [];
+  let saves = 0;
+  scene.Path2D = class {
+    segments = [];
+    moveTo(x, y) {
+      this.start = [x, y];
+    }
+    lineTo(x, y) {
+      this.segments.push([this.start, [x, y]]);
+    }
+  };
+  Object.assign(scene.ctx, {
+    save() {
+      saves++;
+    },
+    restore() {
+      saves--;
+    },
+    clip(shape) {
+      clips.push(shape);
+    },
+    stroke(shape) {
+      strokes.push(shape);
+    },
+  });
+  scene.ink = (shape) => strokes.push(shape);
+  scene.scale = 0.023;
+  scene.drawFarmPlot(plot, ring);
+  assert.deepEqual(clips, []);
+  scene.scale = 0.8;
+  scene.drawFarmPlot(plot, ring);
+  const rows = strokes.find((p) => p.segments?.length);
+  assert.ok(rows.segments.length >= 3);
+  for (const [[a, b], [c, d]] of rows.segments) assert.ok(Math.abs((b - d) / (c - a) - 0.75) < 1e-6);
+  strokes.length = 0;
+  scene.night = true;
+  scene.scale = 1.3;
+  scene.drawFarmPlot(plot, ring);
+  assert.ok(strokes.includes(rows));
+  assert.deepEqual(clips, [ring, ring]);
+  assert.equal(saves, 0);
+});
+
+test("the starter view uses occupied clusters until each full town print arrives", () => {
+  const { scene } = ruralScene();
+  const arcs = [],
+    boxes = [];
+  const place = {
+    blocks: [
+      [200, 750, 150],
+      [350, 750, 150],
+    ],
+    print: [null, null, null, null, [255, 780, 385, 865]],
+  };
+  scene.state = { mode: "explore" };
+  scene.readTownPrint = (print) => {
+    assert.notEqual(print[1], null);
+    return { roofs: [260, 810, 10, 20], roads: [], parks: [] };
+  };
+  scene.previewParks = previewParks;
+  scene.document.createElement = () => ({
+    getContext: () => ({
+      scale() {},
+      beginPath() {},
+      fill() {},
+      stroke() {},
+      moveTo() {},
+      arc(...args) {
+        arcs.push(args);
+      },
+      fillRect(...args) {
+        boxes.push(args);
+      },
+    }),
+  });
+  const first = scene.townSheet(place, 0.125);
+  assert.ok(arcs.length > place.blocks.length && !boxes.length);
+  assert.ok(arcs.every(([x, y, r]) => x > r && y > r && x + r < first.w && y + r < first.h));
+  assert.equal(scene.townSheet(place, 0.125), first);
+  place.print[1] = "loaded";
+  const full = scene.townSheet(place, 0.125);
+  assert.notEqual(full, first);
+  assert.ok(boxes.length > 0);
+});
+
+test("zooming through the first leaf details keeps the phone drawing budget stable", () => {
+  const { scene, draw } = ruralScene();
+  scene.offsetX = scene.offsetY = 0;
+  const before = draw({ scale: 0.23 }).crowns;
+  const after = draw({ scale: 0.231 }).crowns - before;
+  assert.ok(before > 0 && after < 1.3 * before, "Do not add every lobe in the same frame");
+});
+
+test("close woodland develops overlapping lobes on the same national canopy centres", () => {
+  const { draw, scene } = ruralScene();
+  const arcs = [];
+  const colours = new Set();
+  scene.ctx.fill = function () {
+    colours.add(this.fillStyle);
+  };
+  scene.Path2D = class {
+    moveTo() {}
+    arc(x, y, r) {
+      arcs.push([x, y, r]);
+    }
+  };
+  scene.groundData.wood.fill(0);
+  for (let i = 3; i < 9; i++) scene.groundData.wood[3 * 400 + i] = 255;
+  draw({ scale: 0.1 });
+  const far = arcs.splice(0);
+  colours.clear();
+  assert.ok(far.length > 0);
+  draw({ scale: 0.55, height: 850, width: 850 });
+  assert.ok(arcs.length > far.length);
+  assert.ok(colours.size >= 3, "Break up contiguous woodland with multiple leaf tones");
+  assert.ok(far.every(([x, y, r]) => arcs.some(([a, b, c]) => x === a && y === b && r === c)));
+});
+
+function riverScene() {
+  const { scene } = ruralScene();
+  const calls = [];
+  let depth = 0;
+  const reaches = [4, 81, 625, 700].map((area) => ({
+    area,
+    bounds: area !== 700,
+    far: { area },
+    near: { area },
+  }));
+  scene.visible = (bounds) => bounds;
+  scene.regionalFill = () => false;
+  Object.assign(scene.ctx, {
+    save() {
+      depth++;
+    },
+    restore() {
+      depth--;
+    },
+    setLineDash(pattern) {
+      assert.equal(pattern.length, 0);
+    },
+    stroke(path) {
+      calls.push({ path, width: this.lineWidth * scene.scale, color: this.strokeStyle });
+    },
+  });
+  return (scale, base = "map", regional = false) => {
+    calls.length = 0;
+    Object.assign(scene, { scale, state: { base }, night: base === "aerial", regionalFill: () => regional });
+    const key = scale < 0.039 ? "far" : "near";
+    scene.drawRiverNetwork(reaches, (f) => f[key]);
+    assert.equal(depth, 0);
+    assert.ok(calls.every(({ path }) => reaches.some((f) => path === f[key])));
+    return calls;
+  };
+}
+
+test("district rivers shade all banks before the water, following existing visibility and line detail", () => {
+  const draw = riverScene();
+  assert.deepEqual(draw(0.05, "map", true), []);
+  assert.deepEqual(
+    draw(0.005).map((s) => s.path.area),
+    [81, 625]
+  );
+  const hues = new Set();
+  for (const style of ["map", "aerial", "terrain"]) {
+    for (const scale of [0.015, 0.026, 0.027, 0.04, 0.1]) {
+      const strokes = draw(scale, style);
+      const areas = scale > 0.026 ? [4, 81, 625] : [81, 625];
+      assert.deepEqual(
+        strokes.map((s) => s.path.area),
+        [...areas, ...areas]
+      );
+      for (let i = 0; i < areas.length; i++) {
+        const bank = strokes[i],
+          water = strokes[i + areas.length];
+        assert.notEqual(bank.color, water.color);
+        assert.ok(bank.width > water.width && bank.width - water.width <= 1.5);
+        assert.ok(water.width >= 0.5);
+        hues.add(water.color);
+      }
+    }
+  }
+  assert.equal(hues.size, 3);
+});
+
+test("at street crossings every painted river stays inside its original bridge opening", () => {
+  const draw = riverScene();
+  const before = draw(0.11499).at(-1).width;
+  assert.ok(Math.abs(draw(0.11501).at(-1).width - before) < 0.01);
+  for (const scale of [0.115, 0.25, 1, 4, 12]) {
+    const strokes = draw(scale);
+    for (const [area, w] of [
+      [4, 0.5],
+      [81, 1],
+      [625, 2],
+    ]) {
+      const widths = strokes.filter((s) => s.path.area === area).map((s) => s.width);
+      const original = Math.max(w, Math.min(28, scale * (w * 3 + 2.5)));
+      assert.ok(Math.abs(Math.max(...widths) - original) < 1e-9);
+      assert.ok(widths.every((width) => width > 0));
+    }
+  }
+});

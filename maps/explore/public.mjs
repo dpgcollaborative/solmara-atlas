@@ -6,11 +6,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { encodeLines } from "./chart-lines.mjs";
+import { splitChart } from "./progressive.mjs";
+import { cacheFiles } from "./cache-build.mjs";
 import { townPrint } from "./town-print.mjs";
 import { streetParts } from "./street-parts.mjs";
 import { proposedCity } from "./urban.mjs";
-import { assemble, climateFiles } from "./build.mjs";
+import { assemble, climateFiles, historyFiles } from "./build.mjs";
 import { isSettlementKey } from "./entry.mjs";
 
 function readTileFile(key) {
@@ -22,8 +23,7 @@ function readTileFile(key) {
   return { text, data, edition };
 }
 
-export function* publicFiles(archive) {
-  const { data, edition } = readTileFile("overview");
+function* chartFiles(data, edition) {
   const { buildings, doors, capital, villages, dem, grid, overview, versions } = data;
   const { geography, services, addresses, housing, published, g2, p2 } = versions;
   // The island path and ferry distance are shared with an offline itinerary.
@@ -32,8 +32,7 @@ export function* publicFiles(archive) {
   const { line, metres } = data.halvi.dry.out[2];
   villages.pyr.jetty.ferry = { line, metres };
   const { id, bounds, areas, anchors, alias, claims, study, registration } = capital;
-  // Keep the offline chart readable by the spatial tools. Compress only the
-  // public transport format, losslessly, including the regional road graph.
+  // The public viewer starts with the country chart and refines on demand.
   const vectors = JSON.parse(gunzipSync(Buffer.from(overview, "base64")));
   const streets = {};
   function streetFile(id, payload) {
@@ -50,9 +49,6 @@ export function* publicFiles(archive) {
     doors,
     capital: { id, bounds, areas, anchors, alias, claims, study, registration },
     villages,
-    dem,
-    grid,
-    overview: gzipSync(JSON.stringify(encodeLines(vectors))).toString("base64"),
   };
   const { places } = vectors;
   const settlements = new Set(places.map((p) => p.id));
@@ -79,10 +75,29 @@ export function* publicFiles(archive) {
     for (const [i, p] of parts.entries()) yield streetFile(key + "-" + i, p);
   }
   for (const [name, text] of Object.entries(climateFiles())) yield ["maps/climate/" + name + ".js", text];
+  for (const [name, text] of Object.entries(historyFiles())) yield ["maps/history/" + name + ".js", text];
+  const { starter, detail } = splitChart(vectors, dem, grid);
+  Object.assign(chart, starter);
+  for (const [name, part] of Object.entries(detail)) {
+    const payload = gzipSync(JSON.stringify(part)).toString("base64");
+    yield [
+      "maps/tiles/detail-" + name + ".js",
+      'solmaraTile("detail-' + name + '","' + payload + '","public-v3-' + edition + '");\n',
+    ];
+  }
   yield [
     "maps/tiles/overview.js",
-    'solmaraTile("overview",' + JSON.stringify(chart) + ',"public-v2-' + edition + '");\n',
+    'solmaraTile("overview",' + JSON.stringify(chart) + ',"public-v3-' + edition + '");\n',
   ];
+}
+
+export function* publicFiles(archive) {
+  const { data, edition } = readTileFile("overview");
+  const hashes = {};
+  for (const [file, src] of chartFiles(data, edition)) {
+    hashes[file] = createHash("sha256").update(src).digest("hex").slice(0, 16);
+    yield [file, src];
+  }
   let download = "";
   if (archive) {
     const file = "data/solmara-qgis.zip";
@@ -93,7 +108,7 @@ export function* publicFiles(archive) {
     yield [file, archive];
   }
   const html = assemble('await readTile("overview")', "public", edition);
-  yield ["index.html", html.replace("<!--qgis-->", download)];
+  yield* cacheFiles(html.replace("<!--qgis-->", download), edition, hashes);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -101,7 +116,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!target || extra.length) throw Error("Usage: node maps/explore/public.mjs NEW_DIRECTORY [QGIS_ZIP]");
   const archive = zip ? readFileSync(zip) : undefined;
   mkdirSync(target);
-  for (const folder of ["tiles", "street", "climate"])
+  for (const folder of ["tiles", "street", "climate", "history"])
     mkdirSync(join(target, "maps", folder), { recursive: true });
   if (archive) mkdirSync(join(target, "data"));
   for (const [file, content] of publicFiles(archive))

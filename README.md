@@ -1,6 +1,6 @@
 # Solmara Atlas
 
-**[Open Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/)** · [Hospital access](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=access) · [Age 65+](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=older) · [Marindi](https://dpgcollaborative.github.io/solmara-atlas/#marindi/1)
+**[Open Solmara Maps](https://dpgcollaborative.github.io/solmara-atlas/)** · [Hospital access](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=access) · [Age 65+](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=older) · [Through time](https://dpgcollaborative.github.io/solmara-atlas/#explore/1?layer=history) · [Marindi](https://dpgcollaborative.github.io/solmara-atlas/#marindi/1)
 
 Explore Solmara’s 415 settlements. Switch between Map, Terrain and Aerial, look up **4 Orchard Lane, Marindi** or compare access to hospital stops in dry and rainy weather. Use **Copy map link** to share a place or layer.
 

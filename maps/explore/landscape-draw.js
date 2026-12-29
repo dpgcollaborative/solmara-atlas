@@ -45,7 +45,17 @@ function townSheet(p, unit) {
   const zones = state.mode === "navaro" && !cityClose() && p === navaro && capital.zones;
   const copy = prints.get(p);
   const pending = p.print[1] === null;
-  if (copy && copy.pending === pending && copy.zones === zones && copy.night === night && copy.unit === unit)
+  // Keep subpixel lanes legible, then drop the exaggeration before
+  // they grow wider than the chart's collectors at the next scale.
+  const laneWidth = scale < 0.15 ? 7.5 : 5;
+  if (
+    copy &&
+    copy.pending === pending &&
+    copy.zones === zones &&
+    copy.night === night &&
+    copy.unit === unit &&
+    copy.laneWidth === laneWidth
+  )
     return copy;
   const [x, b, r, y] = townBounds(p),
     w = r - x,
@@ -56,7 +66,7 @@ function townSheet(p, unit) {
   const g = c.getContext("2d");
   g.scale(unit, unit);
   g.lineJoin = g.lineCap = "round";
-  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending };
+  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending, laneWidth };
   if (pending) {
     occupiedGround(g, p.blocks, x, y);
     prints.set(p, sheet);
@@ -114,16 +124,16 @@ function townSheet(p, unit) {
     g.fillStyle = night ? "#336d46" : "#6daf77";
     g.fill();
   }
-  for (const main of [false, true]) {
+  // The chart paints continuous regional roads after all town sheets.
+  // Only the smaller streets belong to the six-metre overview here.
+  for (const lanes of [false, true]) {
     g.beginPath();
-    for (const [kind, xy] of roads) if ((kind === "road") === main) trace(xy);
-    if (main) {
-      g.strokeStyle = night ? "#614f38" : "#c89e69";
-      g.lineWidth = 16;
-      g.stroke();
+    for (const [kind, xy] of roads) {
+      if (kind === "road") continue;
+      if ((kind === "lane" || kind === "infill") === lanes) trace(xy);
     }
-    g.strokeStyle = night ? "#c5b593" : main ? "#ffdea2" : "#fffef9";
-    g.lineWidth = main ? 11 : 5;
+    g.strokeStyle = night ? (lanes ? "#c5b593" : "#bcac87") : lanes ? "#fffef9" : "#fff4d9";
+    g.lineWidth = lanes ? laneWidth : 3.5;
     g.stroke();
   }
   houses(false);

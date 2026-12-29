@@ -10,6 +10,7 @@ import { fieldSites } from "./field-sites.mjs";
 import { streetWindow } from "./street-parts.mjs";
 import { restoreHeights } from "./progressive.mjs";
 import { decodeLines } from "./chart-lines.mjs";
+import { roadKey, streetBends } from "./arterials.mjs";
 import { readOverview, checkInputs, relief, features, landCover, peaks } from "./atlas.mjs";
 import { hospitalReach } from "./reach.mjs";
 import { timeBand } from "./thematic.mjs";
@@ -55,10 +56,13 @@ export async function collect({ streetInputs = false } = {}) {
     wanted = new Set(overview.sites.map((s) => s.door).filter(Boolean));
   const places = new Map(overview.places.map((p) => [p.id, p]));
   const footprints = new Map();
+  const displayRoads = publicStreets(overview.roads);
+  const bends = streetBends(displayRoads);
   let buildings = 0,
     doors = 0;
   for (const local of readLocal()) {
     const { id, bounds } = local;
+    if (!streetInputs) bends.add(local);
     const place = places.get(id);
     assert.ok(place && !place.bounds, "Missing or duplicate district " + id);
     place.bounds = bounds;
@@ -120,7 +124,8 @@ export async function collect({ streetInputs = false } = {}) {
   // Match the A4 address export. The 79 regional private spurs remain
   // inputs to routing and design checks. Street access is drawn once,
   // using the current door, gate and shared walk.
-  overview.roads = publicStreets(overview.roads);
+  overview.roads = displayRoads;
+  if (!streetInputs) overview.streetBends = bends.result();
   overview.cover = landCover();
   overview.peaks = peaks();
   for (const [id, cells] of partitionBlocks(footprints)) places.get(id).blocks = cells;
@@ -291,6 +296,7 @@ export function assemble(data, scope = "portable", edition = "embedded") {
     .replace("MAP_PAYLOAD", () => data)
     .replace("/*viewer*/", () =>
       [
+        roadKey.toString(),
         streetWindow.toString(),
         readTownPrint.toString(),
         decodeLines.toString(),

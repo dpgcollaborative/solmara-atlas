@@ -1,4 +1,5 @@
 import test from "node:test";
+import { Script } from "node:vm";
 import { createHash } from "node:crypto";
 import { decodeLines } from "./chart-lines.mjs";
 import assert from "node:assert/strict";
@@ -19,6 +20,18 @@ test("the public builder loads without the offline research modules even in a fu
     ],
     { cwd: new URL("../../", import.meta.url), stdio: "pipe" }
   );
+});
+
+test("street drawing and navigation compile together in each map edition", () => {
+  for (const scope of ["public", "site", "portable"]) {
+    const html = assemble("{}", scope, "edition");
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    assert.ok(
+      scripts.some(([, body]) => body.includes("resolveStreetCopies")),
+      scope
+    );
+    for (const [, body] of scripts) new Script(body, { filename: scope + ".js" });
+  }
 });
 
 test("the scale stands alone throughout the public and offline maps", () => {

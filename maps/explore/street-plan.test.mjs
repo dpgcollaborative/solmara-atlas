@@ -5,7 +5,7 @@ import { gunzipSync } from "node:zlib";
 import { storyState, linkFor } from "./core.mjs";
 import { mappedApproach, doorSummary, approachComparison } from "./settlement.mjs";
 import { cityPlanEnabled, streetTile, proposedCity } from "./urban.mjs";
-import { planFor } from "./street-source.mjs";
+import { planFor, fitBlock, addStreetDesign } from "./street-source.mjs";
 
 function tile(key) {
   const js = readFileSync(new URL("../tiles/" + key + ".js", import.meta.url), "utf8");
@@ -137,5 +137,45 @@ test("each local layout preserves identity, joins moved gates to streets, and le
     }
     assert.equal(streetTile(d, browse), local);
     assert.equal(JSON.stringify(d), before);
+  }
+});
+
+test("The end of Civic Street meets Old Crane Place in Places only", () => {
+  const raw = tile("ST-0649");
+  const [x, y] = raw.origin;
+  const a = [407737.59, 8881920.55],
+    b = [407737.88, 8881919.61];
+  function connected(d) {
+    return d.lines.some(([kind, , path]) => {
+      if (kind !== "lane" || path.length !== 4) return false;
+      const ends = [
+        [path[0] / 100 + x, path[1] / 100 + y],
+        [path[2] / 100 + x, path[3] / 100 + y],
+      ];
+      const touches = ([u, v]) => ends.some(([e, n]) => Math.hypot(e - u, n - v) < 0.015);
+      return touches(a) && touches(b);
+    });
+  }
+  assert.equal(connected(proposedCity(raw)), true);
+  assert.equal(connected(raw), false);
+});
+
+test("local alignments reject changes to the parent plan and rebuild the installed geometry", () => {
+  const dir = new URL("./", import.meta.url);
+  const blocks = JSON.parse(readFileSync(new URL("street-blocks.json", dir), "utf8"));
+  const { places } = JSON.parse(gunzipSync(readFileSync(new URL("settlement-edges.json.gz", dir))));
+  for (const [id, block] of Object.entries(blocks)) {
+    const raw = tile(id),
+      city = {};
+    const saved = raw.fabric.edge;
+    const source = places[id];
+    assert.throws(() => fitBlock(id, { ...source, links: [] }, block), new RegExp(id));
+    const assembled = fitBlock(id, source, block);
+    assert.equal(assembled.links.length, source.links.length + block.links.length);
+    delete raw.fabric.fronts;
+    delete raw.fabric.edge;
+    addStreetDesign(raw, city);
+    assert.deepEqual(raw.fabric.edge, saved);
+    assert.deepEqual(city.edge, assembled.bounds);
   }
 });

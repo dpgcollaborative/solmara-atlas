@@ -4263,7 +4263,7 @@ function workshopLink(scope, story) {
 
         const scope = "site";
         const mapOnly = scope === "public";
-        const tileEdition = "9f4c5bccd9665cef";
+        const tileEdition = "d2a9f406393eefdb";
         function leaveForStories() {
           if (mapOnly) {
             // Preserve the published Marindi bookmark without leaving the map.
@@ -4322,7 +4322,12 @@ function workshopLink(scope, story) {
           return request.promise;
         }
         const bundle = await readTile("overview");
-        function streetWindow(base, parts) {
+        function roadKey([x, y], [u, v]) {
+  const a = Math.round(x * 100) + "," + Math.round(y * 100);
+  const b = Math.round(u * 100) + "," + Math.round(v * 100);
+  return a < b ? a + "/" + b : b + "/" + a;
+}
+function streetWindow(base, parts) {
   const buildings = [],
     buildingIds = [],
     doors = [],
@@ -6147,10 +6152,22 @@ function path(points) {
   return p;
 }
 function prepareLines(lines) {
-  for (const f of lines) {
+  for (const [i, f] of lines.entries()) {
     f.bounds = boundsOf(f.xy);
     f.far = path(outline(f.xy, 18));
     f.near = path(f.xy);
+    // Only roads have a type on the chart. Preserve the original paths
+    // for travel and analysis, including after mobile refinement.
+    const bends = f.type && atlas.streetBends?.[i];
+    if (bends) {
+      const [x, y] = f.xy[0];
+      const points = [f.xy[0]];
+      for (let j = 0; j < bends.length; j += 2)
+        points.push([(Math.round(x * 100) + bends[j]) / 100, (Math.round(y * 100) + bends[j + 1]) / 100]);
+      points.push(f.xy.at(-1));
+      f.streetPath = path(points);
+      f.bounds = boundsOf([...f.xy, ...points]);
+    }
   }
 }
 for (const group of chartGroups) prepareLines(atlas[group]);
@@ -6463,7 +6480,150 @@ function circle(x, y, r, fill, border, line = 1) {
     ctx.stroke();
   }
 }
-function geography(towns) {
+const roadClasses = new Map();
+for (const { type, xy } of atlas.roads)
+  if (xy.length && type !== "trail" && type !== "ferry")
+    roadClasses.set(roadKey(xy[0], xy.at(-1)), type === "main road" ? "main" : "road");
+
+const townRoads = new WeakMap();
+function streetRoads(d) {
+  if (!townRoads.has(d.lines)) {
+    const roads = new Map();
+    for (const [kind, , flat] of d.lines) {
+      if (kind !== "road") continue;
+      const [x, y] = d.origin;
+      const key =
+        sharedSections.get(flat) ??
+        roadKey([x + flat[0] / 100, y + flat[1] / 100], [x + flat.at(-2) / 100, y + flat.at(-1) / 100]);
+      // Leave clipped fragments on the uninterrupted chart line.
+      if (roadClasses.has(key)) roads.set(flat, key);
+    }
+    townRoads.set(d.lines, roads);
+  }
+  return townRoads.get(d.lines);
+}
+// Adjacent towns can each contain the full length of the same road.
+// Paint it once, keeping each junction with the lanes that open onto it.
+// When both towns have side streets, change hands between the junctions.
+const sharedSections = new WeakMap();
+let joinedStreetFrame;
+function resolveStreetCopies() {
+  if (frameStreets.size < 2) {
+    joinedStreetFrame = null;
+    return;
+  }
+  const tiles = [...frameStreets].map(([id, d]) => [
+    id,
+    state.layout === "compare" ? d : streetTile(d, state, mapOnly),
+  ]);
+  if (
+    joinedStreetFrame?.tiles.length === tiles.length &&
+    tiles.every(([id, d], i) => joinedStreetFrame.tiles[i][0] === id && joinedStreetFrame.tiles[i][1] === d)
+  ) {
+    for (const [id, d] of joinedStreetFrame.views) frameStreets.set(id, d);
+    return;
+  }
+  const groups = new Map(),
+    replacements = new Map(),
+    lanes = new Map();
+  for (const [, d] of tiles)
+    for (const [xy, key] of streetRoads(d)) {
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ d, xy });
+    }
+  for (const [key, copies] of groups) {
+    if (copies.length === 1) continue;
+    const joins = [];
+    const forward = (xy) => xy[0] < xy.at(-2) || (xy[0] === xy.at(-2) && xy[1] < xy.at(-1));
+    const direction = forward(copies[0].xy);
+    for (const copy of copies) {
+      const { d, xy } = copy;
+      if (!lanes.has(d))
+        lanes.set(
+          d,
+          d.lines.filter(([k]) => k === "lane" || k === "infill")
+        );
+      const { cuts, distance } = streetJunctions(xy, lanes.get(d));
+      copy.distance = distance;
+      copy.back = forward(xy) !== direction;
+      replacements.set(xy, []);
+      for (const [a, b] of cuts) {
+        const at = (a + b) / 2;
+        joins.push({ copy, at: copy.back ? distance.at(-1) - at : at });
+      }
+    }
+    joins.sort((a, b) => a.at - b.at);
+    const end = copies[0].distance.at(-1);
+    let start = 0;
+    if (!joins.length) joins.push({ copy: copies[0], at: 0 });
+    for (let i = 0; i < joins.length; i++) {
+      const { copy, at } = joins[i],
+        next = joins[i + 1];
+      if (next?.copy === copy) continue;
+      const stop = next ? (at + next.at) / 2 : end;
+      const { xy, distance, back } = copy;
+      if (!start && !next) replacements.set(xy, [xy]);
+      else if (stop > start) {
+        const part = streetSection(xy, distance, back ? end - stop : start, back ? end - start : stop);
+        sharedSections.set(part, key);
+        replacements.get(xy).push(part);
+      }
+      start = stop;
+    }
+  }
+  for (const [id, d] of tiles) {
+    if (![...streetRoads(d).keys()].some((xy) => replacements.has(xy) && replacements.get(xy)[0] !== xy))
+      continue;
+    const lines = d.lines.flatMap((row) => {
+      const parts = replacements.get(row[2]);
+      return parts ? parts.map((xy) => [row[0], row[1], xy]) : [row];
+    });
+    frameStreets.set(id, { ...d, lines });
+  }
+  joinedStreetFrame = { tiles, views: [...frameStreets] };
+}
+function streetKind(d, kind, flat) {
+  if (kind !== "road") return kind;
+  return roadClasses.get(streetRoads(d).get(flat)) ?? null;
+}
+function drawRoads(roads, at, streetsVisible) {
+  const local = new Set();
+  for (const d of frameStreets.values()) for (const key of streetRoads(d).values()) local.add(key);
+  const trunk = [],
+    links = [];
+  for (const f of roads) {
+    if (!f.xy?.length || f.type === "ferry" || f.type === "trail") continue;
+    if (local.size && local.has(roadKey(f.xy[0], f.xy.at(-1)))) continue;
+    (f.type === "main road" ? trunk : links).push(streetsVisible && f.streetPath ? f.streetPath : at(f));
+  }
+  // Finish every casing before paving across junctions. Keep a readable
+  // minimum at country scale and let physical width take over in town.
+  for (const edge of [true, false])
+    for (const lines of [links, trunk]) {
+      const main = lines === trunk;
+      const width = main ? Math.max(1.9, 7.2 * scale) : Math.max(1.2, 5.9 * scale);
+      const close = streetsVisible && scale > 0.88;
+      const colour = close
+        ? night
+          ? main
+            ? "#81796c"
+            : "#928c80"
+          : main
+            ? "#d3b98f"
+            : "#c9c2b4"
+        : night
+          ? main
+            ? "#cfbb98"
+            : "#c5b593"
+          : main
+            ? "#ffda95"
+            : "#fff8e1";
+      const casing = night ? "#604b34a6" : main ? "#b48e59cc" : "#a4998199";
+      for (const line of lines) ink(line, edge ? casing : colour, width + (edge ? 0.9 : 0));
+    }
+}
+
+function geography(towns, streetsVisible) {
   const style = state.base,
     shade = style === "terrain";
   const water = sea[style];
@@ -6541,19 +6701,7 @@ function geography(towns) {
     if (!regionalFill() && theme !== "times" && f.type === "trail" && scale > 0.012)
       ink(at(f), night ? "#e1cf9c9c" : "#906b468f", scale > 0.043 ? 1.5 : 1, [3, 3]);
   }
-  if (theme !== "times" && !regionalFill())
-    for (const main of [false, true])
-      for (const edge of [true, false])
-        for (const f of roads) {
-          if (["trail", "ferry"].includes(f.type) || (f.type === "main road") !== main) continue;
-          const w = main ? clamp(2 + scale * 21, 2.1, 5.3) : clamp(1 + scale * 13, 0.9, 3.8);
-          const color = night ? "#cfbb98" : main ? "#f9d18c" : "#fffef3";
-          ink(
-            at(f),
-            edge ? (main ? "#ba925dde" : "#a4998177") : color,
-            Math.max(scale * (main ? 6 : 4), w) + (edge ? 1.45 : 0)
-          );
-        }
+  if (theme !== "times" && !regionalFill()) drawRoads(roads, at, streetsVisible);
   ctx.restore();
 }
 let streets = [],
@@ -6585,9 +6733,14 @@ function localLayer(d) {
   const names = new Map();
   for (const edge of [true, false])
     for (const [kind, name, line] of d.lines) {
-      const minor = ["path", "link", "trail"].includes(kind);
+      const type = streetKind(d, kind, line);
+      if (!type) continue;
+      const minor = ["path", "link", "trail"].includes(type);
       if (minor && scale < 0.4) continue;
-      const weight = Math.max(minor ? 1 : 1.6, scale * (minor ? 1.5 : kind === "road" ? 5.9 : 4.1));
+      const w = minor ? 1.5 : type === "main" ? 7.2 : type === "road" ? 5.9 : 4.1;
+      const weight = Math.max(minor ? 1 : type === "main" ? 1.9 : 1.2, scale * w);
+      const surface =
+        type === "main" ? "#ffda95" : type === "road" ? "#fff8e1" : minor ? "#fcf5dd" : "#fffef8";
       ctx.strokeStyle = edge
         ? night
           ? "#594d3d88"
@@ -6596,9 +6749,7 @@ function localLayer(d) {
           ? minor
             ? "#c5b07f"
             : "#b3aea2"
-          : minor
-            ? "#fcf5dd"
-            : "#fffef8";
+          : surface;
       ctx.lineWidth = weight + (edge ? 1.5 : 0);
       trace(line);
       ctx.stroke();
@@ -6913,9 +7064,10 @@ function draw() {
   const islandPlaces =
     village && state.mode === "pyr" && state.step === 0 ? bundle.villages.pyr.island.places : [];
   const { towns, showing, missingWindows } = streetScene(browsing, preview, showCity, village, islandPlaces);
+  resolveStreetCopies();
   document.body.dataset.towns = towns.map(([p]) => p.id).join(" ");
   const { failed: missingBase, loading } = refineView(towns);
-  geography(towns);
+  geography(towns, browsing || showCity || village);
   syncStreetControls();
   for (const [id, d] of frameStreets) {
     if (id === navaro.id && (showCity || browsing)) compareBlocks(d);
@@ -7012,7 +7164,17 @@ function townSheet(p, unit) {
   const zones = state.mode === "navaro" && !cityClose() && p === navaro && capital.zones;
   const copy = prints.get(p);
   const pending = p.print[1] === null;
-  if (copy && copy.pending === pending && copy.zones === zones && copy.night === night && copy.unit === unit)
+  // Keep subpixel lanes legible, then drop the exaggeration before
+  // they grow wider than the chart's collectors at the next scale.
+  const laneWidth = scale < 0.15 ? 7.5 : 5;
+  if (
+    copy &&
+    copy.pending === pending &&
+    copy.zones === zones &&
+    copy.night === night &&
+    copy.unit === unit &&
+    copy.laneWidth === laneWidth
+  )
     return copy;
   const [x, b, r, y] = townBounds(p),
     w = r - x,
@@ -7023,7 +7185,7 @@ function townSheet(p, unit) {
   const g = c.getContext("2d");
   g.scale(unit, unit);
   g.lineJoin = g.lineCap = "round";
-  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending };
+  const sheet = { zones, c, x, y, w: c.width / unit, h: c.height / unit, night, unit, pending, laneWidth };
   if (pending) {
     occupiedGround(g, p.blocks, x, y);
     prints.set(p, sheet);
@@ -7081,16 +7243,16 @@ function townSheet(p, unit) {
     g.fillStyle = night ? "#336d46" : "#6daf77";
     g.fill();
   }
-  for (const main of [false, true]) {
+  // The chart paints continuous regional roads after all town sheets.
+  // Only the smaller streets belong to the six-metre overview here.
+  for (const lanes of [false, true]) {
     g.beginPath();
-    for (const [kind, xy] of roads) if ((kind === "road") === main) trace(xy);
-    if (main) {
-      g.strokeStyle = night ? "#614f38" : "#c89e69";
-      g.lineWidth = 16;
-      g.stroke();
+    for (const [kind, xy] of roads) {
+      if (kind === "road") continue;
+      if ((kind === "lane" || kind === "infill") === lanes) trace(xy);
     }
-    g.strokeStyle = night ? "#c5b593" : main ? "#ffdea2" : "#fffef9";
-    g.lineWidth = main ? 11 : 5;
+    g.strokeStyle = night ? (lanes ? "#c5b593" : "#bcac87") : lanes ? "#fffef9" : "#fff4d9";
+    g.lineWidth = lanes ? laneWidth : 3.5;
     g.stroke();
   }
   houses(false);
@@ -10027,20 +10189,6 @@ function villageGardens(d, geo) {
   }
 }
 
-// Use the mapped path network for the main tracks and the gate links.
-// The muted verge lets the highlighted walk sit above the tracks.
-function villageTracks(roads) {
-  for (const [kind, track] of roads) {
-    if (kind === "jetty" && state.view === "landing" && scale >= 0.7) continue;
-    const trail = kind === "trail",
-      pier = kind === "jetty";
-    const w = Math.max(trail ? 1.55 : 1, scale * (pier ? 3.8 : trail ? 2.45 : 1.65));
-    ink(track, night ? "#644e33" : "#ad906d", w + Math.max(0.9, scale * 0.44));
-    ink(track, pier ? "#c89762" : night ? "#cfb184" : trail ? "#ffe5af" : "#fff3d2", w);
-    if (pier && scale > 1.2) ink(track, "#68472f91", w, [scale * 0.12, scale * 0.52]);
-  }
-}
-
 function villageCanopy(d) {
   const [l, b, r, t] = box;
   const palette = night
@@ -11172,80 +11320,166 @@ function groundWash(tiles) {
   }
 }
 
+// Distances in centimetres along the road. Use the same intersections to
+// divide shared lines between towns and to break the painted centre line.
+function streetJunctions(xy, arms) {
+  const cuts = [],
+    distance = [0];
+  for (let i = 2; i < xy.length; i += 2) {
+    const x = xy[i - 2],
+      y = xy[i - 1],
+      dx = xy[i] - x,
+      dy = xy[i + 1] - y;
+    const length = Math.hypot(dx, dy);
+    distance.push(distance.at(-1) + length);
+    if (!length) continue;
+    // Allow one centimetre of rounding at a T junction. Leave parallel
+    // streets and nearby dead ends alone.
+    const l = Math.min(x, x + dx) - 1,
+      r = Math.max(x, x + dx) + 1;
+    const b = Math.min(y, y + dy) - 1,
+      t = Math.max(y, y + dy) + 1;
+    for (const [other, , p] of arms) {
+      if (p === xy) continue;
+      for (let j = 2; j < p.length; j += 2) {
+        const a = p[j - 2],
+          c = p[j - 1],
+          u = p[j],
+          v = p[j + 1];
+        if ((a < l && u < l) || (a > r && u > r) || (c < b && v < b) || (c > t && v > t)) continue;
+        const det = dx * (v - c) - dy * (u - a);
+        if (!det) continue;
+        const along = ((a - x) * (v - c) - (c - y) * (u - a)) / det;
+        const across = ((a - x) * dy - (c - y) * dx) / det;
+        const reach = Math.hypot(u - a, v - c);
+        if (along < -1 / length || along > 1 + 1 / length || across < -1 / reach || across > 1 + 1 / reach)
+          continue;
+        const station = distance[i / 2 - 1] + along * length;
+        const half = other === "lane" ? 320 : other === "infill" ? 370 : 480;
+        const gap = Math.min(800, (half * length * reach) / Math.abs(det));
+        cuts.push([station - gap, station + gap]);
+      }
+    }
+  }
+  return { cuts, distance };
+}
+
+function streetSection(xy, distance, start, stop) {
+  const line = [];
+  for (let i = 1; i < distance.length && distance[i - 1] < stop; i++) {
+    const a = distance[i - 1],
+      b = distance[i],
+      j = 2 * i;
+    if (b <= start || a === b) continue;
+    const x = xy[j - 2],
+      y = xy[j - 1],
+      dx = xy[j] - x,
+      dy = xy[j + 1] - y;
+    const from = (Math.max(a, start) - a) / (b - a),
+      to = (Math.min(b, stop) - a) / (b - a);
+    if (!line.length) line.push(x + from * dx, y + from * dy);
+    line.push(x + to * dx, y + to * dy);
+  }
+  return line;
+}
+
+// Cache by linework, shared by successive windows of the same town.
+const streetDividers = new WeakMap();
+function streetDivider(d) {
+  if (streetDividers.has(d.lines)) return streetDividers.get(d.lines);
+  const marks = new Path2D();
+  const x0 = d.origin[0] - originX,
+    y0 = originY - d.origin[1];
+  const arms = d.lines.filter(([k]) => k === "road" || k === "lane" || k === "infill" || k === "main");
+  for (const [kind, , xy] of arms) {
+    if ((kind !== "road" && kind !== "main") || !streetKind(d, kind, xy)) continue;
+    const { cuts, distance } = streetJunctions(xy, arms);
+    // Leave the ends of a road clear where the next arm belongs to a
+    // different tile. Draw each uninterrupted length as one dashed path.
+    const end = distance.at(-1) - 350;
+    cuts.sort((a, b) => a[0] - b[0]);
+    cuts.push([end, Infinity]);
+    let start = 350;
+    for (const [left, right] of cuts) {
+      const stop = Math.min(end, left);
+      if (stop - start >= 250) {
+        const line = streetSection(xy, distance, start, stop);
+        marks.moveTo(x0 + line[0] / 100, y0 - line[1] / 100);
+        for (let j = 2; j < line.length; j += 2) marks.lineTo(x0 + line[j] / 100, y0 - line[j + 1] / 100);
+      }
+      start = Math.max(start, right);
+      if (start >= end) break;
+    }
+  }
+  streetDividers.set(d.lines, marks);
+  return marks;
+}
+
 function localStreets(d, roads) {
-  const roadsByWidth = [];
-  for (const kind of ["link", "path", "jetty", "trail", "lane", "road"]) {
+  const style = d.fabric.style || (d.fabric.village ? "Island footpaths" : "Urban infill");
+  const close = scale > 0.88;
+  const layers = [];
+  for (const kind of ["link", "passage", "path", "trail", "jetty", "lane", "infill", "road", "main"]) {
     const road = roads.get(kind);
     if (!road) continue;
-    const { width: w, edge, motor, urban } = streetProfile(d.fabric.style, kind);
-    const arterial = kind === "road",
+    const main = kind === "main",
+      arterial = main || kind === "road",
       pier = kind === "jetty";
-    const weight = Math.max(w * scale, motor ? (arterial ? 1.5 : clamp(6 * scale, 0.62, 1.5)) : 1);
-    if (scale < 0.34 && !motor) continue;
-    roadsByWidth.push({ road, arterial, pier, motor, urban, weight, border: edge * scale * 2 });
+    if (pier && state.view === "landing" && scale >= 0.7) continue;
+    const profile = streetProfile(style, main ? "road" : kind === "infill" ? "lane" : kind);
+    const { motor, urban } = profile;
+    if (!motor && scale < 0.34 && !d.fabric.village) continue;
+    const w = kind === "road" ? 5.9 : kind === "infill" ? 5.25 : pier ? 3.8 : profile.width;
+    const minimum = main ? 1.9 : arterial ? 1.2 : motor ? 0.95 : kind === "trail" || pier ? 0.75 : 0.55;
+    const weight = Math.max(w * scale, minimum);
+    const border = close ? profile.edge * scale * 2 : 0;
+    layers.push({ road, kind, main, arterial, pier, motor, urban, weight, border });
   }
   ctx.save();
   ctx.globalAlpha = clamp(0.35 + scale * 2.5, 0.5, 1);
-  // Each pass joins neighbouring segments before the kerbs and surface
-  // are filled. Preserve breaks and pedestrian links in the source graph.
-  for (const { road, weight, border, motor } of roadsByWidth) {
-    if (motor && scale > 1.3) ink(road, night ? "#211f1844" : "#89623b30", weight + border + scale * 0.85);
-    ink(road, night ? "#534d3c" : "#a69878", weight + border + 0.62);
+  // Complete each layer across every street before moving inward. The next
+  // pass opens the kerbs around side streets, even across road classes.
+  if (scale > 1.3) {
+    ctx.save();
+    ctx.translate(0.25, 0.32);
+    for (const { road, weight, border, motor } of layers)
+      if (motor) ink(road, night ? "#211f1844" : "#71512e38", weight + border + scale * 0.55);
+    ctx.restore();
   }
-  for (const { road, weight, border, motor, urban } of roadsByWidth)
-    if (motor) {
-      ink(road, night ? "#b6a38c" : urban ? "#f5e5c7" : "#ead7ad", weight + border);
-      if (urban && scale > 4) {
-        ctx.lineCap = "butt";
-        ink(road, "#9f856e45", weight + border, [0.064 * scale, 1.58 * scale]);
-        ctx.lineCap = "round";
-      }
-    }
-  for (const { road, weight, motor } of roadsByWidth)
-    if (motor && scale > 1.2) ink(road, night ? "#534938" : "#918570", weight + 0.33 * scale);
-  for (const { road, weight, motor, urban, arterial, pier } of roadsByWidth) {
-    const surface = night
-      ? motor
-        ? arterial
-          ? "#827d74"
-          : urban
-            ? "#a59f92"
-            : "#b9a98c"
-        : pier
-          ? "#b9885c"
-          : "#ddc799"
-      : motor
-        ? arterial
-          ? scale < 0.88
-            ? "#f7d8a2"
-            : urban
-              ? "#c5bcab"
-              : "#d7c5a4"
-          : urban
-            ? "#ded9ca"
-            : "#f1e4c8"
-        : pier
-          ? "#c18a57"
-          : urban
-            ? "#f5dfb6"
-            : "#efd8a7";
+  for (const { road, main, motor, weight, border } of layers) {
+    const rim = night ? "#604b34a6" : main ? "#b48e59cc" : motor ? "#a4998199" : "#a5865b99";
+    ink(road, rim, weight + border + (motor ? 0.9 : 0.55));
+  }
+  if (close) {
+    for (const { road, weight, border, motor, urban } of layers)
+      if (motor) ink(road, night ? "#b6a38c" : urban ? "#f5e5c7" : "#ead7ad", weight + border);
+    for (const { road, weight, motor } of layers)
+      if (motor) ink(road, night ? "#534938" : "#918570", weight + 0.28 * scale);
+  }
+  for (const { road, kind, main, arterial, pier, weight, motor, urban } of layers) {
+    let surface;
+    if (pier) surface = night ? "#b9885c" : "#c89762";
+    else if (!motor) surface = night ? "#d8c394" : kind === "trail" ? "#efd8a7" : "#fff1d1";
+    else if (!close)
+      surface = night ? (main ? "#cfbb98" : "#c5b593") : main ? "#ffda95" : arterial ? "#fff8e1" : "#fffef9";
+    else if (night) surface = main ? "#81796c" : arterial ? "#928c80" : urban ? "#aaa498" : "#b9a98c";
+    else surface = main ? "#d3b98f" : arterial ? "#c9c2b4" : urban ? "#e0dbce" : "#f1e4c8";
     ink(road, surface, weight);
-    if (motor && scale > 1.6) {
-      ink(road, night ? "#615b5326" : "#664e3714", weight - 0.44 * scale);
-      ink(road, night ? "#fffefa10" : "#fffdfa29", weight - 0.79 * scale);
-    }
-    if (!motor && scale > 2.65) {
+    if (motor && scale > 1.6) ink(road, night ? "#fffefa12" : "#fffdfa21", weight - 0.7 * scale);
+    if (kind === "trail" && scale > 2.65) ink(road, "#9e753931", weight * 0.4);
+    if (pier && scale > 1.2) {
       ctx.lineCap = "butt";
-      ink(road, pier ? "#3e2e226e" : "#97734741", weight * 0.89, [
-        0.08 * scale,
-        (pier ? 0.42 : 1.04) * scale,
-      ]);
+      ink(road, "#68472f91", weight, [scale * 0.12, scale * 0.52]);
       ctx.lineCap = "round";
     }
   }
-  for (const { road, arterial } of roadsByWidth)
-    if (arterial && scale > 1.42)
-      ink(road, night ? "#f7ebbe" : "#fffcec", Math.max(1, 0.15 * scale), [2.52 * scale, 2.88 * scale]);
+  if (scale > 1.42 && (roads.has("main") || roads.has("road"))) {
+    ctx.lineCap = "butt";
+    ink(streetDivider(d), night ? "#f7ebbe" : "#fffdf4", Math.max(0.8, 0.15 * scale), [
+      2.52 * scale,
+      2.88 * scale,
+    ]);
+  }
   ctx.restore();
 }
 
@@ -11654,10 +11888,8 @@ function cacheCity(d) {
   const cells = new Map();
   const doors = entrancesByBuilding(d.doors);
   for (const [kind, , flat] of d.lines) {
-    const type =
-      d.fabric.village || d.fabric.style || ["road", "lane", "infill", "passage"].includes(kind)
-        ? kind
-        : "path";
+    const type = streetKind(d, kind, flat);
+    if (!type) continue;
     if (!roads.has(type)) roads.set(type, new Path2D());
     roads.get(type).addPath(path(cityMetres(d, flat)));
   }
@@ -11705,66 +11937,9 @@ function cityGround(d, geo, distant) {
   if (d.fabric.quay) drawQuay(d, geo);
   drawParks(geo.greens);
   if (distant) paint(geo.orchards, night ? "#558f5585" : "#57936085");
-  const proposal = !!d.fabric.design;
   const village = d.fabric.village;
-  const tracks = village && !d.fabric.style;
-  if (tracks) {
-    villageGardens(d, geo);
-    villageTracks(geo.roads);
-  }
-  if (d.fabric.style) localStreets(d, geo.roads);
-  const roadTypes =
-    tracks || d.fabric.style
-      ? []
-      : scale < 0.21
-        ? ["infill", "lane", "road"]
-        : ["trail", "link", "jetty", "path", "passage", "infill", "lane", "road"];
-  for (const layer of ["edge", "paving", "centre"]) {
-    for (const kind of roadTypes) {
-      const road = geo.roads.get(kind);
-      if (!road) continue;
-      const arterial = kind === "road",
-        minor = ["path", "passage", "trail", "link", "jetty"].includes(kind);
-      const w = arterial
-        ? 7.2
-        : kind === "trail"
-          ? 2.45
-          : minor
-            ? 1.6
-            : kind === "infill"
-              ? 5.25
-              : proposal
-                ? 4.65
-                : 4.2;
-      ctx.globalAlpha = arterial ? 1 : clamp(scale * 2.25 + 0.32, 0.44, 1);
-      if (layer === "edge") {
-        if (scale < 0.15 && !arterial) continue;
-        ink(
-          road,
-          night ? "#554e3e" : proposal ? (minor ? "#b9a98b" : "#aaa284") : "#beb89f",
-          Math.max(arterial ? 2.75 : 1, scale * (w + (minor ? 0.4 : 1.75))) + 0.9
-        );
-      } else if (layer === "paving") {
-        const c = night
-          ? arterial
-            ? "#bba991"
-            : "#b9b29e"
-          : arterial
-            ? "#ffdea2"
-            : minor
-              ? proposal
-                ? "#fff3d4"
-                : "#f7ecce"
-              : "#fffef7";
-        if (scale > 1 && !minor)
-          ink(road, night ? "#dac8a8" : proposal ? "#eae1ca" : "#fbf5df", scale * (w + 1.55));
-        if (proposal && !minor && scale > 2.65) ink(road, night ? "#95866f" : "#c3b9a4", scale * (w + 0.25));
-        ink(road, c, Math.max(arterial ? 1.55 : distant ? 0.52 : 1, scale * w));
-      } else if (arterial && scale > 1.3)
-        ink(road, night ? "#f2dfbe" : "#e7af69", Math.max(0.8, 0.13 * scale), [2.2 * scale, 2.4 * scale]);
-    }
-  }
-  ctx.globalAlpha = 1;
+  if (village && !d.fabric.style) villageGardens(d, geo);
+  localStreets(d, geo.roads);
   if (d.fabric.quay) quayEdge(d);
   if (d.fabric.life) drawStreetLife(d);
   if (distant) {

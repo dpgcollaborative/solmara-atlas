@@ -46,20 +46,6 @@ function villageGardens(d, geo) {
   }
 }
 
-// Use the mapped path network for the main tracks and the gate links.
-// The muted verge lets the highlighted walk sit above the tracks.
-function villageTracks(roads) {
-  for (const [kind, track] of roads) {
-    if (kind === "jetty" && state.view === "landing" && scale >= 0.7) continue;
-    const trail = kind === "trail",
-      pier = kind === "jetty";
-    const w = Math.max(trail ? 1.55 : 1, scale * (pier ? 3.8 : trail ? 2.45 : 1.65));
-    ink(track, night ? "#644e33" : "#ad906d", w + Math.max(0.9, scale * 0.44));
-    ink(track, pier ? "#c89762" : night ? "#cfb184" : trail ? "#ffe5af" : "#fff3d2", w);
-    if (pier && scale > 1.2) ink(track, "#68472f91", w, [scale * 0.12, scale * 0.52]);
-  }
-}
-
 function villageCanopy(d) {
   const [l, b, r, t] = box;
   const palette = night

@@ -105,6 +105,17 @@ try {
   await page.locator("#country").click();
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   assert.ok((await pixels()) === firstView, "Opening history should already frame the whole country");
+  // Let the viewport grow from a short phone. A bounds correction at the old
+  // zoom must not keep panning after Maps has fitted the new viewport.
+  for (const [width, height] of [
+    [340, 640],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction((w) => document.querySelector("#surface").width === w, width);
+    await page.waitForTimeout(500);
+  }
+  assert.ok((await pixels()) === firstView, "Resizing the phone moved the timeline behind the panel");
   assert.deepEqual(errors, []);
   console.log("Delayed, unavailable and retried settlement history and travel bands passed.");
 } finally {

@@ -946,7 +946,8 @@ window.addEventListener("resize", () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
     resizing = 0;
-    map.invalidateSize({ animate: false });
+    // Let render fit the new zoom before Leaflet checks the bounds on moveend.
+    map.invalidateSize({ animate: false, debounceMoveend: true });
     render(true, true, true);
   }, 80);
 });

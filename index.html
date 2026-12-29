@@ -2884,6 +2884,10 @@ pre {
   margin: 0;
 }
 @media (max-width: 740px) {
+  /* Frame the country above the full sheet before the timeline arrives. */
+  .timeline {
+    min-height: 51vh;
+  }
   .timeHeading {
     margin-top: 9px;
   }
@@ -9092,9 +9096,11 @@ function historyPanel() {
     if (!historyPending && !historyError) loadHistory();
     return (
       layerBar() +
+      '<section class="timeline">' +
       (historyError
         ? '<p role="alert">Timeline unavailable. Check the connection or the map folder.</p><button id="historyRetry" class="viewLink">Try again</button>'
-        : '<p role="status">Loading timeline…</p>')
+        : '<p role="status">Loading timeline…</p>') +
+      "</section>"
     );
   }
   const years = historyYears[state.topic];
@@ -15811,7 +15817,8 @@ window.addEventListener("resize", () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
     resizing = 0;
-    map.invalidateSize({ animate: false });
+    // Let render fit the new zoom before Leaflet checks the bounds on moveend.
+    map.invalidateSize({ animate: false, debounceMoveend: true });
     render(true, true, true);
   }, 80);
 });

@@ -176,6 +176,10 @@
   margin: 0;
 }
 @media (max-width: 740px) {
+  /* Frame the country above the full sheet before the timeline arrives. */
+  .timeline {
+    min-height: 51vh;
+  }
   .timeHeading {
     margin-top: 9px;
   }

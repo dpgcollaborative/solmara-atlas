@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { storyState, linkFor } from "./core.mjs";
 import { styleFor } from "./thematic.mjs";
 test("share and restore time slices without inventing missing years or leaking time into other layers", () => {
@@ -19,4 +21,22 @@ test("share and restore time slices without inventing missing years or leaking t
   assert.equal(storyState("#explore/1?layer=history&topic=urban&at=1967").at, 2026);
   assert.equal(storyState("#explore/1?layer=history&topic=infrastructure").at, 2025);
   assert.equal(storyState("#explore/1?layer=history&topic=other").topic, "population");
+});
+
+test("the timeline keeps its panel while the first request is pending or unavailable", () => {
+  const ui = readFileSync(new URL("./history-ui.js", import.meta.url), "utf8");
+  const [loading, failed] = runInNewContext(
+    ui +
+      `
+      historyPending = true;
+      const pendingPanel = historyPanel();
+      historyPending = false;
+      historyError = true;
+      [pendingPanel, historyPanel()];
+    `,
+    { atlas: { regions: [] }, document: { addEventListener() {} }, layerBar: () => "" }
+  );
+  for (const html of [loading, failed]) assert.match(html, /^<section class="timeline">.*<\/section>$/s);
+  assert.match(loading, /role="status"/);
+  assert.match(failed, /id="historyRetry"/);
 });

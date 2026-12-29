@@ -60,9 +60,11 @@ function historyPanel() {
     if (!historyPending && !historyError) loadHistory();
     return (
       layerBar() +
+      '<section class="timeline">' +
       (historyError
         ? '<p role="alert">Timeline unavailable. Check the connection or the map folder.</p><button id="historyRetry" class="viewLink">Try again</button>'
-        : '<p role="status">Loading timeline…</p>')
+        : '<p role="status">Loading timeline…</p>') +
+      "</section>"
     );
   }
   const years = historyYears[state.topic];
